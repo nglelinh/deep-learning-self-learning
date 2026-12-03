@@ -16,6 +16,12 @@ parallel_localization: true
 # Language-specific configurations
 t:
   en:
+    access_gate_title: "Private Course Site"
+    access_gate_description: "Enter the shared password to continue."
+    access_gate_password_label: "Password"
+    access_gate_submit: "Unlock"
+    access_gate_error: "Incorrect password. Please try again."
+    access_gate_js_required: "JavaScript must be enabled to use this login gate."
     title: "Deep learning in Data Science"
     description: "Deep learning in Data Science"
     home: "Home"
@@ -23,6 +29,12 @@ t:
     language: "Language"
     switch_language: "Switch to Vietnamese"
   vi:
+    access_gate_title: "Trang Học Riêng Tư"
+    access_gate_description: "Nhập mật khẩu dùng chung để tiếp tục."
+    access_gate_password_label: "Mật khẩu"
+    access_gate_submit: "Mở khóa"
+    access_gate_error: "Mật khẩu chưa đúng. Vui lòng thử lại."
+    access_gate_js_required: "Cần bật JavaScript để sử dụng lớp đăng nhập này."
     title: "Deep Learning trong Khoa học Dữ liệu"
     description: "Deep Learning trong Khoa học Dữ liệu"
     home: "Trang chủ"
@@ -53,3 +65,11 @@ markdown: kramdown
 
 # Analytics
 google_analytics_id: ""
+
+# Lightweight site-wide password gate for static GitHub Pages hosting.
+# This is not server-side HTTP Basic Auth.
+access_gate:
+  enabled: true
+  password: "learn"
+  password_hash: "6a8da52e920664ef15b3c36c0edb24e27e6604bb2dc2f6c7c1f1f5076ff28ee9"
+  session_key: "deep-learning-self-learning-access"
