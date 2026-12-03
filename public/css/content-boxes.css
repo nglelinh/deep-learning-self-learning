@@ -98,7 +98,7 @@
   }
 }
 
-/* ── Khối Định nghĩa / Định lý / Chứng minh (cùng kiểu với Discrete Math IUH) ──
+/* ── Khối Định nghĩa / Định lý / Chứng minh (chuẩn học thuật thống nhất) ──
    Dùng: <div class="textbook-definition|textbook-theorem|textbook-lemma|textbook-proof" markdown="1">
    Dòng đầu là nhãn in đậm, ví dụ **Định nghĩa 1.2 (Tên)**. Theorem/Corollary/Proposition dùng textbook-theorem.
    textbook-proof tự thêm ∎; thêm class textbook-proof-marked khi nội dung đã có sẵn ký hiệu kết thúc. */

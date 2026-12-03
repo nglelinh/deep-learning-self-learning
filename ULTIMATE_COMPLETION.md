@@ -316,8 +316,8 @@ bundle exec jekyll serve --livereload
 ```
 
 ### **Access**:
-- **Local**: http://127.0.0.1:4000/deep-learning-for-data-science-iuh-2025/
-- **Production**: https://nglelinh.github.io/deep-learning-for-data-science-iuh-2025/
+- **Local**: http://127.0.0.1:4000/deep-learning-self-learning/
+- **Production**: https://nglelinh.github.io/deep-learning-self-learning/
 
 ### **Stop**:
 ```bash

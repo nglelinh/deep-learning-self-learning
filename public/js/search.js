@@ -51,8 +51,8 @@ class OptimizationSearch {
    * Tải dữ liệu search từ JSON file
    */
   async loadSearchData() {
-    const baseUrl = window.location.origin + (window.location.pathname.includes('/optimization-for-data-science-iuh-2025') 
-      ? '/optimization-for-data-science-iuh-2025' : '');
+    const baseUrl = window.location.origin + (window.location.pathname.includes('/deep-learning-self-learning') 
+      ? '/deep-learning-self-learning' : '');
     
     const filename = this.currentLang === 'en' ? 'search-index.json' : `search-index-${this.currentLang}.json`;
     const url = `${baseUrl}/${filename}`;
@@ -419,8 +419,8 @@ class OptimizationSearch {
     let baseUrl = '';
     
     // Nếu current URL có baseurl pattern
-    if (currentPath.includes('/optimization-for-data-science-iuh-2025')) {
-      baseUrl = '/optimization-for-data-science-iuh-2025';
+    if (currentPath.includes('/deep-learning-self-learning')) {
+      baseUrl = '/deep-learning-self-learning';
     }
     
     // Kiểm tra xem URL đã có baseurl chưa
