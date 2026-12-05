@@ -222,6 +222,66 @@
 .textbook-theorem .textbook-equation,
 .textbook-lemma .textbook-equation { margin-left: 0; margin-right: 0; }
 
+/* ── Khối Phát biểu: giả thuyết, bài toán mở, mệnh đề chưa chứng minh ──
+   Cùng khung với Định lý, màu tím để phân biệt.
+   Dùng: <div class="textbook-statement" markdown="1">
+         **Giả thuyết Riemann.** Mọi không điểm ... $$\zeta(s)$$ ...
+         </div>
+   Dòng đầu là nhãn in đậm (Giả thuyết, Bài toán mở, Mệnh đề, Conjecture, Open problem...).
+   Không có nhãn in đậm thì tự hiện "Phát biểu" (trang EN: "Statement");
+   hoặc đặt nhãn riêng bằng data-title="Giả thuyết". */
+.textbook-statement {
+  --blk: #6b46c1;
+  --blk-bg: #f6f2fd;
+  margin: 1.4rem 0;
+  padding: 0.85rem 1.15rem;
+  text-align: left;
+  background: var(--blk-bg);
+  border: 1px solid color-mix(in srgb, var(--blk) 22%, transparent);
+  border-left: 4px solid var(--blk);
+  border-radius: 0 6px 6px 0;
+}
+
+.textbook-statement > :first-child { margin-top: 0; }
+.textbook-statement > :last-child { margin-bottom: 0; }
+
+.textbook-statement > p:first-child > strong:first-child {
+  font-family: var(--tb-sans);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--blk);
+}
+
+.textbook-statement::before {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--tb-sans);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--blk);
+}
+.textbook-statement:not([data-title]):not(:has(> p:first-child > strong:first-child))::before { content: "Phát biểu."; }
+.textbook-statement:lang(en):not([data-title]):not(:has(> p:first-child > strong:first-child))::before { content: "Statement."; }
+.textbook-statement[data-title]::before { content: attr(data-title) "."; }
+
+.textbook-statement pre { background: #fff; }
+.textbook-statement .textbook-equation { margin-left: 0; margin-right: 0; }
+
+/* Nền tối (khi trang hoặc khối cha bật chế độ tối) */
+[data-theme="dark"] .textbook-statement,
+.dark-mode .textbook-statement,
+.theme-dark .textbook-statement {
+  --blk: #b794f4;
+  --blk-bg: rgba(159, 122, 234, 0.12);
+}
+[data-theme="dark"] .textbook-statement.textbook-statement :is(p, li, td),
+.dark-mode .textbook-statement.textbook-statement :is(p, li, td),
+.theme-dark .textbook-statement.textbook-statement :is(p, li, td) { color: #e6e3ef; }
+[data-theme="dark"] .textbook-statement pre,
+.dark-mode .textbook-statement pre,
+.theme-dark .textbook-statement pre { background: rgba(0, 0, 0, 0.25); }
+/* /textbook-statement */
+
 .textbook-example {
   margin: 1.25rem 0;
   padding-left: 0;
