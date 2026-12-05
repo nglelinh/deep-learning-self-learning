@@ -230,7 +230,9 @@ Bài mở đầu này đặt nền tảng khái niệm cho toàn bộ hành trì
 
 Khi kết hợp nền tảng khái niệm từ phần giới thiệu này với cơ chế chi tiết ở chương sau, bạn sẽ sẵn sàng tiếp cận thuật toán huấn luyện, tự cài đặt mô hình và phân tích các kiến trúc hiện đại.
 
+<div class="textbook-statement" markdown="1">
 **Ghi nhớ:** Về bản chất, học sâu để dữ liệu tự bộc lộ cấu trúc thay vì áp đặt các giả định thủ công của con người. Sự chuyển dịch từ đặc trưng thiết kế tay sang biểu diễn được học là điểm khác biệt cốt lõi giữa học sâu và các cách tiếp cận truyền thống. Nguyên lý này sẽ lặp lại dưới nhiều hình thức khác nhau xuyên suốt các chương của khóa học.
+</div>
 
 ## Video tham khảo
 

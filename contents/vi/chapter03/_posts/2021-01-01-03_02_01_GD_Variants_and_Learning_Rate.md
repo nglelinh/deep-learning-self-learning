@@ -65,7 +65,9 @@ trong đó $$J(\theta)$$ là giá trị mất mát trung bình trên toàn bộ 
 
 $$\nabla_{\theta} J = \begin{bmatrix} \frac{\partial J}{\partial \theta_1} \\ \frac{\partial J}{\partial \theta_2} \\ \vdots \\ \frac{\partial J}{\partial \theta_n} \end{bmatrix}$$
 
+<div class="textbook-statement" markdown="1">
 **Tính chất quan trọng:** Vector gradient chỉ theo hướng **tăng dốc nhất** của hàm số. Do đó, hướng ngược lại ($$-\nabla_{\theta} J$$) là hướng **giảm dốc nhất**.
+</div>
 
 ### Quy tắc Cập nhật
 

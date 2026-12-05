@@ -189,7 +189,9 @@ Với hình tròn mở $$S = \{(x, y) : x^2 + y^2 < 1\}$$ trong $$\mathbb{R}^2$$
 
 ### Đặc trưng trong không gian Euclid
 
+<div class="textbook-theorem" markdown="1">
 **Định lý Heine–Borel:** Trong không gian Euclid $$\mathbb{R}^n$$, một tập hợp là compact khi và chỉ khi nó vừa **đóng** vừa **bị chặn**.
+</div>
 
 - **Bị chặn:** tập $$S$$ bị chặn nếu nó nằm trọn trong một hình cầu mở đủ lớn: $$\exists M > 0, \mathbf{x}_0$$ sao cho $$S \subseteq B(\mathbf{x}_0, M)$$.
 - **Đóng:** như đã định nghĩa ở mục trên.

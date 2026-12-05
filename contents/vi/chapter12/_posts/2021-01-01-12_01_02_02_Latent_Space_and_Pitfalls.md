@@ -29,7 +29,9 @@ Ta nội suy với $$\alpha \in \{0;\; 0{,}25;\; 0{,}50;\; 0{,}75;\; 1{,}0\}$$ t
 - $$\alpha = 0{,}75$$: $$(1{,}0,\; 2{,}5)$$
 - $$\alpha = 1{,}00$$: $$(2{,}0,\; 3{,}0)$$ (ảnh `7` sắc nét)
 
+<div class="textbook-statement" markdown="1">
 **Điểm mấu chốt:** Nếu cụm ảnh `1` tập trung trong bán kính $$0{,}8$$ quanh $$(-2, 1)$$ và cụm `7` tập trung trong bán kính $$0{,}8$$ quanh $$(2, 3)$$, thì điểm giữa $$(0{,}0,\; 2{,}0)$$ nằm cách cả hai tâm cụm một khoảng $$\sqrt{2^2 + 1^2} = \sqrt{5} \approx 2{,}24 \gg 0{,}8$$ — rơi trọn vào **vùng trống chưa từng được bộ giải mã nhìn thấy lúc huấn luyện**. Đây chính là động lực trực tiếp để Chương 13 (VAE) dùng phân kỳ KL nén mọi mã ẩn về một phân phối chuẩn liên tục.
+</div>
 
 ```python
 # Minh họa nội suy không gian ẩn
