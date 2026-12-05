@@ -51,29 +51,29 @@ Understanding why embeddings revolutionized NLP requires appreciating the limita
 
 The first step is always **tokenization**, then a numeric representation.
 
-![Tokenization](/deep-learning-self-learning/img/chapter_img/chapter18/emb_tokenization.jpg)
+![Tokenization]({{ site.baseurl }}/img/chapter_img/chapter18/emb_tokenization.jpg)
 *Figure: Sentences are split into tokens before encoding. (Illustration from a Word Embedding / Transformer video)*
 
-![One-hot table](/deep-learning-self-learning/img/chapter_img/chapter18/emb_one_hot_table.jpg)
+![One-hot table]({{ site.baseurl }}/img/chapter_img/chapter18/emb_one_hot_table.jpg)
 *Figure: Each word is a one-hot vector — orthogonal, sparse, no meaning. (Illustration from a Word Embedding / Transformer video)*
 
-![Bag-of-words](/deep-learning-self-learning/img/chapter_img/chapter18/emb_bag_of_words.jpg)
+![Bag-of-words]({{ site.baseurl }}/img/chapter_img/chapter18/emb_bag_of_words.jpg)
 *Figure: Bag-of-words aggregates one-hots per sentence — word order is lost. (Illustration from a Word Embedding / Transformer video)*
 
-![One-hot / BoW limitations](/deep-learning-self-learning/img/chapter_img/chapter18/emb_onehot_limitations.jpg)
+![One-hot / BoW limitations]({{ site.baseurl }}/img/chapter_img/chapter18/emb_onehot_limitations.jpg)
 *Figure: Three main limits — no order, sparsity + dimension explosion, no semantic relations. (Illustration from a Word Embedding / Transformer video)*
 
 Word embeddings solve this by learning continuous representations where similar words cluster together. The distance between "king" and "queen" vectors is small (they're both royalty), while "king" and "car" are distant (semantically unrelated). More remarkably, embedding spaces exhibit analogical relationships through vector arithmetic: the vector from "man" to "woman" is similar to the vector from "king" to "queen," capturing the gender relationship. We can solve analogies through simple vector math: king - man + woman ≈ queen. This emergent structure wasn't explicitly programmed but arose from training on text, demonstrating that embeddings capture deep semantic regularities.
 
-![2D embedding space](/deep-learning-self-learning/img/chapter_img/chapter18/emb_semantic_space_2d.jpg)
+![2D embedding space]({{ site.baseurl }}/img/chapter_img/chapter18/emb_semantic_space_2d.jpg)
 *Figure: Semantically related words cluster (king/queen/man/woman…); distance reflects relations. (Illustration from a Word Embedding / Transformer video)*
 
-![Benefits of vectorization](/deep-learning-self-learning/img/chapter_img/chapter18/emb_vector_arithmetic_benefits.jpg)
+![Benefits of vectorization]({{ site.baseurl }}/img/chapter_img/chapter18/emb_vector_arithmetic_benefits.jpg)
 *Figure: Embeddings enable semantic relations, lexical analogies, and automatic feature learning. (Illustration from a Word Embedding / Transformer video)*
 
 The training objective for learning embeddings is elegantly formulated through the distributional hypothesis from linguistics: words appearing in similar contexts have similar meanings. This simple principle enables unsupervised learning from massive text corpora.
 
-![Distributional context around “king”](/deep-learning-self-learning/img/chapter_img/chapter18/emb_distributional_context.jpg)
+![Distributional context around “king”]({{ site.baseurl }}/img/chapter_img/chapter18/emb_distributional_context.jpg)
 *Figure: “King” co-occurs with fight/man/strong… — co-occurrence → nearby embeddings. (Illustration from a Word Embedding / Transformer video)*
 
 Models like Word2Vec and GloVe learn embeddings by predicting context words from target words or vice versa, or by factorizing co-occurrence statistics. The resulting vectors encode lexical semantics, syntactic patterns, and even some world knowledge, all discovered purely from word co-occurrence patterns in text without any labeled data.
@@ -92,19 +92,19 @@ $$\max_\theta \frac{1}{T}\sum_{t=1}^T \sum_{-c \leq j \leq c, j \neq 0} \log p(w
 
 where $$c$$ is context window size (typically 5), and $$\theta$$ includes the embedding matrix and output weights.
 
-![Context window](/deep-learning-self-learning/img/chapter_img/chapter18/emb_context_window.jpg)
+![Context window]({{ site.baseurl }}/img/chapter_img/chapter18/emb_context_window.jpg)
 *Figure: Window size = 1 — the center word learns from neighbors (and vice versa in skip-gram/CBOW). (Illustration from a Word Embedding / Transformer video)*
 
-![CBOW-style: predict the middle word](/deep-learning-self-learning/img/chapter_img/chapter18/emb_cbow_predict_word.jpg)
+![CBOW-style: predict the middle word]({{ site.baseurl }}/img/chapter_img/chapter18/emb_cbow_predict_word.jpg)
 *Figure: Two context words (one-hot) → small hidden layer → predict the target word. (Illustration from a Word Embedding / Transformer video)*
 
-![One-hot → hidden projection](/deep-learning-self-learning/img/chapter_img/chapter18/emb_onehot_to_hidden.jpg)
+![One-hot → hidden projection]({{ site.baseurl }}/img/chapter_img/chapter18/emb_onehot_to_hidden.jpg)
 *Figure: Vocab dimension (e.g. 5) compressed to embedding dim (e.g. 3). (Illustration from a Word Embedding / Transformer video)*
 
-![W1 / W2 training diagram](/deep-learning-self-learning/img/chapter_img/chapter18/emb_w1_w2_training.jpg)
+![W1 / W2 training diagram]({{ site.baseurl }}/img/chapter_img/chapter18/emb_w1_w2_training.jpg)
 *Figure: Full pipeline: one-hot × W1 → hidden → × W2 → word logits; compare to true label and update. (Illustration from a Word Embedding / Transformer video)*
 
-![Embedding matrix](/deep-learning-self-learning/img/chapter_img/chapter18/emb_embedding_matrix.jpg)
+![Embedding matrix]({{ site.baseurl }}/img/chapter_img/chapter18/emb_embedding_matrix.jpg)
 *Figure: Embedding matrix $$|V|\times d$$ (e.g. $$5\times 3$$) — each row/column is one word vector. (Illustration from a Word Embedding / Transformer video)*
 
 The conditional probability uses softmax:
@@ -352,15 +352,15 @@ The same idea—“nearby vectors = similar”—is not limited to words. In **r
 
 Matching scores are usually a dot product or cosine: $$s(u,i) = \mathbf{u}^\top \mathbf{v}$$.
 
-![Deep net producing embeddings](/deep-learning-self-learning/img/chapter_img/chapter18/recsys_deep_ranking_nn.jpg)
+![Deep net producing embeddings]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_deep_ranking_nn.jpg)
 *Figure: A feedforward network used to learn representations / rank candidates. (Illustration from a recommendation-system explainer video)*
 
-![128-d embedding vector](/deep-learning-self-learning/img/chapter_img/chapter18/recsys_embedding_128d.jpg)
+![128-d embedding vector]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_embedding_128d.jpg)
 *Figure: Network output compressed to a dense vector (e.g. $$1\times 128$$) — a “snapshot” of preference or item. (Illustration from a recommendation-system explainer video)*
 
 **Two-tower models**: one tower encodes the user, one encodes the item; training pulls engaged (user, item) pairs close in embedding space and pushes negatives apart. At scale you precompute all item embeddings and, at serve time, encode the user once then run **nearest-neighbor** (ANN) over billions of items.
 
-![Two-tower: matching two 128-d vectors](/deep-learning-self-learning/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
+![Two-tower: matching two 128-d vectors]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
 *Figure: Matching two same-dimension embeddings (user vs item) — the core of two-tower retrieval. (Illustration from a recommendation-system explainer video)*
 
 Compared with Word2Vec: instead of word context, the training signal is **behavior** (click, finish watching, purchase). The distributional hypothesis becomes: “users/items that appear in similar interaction ‘contexts’ get nearby embeddings.”
@@ -373,10 +373,10 @@ Embeddings relate to dimensionality reduction techniques like PCA or autoencoder
 
 The evolution from static embeddings (Word2Vec, GloVe) to contextual embeddings (ELMo, BERT) reflects increasing sophistication. Static embeddings assign one vector per word type, so "bank" (financial) and "bank" (river) have identical representations despite different meanings. Contextual embeddings produce different vectors based on context, resolving polysemy.
 
-![Vector space: fruit vs companies](/deep-learning-self-learning/img/chapter_img/chapter18/sa_vector_space_fruit_vs_companies.jpg)
+![Vector space: fruit vs companies]({{ site.baseurl }}/img/chapter_img/chapter18/sa_vector_space_fruit_vs_companies.jpg)
 *Figure: Fruit cluster (apple/banana/orange…) separated from companies (Google/Microsoft/DeepSeek…). (Illustration from an intro Transformer / Self-Attention video)*
 
-![After self-attention: “Apple” as a company](/deep-learning-self-learning/img/chapter_img/chapter18/sa_contextual_apple_company_vector.jpg)
+![After self-attention: “Apple” as a company]({{ site.baseurl }}/img/chapter_img/chapter18/sa_contextual_apple_company_vector.jpg)
 *Figure: When the sentence talks about phones/color, the “Apple” vector shifts toward the company sense (logo). (Illustration from an intro Transformer / Self-Attention video)*
 
 This evolution shows the field progressing from learning word-level representations to modeling language's context-dependent nature.

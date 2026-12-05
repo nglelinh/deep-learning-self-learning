@@ -1,0 +1,4 @@
+# Cloudflare Pages static redirects (served by the CDN, no Pages Function runs).
+# Old GitHub Pages address https://nglelinh.github.io/deep-learning-self-learning/ -> same page at the domain root.
+/deep-learning-self-learning/*  /:splat  301
+/deep-learning-self-learning  /  301

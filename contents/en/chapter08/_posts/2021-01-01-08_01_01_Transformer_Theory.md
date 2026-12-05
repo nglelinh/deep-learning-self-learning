@@ -36,7 +36,7 @@ Consider a canonical Transformer encoder/decoder block with $$d_{\text{model}} =
 
 # Transformer Theory
 
-![Transformer Architecture](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_architecture.png)
+![Transformer Architecture]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_architecture.png)
 *Encoder–decoder Transformer (Vaswani et al., 2017). Source: Wikimedia Commons*
 
 ## 1. Concept Overview
@@ -72,7 +72,7 @@ Same layer primitives; different attention patterns and training objectives.
 3. Stacked decoder layers: *masked* self-attn → cross-attn → FFN  
 4. Output projection to vocabulary (generation) or task heads (classification)
 
-![Full architecture + Multi-Head / Scaled Dot-Product zoom](/deep-learning-self-learning/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
+![Full architecture + Multi-Head / Scaled Dot-Product zoom]({{ site.baseurl }}/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
 *Figure: Encoder–decoder with multi-head and scaled dot-product attention zoomed in. (Illustration from a Transformer Attention video)*
 
 Chapter 07 already covered attention math. This lesson places that math inside the **full system**, with special focus on **order** (positional encoding) and **layer composition**.
@@ -184,32 +184,32 @@ PE_{(pos,2i+1)} &= \cos\!\big(pos / 10000^{2i/d_{\mathrm{model}}}\big)
 \end{aligned}
 $$
 
-![PE formulas + token matrix](/deep-learning-self-learning/img/chapter_img/chapter08/pe_formula_and_token_matrix.jpg)
+![PE formulas + token matrix]({{ site.baseurl }}/img/chapter_img/chapter08/pe_formula_and_token_matrix.jpg)
 *Figure: Each token has a $$d_{\mathrm{model}}$$ vector; PE uses sin/cos of $$pos$$ and frequency index $$i$$. (Illustration from a Position Encoding video)*
 
-![pos = token index in the sentence](/deep-learning-self-learning/img/chapter_img/chapter08/pe_pos_index_sentence.jpg)
+![pos = token index in the sentence]({{ site.baseurl }}/img/chapter_img/chapter08/pe_pos_index_sentence.jpg)
 *Figure: $$pos = 0,1,2,\ldots$$ in token order. (Illustration from a Position Encoding video)*
 
 **Reading dimension indices.** For $$d_{\mathrm{model}}=512$$, frequency index $$i$$ runs $$0\ldots 255$$: each $$i$$ produces **two** dimensions — even $$2i$$ uses **sin**, odd $$2i+1$$ uses **cos**.
 
-![Table i → sin/cos dimensions](/deep-learning-self-learning/img/chapter_img/chapter08/pe_i_range_sin_cos_dims.jpg)
+![Table i → sin/cos dimensions]({{ site.baseurl }}/img/chapter_img/chapter08/pe_i_range_sin_cos_dims.jpg)
 *Figure: $$i=0\to$$ dims 0 (sin), 1 (cos); …; $$i=255\to$$ dims 510, 511. (Illustration from a Position Encoding video)*
 
-![Even dims sin / odd dims cos](/deep-learning-self-learning/img/chapter_img/chapter08/pe_even_odd_dims.jpg)
+![Even dims sin / odd dims cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_even_odd_dims.jpg)
 *Figure: Sin fills even slots, cos fills odd slots of the PE vector. (Illustration from a Position Encoding video)*
 
-![Sin and cos](/deep-learning-self-learning/img/chapter_img/chapter08/pe_sin_cos_formula_plot.jpg)
+![Sin and cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sin_cos_formula_plot.jpg)
 *Figure: Sin/cos pair at the same frequency — the wave basis for PE. (Illustration from a Position Encoding video)*
 
-![Multiple frequencies by i](/deep-learning-self-learning/img/chapter_img/chapter08/pe_multiple_frequencies_i.jpg)
+![Multiple frequencies by i]({{ site.baseurl }}/img/chapter_img/chapter08/pe_multiple_frequencies_i.jpg)
 *Figure: Each $$i$$ has a different frequency; small $$i$$ = slow waves, large $$i$$ = fast waves. (Illustration from a Position Encoding video)*
 
 **Sampling a PE vector at one position.** Fix $$pos$$; for each $$i$$ read one point on sin and one on cos → stack into a length-$$d_{\mathrm{model}}$$ vector.
 
-![Sample PE at pos=0](/deep-learning-self-learning/img/chapter_img/chapter08/pe_sample_values_pos0.jpg)
+![Sample PE at pos=0]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sample_values_pos0.jpg)
 *Figure: Column at $$pos=0$$ — PE components for the first token. (Illustration from a Position Encoding video)*
 
-![Sample PE at pos=3](/deep-learning-self-learning/img/chapter_img/chapter08/pe_sample_values_pos3.jpg)
+![Sample PE at pos=3]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sample_values_pos3.jpg)
 *Figure: Same procedure at $$pos=3$$ — a different vector because the waves have phase-shifted. (Illustration from a Position Encoding video)*
 
 **Add to the embedding.** Token embedding and PE share the same width; the actual input is usually:
@@ -218,10 +218,10 @@ $$
 \mathbf{x}_{pos} = \mathrm{TokenEmb}(w_{pos}) + \mathrm{PE}_{pos}
 $$
 
-![Token emb vs PE (same 512-d)](/deep-learning-self-learning/img/chapter_img/chapter08/pe_input_emb_vs_positional.jpg)
+![Token emb vs PE (same 512-d)]({{ site.baseurl }}/img/chapter_img/chapter08/pe_input_emb_vs_positional.jpg)
 *Figure: Two same-$$d_{\mathrm{model}}$$ vectors — elementwise sum “glues” order onto content. (Illustration from a Position Encoding video)*
 
-![Token emb columns (purple) + PE columns (green)](/deep-learning-self-learning/img/chapter_img/chapter08/pe_token_emb_plus_pe_columns.jpg)
+![Token emb columns (purple) + PE columns (green)]({{ site.baseurl }}/img/chapter_img/chapter08/pe_token_emb_plus_pe_columns.jpg)
 *Figure: Each position has a token-embedding column and a matching PE column. (Illustration from a Position Encoding video)*
 
 Properties:

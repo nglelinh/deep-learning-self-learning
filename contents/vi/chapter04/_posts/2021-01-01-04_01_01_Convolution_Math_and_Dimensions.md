@@ -39,7 +39,7 @@ Kết quả $$O = \begin{bmatrix} 4 & 1 \\ 0 & 0 \end{bmatrix}$$ cho thấy ph�
 
 # Tầng Tích chập: Khối Xây dựng của Thị giác Máy tính
 
-![CNN](/deep-learning-self-learning/img/chapter_img/chapter04/conv1.jpg)
+![CNN]({{ site.baseurl }}/img/chapter_img/chapter04/conv1.jpg)
 *Tổng quan kiến trúc Mạng Neuron Tích chập (CNN). Nguồn: AnalyticsVidhya*
 
 ## 1. Tổng quan khái niệm
@@ -56,12 +56,12 @@ Kết quả $$O = \begin{bmatrix} 4 & 1 \\ 0 & 0 \end{bmatrix}$$ cho thấy ph�
 
 **Trực giác:** Có thể hình dung phép tích chập giống như việc trượt một kính lúp (bộ lọc) khắp bức ảnh để tìm một mẫu cụ thể (như cạnh, kết cấu hay hình dạng). Mỗi bộ lọc chuyên phát hiện một loại đặc trưng, và ta dùng cùng một bộ lọc đó cho mọi vị trí thay vì học riêng từng bộ trọng số cho từng vùng ảnh.
 
-![CNN](/deep-learning-self-learning/img/chapter_img/chapter04/conv2.jpg)
+![CNN]({{ site.baseurl }}/img/chapter_img/chapter04/conv2.jpg)
 *Tổng quan kiến trúc Mạng Neuron Tích chập (CNN). Nguồn: AnalyticsVidhya*
 
 ### Cảm hứng Sinh học
 
-![CNN Inspiration from Human Eye](/deep-learning-self-learning/img/chapter_img/chapter04/conv3.jpg)
+![CNN Inspiration from Human Eye]({{ site.baseurl }}/img/chapter_img/chapter04/conv3.jpg)
 *CNN lấy cảm hứng từ cách hệ thống thị giác của não người xử lý hình ảnh: phát hiện cạnh trước, ghép thành hình dạng rồi nhận diện đối tượng. Nguồn: Analytics Vidhya*
 
 Năm 1959, hai nhà thần kinh sinh lý học David Hubel và Torsten Wiesel phát hiện rằng các neuron trong vỏ não thị giác chỉ phản ứng với những mẫu nhất định nằm trong một vùng cục bộ của trường nhìn — gọi là "trường tiếp nhận" (*receptive field*). Một số neuron nhạy với cạnh theo hướng cụ thể, trong khi các lớp sâu hơn kết hợp chúng để nhận diện cấu trúc phức tạp hơn. Cơ chế xử lý phân cấp này đã trực tiếp gợi ý cho thiết kế của mạng neuron tích chập.
@@ -77,7 +77,7 @@ Năm 1959, hai nhà thần kinh sinh lý học David Hubel và Torsten Wiesel ph
 ![Convolution Operation](https://miro.medium.com/v2/resize:fit:1400/1*Zx-ZMLKab7VOCQTxdZ1OAw.gif)
 *Minh họa phép tích chập 2D trên ảnh. Nguồn: Medium*
 
-![The Convolution Filter Sliding](/deep-learning-self-learning/img/chapter_img/chapter04/conv4.jpg)
+![The Convolution Filter Sliding]({{ site.baseurl }}/img/chapter_img/chapter04/conv4.jpg)
 *Một cửa sổ nhỏ gọi là bộ lọc trượt qua từng vùng của ảnh để kiểm tra sự hiện diện của một đặc trưng nhất định (cạnh, làm mờ, làm nét). Trong quá trình huấn luyện, CNN tự học hàng trăm bộ lọc như vậy. Nguồn: Analytics Vidhya*
 
 #### Tích chập Đúng nghĩa (Định nghĩa trong Xử lý Tín hiệu)

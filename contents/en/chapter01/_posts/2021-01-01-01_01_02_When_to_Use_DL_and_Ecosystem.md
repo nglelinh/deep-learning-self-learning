@@ -89,32 +89,32 @@ Suppose you want to fine-tune a vision model requiring $$C = 4 \times 10^9$$ FLO
 
 ### Recommendation systems: short-video feeds (TikTok-style)
 
-![Recommendation algorithms and neural nets](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_tiktok_title_nn.jpg)
+![Recommendation algorithms and neural nets]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_tiktok_title_nn.jpg)
 *Figure: Large-scale content recommendation powered by ML/DL. (Illustration from a recommendation-system explainer video)*
 
 An everyday ML/DL application: the feed automatically picks videos/products for each person. A typical stack includes:
 
 1. **Collaborative filtering** — users who engage with item A often like item B → recommend B (without “understanding” content).
 
-![Collaborative filtering: view A → suggest B](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_collaborative_filtering.jpg)
+![Collaborative filtering: view A → suggest B]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_collaborative_filtering.jpg)
 *Figure: After someone views A, the system suggests related items (B, …). (Illustration from a recommendation-system explainer video)*
 
 2. **Content-based recommendation** — match item features (tags, style, price, …) to find “similar” items.
 
-![Content-based: item A vs B](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_content_based_similar.jpg)
+![Content-based: item A vs B]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_content_based_similar.jpg)
 *Figure: Finding similar items by attributes (illustrated with product icons). (Illustration from a recommendation-system explainer video)*
 
-![Item feature tags](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_item_feature_tags.jpg)
+![Item feature tags]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_item_feature_tags.jpg)
 *Figure: Items represented as sets of tags/features. (Illustration from a recommendation-system explainer video)*
 
 3. **Cold start** — new users/items with no history → CF is weak; fall back to content, global popularity, or short surveys.
 
-![Cold start: no history yet](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_cold_start.jpg)
+![Cold start: no history yet]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_cold_start.jpg)
 *Figure: Empty state with no history — the cold-start problem. (Illustration from a recommendation-system explainer video)*
 
 4. **Ranking & engagement signals** — likes, watch time, skips… pick candidates that “fit” in milliseconds.
 
-![Candidates and engagement signals](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_engagement_candidates.jpg)
+![Candidates and engagement signals]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_engagement_candidates.jpg)
 *Figure: From many candidate videos, the system picks ones matching viewing behavior. (Illustration from a recommendation-system explainer video)*
 
 This is deep learning at billions of users: large data, realtime feedback, multi-objective tradeoffs (retention, diversity, safety). Embeddings / two-tower models appear in Chapter 18; ε-greedy exploration in Chapter 20.

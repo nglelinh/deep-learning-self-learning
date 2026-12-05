@@ -41,13 +41,13 @@ You can implement single-head attention and still miss what makes Transformers w
 
 Multi-head attention is not “attention but slower.” It is a capacity mechanism: each head uses its own projections $$(W_h^Q, W_h^K, W_h^V)$$, so each head can learn a different similarity notion and a different soft routing over positions. Concatenating heads preserves those channels; the output matrix $$W^O$$ mixes them into the model dimension.
 
-![Transformer architecture + Multi-Head / Scaled Dot-Product zoom](/deep-learning-self-learning/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
+![Transformer architecture + Multi-Head / Scaled Dot-Product zoom]({{ site.baseurl }}/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
 *Figure: Multi-head = several Linear(Q,K,V) branches → scaled attention → concat → Linear. (Illustration from a Transformer Attention video)*
 
-![$$d_k = d_{\mathrm{model}}/H$$](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
+![$$d_k = d_{\mathrm{model}}/H$$]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
 *Figure: Example $$512/8=64$$ — width per head. (Illustration from a QKV Attention formula video)*
 
-![Multi-head output stack](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
+![Multi-head output stack]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
 *Figure: Concat heads before linear $$W^O$$. (Illustration from a QKV Attention formula video)*
 
 Operationally, multi-head attention is:

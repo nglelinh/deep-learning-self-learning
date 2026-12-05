@@ -75,23 +75,23 @@ Perhaps most importantly, deep learning has democratized AI. Open-source framewo
 
 At its mathematical core, deep learning is about **function approximation**. Given training data $$\{(\mathbf{x}_1, y_1), (\mathbf{x}_2, y_2), \ldots, (\mathbf{x}_n, y_n)\}$$ where $$\mathbf{x}_i$$ are inputs (images, text, sensor readings) and $$y_i$$ are desired outputs (labels, translations, actions), we want to find a function $$f_\theta$$ parameterized by $$\theta$$ that accurately maps inputs to outputs.
 
-![Neural net = function approximator](/deep-learning-self-learning/img/chapter_img/chapter01/nn_function_approx_title.jpg)
+![Neural net = function approximator]({{ site.baseurl }}/img/chapter_img/chapter01/nn_function_approx_title.jpg)
 *Figure: The neural “black box” is really fitting a curve $$y = f(x)$$ from data. (Illustration from a video on the nature of neural nets)*
 
-![Overview: network vs target curve](/deep-learning-self-learning/img/chapter_img/chapter01/nn_overview_network_vs_curve.jpg)
+![Overview: network vs target curve]({{ site.baseurl }}/img/chapter_img/chapter01/nn_overview_network_vs_curve.jpg)
 *Figure: The same network, given different $$x$$, traces points on a complex curve. (Illustration from a video on the nature of neural nets)*
 
 **Linear → nonlinear intuition.** Linear regression $$f(x)=xw+b$$ only draws straight lines; for wavy data it is **not enough**.
 
-![Linear regression formula](/deep-learning-self-learning/img/chapter_img/chapter01/nn_linear_regression_formula.jpg)
+![Linear regression formula]({{ site.baseurl }}/img/chapter_img/chapter01/nn_linear_regression_formula.jpg)
 *Figure: A linear neuron is an extension of $$f(x)=xw+b$$. (Illustration from a video on the nature of neural nets)*
 
-![Linear model fails on nonlinear data](/deep-learning-self-learning/img/chapter_img/chapter01/nn_linear_fails_nonlinear.jpg)
+![Linear model fails on nonlinear data]({{ site.baseurl }}/img/chapter_img/chapter01/nn_linear_fails_nonlinear.jpg)
 *Figure: Linear models are limited — they cannot fit complex curves. (Illustration from a video on the nature of neural nets)*
 
 With nonlinear activations (e.g. sigmoid-like), a network can fit soft shapes:
 
-![Sigmoid-like curve fit](/deep-learning-self-learning/img/chapter_img/chapter01/nn_sigmoid_curve_fit.jpg)
+![Sigmoid-like curve fit]({{ site.baseurl }}/img/chapter_img/chapter01/nn_sigmoid_curve_fit.jpg)
 *Figure: An example “soft” function a model can approximate. (Illustration from a video on the nature of neural nets)*
 
 ### The Universal Approximation Theorem
@@ -102,7 +102,7 @@ $$\|f_\theta(\mathbf{x}) - g(\mathbf{x})\| < \epsilon \quad \text{for all } \mat
 
 This is remarkable: neural networks are **universal function approximators**.
 
-![Conclusion: universal function approximator](/deep-learning-self-learning/img/chapter_img/chapter01/nn_conclusion_universal_approx.jpg)
+![Conclusion: universal function approximator]({{ site.baseurl }}/img/chapter_img/chapter01/nn_conclusion_universal_approx.jpg)
 *Figure: Core takeaway — neural nets are universal function approximators. (Illustration from a video on the nature of neural nets)*
 
 However, this theorem has important caveats. It guarantees existence but not learnability—finding the parameters $$\theta$$ through gradient descent is not guaranteed. It requires potentially exponentially many neurons in the hidden layer, which is impractical. And it applies to shallow networks, but doesn't explain why deep networks work better in practice.

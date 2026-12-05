@@ -92,7 +92,7 @@ Multimodal learning enables novel applications. DALL-E generates images from tex
 
 Short-video platforms show that AI “alignment” is not only about chatbots: every feed swipe is a decision optimizing many metrics at once (watch time, engagement, topic diversity, safety, ad revenue…). That is **multi-objective optimization** — there is no single loss.
 
-![Multi-objective tradeoffs](/deep-learning-self-learning/img/chapter_img/chapter25/recsys_multi_objective.jpg)
+![Multi-objective tradeoffs]({{ site.baseurl }}/img/chapter_img/chapter25/recsys_multi_objective.jpg)
 *Figure: Feed ranking must balance many objectives simultaneously, not a single metric. (Illustration from a recommendation-system explainer video)*
 
 Related challenges:

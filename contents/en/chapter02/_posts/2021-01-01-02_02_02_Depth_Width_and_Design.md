@@ -72,10 +72,10 @@ can approximate any continuous function on a compact subset of $$\mathbb{R}^n$$ 
 
 **Visualizing depth/width via 1D curve fitting:** same wavy data — low capacity → poor fit; more hidden units + training → strong fit (see Architecture Theory for the full image set).
 
-![Poor fit with low capacity](/deep-learning-self-learning/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
+![Poor fit with low capacity]({{ site.baseurl }}/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
 *Figure: Too thin/shallow to approximate the target. (Illustration from a video on the nature of neural nets)*
 
-![Good fit with enough capacity](/deep-learning-self-learning/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
+![Good fit with enough capacity]({{ site.baseurl }}/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
 *Figure: Enough depth/width + training → near-perfect function approximation. (Illustration from a video on the nature of neural nets)*
 
 ## Common Design Patterns

@@ -38,7 +38,7 @@ Giả sử câu nguồn có 2 từ với trạng thái encoder vô hướng $$h_
 
 # Cơ sở về Cơ chế Chú ý
 
-![Multi-Head Attention](/deep-learning-self-learning/img/chapter_img/chapter07/multihead_attention.png)
+![Multi-Head Attention]({{ site.baseurl }}/img/chapter_img/chapter07/multihead_attention.png)
 *Sơ đồ multi-head attention được sử dụng trong Transformer. Nguồn: Wikimedia Commons*
 
 ## 1. Tổng quan khái niệm
@@ -181,22 +181,22 @@ Quy trình chung gồm ba bước: (1) tính điểm giữa query và các keys,
 
 Trong các mô hình ngôn ngữ lớn (LLM), quy trình này thường được nhìn như một *mạng quan hệ kết nối toàn phần*: embedding đầu vào → chiếu sang Q/K/V → tính điểm attention → chuẩn hóa Softmax → (nhiều head song song) → tổng hợp ngữ cảnh đầu ra.
 
-![Pipeline attention kiểu LLM](/deep-learning-self-learning/img/chapter_img/chapter07/llm_attn_qkv_pipeline_active.jpg)
+![Pipeline attention kiểu LLM]({{ site.baseurl }}/img/chapter_img/chapter07/llm_attn_qkv_pipeline_active.jpg)
 *Hình: Luồng xử lý Q–K–V → Softmax → multi-head → tổng hợp ngữ cảnh. (Minh họa từ video LLM Attention Mechanism)*
 
 #### Ví dụ số minh họa: Câu 3 token → Q, K, V
 
 Xét một câu ví dụ gồm 3 từ ("tôi / yêu / bạn"), mỗi từ biểu diễn bằng vectơ embedding 2 chiều để dễ quan sát (trong thực tế thường dùng $$d_{\mathrm{model}}=512$$):
 
-![Embedding 3 từ](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_toy_sentence_embeddings.jpg)
+![Embedding 3 từ]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_toy_sentence_embeddings.jpg)
 *Hình: Ma trận đầu vào $$\mathbf{X}$$ kích thước 3 token × $$d$$. (Minh họa từ video công thức Attention QKV)*
 
 Ba ma trận trọng số học được $$W^Q, W^K, W^V$$ chiếu $$\mathbf{X}$$ sang ba không gian query, key và value:
 
-![W^Q, W^K, W^V](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_weights_wq_wk_wv.jpg)
+![W^Q, W^K, W^V]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_weights_wq_wk_wv.jpg)
 *Hình: Ba ma trận chiếu riêng biệt cho Q, K và V. (Minh họa từ video công thức Attention QKV)*
 
-![X × W → Q, K, V](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_project_x_to_qkv.jpg)
+![X × W → Q, K, V]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_project_x_to_qkv.jpg)
 *Hình: Phép chiếu $$\mathbf{Q}=\mathbf{X}W^Q$$, $$\mathbf{K}=\mathbf{X}W^K$$, $$\mathbf{V}=\mathbf{X}W^V$$. (Minh họa từ video công thức Attention QKV)*
 
 ### 2.5 Scaled dot-product attention
@@ -206,7 +206,7 @@ Phép tính attention tiêu chuẩn trong Transformer là:
 $$\mathrm{Attention}(\mathbf{Q},\mathbf{K},\mathbf{V})
 = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}$$
 
-![Q, K, V và công thức Attention](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_matrices_and_formula.jpg)
+![Q, K, V và công thức Attention]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_matrices_and_formula.jpg)
 *Hình: Ba ma trận Q, K, V sau phép chiếu cùng công thức scaled dot-product attention. (Minh họa từ video công thức Attention QKV)*
 
 Với một chuỗi đơn (tạm bỏ chiều batch), kích thước các ma trận như sau:
@@ -220,15 +220,15 @@ Với một chuỗi đơn (tạm bỏ chiều batch), kích thước các ma tr�
 
 1. **Tích vô hướng**: nhân từng hàng của $$Q$$ với từng cột của $$K^\top$$ để thu điểm tương đồng giữa mọi cặp từ:
 
-![Tính từng phần tử QK^T](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_dot_product_row_example.jpg)
+![Tính từng phần tử QK^T]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_dot_product_row_example.jpg)
 *Hình: Ví dụ hàng "tôi" tính tích vô hướng với tất cả các key. (Minh họa từ video công thức Attention QKV)*
 
-![Ma trận similarity chưa scale](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_unscaled_similarities.jpg)
+![Ma trận similarity chưa scale]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_unscaled_similarities.jpg)
 *Hình: Ma trận độ tương đồng chưa chia tỉ lệ $$\mathbf{Q}K^\top$$. (Minh họa từ video công thức Attention QKV)*
 
 2. **Chia tỉ lệ (scaling)**: chia cho $$\sqrt{d_k}$$ (trong ví dụ này $$d_k=2$$ nên chia cho $$\sqrt{2}$$):
 
-![Chia √d_k](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_scale_by_sqrt_dk.jpg)
+![Chia √d_k]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_scale_by_sqrt_dk.jpg)
 *Hình: Chuyển từ độ tương đồng chưa chia tỉ lệ sang đã chia tỉ lệ. (Minh họa từ video công thức Attention QKV)*
 
 **Vì sao cần chia cho $$\sqrt{d_k}$$?**
@@ -237,15 +237,15 @@ Nếu các thành phần của query và key gần như độc lập với trung
 
 3. **Softmax theo hàng**: chuẩn hóa từng hàng thành một phân phối xác suất trên các keys:
 
-![Softmax theo hàng](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_softmax_over_rows.jpg)
+![Softmax theo hàng]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_softmax_over_rows.jpg)
 *Hình: Áp dụng softmax dọc theo từng hàng của ma trận điểm số. (Minh họa từ video công thức Attention QKV)*
 
-![Attention weights](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_attention_weights.jpg)
+![Attention weights]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_attention_weights.jpg)
 *Hình: Ma trận trọng số attention với tổng mỗi hàng bằng 1. (Minh họa từ video công thức Attention QKV)*
 
 4. **Nhân với V**: lấy tổ hợp có trọng số của các hàng trong $$V$$ để thu đầu ra attention:
 
-![Weights × V](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_weights_times_v.jpg)
+![Weights × V]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_weights_times_v.jpg)
 *Hình: Nhân ma trận trọng số attention với V để tạo đầu ra. (Minh họa từ video công thức Attention QKV)*
 
 ### 2.6 Self-attention so với cross-attention
@@ -262,13 +262,13 @@ $$\mathbf{Q} = \mathbf{X}\mathbf{W}^Q,\quad
 
 Mỗi token ban đầu là một vectơ nhúng, sau đó sinh ra bộ Q, K, V riêng:
 
-![Token = cột số](/deep-learning-self-learning/img/chapter_img/chapter07/sa_tokens_as_vectors.jpg)
+![Token = cột số]({{ site.baseurl }}/img/chapter_img/chapter07/sa_tokens_as_vectors.jpg)
 *Hình: Biểu diễn câu dưới dạng các vectơ embedding. (Minh họa từ video Transformer / Self-Attention nhập môn)*
 
-![Mỗi từ một cột Q/K/V](/deep-learning-self-learning/img/chapter_img/chapter07/sa_per_token_qkv_columns.jpg)
+![Mỗi từ một cột Q/K/V]({{ site.baseurl }}/img/chapter_img/chapter07/sa_per_token_qkv_columns.jpg)
 *Hình: Self-attention tạo bộ Q, K, V riêng cho từng vị trí trong câu. (Minh họa từ video Transformer / Self-Attention nhập môn)*
 
-![Vai trò Q/K/V theo từ](/deep-learning-self-learning/img/chapter_img/chapter07/sa_qkv_roles_apple_phone_orange.jpg)
+![Vai trò Q/K/V theo từ]({{ site.baseurl }}/img/chapter_img/chapter07/sa_qkv_roles_apple_phone_orange.jpg)
 *Hình: Quy trình QKV áp dụng cho các từ "táo / điện thoại / cam" nhằm đối chiếu ngữ cảnh và tổng hợp giá trị. (Minh họa từ video Transformer / Self-Attention nhập môn)*
 
 Ví dụ, trong câu:
@@ -290,10 +290,10 @@ $$\mathrm{MultiHead}(\mathbf{Q},\mathbf{K},\mathbf{V})
 
 Thông thường ta chọn $$d_k = d_v = d_{\mathrm{model}} / H$$ để tổng chi phí tính toán tương đương một head đầy đủ nhưng khả năng biểu diễn đa dạng hơn. Chẳng hạn với $$d_{\mathrm{model}}=512$$ và $$H=8$$, mỗi head làm việc với $$d_k=64$$:
 
-![Chia d_model cho số head](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
+![Chia d_model cho số head]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
 *Hình: Chia đều $$512/8=64$$ chiều Q/K/V cho mỗi head. (Minh họa từ video công thức Attention QKV)*
 
-![Stack đầu ra multi-head](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
+![Stack đầu ra multi-head]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
 *Hình: Ghép 8 head kích thước (L × 64) thành ma trận (L × 512). (Minh họa từ video công thức Attention QKV)*
 
 ### 2.8 Masking (mặt nạ chú ý)

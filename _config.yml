@@ -59,12 +59,17 @@ google_analytics_id: ""
 mezon_login:
   enabled: false
   auth_base: ""
+  # Page gate (client-side, _includes/mezon-gate.html). Pages readable without login, matched on page.url;
+  # a trailing * matches a prefix (e.g. "/contents/en/free/*"). The login page is always public, home-page
+  # pagination follows "/", and a page can also set `mezon_public: true` in its front matter.
+  public_paths: ["/", "/index.html", "/404.html"]
 
 exclude:
   - functions
   - tests
   - MEZON_LOGIN.md
-  - 2026
+  - "2026"
 
 include:
   - _routes.json
+  - _redirects

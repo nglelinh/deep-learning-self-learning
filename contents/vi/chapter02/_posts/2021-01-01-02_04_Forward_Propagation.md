@@ -55,20 +55,20 @@ Với một lớp ẩn dùng ReLU và lớp đầu ra dùng hàm kích hoạt $$
 
 $$\mathbf{h} = (W_h \mathbf{x} + b_h)^+,\qquad \hat{\mathbf{y}} = \sigma(W_y \mathbf{h} + b_y)$$
 
-![Forward: hidden ReLU rồi output σ](/deep-learning-self-learning/img/chapter_img/chapter02/mlp_hidden_relu_forward.jpg)
+![Forward: hidden ReLU rồi output σ]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_hidden_relu_forward.jpg)
 *Hình: Luồng tính toán $$x \to h \to \hat{y}$$ với ReLU ở lớp ẩn và $$\sigma$$ ở lớp đầu ra. (Minh họa từ video nhập môn mạng neuron)*
 
 Mỗi phép biến đổi **affine** (nhân $$W$$ rồi cộng $$b$$) thực hiện xoay, kéo giãn hoặc tịnh tiến không gian; sau đó ReLU "gấp" nửa không gian âm về 0. Chính thao tác phi tuyến này giúp mạng nhiều lớp biểu diễn được các ranh giới phức tạp hơn một phép biến đổi tuyến tính.
 
-![ReLU gấp không gian đặc trưng](/deep-learning-self-learning/img/chapter_img/chapter02/feature_space_folding_relu.jpg)
+![ReLU gấp không gian đặc trưng]({{ site.baseurl }}/img/chapter_img/chapter02/feature_space_folding_relu.jpg)
 *Hình: Sau phép biến đổi $$h=(W_h x+b_h)^+$$, tập điểm dữ liệu được gấp và biến dạng phi tuyến trong không gian đặc trưng. (Minh họa từ video nhập môn mạng neuron)*
 
-![Biểu diễn sau biến đổi lớp](/deep-learning-self-learning/img/chapter_img/chapter02/feature_space_after_transform.jpg)
+![Biểu diễn sau biến đổi lớp]({{ site.baseurl }}/img/chapter_img/chapter02/feature_space_after_transform.jpg)
 *Hình: Dữ liệu sau khi đi qua các lớp — lan truyền xuôi có thể được hình dung như chuỗi các phép biến đổi hình học liên tiếp. (Minh họa từ video nhập môn mạng neuron)*
 
 **Lan truyền xuôi như quá trình tái tạo hàm số:** Trong bài toán hồi quy 1D, mỗi lần đưa một giá trị $$x$$ qua mạng ta thu được một điểm $$(x, \hat{y})$$; lặp lại trên nhiều giá trị $$x$$ sẽ vẽ ra đường cong mà mạng đã học. Các neuron ẩn sẽ kích hoạt mạnh hoặc yếu khác nhau tùy thuộc vào vùng giá trị của đầu vào.
 
-![Dự đoán nhiều điểm trên đường cong](/deep-learning-self-learning/img/chapter_img/chapter02/nn_predictions_complex_curve.jpg)
+![Dự đoán nhiều điểm trên đường cong]({{ site.baseurl }}/img/chapter_img/chapter02/nn_predictions_complex_curve.jpg)
 *Hình: Thực hiện lan truyền xuôi trên nhiều điểm $$x$$ giúp tái tạo đường cong xấp xỉ. (Minh họa từ video về bản chất mạng neuron)*
 
 ## Quy trình Lan truyền Xuôi Từng Bước

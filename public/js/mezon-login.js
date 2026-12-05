@@ -1,11 +1,16 @@
 /*
  * "Login with Mezon" front end (vanilla JS, no dependencies).
- * Talks to the same-origin Cloudflare Pages Functions in functions/auth/. The session is an
- * HttpOnly cookie, so this script never sees a token: it only asks /auth/me who is logged in.
+ * Pages are served straight from the CDN; only /auth/* runs a Cloudflare Pages Function.
+ * The session itself is an HttpOnly cookie this script never sees. /auth/callback also sets two
+ * readable cookies: mz_auth=1 (logged in, read by the inline gate in _includes/mezon-gate.html)
+ * and mz_name (display name, URL-encoded).
  *
+ *   header       -> name from sessionStorage (filled by one GET /auth/me per browser session)
+ *                   or from mz_name; login button when mz_auth is missing
  *   click login  -> /auth/login?return=<this page>
- *   page load    -> GET /auth/me  -> shows name + avatar + logout, or the login button
- *   click logout -> POST /auth/logout, then reload
+ *   click logout -> POST /auth/logout, clear the readable cookies + cache, reload
+ *   /login/ page -> one GET /auth/me: an older session without mz_auth gets it back; a site without
+ *                   Mezon secrets sets mz_open=1 (site stays open, like before); then back to ?return=
  *
  * Extras:
  *   - any <a data-mezon-login-link> gets href="/auth/login?return=<?return= param or this page>"
@@ -15,25 +20,71 @@
 (function () {
   'use strict';
 
+  var CACHE_KEY = 'mz_user';
   var root = document.getElementById('mezon-login');
   var authBase = root ? (root.getAttribute('data-auth-base') || '').replace(/\/+$/, '') : '';
   var currentUser = null;
 
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setCookie(name, value, maxAge) {
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = name + '=' + value + '; Path=/; Max-Age=' + maxAge + '; SameSite=Lax' + secure;
+  }
+  function clearLocal() {
+    setCookie('mz_auth', '', 0);
+    setCookie('mz_name', '', 0);
+    try { sessionStorage.removeItem(CACHE_KEY); } catch (e) { /* private mode */ }
+  }
+  function readCache() {
+    try { return JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function writeCache(user) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(user)); } catch (e) { /* private mode */ }
+  }
+  function safePath(p) {
+    return typeof p === 'string' && p.charAt(0) === '/' && p.charAt(1) !== '/' && p.charAt(1) !== '\\' && p.indexOf('/auth/') !== 0 ? p : '/';
+  }
   function loginUrl(returnPath) {
     return authBase + '/auth/login?return=' + encodeURIComponent(returnPath);
   }
   function here() {
     return window.location.pathname + window.location.search;
   }
+  function fetchMe() {
+    return fetch(authBase + '/auth/me', { credentials: 'same-origin' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  var loggedIn = getCookie('mz_auth') === '1';
+  var openSite = getCookie('mz_open') === '1';
+  if (!loggedIn) { try { sessionStorage.removeItem(CACHE_KEY); } catch (e) { /* ignore */ } }
 
   // Login page helpers (work even without the header widget).
   var params = new URLSearchParams(window.location.search);
-  var back = params.get('return') || '/';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-mezon-login-link]'), function (a) {
-    a.setAttribute('href', loginUrl(back));
-  });
+  var back = safePath(params.get('return') || '/');
+  var loginLinks = document.querySelectorAll('[data-mezon-login-link]');
+  Array.prototype.forEach.call(loginLinks, function (a) { a.setAttribute('href', loginUrl(back)); });
   if (params.get('error')) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-mezon-login-error]'), function (el) { el.hidden = false; });
+  }
+  if (loginLinks.length && !loggedIn && !params.get('error')) {
+    fetchMe().then(function (data) {
+      if (!data) return;
+      if (data.configured === false) {
+        setCookie('mz_open', '1', 86400);
+        window.location.replace(back);
+      } else if (data.user) {
+        var left = Math.max(60, (data.user.expires_at || 0) - Math.floor(Date.now() / 1000));
+        setCookie('mz_auth', '1', left);
+        setCookie('mz_name', encodeURIComponent(data.user.name || data.user.username || ''), left);
+        writeCache(data.user);
+        window.location.replace(back);
+      }
+    });
   }
 
   if (!root) return;
@@ -48,7 +99,7 @@
 
   function render(user) {
     currentUser = user;
-    loginBtn.hidden = !!user;
+    loginBtn.hidden = !!user || openSite;
     userBox.hidden = !user;
     if (user) {
       nameEl.textContent = user.name || user.username || '';
@@ -69,19 +120,31 @@
   function logout() {
     fetch(authBase + '/auth/logout', { method: 'POST', credentials: 'same-origin' })
       .catch(function () {})
-      .then(function () { render(null); window.location.reload(); });
+      .then(function () { clearLocal(); render(null); window.location.reload(); });
   }
 
   loginBtn.addEventListener('click', login);
   logoutBtn.addEventListener('click', logout);
   window.MezonLogin = { getUser: function () { return currentUser; }, login: login, logout: logout };
 
-  fetch(authBase + '/auth/me', { credentials: 'same-origin' })
-    .then(function (res) { return res.ok ? res.json() : { user: null }; })
-    .then(function (data) {
-      render(data && data.user ? data.user : null);
-      // Not configured / endpoint missing (e.g. GitHub Pages build): hide the button entirely.
-      if (!data || data.configured === false) loginBtn.hidden = true;
-    })
-    .catch(function () { render(null); loginBtn.hidden = true; });
+  if (!loggedIn) { render(null); return; }
+
+  var cached = readCache();
+  if (cached) { render(cached); return; }
+
+  var name = getCookie('mz_name');
+  var guess = null;
+  try { guess = { name: name ? decodeURIComponent(name) : '' }; } catch (e) { guess = { name: '' }; }
+  render(guess);
+
+  // Once per browser session: confirm the session and fetch the avatar.
+  fetchMe().then(function (data) {
+    if (!data) return; // network trouble: keep the name from the cookie
+    if (data.user) { writeCache(data.user); render(data.user); return; }
+    if (data.configured === false) return;
+    // The flag cookie outlived the real session (expired or the secret changed): log in again.
+    clearLocal();
+    if (window.MEZON_GATED) window.location.replace('/login/?return=' + encodeURIComponent(here()));
+    else render(null);
+  });
 })();

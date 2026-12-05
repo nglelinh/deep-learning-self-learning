@@ -98,10 +98,11 @@ export function getCookie(request, name) {
 }
 
 // "Secure" is dropped only on plain http (local `wrangler pages dev`).
-export function cookie(request, name, value, { path = '/', maxAge } = {}) {
+// httpOnly: false only for the readable flag/name cookies used by the page script (never for the session).
+export function cookie(request, name, value, { path = '/', maxAge, httpOnly = true } = {}) {
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
   const age = maxAge === undefined ? '' : `; Max-Age=${maxAge}`;
-  return `${name}=${value}; Path=${path}${age}; HttpOnly; SameSite=Lax${secure}`;
+  return `${name}=${value}; Path=${path}${age}${httpOnly ? '; HttpOnly' : ''}; SameSite=Lax${secure}`;
 }
 
 export function sessionTtl(env) {
@@ -146,46 +147,4 @@ export function notConfigured() {
     status: 500,
     headers: { 'Cache-Control': 'no-store' },
   });
-}
-
-// ---------- page gate rules ----------
-
-// Canonical form so /foo, /foo/, /foo.html and /foo/index.html are treated alike.
-export function canonPath(path) {
-  let p = path;
-  try { p = decodeURIComponent(p); } catch (e) { /* keep raw */ }
-  p = p.replace(/\/{2,}/g, '/');
-  if (!p.startsWith('/')) p = '/' + p;
-  if (p.endsWith('/index.html')) return p.slice(0, -'index.html'.length);
-  if (p.endsWith('.html')) return p.slice(0, -'.html'.length) + '/';
-  const last = p.slice(p.lastIndexOf('/') + 1);
-  if (!p.endsWith('/') && !last.includes('.')) return p + '/';
-  return p;
-}
-
-function ruleScore(rule, path) {
-  if (rule instanceof RegExp) return rule.test(path) ? rule.source.length : -1;
-  const r = canonPath(String(rule));
-  if (r === '/') return path === '/' ? 1 : -1;
-  if (r.endsWith('/')) return path.startsWith(r) ? r.length : -1;
-  return path === r ? r.length : -1;
-}
-
-function bestScore(rules, path) {
-  let best = -1;
-  for (const r of rules || []) best = Math.max(best, ruleScore(r, path));
-  return best;
-}
-
-// Returns 'public' or 'login' for a request pathname.
-export function classify(pathname, cfg = config) {
-  const path = canonPath(pathname);
-  if (path.startsWith('/auth/')) return 'public';
-  if (path === canonPath(cfg.loginPage)) return 'public';
-  const ext = /\.([a-z0-9]+)$/i.exec(path);
-  if (ext && (cfg.publicExtensions || []).includes(ext[1].toLowerCase())) return 'public';
-  const pub = bestScore(cfg.publicPaths, path);
-  const login = bestScore(cfg.loginPaths, path);
-  if (pub < 0 && login < 0) return cfg.defaultAccess === 'public' ? 'public' : 'login';
-  return pub > login ? 'public' : 'login';
 }

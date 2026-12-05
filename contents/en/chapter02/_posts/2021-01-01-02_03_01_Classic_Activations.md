@@ -122,7 +122,7 @@ $$\tanh'(z) = 1 - \tanh^2(z)$$
 
 $$\text{ReLU}(z) = \max(0, z) = \begin{cases} z & \text{if } z > 0 \\ 0 & \text{if } z \leq 0 \end{cases}$$
 
-![ReLU function graph](/deep-learning-self-learning/img/chapter_img/chapter02/relu_function.jpg)
+![ReLU function graph]({{ site.baseurl }}/img/chapter_img/chapter02/relu_function.jpg)
 *Figure: $$\mathrm{ReLU}(x)=\max(0,x)=(x)^+$$ — $$y=0$$ for $$x<0$$ and $$y=x$$ for $$x\geq 0$$. (Illustration from an introductory neural-network video)*
 
 **Derivative:**

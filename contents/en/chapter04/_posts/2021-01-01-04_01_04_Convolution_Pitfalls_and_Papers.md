@@ -41,7 +41,7 @@ Suppose a mobile vision layer transforms a $$28 \times 28$$ feature map from $$C
 
 ### CNN vs Regular Neural Networks
 
-![CNN vs Regular Neural Network](/deep-learning-self-learning/img/chapter_img/chapter04/conv7.jpg)
+![CNN vs Regular Neural Network]({{ site.baseurl }}/img/chapter_img/chapter04/conv7.jpg)
 *Why not just use a regular neural network for images? CNNs win because they preserve spatial structure, use shared filters (far fewer parameters), recognize objects regardless of position, and are designed specifically for visual data processing. Source: Analytics Vidhya*
 
 | Aspect | Fully Connected | Convolutional |

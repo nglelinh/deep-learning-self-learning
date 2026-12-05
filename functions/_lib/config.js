@@ -1,45 +1,22 @@
-// Settings for "Login with Mezon" + the page gate (Cloudflare Pages Functions).
+// Settings for "Login with Mezon" (Cloudflare Pages Functions, only under /auth/*; see _routes.json).
 // No secrets here. Secrets/ids come from Pages environment variables:
 //   MEZON_CLIENT_ID, MEZON_CLIENT_SECRET, SESSION_SECRET
 // Optional env vars: MEZON_REDIRECT_URI (force the callback URL), SESSION_TTL_SECONDS (default 7 days).
 //
-// Matching rules (applied to the request path after normalizing /index.html and .html):
-//   '/'            exact home page only
-//   '/dir/'        that directory and everything below it
-//   '/file.txt'    that exact file
-//   /regex/        a JavaScript RegExp tested on the normalized path
-// If both lists match, the longer (more specific) rule wins; a tie means "login required".
+// Pages are NOT checked on the server. The page gate is a small inline script in every page
+// (_includes/mezon-gate.html) that sends visitors without the readable `authCookie` to `loginPage`.
+// Which pages are public is set in _config.yml -> mezon_login.public_paths.
 
 export default {
-  // Set to false to switch the page gate off (the /auth/* endpoints keep working).
-  gateEnabled: true,
-
-  // 'login' = every page needs a Mezon login unless it matches publicPaths.
-  // 'public' = every page is open unless it matches loginPaths.
-  defaultAccess: 'login',
-
-  publicPaths: [
-    '/',
-    '/index.html',
-    /^\/page\d+\/$/, // home page pagination
-    '/public/',
-    '/img/',
-    '/robots.txt',
-    '/sitemap.xml',
-    '/atom.xml',
-    '/feed.xml',
-    '/404.html',
-  ],
-
-  loginPaths: [
-    // e.g. '/contents/', when defaultAccess is 'public'
-  ],
-
-  // Files with these extensions are always public (css, images, video...). Empty the list to protect them too.
-  publicExtensions: ['css', 'js', 'mjs', 'json', 'xml', 'txt', 'map', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'ico', 'woff', 'woff2', 'ttf', 'mp4', 'webm', 'mp3'],
-
-  // Always public, so people can sign in. Unauthenticated page requests are sent here.
+  // Where the client-side gate sends visitors who are not logged in; login errors are sent here too.
   loginPage: '/login/',
 
+  // HttpOnly, HMAC-signed session (user id, name, avatar). Only the /auth/* functions read it.
   sessionCookie: 'mz_session',
+
+  // Readable flag "logged in" (value 1, same lifetime as the session). Read by the page gate script.
+  authCookie: 'mz_auth',
+
+  // Readable display name (URL-encoded) so the header can show it without calling /auth/me.
+  nameCookie: 'mz_name',
 };

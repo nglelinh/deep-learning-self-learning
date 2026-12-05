@@ -49,29 +49,29 @@ Nhúng từ (*word embedding*) là một trong những kỹ thuật nền tảng
 
 Bước đầu tiên luôn là **tokenization** (tách văn bản thành các từ hoặc token), sau đó chuyển sang biểu diễn số.
 
-![Tokenization](/deep-learning-self-learning/img/chapter_img/chapter18/emb_tokenization.jpg)
+![Tokenization]({{ site.baseurl }}/img/chapter_img/chapter18/emb_tokenization.jpg)
 *Hình: Câu được tách thành các token trước khi mã hóa. (Minh họa từ video Word Embedding / Transformer)*
 
-![Bảng one-hot](/deep-learning-self-learning/img/chapter_img/chapter18/emb_one_hot_table.jpg)
+![Bảng one-hot]({{ site.baseurl }}/img/chapter_img/chapter18/emb_one_hot_table.jpg)
 *Hình: Mỗi từ tương ứng một vector one-hot — trực giao, thưa và không mang thông tin ngữ nghĩa. (Minh họa từ video Word Embedding / Transformer)*
 
-![Bag-of-words](/deep-learning-self-learning/img/chapter_img/chapter18/emb_bag_of_words.jpg)
+![Bag-of-words]({{ site.baseurl }}/img/chapter_img/chapter18/emb_bag_of_words.jpg)
 *Hình: Bag-of-words gộp các vector one-hot theo câu nên làm mất thứ tự từ. (Minh họa từ video Word Embedding / Transformer)*
 
-![Hạn chế one-hot / BoW](/deep-learning-self-learning/img/chapter_img/chapter18/emb_onehot_limitations.jpg)
+![Hạn chế one-hot / BoW]({{ site.baseurl }}/img/chapter_img/chapter18/emb_onehot_limitations.jpg)
 *Hình: Ba hạn chế chính — mất thứ tự từ, biểu diễn thưa với số chiều lớn và thiếu quan hệ ngữ nghĩa. (Minh họa từ video Word Embedding / Transformer)*
 
 Nhúng từ khắc phục vấn đề này bằng cách học biểu diễn liên tục, trong đó các từ tương tự nằm gần nhau. Khoảng cách giữa vectơ “king” và “queen” nhỏ (cùng thuộc nhóm hoàng gia), còn “king” và “car” nằm xa nhau. Hơn nữa, không gian nhúng còn thể hiện các quan hệ loại suy qua phép toán vectơ: hướng từ “man” đến “woman” tương tự hướng từ “king” đến “queen”, phản ánh quan hệ giới tính. Nhờ đó, ta có thể tính loại suy bằng số học vectơ: `king − man + woman ≈ queen`. Cấu trúc này không được lập trình sẵn mà tự hình thành trong quá trình huấn luyện trên văn bản.
 
-![Không gian nhúng 2D](/deep-learning-self-learning/img/chapter_img/chapter18/emb_semantic_space_2d.jpg)
+![Không gian nhúng 2D]({{ site.baseurl }}/img/chapter_img/chapter18/emb_semantic_space_2d.jpg)
 *Hình: Các từ gần nghĩa gom cụm với nhau (vua/nữ hoàng/nam/nữ…); khoảng cách phản ánh quan hệ giữa chúng. (Minh họa từ video Word Embedding / Transformer)*
 
-![Lợi ích vector hóa](/deep-learning-self-learning/img/chapter_img/chapter18/emb_vector_arithmetic_benefits.jpg)
+![Lợi ích vector hóa]({{ site.baseurl }}/img/chapter_img/chapter18/emb_vector_arithmetic_benefits.jpg)
 *Hình: Embedding hỗ trợ biểu diễn quan hệ ngữ nghĩa, suy luận từ vựng và học đặc trưng tự động. (Minh họa từ video Word Embedding / Transformer)*
 
 Mục tiêu huấn luyện nhúng từ dựa trên *giả thuyết phân bố* (*distributional hypothesis*) trong ngôn ngữ học: những từ xuất hiện trong các ngữ cảnh tương tự thường có nghĩa tương tự. Nguyên lý này cho phép học biểu diễn không giám sát trực tiếp từ kho ngữ liệu văn bản lớn.
 
-![Ngữ cảnh phân bố quanh “vua”](/deep-learning-self-learning/img/chapter_img/chapter18/emb_distributional_context.jpg)
+![Ngữ cảnh phân bố quanh “vua”]({{ site.baseurl }}/img/chapter_img/chapter18/emb_distributional_context.jpg)
 *Hình: Từ “vua” thường đi cùng ngữ cảnh chiến đấu, nam giới, mạnh mẽ… — các từ đồng xuất hiện trong ngữ cảnh tương tự sẽ có embedding gần nhau. (Minh họa từ video Word Embedding / Transformer)*
 
 Các mô hình như Word2Vec và GloVe học nhúng từ bằng cách dự đoán từ ngữ cảnh từ từ đích (hoặc ngược lại), hoặc phân rã ma trận thống kê đồng xuất hiện. Các vectơ học được lưu giữ thông tin về ngữ nghĩa từ vựng, quy luật cú pháp và một phần tri thức thế giới chỉ từ thống kê đồng xuất hiện mà không cần nhãn thủ công.
@@ -90,19 +90,19 @@ $$\max_\theta \frac{1}{T}\sum_{t=1}^T \sum_{-c \leq j \leq c, j \neq 0} \log p(w
 
 trong đó $$c$$ là kích thước cửa sổ ngữ cảnh (thường bằng 5), và $$\theta$$ bao gồm ma trận nhúng đầu vào và trọng số đầu ra.
 
-![Cửa sổ ngữ cảnh](/deep-learning-self-learning/img/chapter_img/chapter18/emb_context_window.jpg)
+![Cửa sổ ngữ cảnh]({{ site.baseurl }}/img/chapter_img/chapter18/emb_context_window.jpg)
 *Hình: Cửa sổ ngữ cảnh kích thước 1 — từ trung tâm học từ các từ lân cận (và ngược lại trong skip-gram/CBOW). (Minh họa từ video Word Embedding / Transformer)*
 
-![CBOW-style: dự đoán từ giữa](/deep-learning-self-learning/img/chapter_img/chapter18/emb_cbow_predict_word.jpg)
+![CBOW-style: dự đoán từ giữa]({{ site.baseurl }}/img/chapter_img/chapter18/emb_cbow_predict_word.jpg)
 *Hình: Hai từ ngữ cảnh (one-hot) đi qua lớp ẩn nhỏ để dự đoán từ đích ở giữa. (Minh họa từ video Word Embedding / Transformer)*
 
-![One-hot → projection ẩn](/deep-learning-self-learning/img/chapter_img/chapter18/emb_onehot_to_hidden.jpg)
+![One-hot → projection ẩn]({{ site.baseurl }}/img/chapter_img/chapter18/emb_onehot_to_hidden.jpg)
 *Hình: Biểu diễn chiều từ vựng (ví dụ 5) được nén xuống chiều nhúng (ví dụ 3). (Minh họa từ video Word Embedding / Transformer)*
 
-![Ma trận W1, W2 khi huấn luyện](/deep-learning-self-learning/img/chapter_img/chapter18/emb_w1_w2_training.jpg)
+![Ma trận W1, W2 khi huấn luyện]({{ site.baseurl }}/img/chapter_img/chapter18/emb_w1_w2_training.jpg)
 *Hình: Quy trình đầy đủ: one-hot × W1 → lớp ẩn → × W2 → logit các từ; so sánh với nhãn thật để cập nhật trọng số. (Minh họa từ video Word Embedding / Transformer)*
 
-![Embedding matrix](/deep-learning-self-learning/img/chapter_img/chapter18/emb_embedding_matrix.jpg)
+![Embedding matrix]({{ site.baseurl }}/img/chapter_img/chapter18/emb_embedding_matrix.jpg)
 *Hình: Ma trận nhúng $$|V|\times d$$ (ví dụ $$5\times 3$$) — mỗi hàng hoặc cột là vector đại diện cho một từ. (Minh họa từ video Word Embedding / Transformer)*
 
 Xác suất có điều kiện được tính qua hàm softmax:
@@ -350,15 +350,15 @@ Nguyên lý “vector gần nhau biểu thị mức độ tương tự” không
 
 Mức độ phù hợp thường được tính bằng tích vô hướng hoặc độ tương tự cosine: $$s(u,i) = \mathbf{u}^\top \mathbf{v}$$.
 
-![Mạng sâu sinh embedding](/deep-learning-self-learning/img/chapter_img/chapter18/recsys_deep_ranking_nn.jpg)
+![Mạng sâu sinh embedding]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_deep_ranking_nn.jpg)
 *Hình: Mạng feedforward dùng để học biểu diễn và xếp hạng ứng viên. (Minh họa từ video giải thích recommendation system)*
 
-![Embedding chiều 128](/deep-learning-self-learning/img/chapter_img/chapter18/recsys_embedding_128d.jpg)
+![Embedding chiều 128]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_embedding_128d.jpg)
 *Hình: Đầu ra mạng được nén thành vector dày đặc (ví dụ $$1\times 128$$) đại diện cho sở thích người dùng hoặc đặc trưng item. (Minh họa từ video giải thích recommendation system)*
 
 Trong **mô hình hai tháp (*two-tower*)**, một tháp mã hóa người dùng và một tháp mã hóa nội dung/sản phẩm. Mô hình được huấn luyện sao cho các cặp `(user, item)` đã tương tác nằm gần nhau trong không gian nhúng, còn các cặp âm nằm xa nhau. Ưu điểm lớn khi triển khai quy mô lớn là có thể tính sẵn toàn bộ *item embedding*; khi phục vụ trực tuyến (*serving*), hệ thống chỉ cần mã hóa người dùng rồi tìm láng giềng gần nhất xấp xỉ (ANN) trên hàng tỷ mục.
 
-![Two-tower: khớp hai vector 128-d](/deep-learning-self-learning/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
+![Two-tower: khớp hai vector 128-d]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
 *Hình: So khớp hai vector nhúng cùng số chiều (user và item) — cơ chế cốt lõi của truy xuất two-tower. (Minh họa từ video giải thích recommendation system)*
 
 So với Word2Vec, thay vì ngữ cảnh từ xung quanh, tín hiệu huấn luyện ở đây là **hành vi tương tác** (nhấp chuột, xem hết video, mua hàng). Giả thuyết phân bố trở thành: người dùng hoặc sản phẩm xuất hiện trong các ngữ cảnh tương tác tương tự sẽ có vectơ nhúng gần nhau.
@@ -371,10 +371,10 @@ Xét về mặt biểu diễn dữ liệu, nhúng từ cũng gần với các k�
 
 Quá trình phát triển từ nhúng tĩnh (Word2Vec, GloVe) sang nhúng theo ngữ cảnh (ELMo, BERT) khắc phục hạn chế của từ đa nghĩa. Nhúng tĩnh chỉ gán một vectơ duy nhất cho mỗi từ, nên “bank” (ngân hàng) và “bank” (bờ sông) có cùng biểu diễn. Ngược lại, nhúng theo ngữ cảnh sinh ra vectơ khác nhau tùy theo câu chứa nó.
 
-![Không gian vector: trái cây vs công ty](/deep-learning-self-learning/img/chapter_img/chapter18/sa_vector_space_fruit_vs_companies.jpg)
+![Không gian vector: trái cây vs công ty]({{ site.baseurl }}/img/chapter_img/chapter18/sa_vector_space_fruit_vs_companies.jpg)
 *Hình: Cụm “táo / chuối / cam…” tách khỏi cụm “Google / Microsoft / DeepSeek…”. (Minh họa từ video Transformer / Self-Attention nhập môn)*
 
-![Sau self-attention: “Apple” theo nghĩa công ty](/deep-learning-self-learning/img/chapter_img/chapter18/sa_contextual_apple_company_vector.jpg)
+![Sau self-attention: “Apple” theo nghĩa công ty]({{ site.baseurl }}/img/chapter_img/chapter18/sa_contextual_apple_company_vector.jpg)
 *Hình: Khi câu nhắc đến điện thoại và màu sắc, vector “Apple” dịch chuyển về phía cụm các hãng công nghệ. (Minh họa từ video Transformer / Self-Attention nhập môn)*
 
 Sự chuyển dịch này đánh dấu bước tiến từ biểu diễn cố định ở cấp độ từ sang mô hình hóa ý nghĩa phụ thuộc ngữ cảnh của ngôn ngữ.

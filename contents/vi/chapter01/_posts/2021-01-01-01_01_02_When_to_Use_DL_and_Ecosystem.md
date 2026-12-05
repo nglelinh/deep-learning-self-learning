@@ -96,32 +96,32 @@ Xét một bước nhân ma trận đơn giản trong một lớp tuyến tính 
 
 ### Hệ thống gợi ý: luồng video ngắn (kiểu TikTok)
 
-![Thuật toán gợi ý và mạng neuron](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_tiktok_title_nn.jpg)
+![Thuật toán gợi ý và mạng neuron]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_tiktok_title_nn.jpg)
 *Hình: Hệ thống gợi ý nội dung quy mô lớn dựa trên học máy và học sâu. (Minh họa từ video giải thích hệ thống gợi ý)*
 
 Đây là một ứng dụng quen thuộc hằng ngày của học máy và học sâu: tự động chọn video hoặc sản phẩm phù hợp cho từng người dùng. Một quy trình gợi ý điển hình thường gồm các thành phần sau:
 
 1. **Lọc cộng tác (*collaborative filtering*):** Nếu nhiều người xem mục A cũng thích mục B, hệ thống sẽ gợi ý B cho người xem A mà không cần phân tích sâu nội dung của từng mục.
 
-![Lọc cộng tác: xem A gợi ý B](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_collaborative_filtering.jpg)
+![Lọc cộng tác: xem A gợi ý B]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_collaborative_filtering.jpg)
 *Hình: Khi người dùng xem mục A, hệ thống gợi ý các mục liên quan (B, …). (Minh họa từ video giải thích hệ thống gợi ý)*
 
 2. **Gợi ý theo nội dung (*content-based*):** So sánh đặc trưng của các mục (thẻ gắn, phong cách, mức giá, …) để tìm những mục có thuộc tính tương đồng.
 
-![Content-based: item A vs B](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_content_based_similar.jpg)
+![Content-based: item A vs B]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_content_based_similar.jpg)
 *Hình: Tìm các mục tương tự dựa trên thuộc tính nội dung. (Minh họa từ video giải thích hệ thống gợi ý)*
 
-![Gán tag đặc trưng item](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_item_feature_tags.jpg)
+![Gán tag đặc trưng item]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_item_feature_tags.jpg)
 *Hình: Mỗi mục được biểu diễn thông qua tập thẻ và đặc trưng. (Minh họa từ video giải thích hệ thống gợi ý)*
 
 3. **Khởi động lạnh (*cold start*):** Khi người dùng hoặc nội dung mới chưa có lịch sử tương tác, lọc cộng tác kém hiệu quả nên hệ thống cần dựa vào đặc trưng nội dung, mức độ phổ biến chung hoặc khảo sát ngắn ban đầu.
 
-![Cold start: chưa có dữ liệu](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_cold_start.jpg)
+![Cold start: chưa có dữ liệu]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_cold_start.jpg)
 *Hình: Trạng thái chưa có lịch sử tương tác — bài toán khởi động lạnh (*cold start*). (Minh họa từ video giải thích hệ thống gợi ý)*
 
 4. **Xếp hạng và tín hiệu tương tác:** Hệ thống sử dụng các tín hiệu như lượt thích, thời lượng xem hoặc hành động bỏ qua để chọn ra ứng viên phù hợp nhất trong thời gian rất ngắn.
 
-![Ứng viên và tín hiệu engagement](/deep-learning-self-learning/img/chapter_img/chapter01/recsys_engagement_candidates.jpg)
+![Ứng viên và tín hiệu engagement]({{ site.baseurl }}/img/chapter_img/chapter01/recsys_engagement_candidates.jpg)
 *Hình: Từ nhiều video ứng viên, hệ thống xếp hạng và chọn nội dung phù hợp theo hành vi xem. (Minh họa từ video giải thích hệ thống gợi ý)*
 
 Đây là ví dụ rõ nét về học sâu ở quy mô hàng tỷ người dùng: dữ liệu rất lớn, phản hồi theo thời gian thực và phải cân bằng đồng thời nhiều mục tiêu (mức độ gắn kết, tính đa dạng và an toàn nội dung). Chi tiết về *embedding* và kiến trúc *two-tower* được trình bày ở Chương 18; cơ chế khám phá như ε-greedy nằm ở Chương 20.

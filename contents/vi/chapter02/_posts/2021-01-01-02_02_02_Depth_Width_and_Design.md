@@ -81,10 +81,10 @@ có thể xấp xỉ bất kỳ hàm liên tục nào trên một tập compact 
 
 **Hình dung độ sâu và độ rộng qua bài toán xấp xỉ 1D:** Trên cùng tập dữ liệu gợn sóng, mạng dung lượng thấp cho đường khớp kém, còn khi tăng kích thước lớp ẩn và huấn luyện đủ lâu, đường dự đoán bám sát dữ liệu hơn nhiều (xem chi tiết ở bài Lý thuyết Kiến trúc).
 
-![Khớp kém khi dung lượng thấp](/deep-learning-self-learning/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
+![Khớp kém khi dung lượng thấp]({{ site.baseurl }}/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
 *Hình: Mạng quá mỏng hoặc quá nông không đủ dung lượng để xấp xỉ hàm. (Minh họa từ video về bản chất mạng neuron)*
 
-![Khớp tốt khi đủ dung lượng](/deep-learning-self-learning/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
+![Khớp tốt khi đủ dung lượng]({{ site.baseurl }}/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
 *Hình: Khi đủ độ sâu/độ rộng và được huấn luyện đầy đủ, mô hình xấp xỉ hàm rất sát. (Minh họa từ video về bản chất mạng neuron)*
 
 ## Các Mẫu Thiết kế Phổ biến

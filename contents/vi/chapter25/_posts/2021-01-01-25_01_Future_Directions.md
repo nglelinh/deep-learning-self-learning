@@ -90,7 +90,7 @@ Tương tự, các mô hình đa phương thức như DALL-E có thể sinh ản
 
 Các nền tảng video ngắn cho thấy bài toán “căn chỉnh” không chỉ giới hạn ở chatbot: mỗi lần làm mới bảng tin là một bài toán **tối ưu đa mục tiêu** (*multi-objective optimization*) phải cân bằng đồng thời nhiều chỉ số như thời gian xem, mức độ tương tác, đa dạng chủ đề, an toàn nội dung và doanh thu quảng cáo — không tồn tại một hàm mất mát đơn lẻ nào phản ánh đủ mọi tiêu chí.
 
-![Cân bằng đa mục tiêu](/deep-learning-self-learning/img/chapter_img/chapter25/recsys_multi_objective.jpg)
+![Cân bằng đa mục tiêu]({{ site.baseurl }}/img/chapter_img/chapter25/recsys_multi_objective.jpg)
 *Hình: Hệ thống xếp hạng bảng tin cần cân bằng đồng thời nhiều mục tiêu thay vì chỉ tối ưu một chỉ số duy nhất. (Minh họa từ video giải thích recommendation system)*
 
 Các thách thức thực tế đi kèm gồm:

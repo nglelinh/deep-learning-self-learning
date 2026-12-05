@@ -76,7 +76,7 @@ $$y = H(z) = \begin{cases}
 0 & \text{if } z < 0
 \end{cases}$$
 
-![Đồ thị hàm bước Heaviside](/deep-learning-self-learning/img/chapter_img/chapter02/heaviside_step_function.jpg)
+![Đồ thị hàm bước Heaviside]({{ site.baseurl }}/img/chapter_img/chapter02/heaviside_step_function.jpg)
 *Hình: Hàm bước Heaviside $$H(x)$$ — đầu ra chỉ nhận giá trị $$0$$ hoặc $$1$$. (Minh họa từ video nhập môn mạng neuron)*
 
 Hàm bước tạo ra một biên quyết định sắc nét: mọi điểm ở một phía được gán nhãn dương (1), phía còn lại được gán nhãn âm (0). Về mặt hình học, các trọng số xác định một siêu phẳng (*hyperplane*) trong không gian đầu vào theo phương trình $$\mathbf{w}^T \mathbf{x} + b = 0$$, và các điểm dữ liệu được phân loại tùy theo phía của siêu phẳng mà chúng nằm trên đó.
@@ -110,30 +110,30 @@ Trước khi quay lại bài toán AND và XOR, hãy hình dung perceptron như 
 
 **Một chiều (ví dụ nhiệt độ):** Neuron nhận một giá trị $$x$$ (độ C). Trọng số và độ lệch xác định một ngưỡng — chẳng hạn tại $$20$$: một phía là trạng thái *Inactive*, phía kia là *Active*. Perceptron chỉ thực hiện việc bật hoặc tắt tùy thuộc đầu vào nằm bên nào của ngưỡng.
 
-![Ranh giới 1D: Inactive vs Active](/deep-learning-self-learning/img/chapter_img/chapter02/perceptron_1d_threshold.jpg)
+![Ranh giới 1D: Inactive vs Active]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_1d_threshold.jpg)
 *Hình: Perceptron 1D đặt ranh giới (ví dụ tại vị trí 20) trên trục Input Space. (Minh họa từ video nhập môn mạng neuron)*
 
 Khi đổi **dấu của trọng số**, vùng kích hoạt sẽ đảo ngược. Ví dụ, $$\hat{y} = H(-x + 20)$$ kích hoạt khi $$x$$ nhỏ (vùng *Active* nằm bên trái ngưỡng 20).
 
-![Đảo ranh giới bằng dấu weight](/deep-learning-self-learning/img/chapter_img/chapter02/perceptron_1d_weight_sign.jpg)
+![Đảo ranh giới bằng dấu weight]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_1d_weight_sign.jpg)
 *Hình: $$\hat{y}=H(-x+20)$$ — trọng số âm đảo ngược vùng Active và Inactive. (Minh họa từ video nhập môn mạng neuron)*
 
 **Hai chiều (ví dụ Temp và Humidity):** Với hai đặc trưng, biên quyết định trở thành một **đường thẳng** trên mặt phẳng. Các điểm thuộc hai lớp nằm về hai phía của đường thẳng (đường màu vàng trong hình dưới).
 
-![Biên quyết định 2D](/deep-learning-self-learning/img/chapter_img/chapter02/perceptron_2d_decision_boundary.jpg)
+![Biên quyết định 2D]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_2d_decision_boundary.jpg)
 *Hình: Perceptron hai đầu vào (Temp, Humidity) và đường phân tách tuyến tính trên mặt phẳng. (Minh họa từ video nhập môn mạng neuron)*
 
 Ta có thể viết gọn phép tính dưới dạng vector/ma trận:
 
-![Dạng vector của perceptron](/deep-learning-self-learning/img/chapter_img/chapter02/perceptron_vector_form.jpg)
+![Dạng vector của perceptron]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_vector_form.jpg)
 *Hình: $$\hat{y}=H(w_1x_1+w_2x_2+b)=H(\mathbf{W}\mathbf{x}+b)$$. (Minh họa từ video nhập môn mạng neuron)*
 
 **Ba chiều trở lên:** Khi thêm đặc trưng thứ ba (ví dụ Wind Speed), biên quyết định mở rộng thành một **siêu phẳng** trong không gian đầu vào:
 
-![Siêu phẳng quyết định 3D](/deep-learning-self-learning/img/chapter_img/chapter02/perceptron_3d_hyperplane.jpg)
+![Siêu phẳng quyết định 3D]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_3d_hyperplane.jpg)
 *Hình: Ba đầu vào (Temp, Humidity, Wind Speed) và siêu phẳng phân loại trong không gian 3D. (Minh họa từ video nhập môn mạng neuron)*
 
-![Dữ liệu tách tuyến tính được](/deep-learning-self-learning/img/chapter_img/chapter02/linearly_separable.jpg)
+![Dữ liệu tách tuyến tính được]({{ site.baseurl }}/img/chapter_img/chapter02/linearly_separable.jpg)
 *Hình: Hai lớp tách tuyến tính được (*linearly separable*) — chỉ cần một đường thẳng để phân tách. Khi dữ liệu không tách tuyến tính được, cần bổ sung tính phi tuyến và nhiều lớp. (Minh họa từ video nhập môn mạng neuron)*
 
 ### 3.2. Ví dụ logic: AND và XOR

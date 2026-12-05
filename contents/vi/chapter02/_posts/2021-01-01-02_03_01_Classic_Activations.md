@@ -127,7 +127,7 @@ $$\tanh'(z) = 1 - \tanh^2(z)$$
 
 $$\text{ReLU}(z) = \max(0, z) = \begin{cases} z & \text{if } z > 0 \\ 0 & \text{if } z \leq 0 \end{cases}$$
 
-![Đồ thị hàm ReLU](/deep-learning-self-learning/img/chapter_img/chapter02/relu_function.jpg)
+![Đồ thị hàm ReLU]({{ site.baseurl }}/img/chapter_img/chapter02/relu_function.jpg)
 *Hình: $$\mathrm{ReLU}(x)=\max(0,x)=(x)^+$$ — bằng $$0$$ với $$x<0$$ và bằng $$x$$ với $$x\geq 0$$. (Minh họa từ video nhập môn mạng neuron)*
 
 **Đạo hàm:**

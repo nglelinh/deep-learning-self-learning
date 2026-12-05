@@ -1,0 +1,35 @@
+{%- comment -%}
+  Client-side page gate for "Login with Mezon" (no Pages Function runs for pages; see MEZON_LOGIN.md).
+  Included at the top of <head>. Renders nothing unless mezon_login.enabled (the Cloudflare build).
+  Public pages are decided here at build time from _config.yml -> mezon_login.public_paths
+  (page.url; a trailing * matches a prefix), the login page, and front matter `mezon_public: true`.
+  On every other page: no `mz_auth=1` cookie (set by /auth/callback) -> hide the page and go to the
+  login page with ?return=<this path+query>. `mz_open=1` is set by the login page when the site has
+  no Mezon secrets configured, which keeps the site open as before.
+  This is a convenience gate: anyone with a direct link and JS turned off can still read the page.
+{%- endcomment -%}
+{%- assign mz_cfg = site.mezon_login -%}
+{%- if mz_cfg and mz_cfg.enabled -%}
+  {%- assign mz_login_page = mz_cfg.login_page | default: '/login/' -%}
+  {%- assign mz_public = false -%}
+  {%- if page.mezon_public or page.url == mz_login_page -%}{%- assign mz_public = true -%}{%- endif -%}
+  {%- comment -%} Home page pagination (/page2/ ...) follows the home page. {%- endcomment -%}
+  {%- if paginator.page and mz_cfg.public_paths contains '/' -%}{%- assign mz_public = true -%}{%- endif -%}
+  {%- unless mz_public -%}
+    {%- for mz_p in mz_cfg.public_paths -%}
+      {%- assign mz_last = mz_p | slice: -1, 1 -%}
+      {%- if mz_last == '*' -%}
+        {%- assign mz_n = mz_p.size | minus: 1 -%}
+        {%- assign mz_pre = mz_p | slice: 0, mz_n -%}
+        {%- assign mz_head = page.url | slice: 0, mz_n -%}
+        {%- if mz_head == mz_pre -%}{%- assign mz_public = true -%}{%- break -%}{%- endif -%}
+      {%- elsif page.url == mz_p -%}
+        {%- assign mz_public = true -%}{%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+  {%- unless mz_public %}
+  <style>html.mz-gate body{display:none!important}</style>
+  <script>(function(d,l){window.MEZON_GATED=true;if(/(?:^|;\s*)mz_(?:auth|open)=1(?:;|$)/.test(d.cookie))return;d.documentElement.className+=' mz-gate';l.replace({{ mz_login_page | relative_url | jsonify }}+'?return='+encodeURIComponent(l.pathname+l.search));})(document,location);</script>
+  {%- endunless -%}
+{%- endif -%}

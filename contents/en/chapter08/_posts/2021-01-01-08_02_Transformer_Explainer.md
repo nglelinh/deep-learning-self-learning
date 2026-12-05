@@ -40,7 +40,7 @@ Suppose GPT-2's softmax over the top 5 next-token candidates yields:
 
 The equations in this chapter tell you *what* a Transformer computes. [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) lets you *watch* those computations on a real language model, with no installation and no GPU. It runs a live **GPT-2 (small)** model (124 million parameters, 12 stacked Transformer blocks) directly in the browser, so every number you see is the actual forward pass for the prompt you type.
 
-![Transformer Explainer overview](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_summary.png)
+![Transformer Explainer overview]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_summary.png)
 *Overview of the interactive interface: a prompt is tokenized, then flows through embedding, multi-head self-attention, and the MLP. Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 Open the tool first, then use this lesson as a guided map:
@@ -62,7 +62,7 @@ GPT-2 is a **decoder-only** Transformer: it predicts the next token given all to
 
 GPT-2 (small) uses a 50,257-token vocabulary and 768-dimensional embeddings. The 12 blocks are identical in structure; the visualization typically expands **Block 1** and notes that eleven more follow. The in-browser model is adapted from Andrej Karpathy’s nanoGPT and executed with ONNX Runtime, so the values update live as you edit the prompt or the sampling controls.
 
-![Annotated teaser of the full interface](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_teaser.jpg)
+![Annotated teaser of the full interface]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_teaser.jpg)
 *Official teaser of the full interface (resized for the course site). (A) type a prompt and generate the next token; (B) change temperature and sampling; (C) expand the attention computation (dot product, scaling and causal mask, softmax). Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 ## 2. What each part of the visualization shows
@@ -71,7 +71,7 @@ GPT-2 (small) uses a 50,257-token vocabulary and 768-dimensional embeddings. The
 
 Expand the **Embedding** column. The prompt is first **tokenized**. GPT-2 uses a subword vocabulary: whole words such as `Data` or `visualization` may be a single token, while `empowers` is split into `em` and `powers`. Each token has an integer id and a learned 768-dimensional **token embedding**.
 
-![Embedding: tokens, token embeddings, and positional encodings](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_embedding.png)
+![Embedding: tokens, token embeddings, and positional encodings]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_embedding.png)
 *Four steps of embedding for the prompt “Data visualization empowers users to”: (1) tokens, (2) token embeddings with vocabulary ids, (3) positional encodings, (4) the final sum. Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 **Positional encoding is added, not concatenated.** GPT-2 does *not* use the fixed sine/cosine table from the original Transformer paper; it learns a positional embedding matrix during training and adds it to the token embedding. The teaching point is the same as in the theory lesson: self-attention has no built-in order, so position must be injected somehow. After the sum, each row is a vector that carries both “what this token is” and “where it sits in the prompt.”
@@ -80,12 +80,12 @@ Expand the **Embedding** column. The prompt is first **tokenized**. GPT-2 uses a
 
 From those embeddings the model builds **query (Q)**, **key (K)**, and **value (V)** vectors. In GPT-2 (small) this is one matrix multiply: a $$(6, 768)$$ embedding matrix times a learned $$(768, 2304)$$ weight matrix, plus a bias, produces a $$(6, 2304)$$ tensor. The 2304 columns are simply $$3 \times 768$$ — Q, K, and V concatenated — which are then split across **12 attention heads**.
 
-![Computing Q, K, and V from embeddings](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_qkv.png)
+![Computing Q, K, and V from embeddings]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_qkv.png)
 *Embeddings multiplied by the combined QKV weight matrix (plus bias) yield concatenated Q, K, and V. Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 A useful analogy, also used by the tool: the **query** is the search you type, the **keys** are the titles you might match, and the **values** are the page contents you actually read. Attention is a soft lookup: each token asks “which earlier tokens are relevant to me?” and mixes their values accordingly.
 
-![Scaled dot-product attention with a causal mask](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_attention.png)
+![Scaled dot-product attention with a causal mask]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_attention.png)
 *One attention head: Q–K dot products, scaling and causal mask, then softmax (and dropout during training). The lower-triangular structure is the decoder rule: a token must not attend to the future. Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 Walk the three matrices from left to right:
@@ -100,7 +100,7 @@ You can switch heads (1 of 12) and hover on tokens to see which positions a give
 
 After attention has *routed* information between tokens, the **MLP** (a two-layer feed-forward network) *refines* each token on its own. In GPT-2 (small) the hidden width expands from 768 to $$4 \times 768 = 3072$$ with a GELU activation, then projects back to 768. Residual connections sit around the block so the original representation can pass through.
 
-![MLP expansion to 3072 dimensions with residual path](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_mlp.png)
+![MLP expansion to 3072 dimensions with residual path]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_mlp.png)
 *The position-wise MLP expands each token to a 3072-dimensional hidden vector, then writes back into the residual stream. Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 ### Output probabilities, temperature, and sampling
@@ -118,7 +118,7 @@ Two common filters then restrict what may be sampled:
 - **Top-k:** keep only the $$k$$ tokens with the highest probability; the rest are set to $$-\infty$$ and receive probability 0.
 - **Top-p** (nucleus sampling): keep the smallest set of tokens whose cumulative probability exceeds a threshold $$p$$.
 
-![Temperature, top-k sampling, and next-token probabilities](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_softmax.png)
+![Temperature, top-k sampling, and next-token probabilities]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_softmax.png)
 *With temperature 0.8 and top-k = 5, logits are scaled, tokens outside the top five are zeroed out, and softmax yields the next-token distribution. Here “visualize” leads at 54.67% for the prompt “…users to”. Source: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (MIT License).*
 
 In the figure, a temperature of 0.8 turns a logit of $$-135.91$$ into a scaled value of $$-169.89$$ (exactly $$-135.91 / 0.8$$). After top-k, `quickly`, `explore`, and `find` are no longer candidates. Sampling is not the same as always taking $$\arg\max$$: even at this setting, “create” still has about 21% probability.

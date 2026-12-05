@@ -38,7 +38,7 @@ Hãy tưởng tượng một chiếc đồng hồ nhị phân liên tục: cặp
 
 # Lý thuyết Transformer
 
-![Transformer Architecture](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_architecture.png)
+![Transformer Architecture]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_architecture.png)
 *Kiến trúc Transformer encoder–decoder (Vaswani et al., 2017). Nguồn: Wikimedia Commons*
 
 ## 1. Tổng quan khái niệm
@@ -74,7 +74,7 @@ Cả ba dòng đều dùng chung các khối nền tảng, chỉ khác nhau ở 
 3. Các tầng decoder xếp chồng: masked self-attention → cross-attention → FFN.
 4. Lớp chiếu tuyến tính đầu ra sang không gian từ vựng (cho tác vụ sinh) hoặc đầu phân loại (cho tác vụ hiểu).
 
-![Toàn cảnh kiến trúc + Multi-Head / Scaled Dot-Product](/deep-learning-self-learning/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
+![Toàn cảnh kiến trúc + Multi-Head / Scaled Dot-Product]({{ site.baseurl }}/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
 *Hình: Kiến trúc encoder–decoder cùng chi tiết multi-head attention và scaled dot-product. (Minh họa từ video Attention trong Transformer)*
 
 Chương 07 đã trình bày chi tiết toán học của attention; bài này ghép các phép toán đó thành **hệ thống hoàn chỉnh**, tập trung vào **mã hóa vị trí** và **cấu trúc từng tầng**.
@@ -181,32 +181,32 @@ PE_{(pos,2i+1)} &= \cos\!\big(pos / 10000^{2i/d_{\mathrm{model}}}\big)
 \end{aligned}
 $$
 
-![Công thức PE + ma trận token](/deep-learning-self-learning/img/chapter_img/chapter08/pe_formula_and_token_matrix.jpg)
+![Công thức PE + ma trận token]({{ site.baseurl }}/img/chapter_img/chapter08/pe_formula_and_token_matrix.jpg)
 *Hình: Mỗi token tương ứng một vectơ kích thước $$d_{\mathrm{model}}$$; PE dùng hàm sin/cos theo vị trí $$pos$$ và chỉ số tần số $$i$$. (Minh họa từ video Position Encoding)*
 
-![pos = chỉ số từ trong câu](/deep-learning-self-learning/img/chapter_img/chapter08/pe_pos_index_sentence.jpg)
+![pos = chỉ số từ trong câu]({{ site.baseurl }}/img/chapter_img/chapter08/pe_pos_index_sentence.jpg)
 *Hình: Chỉ số vị trí $$pos = 0,1,2,\ldots$$ đánh số theo thứ tự token trong câu. (Minh họa từ video Position Encoding)*
 
 **Cách ánh xạ chỉ số chiều:** Với $$d_{\mathrm{model}}=512$$, chỉ số $$i$$ chạy từ $$0$$ đến $$255$$; mỗi giá trị $$i$$ tạo **hai** chiều — chiều chẵn $$2i$$ dùng **sin** và chiều lẻ $$2i+1$$ dùng **cos**.
 
-![Bảng i → chiều sin/cos](/deep-learning-self-learning/img/chapter_img/chapter08/pe_i_range_sin_cos_dims.jpg)
+![Bảng i → chiều sin/cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_i_range_sin_cos_dims.jpg)
 *Hình: $$i=0$$ tương ứng chiều 0 (sin) và 1 (cos); …; $$i=255$$ tương ứng chiều 510 và 511. (Minh họa từ video Position Encoding)*
 
-![Chiều chẵn sin / lẻ cos](/deep-learning-self-learning/img/chapter_img/chapter08/pe_even_odd_dims.jpg)
+![Chiều chẵn sin / lẻ cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_even_odd_dims.jpg)
 *Hình: Gán hàm sin vào các chiều chẵn và hàm cos vào các chiều lẻ của vectơ PE. (Minh họa từ video Position Encoding)*
 
-![Sin và cos](/deep-learning-self-learning/img/chapter_img/chapter08/pe_sin_cos_formula_plot.jpg)
+![Sin và cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sin_cos_formula_plot.jpg)
 *Hình: Cặp sóng sin/cos cùng tần số làm cơ sở cho mã hóa vị trí. (Minh họa từ video Position Encoding)*
 
-![Nhiều tần số theo i](/deep-learning-self-learning/img/chapter_img/chapter08/pe_multiple_frequencies_i.jpg)
+![Nhiều tần số theo i]({{ site.baseurl }}/img/chapter_img/chapter08/pe_multiple_frequencies_i.jpg)
 *Hình: Mỗi chỉ số $$i$$ ứng với một tần số khác nhau: $$i$$ nhỏ ứng với sóng dao động nhanh (tần số cao), $$i$$ lớn ứng với sóng dao động chậm (tần số thấp). (Minh họa từ video Position Encoding)*
 
 **Tạo vectơ PE tại một vị trí:** Cố định $$pos$$, với mỗi chỉ số $$i$$ ta lấy giá trị sin và cos tương ứng rồi ghép thành vectơ dài $$d_{\mathrm{model}}$$.
 
-![Lấy PE tại pos=0](/deep-learning-self-learning/img/chapter_img/chapter08/pe_sample_values_pos0.jpg)
+![Lấy PE tại pos=0]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sample_values_pos0.jpg)
 *Hình: Cột giá trị tại $$pos=0$$ tạo thành vectơ PE cho token đầu tiên. (Minh họa từ video Position Encoding)*
 
-![Lấy PE tại pos=3](/deep-learning-self-learning/img/chapter_img/chapter08/pe_sample_values_pos3.jpg)
+![Lấy PE tại pos=3]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sample_values_pos3.jpg)
 *Hình: Tại $$pos=3$$, các sóng đã lệch pha nên tạo ra vectơ PE khác biệt. (Minh họa từ video Position Encoding)*
 
 **Cộng vào token embedding:** Vì có cùng số chiều, vectơ PE được cộng trực tiếp theo từng phần tử vào token embedding:
@@ -215,10 +215,10 @@ $$
 \mathbf{x}_{pos} = \mathrm{TokenEmb}(w_{pos}) + \mathrm{PE}_{pos}
 $$
 
-![Token emb vs PE (cùng 512-d)](/deep-learning-self-learning/img/chapter_img/chapter08/pe_input_emb_vs_positional.jpg)
+![Token emb vs PE (cùng 512-d)]({{ site.baseurl }}/img/chapter_img/chapter08/pe_input_emb_vs_positional.jpg)
 *Hình: Token embedding và PE có cùng chiều $$d_{\mathrm{model}}$$ và được cộng theo từng phần tử để gắn thông tin thứ tự vào biểu diễn nội dung. (Minh họa từ video Position Encoding)*
 
-![Cột token emb (tím) + cột PE (xanh)](/deep-learning-self-learning/img/chapter_img/chapter08/pe_token_emb_plus_pe_columns.jpg)
+![Cột token emb (tím) + cột PE (xanh)]({{ site.baseurl }}/img/chapter_img/chapter08/pe_token_emb_plus_pe_columns.jpg)
 *Hình: Mỗi vị trí gồm một cột token embedding cộng với cột PE tương ứng. (Minh họa từ video Position Encoding)*
 
 Các đặc điểm chính của PE dạng sin–cos:

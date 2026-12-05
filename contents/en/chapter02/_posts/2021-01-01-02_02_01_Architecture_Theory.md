@@ -42,7 +42,7 @@ $$W^{[1]} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}, \quad \mathbf{b}^{[1]}
 ![Neural Network Layers](https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Colored_neural_network.svg/500px-Colored_neural_network.svg.png)
 *Figure: Neural network architecture with input, hidden, and output layers. Source: Wikimedia Commons*
 
-![Fully connected multilayer network](/deep-learning-self-learning/img/chapter_img/chapter02/mlp_fully_connected.jpg)
+![Fully connected multilayer network]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_fully_connected.jpg)
 *Figure: Fully connected feedforward network — input (pink), hidden (green), output (blue). (Illustration from an introductory neural-network video)*
 
 ## 1. Concept Overview
@@ -57,7 +57,7 @@ The fundamental organizing principle of neural networks is **layers**—groups o
 
 **Digit-image example.** A $$28\times28$$ image is flattened to $$784$$ inputs, passed through hidden layers, then to $$10$$ outputs (classes $$0$$–$$9$$). There is no fixed formula for hidden width — that is an architecture choice — but the pipeline is always: vectorize → stack layers → task-specific outputs.
 
-![Digit MLP: 784 → hidden → 10](/deep-learning-self-learning/img/chapter_img/chapter02/mnist_mlp_10_outputs.jpg)
+![Digit MLP: 784 → hidden → 10]({{ site.baseurl }}/img/chapter_img/chapter02/mnist_mlp_10_outputs.jpg)
 *Figure: MNIST-style pipeline — $$784$$ pixels → hidden layers → $$10$$ logits for digit classes. (Illustration from an introductory neural-network video)*
 
 This hierarchical processing mirrors both biological neural systems and the compositional nature of many real-world concepts. A "car" is composed of wheels, windows, and doors; these components are composed of shapes and textures; these are composed of edges and colors. Neural network layers naturally capture this hierarchy through learned transformations, with each layer learning the appropriate level of abstraction for its position in the processing pipeline.
@@ -82,13 +82,13 @@ where each layer function $$f^{[l]}$$ is an affine transformation followed by an
 
 $$f^{[l]}(\mathbf{a}^{[l-1]}) = \sigma^{[l]}(\mathbf{W}^{[l]} \mathbf{a}^{[l-1]} + \mathbf{b}^{[l]})$$
 
-![Hidden layer + activation formulas](/deep-learning-self-learning/img/chapter_img/chapter02/nn_hidden_activation_formula.jpg)
+![Hidden layer + activation formulas]({{ site.baseurl }}/img/chapter_img/chapter02/nn_hidden_activation_formula.jpg)
 *Figure: One hidden layer $$z_1=\sigma(xw+b)$$ then a linear output $$f(x)$$. (Illustration from a video on the nature of neural nets)*
 
-![Increasing width (more hidden units)](/deep-learning-self-learning/img/chapter_img/chapter02/nn_width_parameters_formula.jpg)
+![Increasing width (more hidden units)]({{ site.baseurl }}/img/chapter_img/chapter02/nn_width_parameters_formula.jpg)
 *Figure: Growing the width of $$W$$ (more hidden neurons) increases parameters and capacity. (Illustration from a video on the nature of neural nets)*
 
-![Hidden layer diagram](/deep-learning-self-learning/img/chapter_img/chapter02/nn_hidden_layer_diagram.jpg)
+![Hidden layer diagram]({{ site.baseurl }}/img/chapter_img/chapter02/nn_hidden_layer_diagram.jpg)
 *Figure: Input → hidden → output edges correspond to the matrices $$W$$. (Illustration from a video on the nature of neural nets)*
 
 Let's carefully unpack each component and understand why this seemingly simple formulation is so powerful.
@@ -189,16 +189,16 @@ $$\int_K |f(\mathbf{x}) - g(\mathbf{x})| d\mu(\mathbf{x}) < \epsilon$$
 
 **1D experimental intuition.** On the same wavy cloud of points: a low-capacity / shallow net fits poorly; with enough width/depth and training, the prediction curve hugs the data almost perfectly.
 
-![Shallow / low capacity: poor fit](/deep-learning-self-learning/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
+![Shallow / low capacity: poor fit]({{ site.baseurl }}/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
 *Figure: Low capacity — the prediction curve (pink) misses the data. (Illustration from a video on the nature of neural nets)*
 
-![Deeper / wider: good fit](/deep-learning-self-learning/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
+![Deeper / wider: good fit]({{ site.baseurl }}/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
 *Figure: After scaling the architecture and training — near-perfect fit. (Illustration from a video on the nature of neural nets)*
 
-![Predictions on a complex curve](/deep-learning-self-learning/img/chapter_img/chapter02/nn_predictions_complex_curve.jpg)
+![Predictions on a complex curve]({{ site.baseurl }}/img/chapter_img/chapter02/nn_predictions_complex_curve.jpg)
 *Figure: Forward passes at many $$x$$ “draw” the whole function. (Illustration from a video on the nature of neural nets)*
 
-![Different neurons light up by region](/deep-learning-self-learning/img/chapter_img/chapter02/nn_prediction_neuron_activation.jpg)
+![Different neurons light up by region]({{ site.baseurl }}/img/chapter_img/chapter02/nn_prediction_neuron_activation.jpg)
 *Figure: For each $$x$$, a different subset of hidden neurons activates — partitioning input space. (Illustration from a video on the nature of neural nets)*
 
 **Important Caveats**:

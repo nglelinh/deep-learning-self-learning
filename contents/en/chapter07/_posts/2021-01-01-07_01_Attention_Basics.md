@@ -34,7 +34,7 @@ Suppose at decoder step $$t$$, we have scalar decoder state $$s_{t-1} = 1.0$$ an
 
 # Attention Mechanism Fundamentals
 
-![Multi-Head Attention](/deep-learning-self-learning/img/chapter_img/chapter07/multihead_attention.png)
+![Multi-Head Attention]({{ site.baseurl }}/img/chapter_img/chapter07/multihead_attention.png)
 *Multi-head attention schematic (as used in Transformers). Source: Wikimedia Commons*
 
 ## 1. Concept Overview
@@ -185,22 +185,22 @@ This abstraction covers **cross-attention** (query from one sequence, keys/value
 
 In LLMs the same pipeline is often described as a *fully connected relational network*: embeddings in → split Q/K/V → attention scores → Softmax → (many heads in parallel) → fused context out.
 
-![LLM-style attention pipeline](/deep-learning-self-learning/img/chapter_img/chapter07/llm_attn_qkv_pipeline_active.jpg)
+![LLM-style attention pipeline]({{ site.baseurl }}/img/chapter_img/chapter07/llm_attn_qkv_pipeline_active.jpg)
 *Figure: Q–K–V flow → Softmax → multi-head → context fusion. (Illustration from an LLM Attention Mechanism video)*
 
 #### Numeric walkthrough: 3-token sentence → Q, K, V
 
 Take a toy 3-word sentence (e.g. “I / love / you”), each word already a 2-d embedding (illustration; real models often use $$d_{\mathrm{model}}=512$$):
 
-![3-word embeddings](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_toy_sentence_embeddings.jpg)
+![3-word embeddings]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_toy_sentence_embeddings.jpg)
 *Figure: Input matrix $$\mathbf{X}$$ — 3 tokens × $$d$$. (Illustration from a QKV Attention formula video)*
 
 Three learned weight matrices $$W^Q, W^K, W^V$$ project $$\mathbf{X}$$ into query/key/value spaces:
 
-![W^Q, W^K, W^V](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_weights_wq_wk_wv.jpg)
+![W^Q, W^K, W^V]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_weights_wq_wk_wv.jpg)
 *Figure: Three separate projection matrices. (Illustration from a QKV Attention formula video)*
 
-![X × W → Q, K, V](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_project_x_to_qkv.jpg)
+![X × W → Q, K, V]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_project_x_to_qkv.jpg)
 *Figure: $$\mathbf{Q}=\mathbf{X}W^Q$$, $$\mathbf{K}=\mathbf{X}W^K$$, $$\mathbf{V}=\mathbf{X}W^V$$. (Illustration from a QKV Attention formula video)*
 
 ### 2.5 Scaled dot-product attention
@@ -210,7 +210,7 @@ The standard building block of Transformers is:
 $$\mathrm{Attention}(\mathbf{Q},\mathbf{K},\mathbf{V})
 = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}$$
 
-![Q, K, V and the Attention formula](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_matrices_and_formula.jpg)
+![Q, K, V and the Attention formula]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_matrices_and_formula.jpg)
 *Figure: Projected matrices + scaled SDP formula. (Illustration from a QKV Attention formula video)*
 
 with shapes (for one sequence, ignoring batch for a moment):
@@ -224,15 +224,15 @@ with shapes (for one sequence, ignoring batch for a moment):
 
 1. **Dot products** — each query row × columns of $$K^\top$$ (one score per token pair):
 
-![Per-entry QK^T](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_dot_product_row_example.jpg)
+![Per-entry QK^T]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_dot_product_row_example.jpg)
 *Figure: Example: the “I” query dotted with every key. (Illustration from a QKV Attention formula video)*
 
-![Unscaled similarity matrix](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_unscaled_similarities.jpg)
+![Unscaled similarity matrix]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_unscaled_similarities.jpg)
 *Figure: $$\mathbf{Q}K^\top$$ — Unscaled Dot-Product Similarities. (Illustration from a QKV Attention formula video)*
 
 2. **Scale** — divide by $$\sqrt{d_k}$$ (here $$d_k=2$$ → $$\sqrt{2}$$):
 
-![Divide by √d_k](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_scale_by_sqrt_dk.jpg)
+![Divide by √d_k]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_scale_by_sqrt_dk.jpg)
 *Figure: Unscaled → Scaled Dot-Product Similarities. (Illustration from a QKV Attention formula video)*
 
 **Why divide by $$\sqrt{d_k}$$?**
@@ -241,15 +241,15 @@ If query/key coordinates are roughly independent with variance 1, then a raw dot
 
 3. **Row-wise softmax** — each query becomes a distribution over keys:
 
-![Softmax over rows](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_softmax_over_rows.jpg)
+![Softmax over rows]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_softmax_over_rows.jpg)
 *Figure: Softmax runs along each row. (Illustration from a QKV Attention formula video)*
 
-![Attention weights](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_attention_weights.jpg)
+![Attention weights]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_attention_weights.jpg)
 *Figure: Weight matrix (each row sums to ≈ 1). (Illustration from a QKV Attention formula video)*
 
 4. **× V** — mix values by those weights → attention output:
 
-![Weights × V](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_weights_times_v.jpg)
+![Weights × V]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_weights_times_v.jpg)
 *Figure: Attention Weights × V = Attention Output. (Illustration from a QKV Attention formula video)*
 
 ### 2.6 Self-attention vs cross-attention
@@ -266,13 +266,13 @@ $$\mathbf{Q} = \mathbf{X}\mathbf{W}^Q,\quad
 
 Each token starts as a numeric vector; then every token builds its own Q/K/V:
 
-![Tokens as numeric columns](/deep-learning-self-learning/img/chapter_img/chapter07/sa_tokens_as_vectors.jpg)
+![Tokens as numeric columns]({{ site.baseurl }}/img/chapter_img/chapter07/sa_tokens_as_vectors.jpg)
 *Figure: A sentence represented as embedding vectors. (Illustration from an intro Transformer / Self-Attention video)*
 
-![Per-token Q/K/V columns](/deep-learning-self-learning/img/chapter_img/chapter07/sa_per_token_qkv_columns.jpg)
+![Per-token Q/K/V columns]({{ site.baseurl }}/img/chapter_img/chapter07/sa_per_token_qkv_columns.jpg)
 *Figure: Self-attention forms Q, K, V for *each* position. (Illustration from an intro Transformer / Self-Attention video)*
 
-![Q/K/V roles by word](/deep-learning-self-learning/img/chapter_img/chapter07/sa_qkv_roles_apple_phone_orange.jpg)
+![Q/K/V roles by word]({{ site.baseurl }}/img/chapter_img/chapter07/sa_qkv_roles_apple_phone_orange.jpg)
 *Figure: Same QKV pipeline on “apple / phone / orange” — match context, then mix values. (Illustration from an intro Transformer / Self-Attention video)*
 
 Example: in the sentence
@@ -296,10 +296,10 @@ Often $$d_k = d_v = d_{\mathrm{model}} / H$$ so total compute stays comparable t
 
 Common numbers: $$d_{\mathrm{model}}=512$$, $$H=8$$ → each head uses $$d_k=64$$:
 
-![Split d_model across heads](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
+![Split d_model across heads]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
 *Figure: $$512/8=64$$ — Q/K/V width per head. (Illustration from a QKV Attention formula video)*
 
-![Stacked multi-head outputs](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
+![Stacked multi-head outputs]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
 *Figure: 8 heads × (L × 64) then concat → (L × 512). (Illustration from a QKV Attention formula video)*
 
 ### 2.8 Masking (what you must know early)

@@ -113,10 +113,10 @@ Các hệ thống gợi ý video hoặc sản phẩm cũng đối mặt với b�
 
 Chính sách **$$\varepsilon$$-greedy** được dùng phổ biến: với xác suất $$1-\varepsilon$$ hệ thống chọn mục tối ưu theo mô hình (khai thác), và với xác suất $$\varepsilon$$ chọn ngẫu nhiên (khám phá). Chẳng hạn với $$\varepsilon=0.1$$, khoảng 90% lựa chọn là tối ưu và 10% là thử nghiệm ngẫu nhiên.
 
-![ε-greedy 90% / 10%](/deep-learning-self-learning/img/chapter_img/chapter20/recsys_epsilon_greedy.jpg)
+![ε-greedy 90% / 10%]({{ site.baseurl }}/img/chapter_img/chapter20/recsys_epsilon_greedy.jpg)
 *Hình: Chính sách ε-greedy — phần lớn thời gian chọn phương án tối ưu, phần nhỏ còn lại thử nghiệm ngẫu nhiên. (Minh họa từ video giải thích recommendation system)*
 
-![Chi tiết ε-greedy trong ranking](/deep-learning-self-learning/img/chapter_img/chapter20/recsys_epsilon_greedy_detail.jpg)
+![Chi tiết ε-greedy trong ranking]({{ site.baseurl }}/img/chapter_img/chapter20/recsys_epsilon_greedy_detail.jpg)
 *Hình: Khám phá có chủ đích giúp phát hiện chủ đề mới (ví dụ “công nghệ”) ngay cả khi mô hình đang ưu tiên chủ đề cũ. (Minh họa từ video giải thích recommendation system)*
 
 Trong hệ thống gợi ý, “phần thưởng” có thể là thời gian xem (*watch-time*), lượt thích hoặc tổ hợp nhiều mục tiêu — vẫn nằm trong khung bài toán MDP/bandit với sự đánh đổi khám phá–khai thác quen thuộc.

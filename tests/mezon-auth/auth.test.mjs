@@ -5,8 +5,10 @@ import { onRequestGet as login } from '../../functions/auth/login.js';
 import { onRequestGet as callback } from '../../functions/auth/callback.js';
 import { onRequestGet as me } from '../../functions/auth/me.js';
 import { onRequestPost as logout } from '../../functions/auth/logout.js';
-import { onRequest as gate } from '../../functions/_middleware.js';
-import { classify, safeReturnPath } from '../../functions/_lib/mezon.js';
+import { safeReturnPath } from '../../functions/_lib/mezon.js';
+import { existsSync, readFileSync } from 'node:fs';
+
+const ROOT = new URL('../../', import.meta.url);
 
 const env = { MEZON_CLIENT_ID: 'cid', MEZON_CLIENT_SECRET: 'csecret', SESSION_SECRET: 'test-session-secret-test-session-secret' };
 const O = 'https://demo.pages.dev';
@@ -98,9 +100,20 @@ test('callback: wrong state or missing tx cookie is refused', async () => {
   assert.equal(none.status, 400);
 });
 
-test('logout clears the cookie', async () => {
+test('callback also sets the readable flag and name cookies (not HttpOnly)', async () => {
+  const { setCookies } = await fullLogin();
+  const flag = setCookies.find((c) => c.startsWith('mz_auth='));
+  const name = setCookies.find((c) => c.startsWith('mz_name='));
+  assert.match(flag, /^mz_auth=1; Path=\/; Max-Age=604800; SameSite=Lax; Secure$/);
+  assert.match(name, /^mz_name=Mai; Path=\/; Max-Age=604800; SameSite=Lax; Secure$/);
+  assert.ok(!/HttpOnly/.test(flag) && !/HttpOnly/.test(name));
+});
+
+test('logout clears the session, flag and name cookies', async () => {
   const res = await logout({ request: req('/auth/logout', { method: 'POST' }) });
-  assert.match(res.headers.get('Set-Cookie'), /^mz_session=; .*Max-Age=0/);
+  const c = res.headers.getSetCookie();
+  for (const n of ['mz_session', 'mz_auth', 'mz_name']) assert.ok(c.some((x) => x.startsWith(n + '=; ') && /Max-Age=0/.test(x)), n);
+  assert.match(c.find((x) => x.startsWith('mz_session=')), /HttpOnly/);
 });
 
 test('plain http (wrangler pages dev) drops Secure', async () => {
@@ -108,53 +121,31 @@ test('plain http (wrangler pages dev) drops Secure', async () => {
   assert.ok(!/Secure/.test(res.headers.get('Set-Cookie')));
 });
 
-test('classify: defaults keep home, assets, login public; lessons need login', () => {
-  for (const p of ['/', '/index.html', '/page2/', '/page76/', '/public/css/x.css', '/img/a.png', '/login/', '/login', '/auth/login', '/robots.txt', '/contents/en/chapter01/diagram.svg', '/404.html']) {
-    assert.equal(classify(p), 'public', p);
+test('unconfigured site: /auth/me says so (the login page then keeps the site open)', async () => {
+  const data = await (await me({ request: req('/auth/me'), env: {} })).json();
+  assert.equal(data.configured, false);
+  assert.equal(data.user, null);
+});
+
+test('_routes.json runs Functions only for /auth/*; no page middleware', () => {
+  const routes = JSON.parse(readFileSync(new URL('_routes.json', ROOT), 'utf8'));
+  assert.deepEqual(routes, { version: 1, include: ['/auth/*'], exclude: [] });
+  assert.ok(!existsSync(new URL('functions/_middleware.js', ROOT)), 'functions/_middleware.js would run for every request');
+});
+
+test('_redirects: static 301 rules only, and Jekyll publishes it', () => {
+  const lines = readFileSync(new URL('_redirects', ROOT), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  for (const l of lines) {
+    const [from, to, code, extra] = l.split(/\s+/);
+    assert.ok(from.startsWith('/') && to.startsWith('/') && code === '301' && extra === undefined, l);
   }
-  for (const p of ['/contents/en/chapter01/lesson/', '/contents/vi/chapter02/x', '/contents/vi/chapter02/x.html', '/page2x/', '//contents/en/', '/%63ontents/en/', '/home/']) {
-    assert.equal(classify(p), 'login', p);
-  }
+  assert.match(readFileSync(new URL('_config.yml', ROOT), 'utf8'), /^\s*-\s*_redirects\s*$/m);
 });
 
-test('classify: defaultAccess=public with loginPaths, longest rule wins', () => {
-  const cfg = { loginPage: '/login/', defaultAccess: 'public', publicPaths: ['/contents/en/free/'], loginPaths: ['/contents/'], publicExtensions: [] };
-  assert.equal(classify('/about/', cfg), 'public');
-  assert.equal(classify('/contents/vi/a/', cfg), 'login');
-  assert.equal(classify('/contents/en/free/intro/', cfg), 'public');
-});
-
-test('gate middleware', async () => {
-  const next = async () => new Response('page', { status: 200 });
-  const run = (path, init, e = env) => gate({ request: req(path, init), env: e, next, data: {} });
-  // unconfigured -> served as-is
-  assert.equal((await run('/contents/en/x/', {}, {})).status, 200);
-  // anonymous page request -> login page with return
-  const r1 = await run('/contents/en/x/?a=1', { headers: { Accept: 'text/html' } });
-  assert.equal(r1.status, 302);
-  assert.equal(r1.headers.get('Location'), '/login/?return=' + encodeURIComponent('/contents/en/x/?a=1'));
-  // anonymous non-page request -> 401
-  assert.equal((await run('/contents/en/x/data', { headers: { Accept: 'application/json' } })).status, 401);
-  // public path passes
-  assert.equal((await run('/')).status, 200);
-  // logged in passes, and is not cached
-  const { session } = await fullLogin();
-  const r2 = await run('/contents/en/x/', { headers: { Cookie: session, Accept: 'text/html' } });
-  assert.equal(r2.status, 200);
-  assert.equal(r2.headers.get('Cache-Control'), 'private, no-store');
-});
-
-test('legacy GitHub Pages paths redirect and links are fixed', async () => {
-  const { fixLegacyUrl } = await import('../../functions/_middleware.js');
-  const site = (await import('../../functions/_lib/site.js')).default;
-  if (!site.legacyBase) return;
-  const lb = site.legacyBase;
-  assert.equal(fixLegacyUrl(site.legacyOrigin + lb + '/contents/a/?x=1#h'), '/contents/a/?x=1#h');
-  assert.equal(fixLegacyUrl(lb + '/img/a.png'), '/img/a.png');
-  assert.equal(fixLegacyUrl(site.legacyOrigin + lb), '/');
-  assert.equal(fixLegacyUrl('https://example.com/x'), 'https://example.com/x');
-  assert.equal(fixLegacyUrl(lb + 'x/y'), lb + 'x/y');
-  const r = await gate({ request: new Request(O + lb + '/contents/en/?q=1'), env, next: async () => new Response('x'), data: {} });
-  assert.equal(r.status, 301);
-  assert.equal(r.headers.get('Location'), '/contents/en/?q=1');
+test('page gate include: checks mz_auth/mz_open and sends others to the login page', () => {
+  const inc = readFileSync(new URL('_includes/mezon-gate.html', ROOT), 'utf8');
+  assert.match(inc, /mz_\(\?:auth\|open\)=1/);
+  assert.match(inc, /l\.replace\(/);
+  assert.match(inc, /html\.mz-gate body\{display:none/);
+  assert.match(readFileSync(new URL('_includes/head.html', ROOT), 'utf8'), /\{% include mezon-gate\.html %\}/);
 });

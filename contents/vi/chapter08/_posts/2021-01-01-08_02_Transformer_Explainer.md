@@ -40,7 +40,7 @@ Top-p tự động co nhóm ứng viên lại khi mô hình đã rất chắc ch
 
 Các phương trình trong chương này mô tả *những gì Transformer tính toán*, còn [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) cho phép bạn *quan sát trực tiếp* các phép tính đó trên một mô hình ngôn ngữ thực tế mà không cần cài đặt hay dùng GPU. Công cụ chạy trực tiếp trên trình duyệt mô hình **GPT-2 (small)** (124 triệu tham số, 12 khối Transformer xếp chồng), nên mọi con số hiển thị đều là kết quả truyền xuôi thật từ prompt bạn nhập.
 
-![Tổng quan Transformer Explainer](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_summary.png)
+![Tổng quan Transformer Explainer]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_summary.png)
 *Giao diện tương tác: prompt được tách token, sau đó đi qua embedding, multi-head self-attention và MLP. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 Bạn nên mở công cụ trước rồi dùng bài này như tài liệu hướng dẫn đối chiếu:
@@ -62,7 +62,7 @@ GPT-2 là Transformer **chỉ có decoder**: mô hình dự đoán token tiếp 
 
 GPT-2 (small) sử dụng bộ từ vựng 50.257 token và chiều embedding 768. Cả 12 khối đều có cùng cấu trúc; giao diện thường mở chi tiết **Block 1** và chú thích 11 khối còn lại phía sau. Mô hình trong trình duyệt được chuyển đổi từ nanoGPT của Andrej Karpathy và chạy qua ONNX Runtime, giúp các giá trị cập nhật tức thì khi bạn đổi prompt hoặc điều chỉnh tham số lấy mẫu.
 
-![Hình teaser có chú thích của toàn bộ giao diện](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_teaser.jpg)
+![Hình teaser có chú thích của toàn bộ giao diện]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_teaser.jpg)
 *Hình tổng quan giao diện chính thức (đã điều chỉnh kích thước cho trang khóa học): (A) nhập prompt và sinh token kế tiếp; (B) điều chỉnh nhiệt độ và chế độ lấy mẫu; (C) mở rộng chi tiết phép tính attention (tích vô hướng, chia tỉ lệ kèm mask nhân quả, softmax). Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 ## 2. Ý nghĩa từng phần trên giao diện
@@ -71,7 +71,7 @@ GPT-2 (small) sử dụng bộ từ vựng 50.257 token và chiều embedding 76
 
 Khi mở cột **Embedding**, prompt trước tiên được tách thành các token con (*subword*): những từ phổ biến như `Data` hay `visualization` giữ nguyên một token, trong khi `empowers` được tách thành `em` và `powers`. Mỗi token ứng với một chỉ số nguyên và một vectơ **token embedding** 768 chiều đã học.
 
-![Embedding: token, token embedding và mã hóa vị trí](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_embedding.png)
+![Embedding: token, token embedding và mã hóa vị trí]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_embedding.png)
 *Bốn bước embedding cho prompt "Data visualization empowers users to": (1) tách token, (2) tra cứu token embedding theo id, (3) mã hóa vị trí, (4) cộng hai vectơ. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 **Mã hóa vị trí được cộng trực tiếp thay vì ghép nối.** Khác với bảng sin–cos cố định của Transformer gốc, GPT-2 học một ma trận embedding vị trí trong lúc huấn luyện rồi cộng vào token embedding. Nguyên tắc cốt lõi vẫn không đổi: vì self-attention thuần không tự nhận biết thứ tự, mỗi vectơ đầu vào sau phép cộng cần mang đồng thời thông tin nội dung và vị trí của token.
@@ -80,12 +80,12 @@ Khi mở cột **Embedding**, prompt trước tiên được tách thành các t
 
 Từ các vectơ embedding đó, mô hình tính **query (Q)**, **key (K)** và **value (V)**. Ở GPT-2 (small), thao tác này gom thành một phép nhân ma trận duy nhất: đầu vào kích thước $$(6, 768)$$ nhân với ma trận trọng số $$(768, 2304)$$ cộng độ lệch, cho ra tensor $$(6, 2304)$$. Con số 2304 bằng $$3 \times 768$$ (tương ứng Q, K, V ghép lại), sau đó được tách thành **12 đầu attention**.
 
-![Tính Q, K và V từ embedding](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_qkv.png)
+![Tính Q, K và V từ embedding]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_qkv.png)
 *Nhân embedding với ma trận trọng số QKV gộp (cộng độ lệch) để thu đồng thời Q, K và V. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 Có thể hình dung theo ẩn dụ tìm kiếm mà chính công cụ sử dụng: **query** là từ khóa bạn nhập, **key** là tiêu đề các trang để đối chiếu, còn **value** là nội dung trang bạn đọc sau khi khớp. Attention thực hiện phép tra cứu mềm: mỗi token xác định các token đứng trước có liên quan nhất rồi lấy tổ hợp có trọng số của các value tương ứng.
 
-![Scaled dot-product attention với mask nhân quả](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_attention.png)
+![Scaled dot-product attention với mask nhân quả]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_attention.png)
 *Một đầu attention: tích vô hướng Q–K, chia tỉ lệ kèm mask nhân quả, rồi softmax (kèm dropout khi huấn luyện). Dạng tam giác dưới thể hiện ràng buộc của decoder: không được nhìn thấy token tương lai. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 Đi từ trái sang phải qua ba ma trận:
@@ -100,7 +100,7 @@ Bạn có thể chuyển đổi giữa 12 đầu và di chuột lên từng toke
 
 Sau khi attention định tuyến thông tin giữa các vị trí, **MLP** (mạng feed-forward hai tầng) xử lý độc lập từng token. Trong GPT-2 (small), lớp ẩn mở rộng từ 768 lên $$4 \times 768 = 3072$$ với hàm kích hoạt GELU, rồi chiếu trở lại 768 chiều, bao bọc bởi kết nối phần dư.
 
-![MLP nở lên 3072 chiều với đường residual](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_mlp.png)
+![MLP nở lên 3072 chiều với đường residual]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_mlp.png)
 *MLP theo từng vị trí mở rộng mỗi token lên 3072 chiều rồi chiếu lại 768 chiều và cộng vào đường phần dư. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 ### Xác suất đầu ra, nhiệt độ (temperature) và lấy mẫu
@@ -118,7 +118,7 @@ Hai bộ lọc phổ biến giúp giới hạn tập ứng viên trước khi l�
 - **Top-k:** chỉ giữ $$k$$ token có điểm cao nhất; phần còn lại bị gán $$-\infty$$ để nhận xác suất 0.
 - **Top-p** (*nucleus sampling*): giữ tập token nhỏ nhất có tổng xác suất tích lũy đạt ngưỡng $$p$$.
 
-![Temperature, lấy mẫu top-k và xác suất token kế tiếp](/deep-learning-self-learning/img/chapter_img/chapter08/transformer_explainer_softmax.png)
+![Temperature, lấy mẫu top-k và xác suất token kế tiếp]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_softmax.png)
 *Với temperature 0.8 và top-k = 5, logit được chia tỉ lệ, các token ngoài top 5 bị loại rồi áp softmax cho phân phối token kế tiếp. Với prompt “…users to”, từ "visualize" dẫn đầu với 54,67%. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 Trong hình minh họa, temperature 0.8 chuyển logit $$-135.91$$ thành $$-169.89$$ ($$-135.91 / 0.8$$). Sau lọc top-k, các từ `quickly`, `explore` và `find` bị loại khỏi danh sách ứng viên. Vì bước cuối là lấy mẫu xác suất chứ không luôn lấy $$\arg\max$$, từ *"create"* vẫn có khoảng 21% cơ hội được chọn.

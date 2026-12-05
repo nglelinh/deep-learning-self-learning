@@ -46,13 +46,13 @@ Cài đặt được single-head attention mới chỉ là bước đầu; trong
 
 Multi-head attention không đơn thuần là lặp lại attention cho chậm hơn mà là cơ chế mở rộng năng lực biểu diễn. Mỗi head sử dụng bộ ma trận chiếu riêng $$(W_h^Q, W_h^K, W_h^V)$$, cho phép nó học một tiêu chí tương đồng và một mẫu định tuyến thông tin khác nhau. Các đầu ra sau đó được nối lại theo chiều đặc trưng và trộn qua ma trận $$W^O$$ để trở về chiều của mô hình.
 
-![Kiến trúc Transformer + zoom Multi-Head / Scaled Dot-Product](/deep-learning-self-learning/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
+![Kiến trúc Transformer + zoom Multi-Head / Scaled Dot-Product]({{ site.baseurl }}/img/chapter_img/chapter08/tf_full_arch_multihead_zoom.jpg)
 *Hình: Multi-head gồm nhiều nhánh Linear(Q, K, V) → scaled attention → nối (concat) → lớp tuyến tính đầu ra. (Minh họa từ video Attention trong Transformer)*
 
-![$$d_k = d_{\mathrm{model}}/H$$](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
+![$$d_k = d_{\mathrm{model}}/H$$]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_dk_split.jpg)
 *Hình: Ví dụ $$512/8=64$$ chiều cho mỗi head. (Minh họa từ video công thức Attention QKV)*
 
-![Đầu ra multi-head](/deep-learning-self-learning/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
+![Đầu ra multi-head]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_multihead_output_stack.jpg)
 *Hình: Ghép đầu ra của các head trước khi nhân ma trận $$W^O$$. (Minh họa từ video công thức Attention QKV)*
 
 Quy trình thực hiện multi-head attention gồm 5 bước:

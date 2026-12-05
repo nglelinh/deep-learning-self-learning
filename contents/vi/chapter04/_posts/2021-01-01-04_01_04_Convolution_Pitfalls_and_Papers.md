@@ -40,7 +40,7 @@ Với nhân gốc $$k = 3$$ và hệ số giãn $$d$$, kích thước cửa sổ
 
 ### CNN so với Mạng Neuron Liên kết Đầy đủ
 
-![CNN vs Regular Neural Network](/deep-learning-self-learning/img/chapter_img/chapter04/conv7.jpg)
+![CNN vs Regular Neural Network]({{ site.baseurl }}/img/chapter_img/chapter04/conv7.jpg)
 *So sánh CNN và mạng neuron thông thường trên dữ liệu ảnh: CNN bảo toàn cấu trúc không gian, chia sẻ trọng số bộ lọc để giảm mạnh số tham số và nhận diện đặc trưng không phụ thuộc vị trí. Nguồn: Analytics Vidhya*
 
 | Khía cạnh | Liên kết đầy đủ | Tích chập |

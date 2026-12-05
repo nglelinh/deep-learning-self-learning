@@ -52,7 +52,7 @@ Hãy chú ý phép kiểm tra cực quan trọng ở dòng cuối: với hệ s�
 ![Neural Network Layers](https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Colored_neural_network.svg/500px-Colored_neural_network.svg.png)
 *Hình ảnh: Kiến trúc mạng neuron với lớp đầu vào (input), lớp ẩn (hidden) và lớp đầu ra (output). Nguồn: Wikimedia Commons*
 
-![Mạng fully connected nhiều lớp](/deep-learning-self-learning/img/chapter_img/chapter02/mlp_fully_connected.jpg)
+![Mạng fully connected nhiều lớp]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_fully_connected.jpg)
 *Hình: Mạng feedforward liên kết đầy đủ — input (hồng), hidden (xanh lá), output (xanh dương). (Minh họa từ video nhập môn mạng neuron)*
 
 ## 1. Tổng quan khái niệm
@@ -67,7 +67,7 @@ Nguyên lý tổ chức cơ bản của mạng neuron là **lớp** (*layers*) �
 
 **Ví dụ ảnh chữ số:** Ảnh kích thước $$28\times28$$ được làm phẳng (*flatten*) thành $$784$$ giá trị đầu vào, đưa qua các lớp ẩn rồi đến $$10$$ đầu ra tương ứng với các chữ số từ $$0$$ đến $$9$$. Không có một công thức cố định nào cho số lượng neuron ẩn — đó là lựa chọn thiết kế — nhưng luồng xử lý luôn đi theo trình tự: vector hóa → đi qua các lớp xếp chồng → xuất đầu ra phù hợp với tác vụ.
 
-![MLP nhận diện chữ số: 784 → ẩn → 10](/deep-learning-self-learning/img/chapter_img/chapter02/mnist_mlp_10_outputs.jpg)
+![MLP nhận diện chữ số: 784 → ẩn → 10]({{ site.baseurl }}/img/chapter_img/chapter02/mnist_mlp_10_outputs.jpg)
 *Hình: Quy trình kiểu MNIST — $$784$$ pixel → lớp ẩn → $$10$$ logit cho các chữ số. (Minh họa từ video nhập môn mạng neuron)*
 
 Cấu trúc xử lý phân cấp này tương đồng với cả hệ thần kinh sinh học lẫn bản chất phân tầng của nhiều khái niệm trong thực tế. Chẳng hạn, một chiếc xe gồm bánh xe, cửa sổ và thân xe; các bộ phận này được cấu thành từ hình dạng và kết cấu (*texture*); và các yếu tố đó lại bắt nguồn từ cạnh và màu sắc. Các lớp trong mạng neuron tự nhiên học được hệ thống phân cấp này, với mỗi lớp phụ trách một mức độ trừu tượng tương ứng với vị trí của nó trong mạng.
@@ -92,13 +92,13 @@ trong đó mỗi hàm lớp $$f^{[l]}$$ gồm một phép biến đổi affine t
 
 $$f^{[l]}(\mathbf{a}^{[l-1]}) = \sigma^{[l]}(\mathbf{W}^{[l]} \mathbf{a}^{[l-1]} + \mathbf{b}^{[l]})$$
 
-![Công thức lớp ẩn + kích hoạt](/deep-learning-self-learning/img/chapter_img/chapter02/nn_hidden_activation_formula.jpg)
+![Công thức lớp ẩn + kích hoạt]({{ site.baseurl }}/img/chapter_img/chapter02/nn_hidden_activation_formula.jpg)
 *Hình: Một lớp ẩn $$z_1=\sigma(xw+b)$$ theo sau bởi lớp tuyến tính để cho ra $$f(x)$$. (Minh họa từ video về bản chất mạng neuron)*
 
-![Mở rộng độ rộng (nhiều neuron ẩn)](/deep-learning-self-learning/img/chapter_img/chapter02/nn_width_parameters_formula.jpg)
+![Mở rộng độ rộng (nhiều neuron ẩn)]({{ site.baseurl }}/img/chapter_img/chapter02/nn_width_parameters_formula.jpg)
 *Hình: Tăng kích thước ma trận $$W$$ (thêm neuron ẩn) làm tăng số tham số và khả năng biểu diễn. (Minh họa từ video về bản chất mạng neuron)*
 
-![Sơ đồ lớp ẩn](/deep-learning-self-learning/img/chapter_img/chapter02/nn_hidden_layer_diagram.jpg)
+![Sơ đồ lớp ẩn]({{ site.baseurl }}/img/chapter_img/chapter02/nn_hidden_layer_diagram.jpg)
 *Hình: Kết nối input → hidden → output tương ứng với ma trận trọng số $$W$$. (Minh họa từ video về bản chất mạng neuron)*
 
 Dưới đây ta sẽ phân tích chi tiết từng thành phần trong công thức này.
@@ -199,16 +199,16 @@ $$\int_K |f(\mathbf{x}) - g(\mathbf{x})| d\mu(\mathbf{x}) < \epsilon$$
 
 **Trực giác thực nghiệm (1D):** Trên cùng một tập điểm gợn sóng, mạng nông hoặc dung lượng thấp cho đường khớp rất kém; khi tăng độ rộng hoặc độ sâu và huấn luyện đầy đủ, đường dự đoán bám sát dữ liệu hơn nhiều.
 
-![Mạng nông: khớp kém](/deep-learning-self-learning/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
+![Mạng nông: khớp kém]({{ site.baseurl }}/img/chapter_img/chapter02/nn_shallow_poor_fit.jpg)
 *Hình: Dung lượng thấp — đường dự đoán (hồng) lệch xa dữ liệu. (Minh họa từ video về bản chất mạng neuron)*
 
-![Mạng đủ sâu/rộng: khớp tốt](/deep-learning-self-learning/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
+![Mạng đủ sâu/rộng: khớp tốt]({{ site.baseurl }}/img/chapter_img/chapter02/nn_deeper_good_fit.jpg)
 *Hình: Sau khi mở rộng kiến trúc và huấn luyện — mô hình khớp sát dữ liệu. (Minh họa từ video về bản chất mạng neuron)*
 
-![Dự đoán điểm trên đường cong phức tạp](/deep-learning-self-learning/img/chapter_img/chapter02/nn_predictions_complex_curve.jpg)
+![Dự đoán điểm trên đường cong phức tạp]({{ site.baseurl }}/img/chapter_img/chapter02/nn_predictions_complex_curve.jpg)
 *Hình: Lan truyền xuôi tại nhiều giá trị $$x$$ tái tạo lại toàn bộ đường cong hàm số. (Minh họa từ video về bản chất mạng neuron)*
 
-![Neuron sáng theo vùng input](/deep-learning-self-learning/img/chapter_img/chapter02/nn_prediction_neuron_activation.jpg)
+![Neuron sáng theo vùng input]({{ site.baseurl }}/img/chapter_img/chapter02/nn_prediction_neuron_activation.jpg)
 *Hình: Với mỗi vùng $$x$$, các nhóm neuron ẩn khác nhau kích hoạt — minh họa cách mạng chia nhỏ không gian đầu vào. (Minh họa từ video về bản chất mạng neuron)*
 
 **Các lưu ý quan trọng:**

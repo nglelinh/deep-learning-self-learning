@@ -77,23 +77,23 @@ Bên cạnh đó, học sâu cũng giúp mở rộng khả năng tiếp cận c�
 
 Về mặt toán học, học sâu là bài toán **xấp xỉ hàm**. Cho tập huấn luyện $$\{(\mathbf{x}_1, y_1), (\mathbf{x}_2, y_2), \ldots, (\mathbf{x}_n, y_n)\}$$, trong đó $$\mathbf{x}_i$$ là đầu vào (ảnh, văn bản, tín hiệu cảm biến) và $$y_i$$ là đầu ra mong muốn (nhãn, bản dịch, hành động), ta cần tìm hàm $$f_\theta$$ tham số hóa bởi $$\theta$$ sao cho ánh xạ từ đầu vào sang đầu ra đạt độ chính xác cao.
 
-![Mạng nơ-ron = bộ xấp xỉ hàm](/deep-learning-self-learning/img/chapter_img/chapter01/nn_function_approx_title.jpg)
+![Mạng nơ-ron = bộ xấp xỉ hàm]({{ site.baseurl }}/img/chapter_img/chapter01/nn_function_approx_title.jpg)
 *Hình: "Hộp đen" mạng nơ-ron thực chất đang khớp một đường cong $$y = f(x)$$ từ dữ liệu. (Minh họa từ video về bản chất mạng nơ-ron)*
 
-![Tổng quan: mạng vs đường cong mục tiêu](/deep-learning-self-learning/img/chapter_img/chapter01/nn_overview_network_vs_curve.jpg)
+![Tổng quan: mạng vs đường cong mục tiêu]({{ site.baseurl }}/img/chapter_img/chapter01/nn_overview_network_vs_curve.jpg)
 *Hình: Cùng một mạng nơ-ron, khi thay đổi đầu vào $$x$$, sẽ tạo ra các điểm nằm trên một đường cong phức tạp. (Minh họa từ video về bản chất mạng nơ-ron)*
 
 **Từ mô hình tuyến tính đến phi tuyến:** Hồi quy tuyến tính $$f(x)=xw+b$$ chỉ biểu diễn được đường thẳng nên không đủ để khớp dữ liệu có dạng đường cong uốn lượn.
 
-![Công thức hồi quy tuyến tính](/deep-learning-self-learning/img/chapter_img/chapter01/nn_linear_regression_formula.jpg)
+![Công thức hồi quy tuyến tính]({{ site.baseurl }}/img/chapter_img/chapter01/nn_linear_regression_formula.jpg)
 *Hình: Nơ-ron tuyến tính là dạng mở rộng của hàm $$f(x)=xw+b$$. (Minh họa từ video về bản chất mạng nơ-ron)*
 
-![Tuyến tính thất bại trên dữ liệu phi tuyến](/deep-learning-self-learning/img/chapter_img/chapter01/nn_linear_fails_nonlinear.jpg)
+![Tuyến tính thất bại trên dữ liệu phi tuyến]({{ site.baseurl }}/img/chapter_img/chapter01/nn_linear_fails_nonlinear.jpg)
 *Hình: Mô hình tuyến tính có giới hạn rõ rệt — không thể khớp được đường cong phức tạp. (Minh họa từ video về bản chất mạng nơ-ron)*
 
 Khi bổ sung hàm kích hoạt phi tuyến (chẳng hạn dạng sigmoid), mạng nơ-ron có thể khớp được các đường cong trơn và phức tạp hơn:
 
-![Khớp đường cong dạng sigmoid](/deep-learning-self-learning/img/chapter_img/chapter01/nn_sigmoid_curve_fit.jpg)
+![Khớp đường cong dạng sigmoid]({{ site.baseurl }}/img/chapter_img/chapter01/nn_sigmoid_curve_fit.jpg)
 *Hình: Ví dụ về hàm trơn mà mạng nơ-ron có thể xấp xỉ. (Minh họa từ video về bản chất mạng nơ-ron)*
 
 ### Định lý xấp xỉ phổ quát
@@ -104,7 +104,7 @@ $$\|f_\theta(\mathbf{x}) - g(\mathbf{x})\| < \epsilon \quad \text{for all } \mat
 
 Kết quả này cho thấy mạng nơ-ron là **bộ xấp xỉ hàm phổ quát** (*universal function approximators*).
 
-![Kết luận: universal function approximator](/deep-learning-self-learning/img/chapter_img/chapter01/nn_conclusion_universal_approx.jpg)
+![Kết luận: universal function approximator]({{ site.baseurl }}/img/chapter_img/chapter01/nn_conclusion_universal_approx.jpg)
 *Hình: Kết luận cốt lõi — mạng nơ-ron là bộ xấp xỉ hàm phổ quát. (Minh họa từ video về bản chất mạng nơ-ron)*
 
 Tuy nhiên, định lý này có những giới hạn quan trọng. Thứ nhất, nó chỉ khẳng định sự tồn tại của tham số $$\theta$$ chứ không đảm bảo thuật toán *gradient descent* sẽ tìm được tham số đó. Thứ hai, số lượng nơ-ron cần thiết ở tầng ẩn có thể tăng theo hàm mũ, điều không khả thi trong thực tế. Thứ ba, định lý xét mạng nông nên chưa giải thích được vì sao mạng sâu thường hiệu quả hơn khi áp dụng vào bài toán thực tiễn.

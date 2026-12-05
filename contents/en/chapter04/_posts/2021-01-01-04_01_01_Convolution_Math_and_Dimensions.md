@@ -40,7 +40,7 @@ Consider a 2-channel $$4 \times 4$$ input tensor $$X \in \mathbb{R}^{2 \times 4 
 
 # Convolutional Layers: Building Blocks of Computer Vision
 
-![CNN](/deep-learning-self-learning/img/chapter_img/chapter04/conv1.jpg)
+![CNN]({{ site.baseurl }}/img/chapter_img/chapter04/conv1.jpg)
 *Overview of Convolutional Neural Network (CNN) architecture. Source: AnalyticsVidhya*
 
 ## 1. Concept Overview
@@ -57,12 +57,12 @@ Consider a 2-channel $$4 \times 4$$ input tensor $$X \in \mathbb{R}^{2 \times 4 
 
 **Analogy**: Think of convolution as sliding a magnifying glass (filter) across an image to find specific patterns (edges, textures, shapes). Each filter specializes in detecting one type of pattern, and you use the same magnifying glass everywhere on the image rather than having a different one for each location.
 
-![CNN](/deep-learning-self-learning/img/chapter_img/chapter04/conv2.jpg)
+![CNN]({{ site.baseurl }}/img/chapter_img/chapter04/conv2.jpg)
 *Overview of Convolutional Neural Network (CNN) architecture. Source: AnalyticsVidhya*
 
 ### The Biological Inspiration
 
-![CNN Inspiration from Human Eye](/deep-learning-self-learning/img/chapter_img/chapter04/conv3.jpg)
+![CNN Inspiration from Human Eye]({{ site.baseurl }}/img/chapter_img/chapter04/conv3.jpg)
 *CNNs were directly inspired by how the human brain processes visual information. Your eye detects edges first, then combines them into shapes, then matches patterns to memory. A CNN does the exact same thing. Source: Analytics Vidhya*
 
 In 1959, neurophysiologists David Hubel and Torsten Wiesel discovered that neurons in the visual cortex respond to specific patterns in localized regions of the visual field (called "receptive fields"). Some neurons respond to edges at certain orientations, others to motion in particular directions. This hierarchical processing — from simple features to complex objects — directly inspired the design of convolutional neural networks.
@@ -78,7 +78,7 @@ This is a critical distinction that often confuses newcomers. Let's carefully un
 ![Convolution Operation](https://miro.medium.com/v2/resize:fit:1400/1*Zx-ZMLKab7VOCQTxdZ1OAw.gif)
 *Illustration of 2D convolution operation on an image. Source: Medium*
 
-![The Convolution Filter Sliding](/deep-learning-self-learning/img/chapter_img/chapter04/conv4.jpg)
+![The Convolution Filter Sliding]({{ site.baseurl }}/img/chapter_img/chapter04/conv4.jpg)
 *A small window called a filter slides across the image, scanning every patch. At each position it asks: "Is this feature here?" Different filters detect different patterns — edges, blur, sharpness. A CNN learns hundreds of these filters automatically during training. Source: Analytics Vidhya*
 
 #### True Convolution (Signal Processing Definition)

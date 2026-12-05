@@ -113,10 +113,10 @@ Video/product feeds also face **exploration–exploitation**: always showing “
 
 **ε-greedy** is common: with probability $$1-\varepsilon$$ pick the model’s best action/item (exploit); with probability $$\varepsilon$$ pick at random (explore). Example $$\varepsilon=0.1$$ → ~90% optimal, ~10% random.
 
-![ε-greedy 90% / 10%](/deep-learning-self-learning/img/chapter_img/chapter20/recsys_epsilon_greedy.jpg)
+![ε-greedy 90% / 10%]({{ site.baseurl }}/img/chapter_img/chapter20/recsys_epsilon_greedy.jpg)
 *Figure: ε-greedy — mostly follow the optimal choice, occasionally try at random. (Illustration from a recommendation-system explainer video)*
 
-![ε-greedy detail in ranking](/deep-learning-self-learning/img/chapter_img/chapter20/recsys_epsilon_greedy_detail.jpg)
+![ε-greedy detail in ranking]({{ site.baseurl }}/img/chapter_img/chapter20/recsys_epsilon_greedy_detail.jpg)
 *Figure: Deliberate exploration can surface new topics (e.g. “tech”) even when the model is confident in older interests. (Illustration from a recommendation-system explainer video)*
 
 In recsys the “reward” may be watch-time, likes, or a multi-objective blend — still the familiar MDP/bandit tradeoff between exploration and exploitation.
