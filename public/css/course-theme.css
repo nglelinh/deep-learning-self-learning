@@ -209,7 +209,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-left: 3.75rem;
+  padding-left: 4.25rem;
   padding-right: 1rem;
 }
 
@@ -407,11 +407,26 @@ a.sidebar-nav-item:focus {
   border-left: 2px solid #ffffff;
 }
 
+/* ── Sidebar toggle ───────────────────────────────────────────────
+   Closed: a compact ☰ button inside the header (fixed, always visible).
+   Open:   the floating ☰ is hidden and a ✕ button sits inside the sidebar
+           panel (top-right of its header), so nothing floats outside it. */
+
 .sidebar-toggle {
-  top: 0.75rem !important;
+  position: fixed !important;
+  top: 0.7rem !important;
+  left: 0.75rem !important;
+  padding: 0.2rem 0.45rem;
   color: #202020;
   background-color: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--course-border);
+  transform: none !important;
+}
+
+.sidebar-toggle::before {
+  width: 28px;
+  height: 28px;
+  background-size: contain !important;
 }
 
 .sidebar-toggle:hover {
@@ -419,12 +434,57 @@ a.sidebar-nav-item:focus {
   background-color: var(--course-bg-subtle);
 }
 
-.sidebar-toggle:active,
-#sidebar-checkbox:focus ~ .sidebar-toggle,
 #sidebar-checkbox:checked ~ .sidebar-toggle {
-  color: #ffffff;
-  background-color: var(--course-sidebar-bg);
-  border-color: var(--course-sidebar-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-close-row {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sidebar-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0.6rem 0.6rem 0 0;
+  border-radius: 4px;
+  color: var(--course-sidebar-text-strong);
+  background-color: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-close:hover,
+.sidebar-close:focus-visible {
+  background-color: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+
+.sidebar-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.sidebar-close-row + .sidebar-item {
+  padding-right: 3.5rem;
+}
+
+@media print {
+  .sidebar-close-row { display: none; }
 }
 
 /* ── Understated Monochrome Badges ────────────────────────────── */

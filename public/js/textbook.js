@@ -76,3 +76,22 @@ if (document.readyState === "loading") {
 } else {
   tbAutoNumber();
 }
+
+/* Sidebar toggle: keyboard support (Enter / Space on the ☰ and ✕ buttons, Esc closes). */
+(function () {
+  function box() { return document.getElementById("sidebar-checkbox"); }
+  document.addEventListener("keydown", function (e) {
+    var b = box();
+    if (!b) return;
+    if (e.key === "Escape" && b.checked) { b.checked = false; return; }
+    var t = e.target;
+    if ((e.key === "Enter" || e.key === " ") && t && t.matches && t.matches(".sidebar-close, .sidebar-toggle")) {
+      e.preventDefault();
+      b.checked = !b.checked;
+    }
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = document.querySelector(".sidebar-toggle");
+    if (t) { t.setAttribute("tabindex", "0"); t.setAttribute("role", "button"); t.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open menu" : "Mở menu"); }
+  });
+})();

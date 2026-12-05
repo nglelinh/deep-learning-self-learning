@@ -4,6 +4,7 @@
 
 <!-- Toggleable sidebar -->
 <div class="sidebar" id="sidebar">
+  <div class="sidebar-close-row"><label for="sidebar-checkbox" class="sidebar-close" role="button" tabindex="0" title="{% if page.lang == 'en' %}Close menu{% else %}Đóng menu{% endif %}" aria-label="{% if page.lang == 'en' %}Close menu{% else %}Đóng menu{% endif %}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></label></div>
   <div class="sidebar-item">
     <p>{% if page.lang %}{{ site.t[page.lang].description }}{% else %}{{ site.description }}{% endif %}</p>
   </div>
