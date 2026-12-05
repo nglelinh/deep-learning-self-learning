@@ -143,3 +143,18 @@ test('gate middleware', async () => {
   assert.equal(r2.status, 200);
   assert.equal(r2.headers.get('Cache-Control'), 'private, no-store');
 });
+
+test('legacy GitHub Pages paths redirect and links are fixed', async () => {
+  const { fixLegacyUrl } = await import('../../functions/_middleware.js');
+  const site = (await import('../../functions/_lib/site.js')).default;
+  if (!site.legacyBase) return;
+  const lb = site.legacyBase;
+  assert.equal(fixLegacyUrl(site.legacyOrigin + lb + '/contents/a/?x=1#h'), '/contents/a/?x=1#h');
+  assert.equal(fixLegacyUrl(lb + '/img/a.png'), '/img/a.png');
+  assert.equal(fixLegacyUrl(site.legacyOrigin + lb), '/');
+  assert.equal(fixLegacyUrl('https://example.com/x'), 'https://example.com/x');
+  assert.equal(fixLegacyUrl(lb + 'x/y'), lb + 'x/y');
+  const r = await gate({ request: new Request(O + lb + '/contents/en/?q=1'), env, next: async () => new Response('x'), data: {} });
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get('Location'), '/contents/en/?q=1');
+});

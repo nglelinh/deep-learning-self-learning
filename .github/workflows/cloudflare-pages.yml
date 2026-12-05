@@ -45,6 +45,11 @@ jobs:
           done
           exit $bad
 
+      - name: Check file sizes (Cloudflare Pages limit is 25 MiB per file)
+        run: |
+          big=$(find _site -type f -size +25M)
+          if [ -n "$big" ]; then echo "::error::Files over 25 MiB: $big"; exit 1; fi
+
       - name: Unit tests for the login functions
         run: node --test tests/mezon-auth/auth.test.mjs
 
@@ -54,6 +59,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.171.0'
           command: pages deploy _site --project-name=deep-learning-self-learning --branch=main --commit-hash=${{ github.sha }}
 
       - name: Deploy skipped
