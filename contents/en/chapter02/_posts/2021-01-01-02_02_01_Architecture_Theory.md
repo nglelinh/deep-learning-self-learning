@@ -128,13 +128,13 @@ The output layer's structure depends fundamentally on the task, as it must produ
 
 **Binary Classification** ($$y \in \{0, 1\}$$):
 - Single output neuron with sigmoid activation
-- Interpretation: $$\hat{y} = P(y=1|\mathbf{x})$$
+- Interpretation: $$\hat{y} = P(y=1\vert \mathbf{x})$$
 - Output: $$\hat{y} = \sigma(z) = \frac{1}{1 + e^{-z}} \in (0,1)$$
 - Loss: Binary cross-entropy $$\mathcal{L} = -[y \log \hat{y} + (1-y) \log(1-\hat{y})]$$
 
 **Multi-class Classification** ($$y \in \{1,2,\ldots,K\}$$):
 - $$K$$ output neurons with softmax activation
-- Interpretation: $$\hat{y}_k = P(y=k|\mathbf{x})$$
+- Interpretation: $$\hat{y}_k = P(y=k\vert \mathbf{x})$$
 - Output: $$\hat{y}_k = \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}}$$ where $$\sum_{k=1}^K \hat{y}_k = 1$$
 - Loss: Categorical cross-entropy $$\mathcal{L} = -\sum_{k=1}^K y_k \log \hat{y}_k$$
 

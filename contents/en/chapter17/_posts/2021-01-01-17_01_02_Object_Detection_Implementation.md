@@ -21,19 +21,19 @@ Implementing a Faster R-CNN training loop in PyTorch feels completely different 
 ### Worked example: Walking Through Greedy NMS on 3 Overlapping Detections
 
 Suppose for class "car," our detector outputs three boxes with confidence scores:
-- Box 1: score $= 0.92$
-- Box 2: score $= 0.85$, with $\text{IoU}(B_1, B_2) = 0.72$
-- Box 3: score $= 0.78$, with $\text{IoU}(B_1, B_3) = 0.15$ and $\text{IoU}(B_2, B_3) = 0.60$
+- Box 1: score $$= 0.92$$
+- Box 2: score $$= 0.85$$, with $$\text{IoU}(B_1, B_2) = 0.72$$
+- Box 3: score $$= 0.78$$, with $$\text{IoU}(B_1, B_3) = 0.15$$ and $$\text{IoU}(B_2, B_3) = 0.60$$
 
-Let the NMS IoU threshold be $\tau_{\text{NMS}} = 0.50$.
+Let the NMS IoU threshold be $$\tau_{\text{NMS}} = 0.50$$.
 
-1. **Sort by descending score**: $[B_1 (0.92),\; B_2 (0.85),\; B_3 (0.78)]$.
-2. **Pop highest-scoring box $B_1$ and keep it**:
-   - Check $B_2$: $\text{IoU}(B_1, B_2) = 0.72 > 0.50 \implies$ **suppress $B_2$** (duplicate of car 1).
-   - Check $B_3$: $\text{IoU}(B_1, B_3) = 0.15 \le 0.50 \implies$ keep $B_3$ in candidate pool.
-3. **Pop next remaining box $B_3$ and keep it** (pool is now empty).
-4. **Final kept detections**: $\{B_1, B_3\}$.
-5. **Takeaway**: Notice that $B_3$ survived even though $\text{IoU}(B_2, B_3) = 0.60$, because $B_2$ was already eliminated by $B_1$—showing why sorting order and threshold choice critically affect crowded scenes.
+1. **Sort by descending score**: $$[B_1 (0.92),\; B_2 (0.85),\; B_3 (0.78)]$$.
+2. **Pop highest-scoring box $$B_1$$ and keep it**:
+   - Check $$B_2$$: $$\text{IoU}(B_1, B_2) = 0.72 > 0.50 \implies$$ **suppress $$B_2$$** (duplicate of car 1).
+   - Check $$B_3$$: $$\text{IoU}(B_1, B_3) = 0.15 \le 0.50 \implies$$ keep $$B_3$$ in candidate pool.
+3. **Pop next remaining box $$B_3$$ and keep it** (pool is now empty).
+4. **Final kept detections**: $$\{B_1, B_3\}$$.
+5. **Takeaway**: Notice that $$B_3$$ survived even though $$\text{IoU}(B_2, B_3) = 0.60$$, because $$B_2$$ was already eliminated by $$B_1$$—showing why sorting order and threshold choice critically affect crowded scenes.
 
 ## 4. Code Snippet
 

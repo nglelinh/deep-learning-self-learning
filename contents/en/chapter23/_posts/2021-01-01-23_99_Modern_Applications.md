@@ -16,18 +16,18 @@ Naive round-to-nearest 4-bit quantization wrecks a 70B LLM because a tiny handfu
 
 - **Pillar 1 — Outlier-Aware Weight Quantization (GPTQ & AWQ)**: Compensates quantization rounding error across remaining weights using inverse Hessian updates (GPTQ) or rescales the ~1% salient weight channels protected by large input activations (AWQ).
 - **Pillar 2 — Consumer Edge Formats (GGUF / K-Quants)**: Packs group-wise quantized blocks (e.g., `Q4_K_M`, 32-weight super-blocks with FP16 scales) into a single memory-mapped file for fast CPU/Apple-Silicon inference (`llama.cpp`).
-- **Pillar 3 — Lossless Speculative Decoding**: Uses a tiny draft model to propose $K$ tokens rapidly, then verifies all $K$ in a *single* parallel forward pass of the large target model via rejection sampling—preserving the **exact** target distribution.
+- **Pillar 3 — Lossless Speculative Decoding**: Uses a tiny draft model to propose $$K$$ tokens rapidly, then verifies all $$K$$ in a *single* parallel forward pass of the large target model via rejection sampling—preserving the **exact** target distribution.
 - **Pillar 4 — Sparse Mixture-of-Experts (MoE)**: Decouples total knowledge capacity (e.g., 8×7B or 671B total params) from per-token compute (routing each token to only top-2 experts).
 
 ### Worked example: Effective Bits-Per-Weight (BPW) of Group-Wise INT4 & Speculative Speedup
 
-**Part A — Group-Wise INT4 Effective Bit-Width**: Suppose weights are stored in 4-bit integers in groups of $g = 128$ weights, where each group stores one FP16 scale ($16$ bits) and one FP16 zero-point ($16$ bits).
-1. Total bits per 128 weights: $128 \times 4 + 16 + 16 = 512 + 32 = 544\text{ bits}$.
-2. Effective bits per weight: $544 / 128 = 4.25\text{ BPW}$ (only $0.25$ bits overhead for huge accuracy gains!).
+**Part A — Group-Wise INT4 Effective Bit-Width**: Suppose weights are stored in 4-bit integers in groups of $$g = 128$$ weights, where each group stores one FP16 scale ($16$ bits) and one FP16 zero-point ($16$ bits).
+1. Total bits per 128 weights: $$128 \times 4 + 16 + 16 = 512 + 32 = 544\text{ bits}$$.
+2. Effective bits per weight: $$544 / 128 = 4.25\text{ BPW}$$ (only $0.25$ bits overhead for huge accuracy gains!).
 
-**Part B — Speculative Decoding Speedup**: Suppose the target model costs $T = 40\text{ ms}$ per forward pass, a draft model costs $t_d = 4\text{ ms}$ per token, we draft $K = 4$ tokens per round, and on average $3.0$ drafted tokens are accepted (yielding $3.0 + 1 = 4.0$ verified target tokens per round, including the bonus token).
-1. Time per round: $4 \times 4\text{ ms} + 40\text{ ms} = 56\text{ ms}$ for $4.0$ tokens $\implies 14.0\text{ ms/token}$.
-2. Speedup vs. standard target decoding ($40\text{ ms/token}$): $40 / 14 = 2.86\times$ faster with **zero** quality loss!
+**Part B — Speculative Decoding Speedup**: Suppose the target model costs $$T = 40\text{ ms}$$ per forward pass, a draft model costs $$t_d = 4\text{ ms}$$ per token, we draft $$K = 4$$ tokens per round, and on average $3.0$ drafted tokens are accepted (yielding $$3.0 + 1 = 4.0$$ verified target tokens per round, including the bonus token).
+1. Time per round: $$4 \times 4\text{ ms} + 40\text{ ms} = 56\text{ ms}$$ for $4.0$ tokens $$\implies 14.0\text{ ms/token}$$.
+2. Speedup vs. standard target decoding ($$40\text{ ms/token}$$): $$40 / 14 = 2.86\times$$ faster with **zero** quality loss!
 3. **Takeaway**: Combining group-wise 4.25-BPW quantization with speculative decoding turns a sluggish 70B server model into a responsive interactive assistant.
 
 # Optional: efficient LLMs — GPTQ, AWQ, GGUF, and speculative decoding

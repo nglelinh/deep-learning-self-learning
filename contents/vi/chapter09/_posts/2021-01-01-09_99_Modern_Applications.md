@@ -29,7 +29,7 @@ Xét hàm mất mát 1 chiều $$\mathcal{L}(w) = (w - 1)^2$$ tại điểm hi�
 
 1. **Bước 1 — Leo lên đỉnh xấu nhất trong bán kính $$\rho$$ (Ascent Step)**:
    - Gradient tại $$w = 2{,}0$$: $$g = \mathcal{L}'(2{,}0) = 2(2{,}0 - 1) = \mathbf{2{,}0}$$.
-   - Vector nhiễu hướng xấu nhất: $$\hat{\epsilon} = \rho \frac{g}{|g|} = 0{,}5 \times \frac{2{,}0}{2{,}0} = \mathbf{+0{,}5}$$.
+   - Vector nhiễu hướng xấu nhất: $$\hat{\epsilon} = \rho \frac{g}{\vert g\vert } = 0{,}5 \times \frac{2{,}0}{2{,}0} = \mathbf{+0{,}5}$$.
    - Điểm bị nhiễu: $$w_{\text{adv}} = w + \hat{\epsilon} = 2{,}0 + 0{,}5 = \mathbf{2{,}5}$$.
 2. **Bước 2 — Tính gradient tại điểm xấu nhất $$w_{\text{adv}}$$, rồi cập nhật cho điểm gốc $$w$$ (Descent Step)**:
    - Gradient tại $$w_{\text{adv}} = 2{,}5$$: $$g_{\text{adv}} = \mathcal{L}'(2{,}5) = 2(2{,}5 - 1) = \mathbf{3{,}0}$$.

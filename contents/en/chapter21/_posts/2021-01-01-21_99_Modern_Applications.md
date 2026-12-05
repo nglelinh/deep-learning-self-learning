@@ -14,20 +14,20 @@ Between 2022 and 2026, Deep RL moved from Atari games to the center of frontier 
 
 ## Key ideas: Post-DQN Deep RL for Alignment & Reasoning (2022–2026)
 
-- **Pillar 1 — RLHF with PPO & KL Regularization**: Maximizes $\mathbb{E}[r_\phi(x, y)] - \beta\, D_{\text{KL}}(\pi_\theta \| \pi_{\text{ref}})$ so the policy improves human preference scores without drifting into gibberish reward hacks.
-- **Pillar 2 — Direct Preference Optimization (DPO)**: Applies the closed-form optimal policy $r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)$ inside the Bradley–Terry preference model, turning RLHF into a pure supervised binary cross-entropy loss on $(y_w, y_l)$ pairs.
-- **Pillar 3 — Group Relative Policy Optimization (GRPO)**: Samples a group of $G$ completions $\{y_1, \dots, y_G\}$ for the same prompt, scores them with a verifier (unit tests / math grader), and normalizes group rewards into advantages $\hat{A}_i = \frac{r_i - \bar{r}}{\text{std}(r)}$—cutting memory by dropping the value critic.
+- **Pillar 1 — RLHF with PPO & KL Regularization**: Maximizes $$\mathbb{E}[r_\phi(x, y)] - \beta\, D_{\text{KL}}(\pi_\theta \| \pi_{\text{ref}})$$ so the policy improves human preference scores without drifting into gibberish reward hacks.
+- **Pillar 2 — Direct Preference Optimization (DPO)**: Applies the closed-form optimal policy $$r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)$$ inside the Bradley–Terry preference model, turning RLHF into a pure supervised binary cross-entropy loss on $$(y_w, y_l)$$ pairs.
+- **Pillar 3 — Group Relative Policy Optimization (GRPO)**: Samples a group of $$G$$ completions $$\{y_1, \dots, y_G\}$$ for the same prompt, scores them with a verifier (unit tests / math grader), and normalizes group rewards into advantages $$\hat{A}_i = \frac{r_i - \bar{r}}{\text{std}(r)}$$—cutting memory by dropping the value critic.
 - **Pillar 4 — Learned World Models**: Trains latent dynamics models (DreamerV3, Genie) so agents can imagine rollouts inside a learned simulator before acting in the real world.
 
 ### Worked example: Computing DPO Loss & GRPO Group Advantages by Hand
 
-**Part A — DPO Loss**: For prompt $x$, chosen response $y_w$, and rejected response $y_l$ with $\beta = 0.1$, suppose log-probability ratios are $\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} = +2.0$ and $\log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)} = -1.0$.
-1. Implicit reward margin: $\Delta = \beta(2.0 - (-1.0)) = 0.1 \times 3.0 = +0.30$.
-2. DPO loss: $\mathcal{L}_{\text{DPO}} = -\ln\sigma(0.30) = -\ln(0.5744) \approx 0.5544\text{ nats}$.
+**Part A — DPO Loss**: For prompt $$x$$, chosen response $$y_w$$, and rejected response $$y_l$$ with $$\beta = 0.1$$, suppose log-probability ratios are $$\log\frac{\pi_\theta(y_w\vert x)}{\pi_{\text{ref}}(y_w\vert x)} = +2.0$$ and $$\log\frac{\pi_\theta(y_l\vert x)}{\pi_{\text{ref}}(y_l\vert x)} = -1.0$$.
+1. Implicit reward margin: $$\Delta = \beta(2.0 - (-1.0)) = 0.1 \times 3.0 = +0.30$$.
+2. DPO loss: $$\mathcal{L}_{\text{DPO}} = -\ln\sigma(0.30) = -\ln(0.5744) \approx 0.5544\text{ nats}$$.
 
-**Part B — GRPO Group Advantages**: Suppose for one math prompt we sample $G = 4$ chains of thought and our verifier awards binary correctness rewards $r = [1, 0, 1, 0]$.
-1. Mean $\bar{r} = 0.50$, standard deviation $\sigma_r = \sqrt{\frac{4 \times 0.25}{4}} = 0.50$.
-2. Group-relative advantages: $\hat{A} = \left[\frac{1-0.5}{0.5}, \frac{0-0.5}{0.5}, \frac{1-0.5}{0.5}, \frac{0-0.5}{0.5}\right] = [+1,\; -1,\; +1,\; -1]$.
+**Part B — GRPO Group Advantages**: Suppose for one math prompt we sample $$G = 4$$ chains of thought and our verifier awards binary correctness rewards $$r = [1, 0, 1, 0]$$.
+1. Mean $$\bar{r} = 0.50$$, standard deviation $$\sigma_r = \sqrt{\frac{4 \times 0.25}{4}} = 0.50$$.
+2. Group-relative advantages: $$\hat{A} = \left[\frac{1-0.5}{0.5}, \frac{0-0.5}{0.5}, \frac{1-0.5}{0.5}, \frac{0-0.5}{0.5}\right] = [+1,\; -1,\; +1,\; -1]$$.
 3. **Takeaway**: Both DPO and GRPO eliminate heavy components of classic PPO (reward model in DPO; critic network in GRPO) while keeping the exact mathematical backbone of KL-regularized policy optimization.
 
 # Optional: deep RL after DQN/PPO — RLHF, DPO, and GRPO

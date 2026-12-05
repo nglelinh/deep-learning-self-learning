@@ -279,6 +279,6 @@ canvas {
 
 ## Video tham khảo
 
-- **Xem trước:** [Conditional Probabilities, Clearly Explained!!!](https://www.youtube.com/watch?v=_IgyaD7vOOA) — StatQuest with Josh Starmer, tiếng Anh. Trình bày rõ định nghĩa $$P(A|B)$$ — khái niệm mở đầu của bài.
+- **Xem trước:** [Conditional Probabilities, Clearly Explained!!!](https://www.youtube.com/watch?v=_IgyaD7vOOA) — StatQuest with Josh Starmer, tiếng Anh. Trình bày rõ định nghĩa $$P(A\vert B)$$ — khái niệm mở đầu của bài.
 - [Independence in Probability](https://www.youtube.com/watch?v=2nDYX8IKrwo) — Steve Brunton, tiếng Anh. Giải thích tính độc lập giữa hai biến cố khi xác suất có điều kiện trùng với xác suất biên.
 - [Xác suất có điều kiện (Conditional probability) | Công thức nhân xác suất](https://www.youtube.com/watch?v=EsIW9oLsqiI) — TOÁN HỌC MUÔN NƠI, tiếng Việt. Bài giảng tiếng Việt trình bày xác suất có điều kiện cùng công thức nhân xác suất.

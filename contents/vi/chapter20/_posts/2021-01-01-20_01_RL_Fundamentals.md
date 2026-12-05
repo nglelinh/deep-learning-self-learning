@@ -16,7 +16,7 @@ categories:
 - **Phương trình kỳ vọng và tối ưu Bellman:** Thiết lập điều kiện điểm bất động cho $$V^*(s) = \max_a Q^*(s, a)$$ và $$Q^*(s, a) = R(s,a) + \gamma \sum_{s'} P(s'\mid s,a)\max_{a'} Q^*(s', a')$$.
 - **Bootstrapping và sai số TD ($$\delta_t$$):** Thay vì dùng tổng phần thưởng thật đến hết tập (Monte Carlo — phương sai cao), dùng ngay ước lượng $$r + \gamma \max_{a'} Q(s', a')$$ làm mục tiêu cập nhật tại mỗi bước.
 - **Off-Policy (Q-Learning) vs. On-Policy (SARSA):** Q-Learning luôn cập nhật theo hành động tham lam $$\max_{a'} Q(s', a')$$ bất kể đang khám phá $$\epsilon$$-greedy (tìm đường tối ưu sát mép vực), còn SARSA cập nhật theo đúng hành động thực tế $$a'$$ (an toàn hơn khi có nhiễu khám phá).
-- **Giới hạn của học tăng cường dạng bảng (Tabular RL):** Giải thích vì sao bảng $$|\mathcal{S}| \times |\mathcal{A}|$$ sụp đổ khi trạng thái là ảnh pixel liên tục — cầu nối sang Học Tăng cường Sâu (Chương 21).
+- **Giới hạn của học tăng cường dạng bảng (Tabular RL):** Giải thích vì sao bảng $$\vert \mathcal{S}\vert  \times \vert \mathcal{A}\vert $$ sụp đổ khi trạng thái là ảnh pixel liên tục — cầu nối sang Học Tăng cường Sâu (Chương 21).
 
 ### Giải thích: Tính tay một bước cập nhật Q-Learning trên bảng Q nhỏ
 
@@ -53,11 +53,11 @@ Một MDP được định nghĩa bởi bộ năm thành phần $$(\mathcal{S}, 
 
 - $$\mathcal{S}$$: Không gian trạng thái (tập hợp mọi cấu hình khả dĩ của môi trường).
 - $$\mathcal{A}$$: Không gian hành động (tập các lựa chọn của tác tử).
-- $$\mathcal{P}$$: Hàm xác suất chuyển trạng thái $$P(s_{t+1}|s_t, a_t)$$ (động lực học môi trường).
+- $$\mathcal{P}$$: Hàm xác suất chuyển trạng thái $$P(s_{t+1}\vert s_t, a_t)$$ (động lực học môi trường).
 - $$\mathcal{R}$$: Hàm phần thưởng $$R(s_t, a_t, s_{t+1})$$ (tín hiệu phản hồi).
 - $$\gamma \in [0,1)$$: Hệ số chiết khấu (cân bằng giữa phần thưởng tức thời và phần thưởng tương lai).
 
-Tác tử hành động theo chính sách $$\pi(a|s)$$ — xác suất chọn hành động $$a$$ tại trạng thái $$s$$. Mục tiêu là tìm chính sách tối ưu $$\pi^*$$ tối đa hóa tổng phần thưởng chiết khấu kỳ vọng (*expected return*):
+Tác tử hành động theo chính sách $$\pi(a\vert s)$$ — xác suất chọn hành động $$a$$ tại trạng thái $$s$$. Mục tiêu là tìm chính sách tối ưu $$\pi^*$$ tối đa hóa tổng phần thưởng chiết khấu kỳ vọng (*expected return*):
 
 $$J(\pi) = \mathbb{E}_{\tau \sim \pi}\left[\sum_{t=0}^\infty \gamma^t r_t\right]$$
 

@@ -46,7 +46,7 @@ Phân phối chuẩn đa biến là sự mở rộng của phân phối chuẩn 
 
 **Tham số:** vector kỳ vọng $$\boldsymbol{\mu} \in \mathbb{R}^d$$ và ma trận hiệp phương sai xác định dương $$\boldsymbol{\Sigma} \in \mathbb{R}^{d \times d}$$.
 
-**PDF:** $$f(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}|\boldsymbol{\Sigma}|^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
+**PDF:** $$f(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}\vert \boldsymbol{\Sigma}\vert ^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
 
 **Tính chất:**
 - Mọi phân phối biên đều là phân phối chuẩn.

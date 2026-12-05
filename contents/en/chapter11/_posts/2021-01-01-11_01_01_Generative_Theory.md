@@ -9,29 +9,29 @@ categories:
 - chapter11
 ---
 
-Every time a neural network synthesizes a photorealistic face or composes a Bach chorale, it is solving one of the hardest inverse problems in statistics: given a finite cloud of points scattered inside a million-dimensional space, infer the exact probability density that produced them. Early theorists realized that choosing *how* to measure closeness to $p_{\text{data}}$—forward KL, reverse KL, or integral probability metrics—dramatically changes whether a model hedges its bets with blurry averages or commits sharply to a few modes.
+Every time a neural network synthesizes a photorealistic face or composes a Bach chorale, it is solving one of the hardest inverse problems in statistics: given a finite cloud of points scattered inside a million-dimensional space, infer the exact probability density that produced them. Early theorists realized that choosing *how* to measure closeness to $$p_{\text{data}}$$—forward KL, reverse KL, or integral probability metrics—dramatically changes whether a model hedges its bets with blurry averages or commits sharply to a few modes.
 
 ## Key ideas: Foundations of Generative Theory
 
-- **Pillar 1 — Maximum Likelihood & Forward KL Minimization**: Shows that $\arg\max_\theta \mathbb{E}_{x \sim p_{\text{data}}}[\log p_\theta(x)]$ is equivalent to minimizing $D_{\text{KL}}(p_{\text{data}} \| p_\theta)$, which strongly penalizes placing zero mass where data exists ("mode-covering" behavior).
-- **Pillar 2 — Explicit vs. Implicit Density Taxonomy**: Divides generative models into tractable explicit densities (autoregressive models, normalizing flows), approximate explicit densities (VAEs, EBMs), and implicit samplers (GANs) that generate $x = G_\theta(z)$ without evaluating $p_\theta(x)$.
-- **Pillar 3 — Marginalization & Intractable Partition Functions**: Explains why summing or integrating over latent variables $p_\theta(x) = \int p_\theta(x \mid z)p(z)\,dz$ or normalizing energies $Z(\theta) = \int e^{-E_\theta(x)}\,dx$ is computationally intractable in high dimensions, motivating variational bounds and score matching.
+- **Pillar 1 — Maximum Likelihood & Forward KL Minimization**: Shows that $$\arg\max_\theta \mathbb{E}_{x \sim p_{\text{data}}}[\log p_\theta(x)]$$ is equivalent to minimizing $$D_{\text{KL}}(p_{\text{data}} \| p_\theta)$$, which strongly penalizes placing zero mass where data exists ("mode-covering" behavior).
+- **Pillar 2 — Explicit vs. Implicit Density Taxonomy**: Divides generative models into tractable explicit densities (autoregressive models, normalizing flows), approximate explicit densities (VAEs, EBMs), and implicit samplers (GANs) that generate $$x = G_\theta(z)$$ without evaluating $$p_\theta(x)$$.
+- **Pillar 3 — Marginalization & Intractable Partition Functions**: Explains why summing or integrating over latent variables $$p_\theta(x) = \int p_\theta(x \mid z)p(z)\,dz$$ or normalizing energies $$Z(\theta) = \int e^{-E_\theta(x)}\,dx$$ is computationally intractable in high dimensions, motivating variational bounds and score matching.
 - **Pillar 4 — Statistical Divergences & Fréchet Distance**: Connects distribution geometry to evaluation metrics such as Bits Per Dimension (BPD) and Fréchet Inception Distance (FID), which approximates feature clouds as multivariate Gaussians.
 
 ### Worked example: Computing Exact Forward KL, BPD, and 1D Fréchet Distance
 
-Consider a 1D continuous data distribution $p_{\text{data}} = \mathcal{N}(\mu_1 = 2, \sigma_1^2 = 1)$ and a learned generative model $p_\theta = \mathcal{N}(\mu_2 = 0, \sigma_2^2 = 4)$ (so $\sigma_1 = 1, \sigma_2 = 2$).
+Consider a 1D continuous data distribution $$p_{\text{data}} = \mathcal{N}(\mu_1 = 2, \sigma_1^2 = 1)$$ and a learned generative model $$p_\theta = \mathcal{N}(\mu_2 = 0, \sigma_2^2 = 4)$$ (so $$\sigma_1 = 1, \sigma_2 = 2$$).
 
-1. **Exact Forward KL Divergence $D_{\text{KL}}(p_{\text{data}} \| p_\theta)$**:
+1. **Exact Forward KL Divergence $$D_{\text{KL}}(p_{\text{data}} \| p_\theta)$$**:
    For two 1D Gaussians,
    $$D_{\text{KL}}\big(\mathcal{N}(\mu_1,\sigma_1^2) \,\|\, \mathcal{N}(\mu_2,\sigma_2^2)\big) = \ln\frac{\sigma_2}{\sigma_1} + \frac{\sigma_1^2 + (\mu_1 - \mu_2)^2}{2\sigma_2^2} - \frac{1}{2}.$$
-   Substituting $\mu_1=2, \sigma_1=1, \mu_2=0, \sigma_2=2$:
+   Substituting $$\mu_1=2, \sigma_1=1, \mu_2=0, \sigma_2=2$$:
    $$D_{\text{KL}} = \ln(2) + \frac{1 + (2 - 0)^2}{2 \cdot 4} - \frac{1}{2} = 0.6931 + \frac{5}{8} - 0.5 = 0.6931 + 0.125 = 0.8181\text{ nats}.$$
 2. **Convert excess coding cost to bits**:
    $$\frac{0.8181}{\ln 2} \approx 1.180\text{ extra bits per scalar dimension}.$$
 3. **1D Fréchet Distance (the exact scalar form of FID)**:
    $$\text{FD}^2 = (\mu_1 - \mu_2)^2 + (\sigma_1 - \sigma_2)^2 = (2 - 0)^2 + (1 - 2)^2 = 4 + 1 = 5.0.$$
-4. **Takeaway**: Notice how $D_{\text{KL}}$ penalizes variance mismatch logarithmically and mean error scaled by $1/\sigma_2^2$, whereas Fréchet Distance penalizes mean and standard-deviation shifts symmetrically in Euclidean space.
+4. **Takeaway**: Notice how $$D_{\text{KL}}$$ penalizes variance mismatch logarithmically and mean error scaled by $$1/\sigma_2^2$$, whereas Fréchet Distance penalizes mean and standard-deviation shifts symmetrically in Euclidean space.
 
 # Generative Models: Learning to Create
 
@@ -43,7 +43,7 @@ Understanding why generative modeling matters requires appreciating what's funda
 
 The mathematical framework for generative models is rooted in probability theory and statistical modeling. We assume data $$\mathbf{x}$$ comes from some unknown distribution $$p_{\text{data}}(\mathbf{x})$$. Our goal is to learn a model distribution $$p_{\text{model}}(\mathbf{x}; \theta)$$ parameterized by $$\theta$$ (neural network weights) that approximates $$p_{\text{data}}$$. If we succeed, sampling from $$p_{\text{model}}$$ should produce data indistinguishable from samples from $$p_{\text{data}}$$. This probabilistic framing connects generative models to maximum likelihood estimation, variational inference, and other foundational concepts in statistics, while the use of neural networks for the model provides unprecedented flexibility in the functional forms we can represent.
 
-Different generative modeling approaches make different tradeoffs between sample quality, training stability, theoretical guarantees, and computational requirements. Autoregressive models like PixelCNN explicitly model $$p(\mathbf{x}) = \prod_i p(x_i | x_{<i})$$, decomposing generation into sequential conditional distributions. They provide exact likelihoods and stable training but generate slowly (one pixel at a time). Variational autoencoders introduce latent variables $$\mathbf{z}$$ and model $$p(\mathbf{x}) = \int p(\mathbf{x}|\mathbf{z})p(\mathbf{z})d\mathbf{z}$$, optimizing a tractable lower bound on likelihood. They enable fast sampling and provide a principled probabilistic framework but often generate somewhat blurry samples. Generative adversarial networks sidestep explicit density modeling entirely, using adversarial training to learn a generator that implicitly samples from $$p_{\text{data}}$$. They often produce the sharpest, most realistic samples but suffer from training instability and mode collapse.
+Different generative modeling approaches make different tradeoffs between sample quality, training stability, theoretical guarantees, and computational requirements. Autoregressive models like PixelCNN explicitly model $$p(\mathbf{x}) = \prod_i p(x_i \vert  x_{<i})$$, decomposing generation into sequential conditional distributions. They provide exact likelihoods and stable training but generate slowly (one pixel at a time). Variational autoencoders introduce latent variables $$\mathbf{z}$$ and model $$p(\mathbf{x}) = \int p(\mathbf{x}\vert \mathbf{z})p(\mathbf{z})d\mathbf{z}$$, optimizing a tractable lower bound on likelihood. They enable fast sampling and provide a principled probabilistic framework but often generate somewhat blurry samples. Generative adversarial networks sidestep explicit density modeling entirely, using adversarial training to learn a generator that implicitly samples from $$p_{\text{data}}$$. They often produce the sharpest, most realistic samples but suffer from training instability and mode collapse.
 
 The practical applications of generative models extend far beyond novelty. In computer vision, they enable data augmentation (generating additional training examples), super-resolution (upscaling low-resolution images), inpainting (filling missing regions), and style transfer (applying artistic styles to photographs). In natural language processing, they power text generation, machine translation through generative seq2seq models, and data augmentation for low-resource languages. In drug discovery, they generate molecular structures with desired properties. In creative applications, they assist artists and designers. In anomaly detection, they identify outliers by measuring how well they fit the learned distribution. Understanding generative models opens this vast application space while providing insights into data structure that benefit even purely discriminative tasks.
 
@@ -85,7 +85,7 @@ The challenge in generative modeling is that for high-dimensional data, explicit
 
 $$p(\mathbf{x}) = p(x_1) p(x_2|x_1) p(x_3|x_1, x_2) \cdots p(x_d|x_1, \ldots, x_{d-1}) = \prod_{i=1}^{d} p(x_i|\mathbf{x}_{<i})$$
 
-Each conditional $$p(x_i|\mathbf{x}_{<i})$$ is modeled with a neural network. This is exact—we can compute $$p(\mathbf{x})$$ for any $$\mathbf{x}$$—but generation is slow (must generate dimensions sequentially) and the conditional independence assumptions might be restrictive.
+Each conditional $$p(x_i\vert \mathbf{x}_{<i})$$ is modeled with a neural network. This is exact—we can compute $$p(\mathbf{x})$$ for any $$\mathbf{x}$$—but generation is slow (must generate dimensions sequentially) and the conditional independence assumptions might be restrictive.
 
 *Flow-based models* use invertible transformations $$\mathbf{x} = f(\mathbf{z})$$ where $$\mathbf{z} \sim p_{\mathbf{z}}$$ is simple (Gaussian). The change of variables formula gives:
 
@@ -97,7 +97,7 @@ This is exact and allows both density evaluation and fast sampling, but requires
 
 *GANs* learn a generator $$G: \mathcal{Z} \to \mathcal{X}$$ such that if $$\mathbf{z} \sim p_{\mathbf{z}}$$ then $$G(\mathbf{z})$$ has distribution approximating $$p_{\text{data}}$$. We never compute $$p_{\text{model}}$$ but can sample efficiently. Training uses adversarial objective instead of likelihood.
 
-*VAEs* partially explicit: they model $$p(\mathbf{x}|\mathbf{z})$$ explicitly but marginalize over latent $$\mathbf{z}$$ using variational approximation. They maximize a lower bound on log-likelihood (ELBO) instead of likelihood itself.
+*VAEs* partially explicit: they model $$p(\mathbf{x}\vert \mathbf{z})$$ explicitly but marginalize over latent $$\mathbf{z}$$ using variational approximation. They maximize a lower bound on log-likelihood (ELBO) instead of likelihood itself.
 
 The choice between explicit and implicit, between different model families, depends on priorities: do we need exact likelihood (for anomaly detection, compression)? Do we need fast sampling (for real-time generation)? Do we prioritize sample quality over training stability? Understanding these tradeoffs guides model selection for specific applications.
 
@@ -106,7 +106,7 @@ The choice between explicit and implicit, between different model families, depe
 Many generative models introduce latent variables $$\mathbf{z}$$ representing hidden factors of variation. The generative process becomes:
 
 1. Sample latent code: $$\mathbf{z} \sim p(\mathbf{z})$$ (typically $$\mathcal{N}(0, I)$$)
-2. Generate data: $$\mathbf{x} \sim p(\mathbf{x}|\mathbf{z}; \theta)$$
+2. Generate data: $$\mathbf{x} \sim p(\mathbf{x}\vert \mathbf{z}; \theta)$$
 
 The marginal distribution is:
 
@@ -114,7 +114,7 @@ $$p(\mathbf{x}; \theta) = \int p(\mathbf{x}|\mathbf{z}; \theta) p(\mathbf{z}) d\
 
 This framework is powerful because latent variables can represent interpretable factors (for faces: pose, lighting, expression, identity) and low-dimensional latent spaces can capture high-dimensional data manifolds. The challenge is that computing the integral for exact likelihood requires integrating over all possible latent codes, which is intractable for continuous $$\mathbf{z}$$. Different generative models address this differently:
 
-VAEs use variational inference, introducing an encoder $$q(\mathbf{z}|\mathbf{x}; \phi)$$ that approximates the posterior $$p(\mathbf{z}|\mathbf{x})$$ and optimizing the Evidence Lower BOund (ELBO):
+VAEs use variational inference, introducing an encoder $$q(\mathbf{z}\vert \mathbf{x}; \phi)$$ that approximates the posterior $$p(\mathbf{z}\vert \mathbf{x})$$ and optimizing the Evidence Lower BOund (ELBO):
 
 $$\log p(\mathbf{x}; \theta) \geq \mathbb{E}_{\mathbf{z} \sim q(\mathbf{z}|\mathbf{x}; \phi)}[\log p(\mathbf{x}|\mathbf{z}; \theta)] - KL(q(\mathbf{z}|\mathbf{x}; \phi) \| p(\mathbf{z}))$$
 
@@ -160,7 +160,7 @@ Let's trace through a concrete example with a simple toy dataset: 2D points form
 
 $$p_{\text{data}}(\mathbf{x}) = 0.5 \mathcal{N}(\mathbf{x}; [2, 2], I) + 0.5 \mathcal{N}(\mathbf{x}; [-2, -2], I)$$
 
-**Autoregressive model**: Models $$p(x_2|x_1)p(x_1)$$. For the first mode centered at [2, 2], it learns $$p(x_1) \approx \mathcal{N}(2, 1)$$ and $$p(x_2|x_1) \approx \mathcal{N}(2, 1)$$ (roughly independent since we're using Gaussians, but could learn correlations). Generation: sample $$x_1 \sim p(x_1)$$, then $$x_2 \sim p(x_2|x_1)$$.
+**Autoregressive model**: Models $$p(x_2\vert x_1)p(x_1)$$. For the first mode centered at [2, 2], it learns $$p(x_1) \approx \mathcal{N}(2, 1)$$ and $$p(x_2\vert x_1) \approx \mathcal{N}(2, 1)$$ (roughly independent since we're using Gaussians, but could learn correlations). Generation: sample $$x_1 \sim p(x_1)$$, then $$x_2 \sim p(x_2\vert x_1)$$.
 
 **VAE**: Introduces latent $$z \in \mathbb{R}$$. Learns that $$z < 0$$ maps to mode at [-2, -2] and $$z > 0$$ maps to mode at [2, 2]. To generate, sample $$z \sim \mathcal{N}(0, 1)$$, decode to $$\mathbf{x}$$. The latent space smoothly varies from one mode to another.
 

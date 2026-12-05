@@ -9,29 +9,29 @@ categories:
 - chapter14
 ---
 
-Coding a Deep Convolutional GAN (DCGAN) teaches you more about gradient hygiene than almost any other PyTorch exercise. Forget `.detach()` on `fake_images` when updating the discriminator and you waste compute backpropagating through the generator twice; use standard ReLU in the discriminator and dead neurons choke gradient flow back to $G$; set Adam's $\beta_1 = 0.9$ instead of $0.5$ and momentum overshoots the moving Nash equilibrium into wild oscillations.
+Coding a Deep Convolutional GAN (DCGAN) teaches you more about gradient hygiene than almost any other PyTorch exercise. Forget `.detach()` on `fake_images` when updating the discriminator and you waste compute backpropagating through the generator twice; use standard ReLU in the discriminator and dead neurons choke gradient flow back to $$G$$; set Adam's $$\beta_1 = 0.9$$ instead of $0.5$ and momentum overshoots the moving Nash equilibrium into wild oscillations.
 
 ## Key ideas: Engineering DCGANs in PyTorch
 
 - **Pillar 1 — DCGAN Architectural Stabilizers**: Replaces pooling with strided convolutions (`D`) and transposed convolutions (`G`), applies `BatchNorm2d` (except `D`'s input and `G`'s output), and uses `LeakyReLU(0.2)` in `D` to keep negative gradients alive.
 - **Pillar 2 — Detaching & Alternating Optimizer Steps**: Separates discriminator updates (`fake.detach()`) from generator updates (`D(fake)` with `G` gradients active and `D` weights frozen/unstepped), preventing accidental graph corruption.
 - **Pillar 3 — Non-Saturating Loss & Label Smoothing**: Trains `G` with `BCEWithLogitsLoss(D(fake), ones)` and optionally smooths real labels to $0.9$ to keep `D` from becoming overconfident and starving `G` of gradients.
-- **Pillar 4 — Reduced Momentum ($\beta_1 = 0.5$) & Monitoring**: Lowers Adam's first-moment decay from $0.9$ to $0.5$ so optimizers adapt rapidly to a non-stationary opponent, while tracking `D(real)` and `D(fake)` probabilities every epoch.
+- **Pillar 4 — Reduced Momentum ($$\beta_1 = 0.5$$) & Monitoring**: Lowers Adam's first-moment decay from $0.9$ to $0.5$ so optimizers adapt rapidly to a non-stationary opponent, while tracking `D(real)` and `D(fake)` probabilities every epoch.
 
 ### Worked example: Tracing One Discriminator & Generator Update Step on Logits
 
-Suppose for a mini-batch of 2 real and 2 fake images, the discriminator outputs raw logits $s_{\text{real}} = [2.0, 0.0]$ and $s_{\text{fake}} = [-2.0, 0.0]$. Using $\sigma(2) \approx 0.8808$, $\sigma(0) = 0.5$, $\sigma(-2) \approx 0.1192$:
+Suppose for a mini-batch of 2 real and 2 fake images, the discriminator outputs raw logits $$s_{\text{real}} = [2.0, 0.0]$$ and $$s_{\text{fake}} = [-2.0, 0.0]$$. Using $$\sigma(2) \approx 0.8808$$, $$\sigma(0) = 0.5$$, $$\sigma(-2) \approx 0.1192$$:
 
-1. **Discriminator loss $\mathcal{L}_D = \text{BCE}(s_{\text{real}}, 1) + \text{BCE}(s_{\text{fake}}, 0)$**:
-   - Real term: $-\frac{1}{2}[\ln(0.8808) + \ln(0.5)] = -\frac{1}{2}[-0.1269 - 0.6931] = 0.4100$.
-   - Fake term: $-\frac{1}{2}[\ln(1 - 0.1192) + \ln(1 - 0.5)] = -\frac{1}{2}[-0.1269 - 0.6931] = 0.4100$.
-   - Total $\mathcal{L}_D = 0.4100 + 0.4100 = 0.8200$.
-2. **Non-saturating Generator loss $\mathcal{L}_G = \text{BCE}(s_{\text{fake}}, 1)$**:
+1. **Discriminator loss $$\mathcal{L}_D = \text{BCE}(s_{\text{real}}, 1) + \text{BCE}(s_{\text{fake}}, 0)$$**:
+   - Real term: $$-\frac{1}{2}[\ln(0.8808) + \ln(0.5)] = -\frac{1}{2}[-0.1269 - 0.6931] = 0.4100$$.
+   - Fake term: $$-\frac{1}{2}[\ln(1 - 0.1192) + \ln(1 - 0.5)] = -\frac{1}{2}[-0.1269 - 0.6931] = 0.4100$$.
+   - Total $$\mathcal{L}_D = 0.4100 + 0.4100 = 0.8200$$.
+2. **Non-saturating Generator loss $$\mathcal{L}_G = \text{BCE}(s_{\text{fake}}, 1)$$**:
    $$\mathcal{L}_G = -\frac{1}{2}[\ln(0.1192) + \ln(0.5)] = -\frac{1}{2}[-2.1269 - 0.6931] = 1.4100.$$
-3. **Gradient on the generator's fake logits $\frac{\partial \mathcal{L}_G}{\partial s_{\text{fake}}} = \frac{1}{2}(\sigma(s_{\text{fake}}) - 1)$**:
-   - For $s_{\text{fake},1} = -2.0$: $\frac{1}{2}(0.1192 - 1) = -0.4404$ (strong push upward toward real!).
-   - For $s_{\text{fake},2} = 0.0$: $\frac{1}{2}(0.5 - 1) = -0.2500$.
-4. **Takeaway**: Even when a fake image is confidently rejected ($s = -2.0$), `BCEWithLogitsLoss(..., ones)` delivers a clean, non-vanishing gradient of $-0.4404$ straight into the generator.
+3. **Gradient on the generator's fake logits $$\frac{\partial \mathcal{L}_G}{\partial s_{\text{fake}}} = \frac{1}{2}(\sigma(s_{\text{fake}}) - 1)$$**:
+   - For $$s_{\text{fake},1} = -2.0$$: $$\frac{1}{2}(0.1192 - 1) = -0.4404$$ (strong push upward toward real!).
+   - For $$s_{\text{fake},2} = 0.0$$: $$\frac{1}{2}(0.5 - 1) = -0.2500$$.
+4. **Takeaway**: Even when a fake image is confidently rejected ($$s = -2.0$$), `BCEWithLogitsLoss(..., ones)` delivers a clean, non-vanishing gradient of $-0.4404$ straight into the generator.
 
 ## 4. Code Snippet
 
@@ -308,7 +308,7 @@ print("5. Generated samples can be realistic despite imperfect equilibrium")
 
 ## 5. Related Concepts
 
-The relationship between GANs and variational autoencoders illuminates different approaches to generative modeling. VAEs explicitly model the data distribution through a latent variable model $$p(\mathbf{x}) = \int p(\mathbf{x}|\mathbf{z})p(\mathbf{z})d\mathbf{z}$$, training through maximizing a variational lower bound on likelihood. This probabilistic framework provides theoretical guarantees and enables principled Bayesian inference but requires choosing parametric forms for distributions and often produces blurrier samples due to the reconstruction loss. GANs implicitly model distributions through the generator's learned mapping from noise to data, using adversarial training instead of likelihood. This enables generating sharper, more realistic samples (because the discriminator can learn perceptual similarity rather than pixel-wise reconstruction) but lacks VAE's theoretical guarantees and density estimation capability. Understanding both approaches reveals different tradeoffs: VAEs for theoretical understanding and density modeling, GANs for sample quality and flexibility.
+The relationship between GANs and variational autoencoders illuminates different approaches to generative modeling. VAEs explicitly model the data distribution through a latent variable model $$p(\mathbf{x}) = \int p(\mathbf{x}\vert \mathbf{z})p(\mathbf{z})d\mathbf{z}$$, training through maximizing a variational lower bound on likelihood. This probabilistic framework provides theoretical guarantees and enables principled Bayesian inference but requires choosing parametric forms for distributions and often produces blurrier samples due to the reconstruction loss. GANs implicitly model distributions through the generator's learned mapping from noise to data, using adversarial training instead of likelihood. This enables generating sharper, more realistic samples (because the discriminator can learn perceptual similarity rather than pixel-wise reconstruction) but lacks VAE's theoretical guarantees and density estimation capability. Understanding both approaches reveals different tradeoffs: VAEs for theoretical understanding and density modeling, GANs for sample quality and flexibility.
 
 GANs connect to game theory through the minimax formulation. The generator and discriminator play a two-player zero-sum game where one's gain (discriminator correctly identifying fakes) is the other's loss (generator's fakes being detected). Nash equilibrium—where neither player can improve by unilaterally changing strategy—corresponds to the generator matching the data distribution. However, reaching Nash equilibrium in practice is challenging because we're using gradient-based optimization, which makes local moves, in a non-convex game where equilibria might not exist or be unstable. This connection to game theory helps understand why GAN training can be unstable (many games have no pure strategy Nash equilibrium or have multiple equilibria) and motivates algorithms from game theory like unrolled optimization.
 

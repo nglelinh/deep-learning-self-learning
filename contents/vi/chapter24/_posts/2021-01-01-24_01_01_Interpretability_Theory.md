@@ -9,7 +9,7 @@ categories:
 - chapter24
 ---
 
-Nếu ta chỉ lấy đạo hàm $$\left|\frac{\partial f(x)}{\partial x_i}\right|$$ để đánh giá tầm quan trọng của đặc trưng $$x_i$$, một bẫy toán học tinh vi lập tức xuất hiện: tại vùng bão hòa của ReLU hay Sigmoid, đạo hàm có thể bằng **đúng 0** ngay cả khi đặc trưng đó đã đóng góp toàn bộ tín hiệu làm thay đổi dự đoán! Bài lý thuyết này trình bày cách **Integrated Gradients**, **Grad-CAM** và **SHAP (giá trị Shapley)** khắc phục bẫy bão hòa và thiết lập những tiên đề công bằng chặt chẽ cho việc quy kết đặc trưng.
+Nếu ta chỉ lấy đạo hàm $$\left\vert \frac{\partial f(x)}{\partial x_i}\right\vert $$ để đánh giá tầm quan trọng của đặc trưng $$x_i$$, một bẫy toán học tinh vi lập tức xuất hiện: tại vùng bão hòa của ReLU hay Sigmoid, đạo hàm có thể bằng **đúng 0** ngay cả khi đặc trưng đó đã đóng góp toàn bộ tín hiệu làm thay đổi dự đoán! Bài lý thuyết này trình bày cách **Integrated Gradients**, **Grad-CAM** và **SHAP (giá trị Shapley)** khắc phục bẫy bão hòa và thiết lập những tiên đề công bằng chặt chẽ cho việc quy kết đặc trưng.
 
 ## Kiến thức cần nhớ: Nền tảng toán học của Saliency, Integrated Gradients, Grad-CAM và SHAP
 
@@ -76,7 +76,7 @@ $$\phi_i = \sum_{S \subseteq \mathcal{F} \backslash \{i\}} \frac{|S|!(|\mathcal{
 
 trong đó $$\mathcal{F}$$ là tập toàn bộ đặc trưng, $$S$$ là tập con đặc trưng và $$f(S)$$ là dự đoán của mô hình khi chỉ giữ các đặc trưng trong $$S$$ (các đặc trưng còn lại đặt về giá trị tham chiếu). Công thức tính trung bình có trọng số đóng góp biên của đặc trưng $$i$$ trên mọi tổ hợp con khả dĩ.
 
-Vì tính chính xác giá trị Shapley đòi hỏi $$2^{|\mathcal{F}|}$$ lần đánh giá mô hình, thực tế thường dùng các thuật toán xấp xỉ như Kernel SHAP (hồi quy tuyến tính có trọng số) hoặc thuật toán chính xác trong thời gian đa thức như TreeSHAP dành cho mô hình cây.
+Vì tính chính xác giá trị Shapley đòi hỏi $$2^{\vert \mathcal{F}\vert }$$ lần đánh giá mô hình, thực tế thường dùng các thuật toán xấp xỉ như Kernel SHAP (hồi quy tuyến tính có trọng số) hoặc thuật toán chính xác trong thời gian đa thức như TreeSHAP dành cho mô hình cây.
 
 ### Lan truyền độ liên quan theo tầng (Layer-wise Relevance Propagation, LRP)
 

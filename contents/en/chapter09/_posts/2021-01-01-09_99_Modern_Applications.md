@@ -25,7 +25,7 @@ Suppose we evaluate a 1D loss $$\mathcal{L}(w) = 10(w - 1)^2$$ at $$w = 1.2$$ wi
 
 1. **Step 1 — Ascent to the worst-case neighbor $$w_{\text{adv}}$$**:
    - Local gradient: $$g = \mathcal{L}'(1.2) = 20(1.2 - 1) = 4.0$$.
-   - Normalized adversarial step: $$\hat{\epsilon} = \rho \frac{g}{|g|} = 0.05 \times (+1) = +0.05$$.
+   - Normalized adversarial step: $$\hat{\epsilon} = \rho \frac{g}{\vert g\vert } = 0.05 \times (+1) = +0.05$$.
    - Perturbed weight: $$w_{\text{adv}} = 1.2 + 0.05 = 1.25$$.
 2. **Step 2 — Compute gradient at the perturbed point and update original $$w$$**:
    - Gradient at $$w_{\text{adv}}$$: $$g_{\text{adv}} = \mathcal{L}'(1.25) = 20(1.25 - 1) = 5.0$$.

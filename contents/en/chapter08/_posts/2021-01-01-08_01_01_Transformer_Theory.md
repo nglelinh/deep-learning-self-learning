@@ -20,7 +20,7 @@ Every sub-component inside a Transformer block was forged to solve a specific ma
 
 ### Worked example: Exact Parameter Audit of One Transformer Block
 
-Consider a canonical Transformer encoder/decoder block with $$d_{\text{model}} = 512$$, $$h = 8$$ heads, and $$d_{\text{ff}} = 4 d_{\text{model}} = 2{,}048$ (including biases):
+Consider a canonical Transformer encoder/decoder block with $$d_{\text{model}} = 512$$, $$h = 8$$ heads, and $$d_{\text{ff}} = 4 d_{\text{model}} = 2{,}048$$ (including biases):
 
 1. **Multi-Head Self-Attention (`W_Q, W_K, W_V, W_O`)**:
    $$4 \times (512 \times 512 + 512) = 4 \times 262{,}656 = 1{,}050{,}624.$$

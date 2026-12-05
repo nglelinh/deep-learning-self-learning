@@ -344,7 +344,7 @@ print("nơi mỗi chiều nắm một nhân tố ngữ nghĩa (kích thước, x
 
 So sánh giữa VAE và autoencoder chuẩn làm rõ giá trị của khung xác suất. Cả hai đều dùng kiến trúc encoder–decoder và hàm mất mát tái tạo, nhưng VAE bổ sung ba điểm cốt lõi: (1) mã hóa thành phân phối xác suất thay vì điểm tất định, (2) thành phần chính quy hóa phân kỳ KL kéo không gian ẩn về gần phân phối tiên nghiệm, và (3) cơ chế lấy mẫu tường minh để sinh dữ liệu mới. Nhờ tối ưu cận dưới log-hợp lý, VAE mang lại nền tảng xác suất rõ ràng hơn so với autoencoder chỉ tối ưu sai số tái tạo.
 
-VAE gắn chặt với suy diễn biến phân trong thống kê Bayes. Khi có mô hình $$p(\mathbf{x}, \mathbf{z})$$ nhưng không tính trực tiếp được hậu nghiệm $$p(\mathbf{z}|\mathbf{x})$$, ta xấp xỉ nó bằng phân phối $$q(\mathbf{z}|\mathbf{x})$$ thuộc họ dễ tính toán (như phân phối chuẩn độc lập theo từng chiều) và tối đa hóa ELBO. VAE mở rộng phương pháp này lên dữ liệu nhiều chiều nhờ ba yếu tố: dùng mạng nơ-ron biểu diễn $$q$$ và $$p$$, áp dụng thủ thuật tái tham số hóa để tối ưu bằng gradient và huấn luyện ngẫu nhiên theo mini-batch.
+VAE gắn chặt với suy diễn biến phân trong thống kê Bayes. Khi có mô hình $$p(\mathbf{x}, \mathbf{z})$$ nhưng không tính trực tiếp được hậu nghiệm $$p(\mathbf{z}\vert \mathbf{x})$$, ta xấp xỉ nó bằng phân phối $$q(\mathbf{z}\vert \mathbf{x})$$ thuộc họ dễ tính toán (như phân phối chuẩn độc lập theo từng chiều) và tối đa hóa ELBO. VAE mở rộng phương pháp này lên dữ liệu nhiều chiều nhờ ba yếu tố: dùng mạng nơ-ron biểu diễn $$q$$ và $$p$$, áp dụng thủ thuật tái tham số hóa để tối ưu bằng gradient và huấn luyện ngẫu nhiên theo mini-batch.
 
 Từ góc độ lý thuyết thông tin, ELBO có thể viết dưới dạng:
 
@@ -378,7 +378,7 @@ Bài báo cải thiện cận dưới ELBO bằng kỹ thuật lấy mẫu trọ
 
 $$\mathcal{L}_{\text{IWAE}} = \mathbb{E}\left[\log \frac{1}{K}\sum_{k=1}^K \frac{p_\theta(\mathbf{x}, \mathbf{z}^{(k)})}{q_\phi(\mathbf{z}^{(k)}|\mathbf{x})}\right]$$
 
-Cận dưới này chặt hơn ELBO chuẩn và tiến tới log-hợp lý thật khi $$K \to \infty$$, thường giúp cải thiện chất lượng mô hình sinh $$p_\theta(\mathbf{x}|\mathbf{z})$$.
+Cận dưới này chặt hơn ELBO chuẩn và tiến tới log-hợp lý thật khi $$K \to \infty$$, thường giúp cải thiện chất lượng mô hình sinh $$p_\theta(\mathbf{x}\vert \mathbf{z})$$.
 
 **["Generating Diverse High-Fidelity Images with VQ-VAE-2" (2019)](https://arxiv.org/abs/1906.00446)**  
 *Tác giả*: Ali Razavi, Aaron van den Oord, Oriol Vinyals  
@@ -386,7 +386,7 @@ Bài báo giới thiệu VQ-VAE-2 sử dụng mã ẩn rời rạc thông qua l�
 
 ## Bẫy thường gặp và Mẹo
 
-Hiện tượng thất bại phổ biến nhất khi huấn luyện VAE là **sụp đổ hậu nghiệm (*posterior collapse*)**, khi bộ mã hóa bỏ qua đầu vào và luôn xuất ra gần đúng phân phối tiên nghiệm $$q_\phi(\mathbf{z}|\mathbf{x}) \approx p(\mathbf{z}) = \mathcal{N}(0,I)$$ cho mọi $$\mathbf{x}$$. Khi đó phân kỳ KL tiến về 0, còn bộ giải mã chỉ học tái tạo ảnh trung bình của toàn bộ tập dữ liệu vì mã ẩn không chứa thông tin về đầu vào. Hiện tượng này thường xảy ra khi bộ giải mã quá mạnh và tự tái tạo được khá tốt mà không cần đến $$\mathbf{z}$$.
+Hiện tượng thất bại phổ biến nhất khi huấn luyện VAE là **sụp đổ hậu nghiệm (*posterior collapse*)**, khi bộ mã hóa bỏ qua đầu vào và luôn xuất ra gần đúng phân phối tiên nghiệm $$q_\phi(\mathbf{z}\vert \mathbf{x}) \approx p(\mathbf{z}) = \mathcal{N}(0,I)$$ cho mọi $$\mathbf{x}$$. Khi đó phân kỳ KL tiến về 0, còn bộ giải mã chỉ học tái tạo ảnh trung bình của toàn bộ tập dữ liệu vì mã ẩn không chứa thông tin về đầu vào. Hiện tượng này thường xảy ra khi bộ giải mã quá mạnh và tự tái tạo được khá tốt mà không cần đến $$\mathbf{z}$$.
 
 Các biện pháp khắc phục gồm: (1) giảm dung lượng bộ giải mã để buộc nó phụ thuộc vào mã ẩn; (2) áp dụng *KL annealing* — bắt đầu với $$\beta = 0$$ rồi tăng dần lên $$\beta = 1$$ để bộ mã hóa kịp học biểu diễn hữu ích trước khi siết chính quy hóa; (3) dùng kỹ thuật *free bits* — chỉ phạt KL khi vượt qua một ngưỡng tối thiểu trên mỗi chiều ẩn; và (4) dùng learning rate lớn hơn cho bộ mã hóa so với bộ giải mã.
 

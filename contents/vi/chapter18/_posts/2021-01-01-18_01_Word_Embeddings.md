@@ -14,7 +14,7 @@ Phép tính nổi tiếng nhất lịch sử NLP hiện đại không phải là
 ## Kiến thức cần nhớ: Nền tảng toán học và kỹ thuật của Nhúng Từ
 
 - **Mô hình Skip-gram và CBOW (Word2Vec):** Dự đoán từ ngữ cảnh quanh từ trung tâm (hoặc ngược lại) bằng tích vô hướng giữa hai ma trận nhúng $$\mathbf{v}_w$$ (đầu vào) và $$\mathbf{u}_c$$ (ngữ cảnh).
-- **Lấy mẫu âm (Negative Sampling — SGNS):** Thay phép Softmax cực đắt trên toàn bộ $$|V|$$ từ bằng $$1$$ cặp dương và $$k$$ cặp âm rút theo phân phối $$P_n(w) \propto \text{count}(w)^{3/4}$$, giảm độ phức tạp mỗi bước từ $$O(|V|)$$ xuống $$O(k)$$.
+- **Lấy mẫu âm (Negative Sampling — SGNS):** Thay phép Softmax cực đắt trên toàn bộ $$\vert V\vert $$ từ bằng $$1$$ cặp dương và $$k$$ cặp âm rút theo phân phối $$P_n(w) \propto \text{count}(w)^{3/4}$$, giảm độ phức tạp mỗi bước từ $$O(\vert V\vert )$$ xuống $$O(k)$$.
 - **GloVe (Global Vectors):** Khai thác thống kê đồng xuất hiện toàn cục bằng hồi quy bình phương có trọng số $$\mathbf{v}_i^\top \mathbf{u}_j + b_i + \tilde{b}_j \approx \ln X_{ij}$$, kết nối trực tiếp phương pháp đếm ma trận với mạng dự đoán.
 - **FastText và giới hạn từ đa nghĩa:** Biểu diễn từ bằng tổng các n-gram ký tự để xử lý từ hiếm/sai chính tả, đồng thời chỉ rõ giới hạn cố hữu của nhúng tĩnh (ví dụ từ "đường" trong "đường phố" và "đường ăn" bị gộp chung một vector).
 
@@ -80,7 +80,7 @@ Nhúng từ đặt nền móng cho học sâu trong xử lý ngôn ngữ tự nh
 
 ## 2. Nền tảng toán học
 
-Nhúng từ ánh xạ các ký hiệu rời rạc (từ) sang vectơ liên tục sao cho bảo toàn độ tương tự ngữ nghĩa. Cụ thể, với tập từ vựng $$V$$ có kích thước $$|V|$$, ta học ma trận nhúng $$\mathbf{E} \in \mathbb{R}^{d \times |V|}$$, trong đó mỗi cột $$\mathbf{e}_w \in \mathbb{R}^d$$ là vectơ nhúng của từ $$w$$. Số chiều nhúng thường là $$d = 100\text{–}300$$, nhỏ hơn rất nhiều so với kích thước từ vựng (10.000–100.000).
+Nhúng từ ánh xạ các ký hiệu rời rạc (từ) sang vectơ liên tục sao cho bảo toàn độ tương tự ngữ nghĩa. Cụ thể, với tập từ vựng $$V$$ có kích thước $$\vert V\vert $$, ta học ma trận nhúng $$\mathbf{E} \in \mathbb{R}^{d \times \vert V\vert }$$, trong đó mỗi cột $$\mathbf{e}_w \in \mathbb{R}^d$$ là vectơ nhúng của từ $$w$$. Số chiều nhúng thường là $$d = 100\text{–}300$$, nhỏ hơn rất nhiều so với kích thước từ vựng (10.000–100.000).
 
 ### Word2Vec: Mô hình Skip-gram
 

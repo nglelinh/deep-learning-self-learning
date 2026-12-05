@@ -16,7 +16,7 @@ Senior LLM engineering interviews test whether you can reason across the full st
 
 - **Pillar 1 — Build-vs-Retrieve-vs-Adapt Decision Tree**: Separates knowledge injection (RAG), style/format adaptation (prompting / LoRA SFT), and preference/reasoning shaping (DPO / GRPO).
 - **Pillar 2 — Serving & Compression Triage**: Evaluates latency and VRAM bottlenecks quantitatively—choosing quantization, prefix caching, or speculative decoding before retraining a student model.
-- **Pillar 3 — Core Math Derivations on Demand**: Fluently derives $\partial\mathcal{L}/\partial z = p - t$, temperature-scaled KD gradients, and attention FLOP / KV-cache scaling formulas.
+- **Pillar 3 — Core Math Derivations on Demand**: Fluently derives $$\partial\mathcal{L}/\partial z = p - t$$, temperature-scaled KD gradients, and attention FLOP / KV-cache scaling formulas.
 - **Pillar 4 — Architecture Accounting**: Identifies RMSNorm, RoPE, SwiGLU, and GQA in modern checkpoints and verifies parameter counts and memory budgets on the spot.
 
 ### Worked example: Solving an Interview Triage Prompt — RAG vs. Fine-Tune Latency & Cost
@@ -27,9 +27,9 @@ An interviewer asks: *"Our 10,000-document internal policy corpus changes every 
    - Fine-tuning bakes facts loosely into weights, requires weekly retraining/eval pipelines, and still cannot cite exact clause numbers reliably.
    - RAG updates the vector index in seconds whenever a policy PDF changes and grounds answers with verbatim citations.
 2. **Incremental inference cost of RAG** (adding $500$ retrieved tokens to prefill on an 8B model):
-   - Extra prefill FLOPs: $2 \times 8 \times 10^9 \times 500 = 8 \times 10^{12}$ FLOPs.
-   - On an H100 running at $500\text{ TFLOP/s}$ effective BF16 throughput, $8\text{ TFLOPs} / 500\text{ TFLOP/s} = 16\text{ ms}$ extra TTFT!
-3. **Clean interview verdict**: **Use RAG for fast-changing factual knowledge** (only $16\text{ ms}$ prefill overhead, instant updates, auditable citations), and reserve **SFT/LoRA strictly for domain tone, tool-use formatting, or reasoning style**.
+   - Extra prefill FLOPs: $$2 \times 8 \times 10^9 \times 500 = 8 \times 10^{12}$$ FLOPs.
+   - On an H100 running at $$500\text{ TFLOP/s}$$ effective BF16 throughput, $$8\text{ TFLOPs} / 500\text{ TFLOP/s} = 16\text{ ms}$$ extra TTFT!
+3. **Clean interview verdict**: **Use RAG for fast-changing factual knowledge** (only $$16\text{ ms}$$ prefill overhead, instant updates, auditable citations), and reserve **SFT/LoRA strictly for domain tone, tool-use formatting, or reasoning style**.
 4. **Takeaway**: Backing architectural choices with concrete latency and FLOP numbers turns a subjective interview question into a decisive engineering answer.
 
 # Optional: LLM interview prompts

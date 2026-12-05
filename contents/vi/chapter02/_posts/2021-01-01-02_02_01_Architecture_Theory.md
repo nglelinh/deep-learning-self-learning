@@ -138,13 +138,13 @@ Cấu trúc lớp đầu ra phụ thuộc trực tiếp vào bản chất bài t
 
 **Phân loại nhị phân** ($$y \in \{0, 1\}$$):
 - Một neuron đầu ra với hàm kích hoạt sigmoid
-- Diễn giải: $$\hat{y} = P(y=1|\mathbf{x})$$
+- Diễn giải: $$\hat{y} = P(y=1\vert \mathbf{x})$$
 - Đầu ra: $$\hat{y} = \sigma(z) = \frac{1}{1 + e^{-z}} \in (0,1)$$
 - Hàm mất mát: Entropy chéo nhị phân $$\mathcal{L} = -[y \log \hat{y} + (1-y) \log(1-\hat{y})]$$
 
 **Phân loại đa lớp** ($$y \in \{1,2,\ldots,K\}$$):
 - $$K$$ neuron đầu ra với hàm kích hoạt softmax
-- Diễn giải: $$\hat{y}_k = P(y=k|\mathbf{x})$$
+- Diễn giải: $$\hat{y}_k = P(y=k\vert \mathbf{x})$$
 - Đầu ra: $$\hat{y}_k = \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}}$$ với $$\sum_{k=1}^K \hat{y}_k = 1$$
 - Hàm mất mát: Entropy chéo đa lớp (*categorical cross-entropy*) $$\mathcal{L} = -\sum_{k=1}^K y_k \log \hat{y}_k$$
 

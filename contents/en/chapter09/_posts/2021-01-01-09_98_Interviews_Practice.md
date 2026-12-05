@@ -26,9 +26,9 @@ Suppose a single weight currently sits at $$w = 0.02$$, the data-loss gradient i
 1. **Under L2 regularization ($$\frac{\lambda}{2} w^2$$, gradient $$\lambda w$$)**:
    $$w_{\text{new}} = 0.02 - 0.1(0.3 \times 0.02) = 0.02 - 0.0006 = 0.0194.$$
    As $$w$$ gets smaller, the L2 pull shrinks proportionally—so $$w$$ approaches $$0$$ asymptotically but never hits exact $$0$$.
-2. **Under L1 regularization ($$\lambda |w|$$, subgradient $$\lambda \operatorname{sign}(w)$$ with proximal/soft-thresholding)**:
-   - Pull magnitude is a constant $$\eta \lambda = 0.1 \times 0.3 = 0.03 > |w|$$.
-   - Proximal step snaps $$w_{\text{new}} = \operatorname{sign}(w)\max(|w| - \eta\lambda, 0) = 0.0$$ **exactly**!
+2. **Under L1 regularization ($$\lambda \vert w\vert $$, subgradient $$\lambda \operatorname{sign}(w)$$ with proximal/soft-thresholding)**:
+   - Pull magnitude is a constant $$\eta \lambda = 0.1 \times 0.3 = 0.03 > \vert w\vert $$.
+   - Proximal step snaps $$w_{\text{new}} = \operatorname{sign}(w)\max(\vert w\vert  - \eta\lambda, 0) = 0.0$$ **exactly**!
    That constant-slope pull near zero is why L1 yields sparse models while L2 yields small dense weights.
 
 # Optional: interview practice — overfitting and regularizers

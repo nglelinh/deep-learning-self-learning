@@ -21,14 +21,14 @@ Between 2023 and 2026, computer vision broke free of fixed 80-class COCO label l
 
 ### Worked example: Bipartite Hungarian Matching Cost in DETR
 
-Suppose an image has 2 ground-truth objects ($G_1, G_2$) and a DETR decoder emits 2 object queries ($Q_1, Q_2$) with pairwise matching cost matrix $C_{ij} = \mathcal{L}_{\text{cls}}(Q_i, G_j) + \mathcal{L}_{\text{box}}(Q_i, G_j)$:
+Suppose an image has 2 ground-truth objects ($$G_1, G_2$$) and a DETR decoder emits 2 object queries ($$Q_1, Q_2$$) with pairwise matching cost matrix $$C_{ij} = \mathcal{L}_{\text{cls}}(Q_i, G_j) + \mathcal{L}_{\text{box}}(Q_i, G_j)$$:
 $$C = \begin{bmatrix} 0.9 & 0.2 \\ 0.3 & 0.8 \end{bmatrix}.$$
 
 1. **Evaluate both possible one-to-one assignments**:
-   - Assignment 1 ($Q_1 \to G_1,\; Q_2 \to G_2$): total cost $= 0.9 + 0.8 = 1.7$.
-   - Assignment 2 ($Q_1 \to G_2,\; Q_2 \to G_1$): total cost $= 0.2 + 0.3 = 0.5$.
-2. **Optimal Hungarian match**: Assignment 2 ($Q_1 \to G_2,\; Q_2 \to G_1$) with minimum cost $0.5$.
-3. **Why this eliminates NMS**: Because each ground-truth object is matched to *strictly one* query, every other overlapping query is trained to predict `no-object` ($\varnothing$), teaching the Transformer itself to suppress duplicates during training.
+   - Assignment 1 ($$Q_1 \to G_1,\; Q_2 \to G_2$$): total cost $$= 0.9 + 0.8 = 1.7$$.
+   - Assignment 2 ($$Q_1 \to G_2,\; Q_2 \to G_1$$): total cost $$= 0.2 + 0.3 = 0.5$$.
+2. **Optimal Hungarian match**: Assignment 2 ($$Q_1 \to G_2,\; Q_2 \to G_1$$) with minimum cost $0.5$.
+3. **Why this eliminates NMS**: Because each ground-truth object is matched to *strictly one* query, every other overlapping query is trained to predict `no-object` ($$\varnothing$$), teaching the Transformer itself to suppress duplicates during training.
 4. **Takeaway**: Hungarian bipartite matching replaces hand-tuned anchor matching and NMS with a clean, global combinatorial assignment.
 
 # Optional: detection and segmentation after YOLO / Mask R-CNN

@@ -306,7 +306,7 @@ print("5. Mẫu sinh có thể thực tế dù cân bằng không hoàn hảo")
 
 ## 5. Các khái niệm liên quan
 
-So sánh giữa GAN và Variational Autoencoder (VAE) làm rõ hai hướng đánh đổi chính của mô hình hóa sinh. VAE biểu diễn tường minh phân phối dữ liệu qua biến ẩn $$p(\mathbf{x}) = \int p(\mathbf{x}|\mathbf{z})p(\mathbf{z})d\mathbf{z}$$ và tối ưu cận dưới ELBO, cho quy trình huấn luyện ổn định cùng cơ sở xác suất chặt chẽ nhưng ảnh thường mờ hơn do hàm mất mát tái tạo. GAN mô hình hóa mật độ ẩn qua bộ sinh và dùng tín hiệu đối kháng từ bộ phân biệt, nhờ đó ảnh đầu ra thường sắc nét hơn nhưng thiếu hàm mật độ tường minh và khó giữ ổn định khi huấn luyện.
+So sánh giữa GAN và Variational Autoencoder (VAE) làm rõ hai hướng đánh đổi chính của mô hình hóa sinh. VAE biểu diễn tường minh phân phối dữ liệu qua biến ẩn $$p(\mathbf{x}) = \int p(\mathbf{x}\vert \mathbf{z})p(\mathbf{z})d\mathbf{z}$$ và tối ưu cận dưới ELBO, cho quy trình huấn luyện ổn định cùng cơ sở xác suất chặt chẽ nhưng ảnh thường mờ hơn do hàm mất mát tái tạo. GAN mô hình hóa mật độ ẩn qua bộ sinh và dùng tín hiệu đối kháng từ bộ phân biệt, nhờ đó ảnh đầu ra thường sắc nét hơn nhưng thiếu hàm mật độ tường minh và khó giữ ổn định khi huấn luyện.
 
 Về mặt lý thuyết, GAN gắn trực tiếp với lý thuyết trò chơi qua bài toán minimax hai người tổng bằng không. Tại điểm cân bằng Nash, không bên nào có thể cải thiện đơn phương, tương ứng với phân phối của bộ sinh khớp phân phối dữ liệu thật. Tuy nhiên, việc áp dụng hạ gradient cục bộ lên một trò chơi không lồi nhiều chiều không đảm bảo hội tụ tới cân bằng Nash, giải thích vì sao quá trình huấn luyện dễ dao động và thúc đẩy các thuật toán như *unrolled optimization*.
 

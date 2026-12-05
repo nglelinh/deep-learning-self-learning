@@ -20,16 +20,16 @@ Most transfer-learning bugs in PyTorch are silent: your training loop runs clean
 
 ### Worked example: Computing Differential Learning-Rate Updates in LP-FT
 
-Suppose during Stage 2 fine-tuning of a ResNet-18, we use AdamW/SGD with backbone learning rate $\eta_{\text{bb}} = 10^{-4}$ and head learning rate $\eta_{\text{head}} = 10^{-3}$. At step 1, a pretrained convolutional weight is $w_{\text{bb}} = 0.5000$ with gradient $g_{\text{bb}} = 2.0$, and a head weight is $w_{\text{head}} = 0.0500$ with gradient $g_{\text{head}} = 2.0$.
+Suppose during Stage 2 fine-tuning of a ResNet-18, we use AdamW/SGD with backbone learning rate $$\eta_{\text{bb}} = 10^{-4}$$ and head learning rate $$\eta_{\text{head}} = 10^{-3}$$. At step 1, a pretrained convolutional weight is $$w_{\text{bb}} = 0.5000$$ with gradient $$g_{\text{bb}} = 2.0$$, and a head weight is $$w_{\text{head}} = 0.0500$$ with gradient $$g_{\text{head}} = 2.0$$.
 
 1. **Backbone weight update (gentle adaptation)**:
    $$w_{\text{bb}}^{\text{new}} = 0.5000 - 10^{-4}(2.0) = 0.4998 \quad (\text{relative shift: } 0.04\%).$$
 2. **Head weight update (rapid task alignment)**:
    $$w_{\text{head}}^{\text{new}} = 0.0500 - 10^{-3}(2.0) = 0.0480 \quad (\text{relative shift: } 4.0\%).$$
-3. **Why ImageNet normalization matters**: For a pixel value $x = 0.80$ in the red channel ($\mu_R = 0.485, \sigma_R = 0.229$),
+3. **Why ImageNet normalization matters**: For a pixel value $$x = 0.80$$ in the red channel ($$\mu_R = 0.485, \sigma_R = 0.229$$),
    $$x_{\text{norm}} = \frac{0.80 - 0.485}{0.229} = +1.376,$$
    whereas feeding raw $0.80$ shifts the entire activation distribution by over $0.5$ standard deviations before layer 1 even runs.
-4. **Takeaway**: Pairing exact input normalization with a $10\times$ smaller backbone learning rate preserves generalizable pretrained representations while letting the task head converge rapidly.
+4. **Takeaway**: Pairing exact input normalization with a $$10\times$$ smaller backbone learning rate preserves generalizable pretrained representations while letting the task head converge rapidly.
 
 ## 4. Code Snippet
 

@@ -40,7 +40,7 @@ Extension of the normal distribution to multiple dimensions.
 
 **Parameters**: $$\boldsymbol{\mu} \in \mathbb{R}^d$$ (mean vector), $$\boldsymbol{\Sigma} \in \mathbb{R}^{d \times d}$$ (covariance matrix, positive definite)
 
-**PDF**: $$f(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}|\boldsymbol{\Sigma}|^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
+**PDF**: $$f(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}\vert \boldsymbol{\Sigma}\vert ^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
 
 **Properties**:
 - Marginal distributions are normal

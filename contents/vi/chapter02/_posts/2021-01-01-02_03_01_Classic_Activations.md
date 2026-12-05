@@ -88,7 +88,7 @@ $$\sigma'(z) = \sigma(z)(1 - \sigma(z))$$
 - Được sử dụng rộng rãi trong giai đoạn đầu của mạng neuron
 
 **Nhược điểm:**
-- **Gradient biến mất:** Đạo hàm rất gần 0 khi $$|z| > 4$$
+- **Gradient biến mất:** Đạo hàm rất gần 0 khi $$\vert z\vert  > 4$$
 - **Không đối xứng quanh 0:** Đầu ra luôn dương
 - **Chi phí tính toán cao:** Cần tính hàm mũ
 

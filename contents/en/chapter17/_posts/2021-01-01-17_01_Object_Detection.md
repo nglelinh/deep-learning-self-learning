@@ -20,17 +20,17 @@ Object detection is where deep learning leaves tidy single-label benchmarks and 
 
 ### Worked example: Computing Precision, Recall, and AP from 4 Ranked Detections
 
-Suppose an image contains $M = 2$ ground-truth dogs, and our detector outputs 4 ranked detections (highest score first) labeled True Positive (TP) or False Positive (FP) at IoU $\ge 0.50$:
+Suppose an image contains $$M = 2$$ ground-truth dogs, and our detector outputs 4 ranked detections (highest score first) labeled True Positive (TP) or False Positive (FP) at IoU $$\ge 0.50$$:
 $$[\text{TP},\; \text{FP},\; \text{TP},\; \text{FP}].$$
 
-1. **Cumulative Precision & Recall at each rank $k$**:
-   - Rank 1 (TP): $\text{Prec} = 1/1 = 1.00,\quad \text{Rec} = 1/2 = 0.50$.
-   - Rank 2 (FP): $\text{Prec} = 1/2 = 0.50,\quad \text{Rec} = 1/2 = 0.50$.
-   - Rank 3 (TP): $\text{Prec} = 2/3 = 0.667,\quad \text{Rec} = 2/2 = 1.00$.
-   - Rank 4 (FP): $\text{Prec} = 2/4 = 0.50,\quad \text{Rec} = 2/2 = 1.00$.
+1. **Cumulative Precision & Recall at each rank $$k$$**:
+   - Rank 1 (TP): $$\text{Prec} = 1/1 = 1.00,\quad \text{Rec} = 1/2 = 0.50$$.
+   - Rank 2 (FP): $$\text{Prec} = 1/2 = 0.50,\quad \text{Rec} = 1/2 = 0.50$$.
+   - Rank 3 (TP): $$\text{Prec} = 2/3 = 0.667,\quad \text{Rec} = 2/2 = 1.00$$.
+   - Rank 4 (FP): $$\text{Prec} = 2/4 = 0.50,\quad \text{Rec} = 2/2 = 1.00$$.
 2. **All-point interpolated Average Precision (taking max precision to the right of each recall step)**:
-   - Over recall interval $[0.0, 0.5]$: max precision $= 1.00 \implies \text{area} = 0.5 \times 1.00 = 0.500$.
-   - Over recall interval $(0.5, 1.0]$: max precision $= 0.667 \implies \text{area} = 0.5 \times 0.667 = 0.333$.
+   - Over recall interval $[0.0, 0.5]$: max precision $$= 1.00 \implies \text{area} = 0.5 \times 1.00 = 0.500$$.
+   - Over recall interval $(0.5, 1.0]$: max precision $$= 0.667 \implies \text{area} = 0.5 \times 0.667 = 0.333$$.
    $$\text{AP@50} = 0.500 + 0.333 = 0.833.$$
 3. **Takeaway**: A single high-confidence false positive at rank 2 costs $0.167$ AP points—showing why ranking calibration matters just as much as finding all objects.
 

@@ -45,6 +45,9 @@ jobs:
           done
           exit $bad
 
+      - name: Check LaTeX (sources and built pages)
+        run: python3 tools/check_latex.py --root . --site _site --quiet
+
       - name: Check file sizes (Cloudflare Pages limit is 25 MiB per file)
         run: |
           big=$(find _site -type f -size +25M)

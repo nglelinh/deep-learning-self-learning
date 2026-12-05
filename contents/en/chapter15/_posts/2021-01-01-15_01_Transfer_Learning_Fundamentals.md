@@ -20,14 +20,14 @@ Transfer learning is the quiet superpower behind almost every real-world deep le
 
 ### Worked example: Memory Savings of Freezing 80% of a Backbone
 
-Consider a $20\text{M}$-parameter model trained with Adam in FP32 ($4$ bytes/param for weights, $4$ for gradients, $8$ for Adam's first and second moments $= 16$ bytes per trainable parameter).
+Consider a $$20\text{M}$$-parameter model trained with Adam in FP32 ($4$ bytes/param for weights, $4$ for gradients, $8$ for Adam's first and second moments $$= 16$$ bytes per trainable parameter).
 
 1. **Full Fine-Tuning optimizer + weight + grad memory**:
    $$20\text{M} \times 16\text{ bytes} = 320\text{ MB}.$$
-2. **Freezing 80% of parameters ($16\text{M}$ frozen, $4\text{M}$ trainable)**:
-   - Frozen weights need only $4$ bytes/param (no gradients, no Adam states): $16\text{M} \times 4 = 64\text{ MB}$.
-   - Trainable weights need $16$ bytes/param: $4\text{M} \times 16 = 64\text{ MB}$.
-   - Total: $128\text{ MB}$ ($60\%$ memory reduction, plus faster backward passes since frozen layers skip weight-gradient computation!).
+2. **Freezing 80% of parameters ($$16\text{M}$$ frozen, $$4\text{M}$$ trainable)**:
+   - Frozen weights need only $4$ bytes/param (no gradients, no Adam states): $$16\text{M} \times 4 = 64\text{ MB}$$.
+   - Trainable weights need $16$ bytes/param: $$4\text{M} \times 16 = 64\text{ MB}$$.
+   - Total: $$128\text{ MB}$$ ($$60\%$$ memory reduction, plus faster backward passes since frozen layers skip weight-gradient computation!).
 3. **Takeaway**: Freezing lower layers is simultaneously a statistical regularizer *and* a major GPU memory and compute accelerator.
 
 Transfer learning:

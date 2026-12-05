@@ -826,7 +826,7 @@ function submitQuiz() {
     // Hiển thị kết quả
     const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
     document.getElementById('score-display').innerHTML = `
-        <div>Điểm số: ${correctCount}/${totalQuestions} (${scorePercentage}%)</div>
+        <div>Điểm số: \({correctCount}/\){totalQuestions} (${scorePercentage}%)</div>
         <div style="margin-top: 10px; font-size: 0.9em;">
             ${scorePercentage >= 80 ? '🎉 Xuất sắc!' : 
               scorePercentage >= 60 ? '👍 Khá tốt!' : 

@@ -13,7 +13,7 @@ Một phát hiện gây chấn động từ bài báo *The Lottery Ticket Hypoth
 
 ## Kiến thức cần nhớ: Cơ sở toán học của ba kỹ thuật nén mô hình cốt lõi
 
-- **Cắt tỉa theo độ lớn và cấu trúc (Magnitude & Structured Pruning):** Xếp hạng trọng số theo $$|w|$$ hoặc chuẩn $$L_1/L_2$$ của bộ lọc, cắt bỏ tỷ lệ $$p$$ rồi tinh chỉnh lại; hiểu sự đánh đổi giữa độ thưa và hiệu suất thực trên nhân CUDA.
+- **Cắt tỉa theo độ lớn và cấu trúc (Magnitude & Structured Pruning):** Xếp hạng trọng số theo $$\vert w\vert $$ hoặc chuẩn $$L_1/L_2$$ của bộ lọc, cắt bỏ tỷ lệ $$p$$ rồi tinh chỉnh lại; hiểu sự đánh đổi giữa độ thưa và hiệu suất thực trên nhân CUDA.
 - **Lượng tử hóa tuyến tính (Symmetric & Asymmetric Quantization):** Ánh xạ số thực $$r \in [r_{\min}, r_{\max}]$$ sang số nguyên $$q = \text{clip}(\text{round}(r/s) + z,\; q_{\min}, q_{\max})$$ cùng quá trình giải lượng tử hóa $$\hat{r} = s(q - z)$$, phân biệt PTQ và QAT (dùng Straight-Through Estimator).
 - **Chưng cất tri thức (Hinton Knowledge Distillation):** Làm mềm phân phối Softmax bằng nhiệt độ $$T > 1$$ để lộ ra "tri thức ẩn" (*dark knowledge*) về độ tương đồng giữa các lớp sai, kết hợp mất mát KL (nhân $$T^2$$) với Cross-Entropy nhãn cứng.
 - **Tích chập tách biệt chiều sâu (Depthwise Separable Convolution):** Phân rã phép tích chập $$K \times K \times C_{\text{in}} \times C_{\text{out}}$$ thành bước lọc từng kênh rồi trộn $$1 \times 1$$ để giảm $$8\text{–}9\times$$ số phép tính FLOPs.
@@ -51,11 +51,11 @@ Song song với việc nén mô hình có sẵn, các kiến trúc hiệu quả 
 
 Mức độ quan trọng của tham số $$w$$ thường được ước lượng theo một trong hai cách:
 
-$$I(w) = |w|$$ (cắt tỉa theo độ lớn trọng số)
+$$I(w) = \vert w\vert $$ (cắt tỉa theo độ lớn trọng số)
 
 hoặc
 
-$$I(w) = \left|w \cdot \frac{\partial \mathcal{L}}{\partial w}\right|$$ (xấp xỉ khai triển Taylor bậc nhất)
+$$I(w) = \left\vert w \cdot \frac{\partial \mathcal{L}}{\partial w}\right\vert $$ (xấp xỉ khai triển Taylor bậc nhất)
 
 Các trọng số có $$I(w) < \tau$$ (với $$\tau$$ là ngưỡng chọn trước) bị loại bỏ, sau đó mô hình được tinh chỉnh lại trên các trọng số còn giữ.
 

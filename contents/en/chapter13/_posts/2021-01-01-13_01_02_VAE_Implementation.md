@@ -13,23 +13,23 @@ Implementing a VAE in PyTorch looks deceptively short—barely 40 lines of code�
 
 ## Key ideas: Building a Production-Clean VAE in PyTorch
 
-- **Pillar 1 — Log-Variance Parameterization**: Outputs $\log \sigma^2 \in (-\infty, +\infty)$ from an unconstrained linear layer and recovers $\sigma = \exp(\tfrac{1}{2}\log\sigma^2)$, guaranteeing positivity and preventing gradient explosions near $\sigma = 0$.
+- **Pillar 1 — Log-Variance Parameterization**: Outputs $$\log \sigma^2 \in (-\infty, +\infty)$$ from an unconstrained linear layer and recovers $$\sigma = \exp(\tfrac{1}{2}\log\sigma^2)$$, guaranteeing positivity and preventing gradient explosions near $$\sigma = 0$$.
 - **Pillar 2 — Consistent Loss Reduction (`sum` vs. `mean`)**: Sums both pixel-level BCE/MSE and latent-dimension KL per sample before averaging across the batch, preserving the true ELBO balance.
-- **Pillar 3 — KL Annealing / Warm-Up**: Gradually ramps the KL weight $\beta$ from $0 \to 1$ during early epochs so the encoder establishes useful latent structure before the prior penalty squeezes it toward $\mathcal{N}(0, I)$.
-- **Pillar 4 — Latent Manifold Traversal & Sampling**: Verifies generalization by sampling fresh $z \sim \mathcal{N}(0, I)$ and plotting 2D grids via inverse Gaussian CDF quantiles $\Phi^{-1}(u)$.
+- **Pillar 3 — KL Annealing / Warm-Up**: Gradually ramps the KL weight $$\beta$$ from $$0 \to 1$$ during early epochs so the encoder establishes useful latent structure before the prior penalty squeezes it toward $$\mathcal{N}(0, I)$$.
+- **Pillar 4 — Latent Manifold Traversal & Sampling**: Verifies generalization by sampling fresh $$z \sim \mathcal{N}(0, I)$$ and plotting 2D grids via inverse Gaussian CDF quantiles $$\Phi^{-1}(u)$$.
 
 ### Worked example: Tracing Tensor Operations & Loss Scaling in a Mini-Batch of 2 Images
 
-Suppose a batch has $B = 2$ images, each with $D = 784$ pixels and latent size $K = 2$. For sample 1, per-pixel BCE sum is $110.0$ and KL sum is $8.0$. For sample 2, per-pixel BCE sum is $130.0$ and KL sum is $12.0$.
+Suppose a batch has $$B = 2$$ images, each with $$D = 784$$ pixels and latent size $$K = 2$$. For sample 1, per-pixel BCE sum is $110.0$ and KL sum is $8.0$. For sample 2, per-pixel BCE sum is $130.0$ and KL sum is $12.0$.
 
 1. **Correct ELBO batch loss (`sum` over features, `mean` over batch)**:
    $$\mathcal{L}_{\text{correct}} = \frac{(110.0 + 8.0) + (130.0 + 12.0)}{2} = \frac{118.0 + 142.0}{2} = 130.0.$$
 2. **Buggy loss (mixing `F.binary_cross_entropy(..., reduction='mean')` with summed KL)**:
-   - Mean BCE across $2 \times 784 = 1{,}568$ pixels: $\frac{110 + 130}{1568} = 0.1531$.
-   - Mean KL per sample: $\frac{8 + 12}{2} = 10.0$.
-   - Effective KL weight relative to reconstruction becomes $\beta_{\text{eff}} = 784$! The encoder immediately collapses $\mu \to 0, \sigma \to 1$ to crush the $10.0$ KL term, producing identical blurry gray digits for every input.
+   - Mean BCE across $$2 \times 784 = 1{,}568$$ pixels: $$\frac{110 + 130}{1568} = 0.1531$$.
+   - Mean KL per sample: $$\frac{8 + 12}{2} = 10.0$$.
+   - Effective KL weight relative to reconstruction becomes $$\beta_{\text{eff}} = 784$$! The encoder immediately collapses $$\mu \to 0, \sigma \to 1$$ to crush the $10.0$ KL term, producing identical blurry gray digits for every input.
 3. **Logvar clamping stability check**: If `logvar = -4.0`, then `std = torch.exp(0.5 * (-4.0)) = exp(-2.0) = 0.1353`, safely positive with smooth derivative.
-4. **Takeaway**: Always verify that reconstruction and KL terms are summed over their respective feature/latent axes before dividing by batch size $B$.
+4. **Takeaway**: Always verify that reconstruction and KL terms are summed over their respective feature/latent axes before dividing by batch size $$B$$.
 
 ## 4. Code Snippet
 
@@ -344,7 +344,7 @@ print("where each dimension captures one semantic factor (size, rotation, etc.)"
 
 The relationship between VAEs and standard autoencoders illuminates what the probabilistic framework adds. Both use encoder-decoder architectures and reconstruction losses, but VAEs add: (1) probabilistic encodings (distributions rather than points), (2) the KL divergence regularization term, (3) the ability to sample for generation. These differences stem from VAEs being principled probabilistic models optimizing a lower bound on likelihood, while autoencoders are simply dimensionality reduction with a bottleneck. The probabilistic perspective provides theoretical guarantees: VAEs are approximately maximizing data likelihood, ensuring generated samples should be realistic if training succeeds. Autoencoders have no such guarantee—they minimize reconstruction error, which doesn't directly translate to generating good samples.
 
-VAEs connect deeply to variational inference, a general technique in Bayesian statistics for approximating intractable posterior distributions. The idea is always the same: we have a model $$p(\mathbf{x}, \mathbf{z})$$ but cannot compute $$p(\mathbf{z}|\mathbf{x})$$ exactly, so we approximate it with a simpler distribution $$q(\mathbf{z}|\mathbf{x})$$ from a tractable family (here, factorized Gaussians). We optimize the approximation by maximizing the ELBO, which lower-bounds the quantity we actually care about (log-likelihood). VAEs made variational inference scalable to high-dimensional problems through: (1) using neural networks for $$q$$ and $$p$$, providing enormous flexibility, (2) the reparameterization trick enabling gradient-based optimization, (3) stochastic optimization allowing mini-batch training. Understanding VAEs through the variational inference lens connects them to a rich statistical tradition and motivates extensions like importance-weighted VAEs or hierarchical VAEs.
+VAEs connect deeply to variational inference, a general technique in Bayesian statistics for approximating intractable posterior distributions. The idea is always the same: we have a model $$p(\mathbf{x}, \mathbf{z})$$ but cannot compute $$p(\mathbf{z}\vert \mathbf{x})$$ exactly, so we approximate it with a simpler distribution $$q(\mathbf{z}\vert \mathbf{x})$$ from a tractable family (here, factorized Gaussians). We optimize the approximation by maximizing the ELBO, which lower-bounds the quantity we actually care about (log-likelihood). VAEs made variational inference scalable to high-dimensional problems through: (1) using neural networks for $$q$$ and $$p$$, providing enormous flexibility, (2) the reparameterization trick enabling gradient-based optimization, (3) stochastic optimization allowing mini-batch training. Understanding VAEs through the variational inference lens connects them to a rich statistical tradition and motivates extensions like importance-weighted VAEs or hierarchical VAEs.
 
 The connection to information theory provides another perspective. The ELBO can be written:
 
@@ -378,7 +378,7 @@ This paper improved VAE's ELBO through importance sampling, creating a tighter l
 
 $$\mathcal{L}_{\text{IWAE}} = \mathbb{E}\left[\log \frac{1}{K}\sum_{k=1}^K \frac{p_\theta(\mathbf{x}, \mathbf{z}^{(k)})}{q_\phi(\mathbf{z}^{(k)}|\mathbf{x})}\right]$$
 
-This is a tighter lower bound (approaches true log-likelihood as $$K \to \infty$$) and often generates better samples. The paper showed that the quality improvement comes from better training of the generative model $$p_\theta(\mathbf{x}|\mathbf{z})$$, though the inference network $$q_\phi$$ might become less accurate. IWAE demonstrates that even with VAE's solid theoretical foundation, there's room for improvement through better variational approximations. The importance weighting idea has influenced subsequent work on improving variational bounds and shows how classical statistical techniques (importance sampling) can enhance neural approaches.
+This is a tighter lower bound (approaches true log-likelihood as $$K \to \infty$$) and often generates better samples. The paper showed that the quality improvement comes from better training of the generative model $$p_\theta(\mathbf{x}\vert \mathbf{z})$$, though the inference network $$q_\phi$$ might become less accurate. IWAE demonstrates that even with VAE's solid theoretical foundation, there's room for improvement through better variational approximations. The importance weighting idea has influenced subsequent work on improving variational bounds and shows how classical statistical techniques (importance sampling) can enhance neural approaches.
 
 **["Generating Diverse High-Fidelity Images with VQ-VAE-2" (2019)](https://arxiv.org/abs/1906.00446)**  
 *Authors*: Ali Razavi, Aaron van den Oord, Oriol Vinyals  
@@ -386,7 +386,7 @@ This paper introduced VQ-VAE-2, achieving state-of-the-art sample quality for VA
 
 ## Common Pitfalls and Tricks
 
-The most common failure mode in VAE training is posterior collapse, where the encoder learns to ignore the input and output the prior distribution for all inputs: $$q_\phi(\mathbf{z}|\mathbf{x}) \approx p(\mathbf{z}) = \mathcal{N}(0,I)$$ regardless of $$\mathbf{x}$$. The KL term becomes zero (good for that term!) but the reconstruction term cannot improve because latent codes contain no information about the input. The decoder learns to generate average images (the mean of the training distribution) regardless of latent code. Symptoms include very low KL divergence (approaching 0) and poor reconstructions. This happens when the decoder is too powerful—it can reconstruct reasonably well without using latent information, so the encoder takes the easy route of outputting the prior to minimize KL.
+The most common failure mode in VAE training is posterior collapse, where the encoder learns to ignore the input and output the prior distribution for all inputs: $$q_\phi(\mathbf{z}\vert \mathbf{x}) \approx p(\mathbf{z}) = \mathcal{N}(0,I)$$ regardless of $$\mathbf{x}$$. The KL term becomes zero (good for that term!) but the reconstruction term cannot improve because latent codes contain no information about the input. The decoder learns to generate average images (the mean of the training distribution) regardless of latent code. Symptoms include very low KL divergence (approaching 0) and poor reconstructions. This happens when the decoder is too powerful—it can reconstruct reasonably well without using latent information, so the encoder takes the easy route of outputting the prior to minimize KL.
 
 Solutions include: (1) weakening the decoder (fewer layers/parameters), forcing it to rely on latent codes; (2) KL annealing—start training with β=0 (no KL penalty) and gradually increase to β=1, allowing the encoder to discover useful representations before regularization is applied; (3) free bits—only penalize KL if it's above a threshold, ensuring latent dimensions maintain minimum information content; (4) better optimization—using higher learning rates for the encoder than decoder, giving it advantage in the competition for capacity. Understanding posterior collapse as an optimization pathology rather than fundamental VAE limitation helps implement these solutions appropriately.
 

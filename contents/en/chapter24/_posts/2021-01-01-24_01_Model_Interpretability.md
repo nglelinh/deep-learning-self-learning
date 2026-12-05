@@ -20,13 +20,13 @@ Opening the black box of a deep neural network requires both mathematical axioms
 
 ### Worked example: Baseline Sensitivity in Integrated Gradients
 
-Consider a single-pixel model $f(x) = x^2$ evaluated at $x = 2.0$. Compare attributions using two different baselines: black baseline $x'_A = 0.0$ versus gray baseline $x'_B = 1.0$.
+Consider a single-pixel model $$f(x) = x^2$$ evaluated at $$x = 2.0$$. Compare attributions using two different baselines: black baseline $$x'_A = 0.0$$ versus gray baseline $$x'_B = 1.0$$.
 
-1. **Exact integral $\text{IG}(x; x') = (x - x')\int_0^1 f'(x' + \alpha(x-x'))\,d\alpha = f(x) - f(x')$**:
-   - With black baseline $x'_A = 0.0$: $\text{IG} = 2^2 - 0^2 = +4.0$.
-   - With gray baseline $x'_B = 1.0$: $\text{IG} = 2^2 - 1^2 = +3.0$.
-2. **What happens if a black pixel ($x = 0$) is actually the critical feature?**
-   With black baseline $x' = 0$, $x - x' = 0 \implies \text{IG} = 0$ identically—making the black feature completely invisible!
+1. **Exact integral $$\text{IG}(x; x') = (x - x')\int_0^1 f'(x' + \alpha(x-x'))\,d\alpha = f(x) - f(x')$$**:
+   - With black baseline $$x'_A = 0.0$$: $$\text{IG} = 2^2 - 0^2 = +4.0$$.
+   - With gray baseline $$x'_B = 1.0$$: $$\text{IG} = 2^2 - 1^2 = +3.0$$.
+2. **What happens if a black pixel ($$x = 0$$) is actually the critical feature?**
+   With black baseline $$x' = 0$$, $$x - x' = 0 \implies \text{IG} = 0$$ identically—making the black feature completely invisible!
 3. **Takeaway**: Choosing a semantically neutral baseline (or averaging over multiple random/blurred baselines as in Expected Gradients) is essential so attribution maps never go blind to dark features.
 
 Model interpretability:

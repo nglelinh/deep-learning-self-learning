@@ -13,7 +13,7 @@ categories:
 
 ## Kiến thức cần nhớ: Bốn trụ cột của Chưng cất Mô hình cho LLM
 
-- **Ôn lại KD cổ điển và điểm nghẽn trên LLM:** Khi $$|V| = 128{,}000$$, việc lưu và truyền phân phối Softmax đầy đủ trên mỗi token trở nên quá đắt đỏ, chưa kể bài toán lệch bộ tách từ (*tokenizer mismatch*).
+- **Ôn lại KD cổ điển và điểm nghẽn trên LLM:** Khi $$\vert V\vert  = 128{,}000$$, việc lưu và truyền phân phối Softmax đầy đủ trên mỗi token trở nên quá đắt đỏ, chưa kể bài toán lệch bộ tách từ (*tokenizer mismatch*).
 - **Nhóm 1 — Chưng cất hộp đen qua dữ liệu tổng hợp (Sequence-Level / CoT Distillation):** Dùng mô hình thầy sinh lời giải kèm chuỗi tư duy chi tiết, lọc chất lượng bằng bộ kiểm chứng (verifier), rồi huấn luyện SFT cho học sinh.
 - **Nhóm 2 — Chưng cất hộp trắng cấp Logit (Forward KL, Reverse KL, Skew KL):** Chỉ dùng Top-$$k$$ logit hoặc đảo chiều phân kỳ KL (Reverse KL tập trung vào mode chính thay vì trải phẳng *mode-covering* như Forward KL).
 - **Nhóm 3 — Chưng cất On-Policy (GKD / MiniLLM):** Để chính mô hình học sinh tự sinh chuỗi rồi nhờ thầy chấm logit ngay trên quỹ đạo đó, khắc phục triệt để lệch phân phối (*exposure bias*) lúc suy luận.

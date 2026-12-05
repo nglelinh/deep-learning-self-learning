@@ -15,7 +15,7 @@ Một câu hỏi hóc búa từng khiến nhiều người mới học phải kh
 
 - **Autoencoder thiếu hoàn chỉnh (Undercomplete) và định lý tương đương PCA:** Chứng minh khi kích hoạt tuyến tính và loss MSE, nghiệm tối ưu của Autoencoder trải cùng không gian con với $$d$$ vector riêng hàng đầu của ma trận hiệp phương sai.
 - **Autoencoder dư thừa (Overcomplete) và nguy cơ ánh xạ đồng nhất:** Giải thích vì sao khi $$d \ge D$$, mục tiêu tái tạo thuần túy trở nên vô nghĩa nếu thiếu ràng buộc cấu trúc.
-- **Denoising Autoencoder (DAE) và hình học trường vector:** Làm nhiễu đầu vào $$\tilde{\mathbf{x}} \sim q(\tilde{\mathbf{x}}|\mathbf{x})$$ rồi bắt mạng khôi phục $$\mathbf{x}$$, thực chất dạy mạng học vector kéo điểm nhiễu quay về đa tạp dữ liệu.
+- **Denoising Autoencoder (DAE) và hình học trường vector:** Làm nhiễu đầu vào $$\tilde{\mathbf{x}} \sim q(\tilde{\mathbf{x}}\vert \mathbf{x})$$ rồi bắt mạng khôi phục $$\mathbf{x}$$, thực chất dạy mạng học vector kéo điểm nhiễu quay về đa tạp dữ liệu.
 - **Sparse & Contractive Autoencoder:** Dùng phạt phân kỳ KL lên độ kích hoạt trung bình $$\hat{\rho}_j$$ hoặc chuẩn Frobenius của Jacobian $$\|J_f(\mathbf{x})\|_F^2$$ để tạo biểu diễn chọn lọc và bền vững.
 
 ### Giải thích: Tính tay số hạng phạt thưa KL trong Sparse Autoencoder
@@ -67,7 +67,7 @@ $$\mathcal{L}(\mathbf{x}, \hat{\mathbf{x}}) = -\sum_{i=1}^{d} [x_i \log(\hat{x}_
 
 cho dữ liệu nhị phân (binary cross-entropy, xem mỗi chiều là một biến Bernoulli độc lập).
 
-Lựa chọn hàm mất mát phản ánh giả định về mô hình nhiễu của dữ liệu. Tối thiểu hóa MSE tương đương với ước lượng hợp lý cực đại dưới giả định nhiễu chuẩn $$p(\mathbf{x}|\mathbf{z}) = \mathcal{N}(\mathbf{x}; g_\theta(\mathbf{z}), \sigma^2 I)$$. Binary cross-entropy giả định mỗi điểm ảnh tuân theo phân phối Bernoulli với xác suất $$\hat{x}_i$$; trong thực tế, hàm này cũng thường hoạt động tốt với ảnh có giá trị chuẩn hóa về đoạn [0, 1]. Ở mức cao hơn, có thể dùng hàm mất mát cảm nhận đo khoảng cách trong không gian đặc trưng của mạng tiền huấn luyện.
+Lựa chọn hàm mất mát phản ánh giả định về mô hình nhiễu của dữ liệu. Tối thiểu hóa MSE tương đương với ước lượng hợp lý cực đại dưới giả định nhiễu chuẩn $$p(\mathbf{x}\vert \mathbf{z}) = \mathcal{N}(\mathbf{x}; g_\theta(\mathbf{z}), \sigma^2 I)$$. Binary cross-entropy giả định mỗi điểm ảnh tuân theo phân phối Bernoulli với xác suất $$\hat{x}_i$$; trong thực tế, hàm này cũng thường hoạt động tốt với ảnh có giá trị chuẩn hóa về đoạn [0, 1]. Ở mức cao hơn, có thể dùng hàm mất mát cảm nhận đo khoảng cách trong không gian đặc trưng của mạng tiền huấn luyện.
 
 Số chiều nút thắt $$k$$ điều chỉnh sự đánh đổi giữa mức độ nén và độ trung thực tái tạo. Giá trị $$k$$ rất nhỏ (2–3 chiều) thuận tiện cho việc trực quan hóa không gian ẩn nhưng dễ làm mất chi tiết quan trọng; giá trị trung bình (32–128 chiều đối với ảnh cỡ nhỏ) cân bằng tốt giữa nén và chất lượng tái tạo; còn $$k$$ quá lớn làm giảm áp lực nén.
 

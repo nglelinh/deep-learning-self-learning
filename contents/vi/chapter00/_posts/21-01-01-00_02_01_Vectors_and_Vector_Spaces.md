@@ -118,7 +118,7 @@ $$\mathbf{e}_1 = \begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \mathbf{e}
 Mọi chuẩn $$\|\cdot\|$$ đều phải thỏa mãn ba tính chất:
 
 1. **Tính không âm:** $$\|\mathbf{x}\| \geq 0$$, và $$\|\mathbf{x}\| = 0$$ khi và chỉ khi $$\mathbf{x} = \mathbf{0}$$.
-2. **Tính thuần nhất tuyệt đối:** $$\|t\mathbf{x}\| = |t| \|\mathbf{x}\|$$ với mọi số thực $$t$$.
+2. **Tính thuần nhất tuyệt đối:** $$\|t\mathbf{x}\| = \vert t\vert  \|\mathbf{x}\|$$ với mọi số thực $$t$$.
 3. **Bất đẳng thức tam giác:** $$\|\mathbf{x} + \mathbf{y}\| \leq \|\mathbf{x}\| + \|\mathbf{y}\|$$.
 
 ### Các chuẩn thông dụng
@@ -140,8 +140,8 @@ $$\|\mathbf{x}\|_\infty = \max_{i} |x_i|$$
 
 **Ví dụ:** Với $$\mathbf{x} = \begin{pmatrix} 3 \\ -4 \\ 1 \end{pmatrix}$$:
 - $$\|\mathbf{x}\|_2 = \sqrt{3^2 + (-4)^2 + 1^2} = \sqrt{26} \approx 5{,}1$$
-- $$\|\mathbf{x}\|_1 = |3| + |-4| + |1| = 8$$
-- $$\|\mathbf{x}\|_\infty = \max\{|3|, |-4|, |1|\} = 4$$
+- $$\|\mathbf{x}\|_1 = \vert 3\vert  + \vert -4\vert  + \vert 1\vert  = 8$$
+- $$\|\mathbf{x}\|_\infty = \max\{\vert 3\vert , \vert -4\vert , \vert 1\vert \} = 4$$
 
 ---
 

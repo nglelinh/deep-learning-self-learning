@@ -13,27 +13,27 @@ Raw gradient saliency maps suffer from a nasty mathematical flaw: inside a satur
 
 ## Key ideas: Axiomatic Attribution Theory
 
-- **Pillar 1 — Integrated Gradients & Completeness**: Integrates gradients along the straight-line path from baseline $x'$ to input $x$: $\text{IG}_i(x) = (x_i - x'_i)\int_0^1 \frac{\partial F(x' + \alpha(x-x'))}{\partial x_i}\,d\alpha$, satisfying both Sensitivity and Completeness axioms.
+- **Pillar 1 — Integrated Gradients & Completeness**: Integrates gradients along the straight-line path from baseline $$x'$$ to input $$x$$: $$\text{IG}_i(x) = (x_i - x'_i)\int_0^1 \frac{\partial F(x' + \alpha(x-x'))}{\partial x_i}\,d\alpha$$, satisfying both Sensitivity and Completeness axioms.
 - **Pillar 2 — Cooperative Game Theory & Shapley Values (SHAP)**: Treats features as players in a coalition game and proves there is a *unique* attribution satisfying Efficiency, Symmetry, Dummy, and Additivity.
-- **Pillar 3 — Layer-Wise Relevance Propagation (LRP)**: Propagates the output logit $f(x)$ backward layer by layer while conserving total relevance $\sum_i R_i^{(l)} = \sum_j R_j^{(l+1)}$ at every layer.
+- **Pillar 3 — Layer-Wise Relevance Propagation (LRP)**: Propagates the output logit $$f(x)$$ backward layer by layer while conserving total relevance $$\sum_i R_i^{(l)} = \sum_j R_j^{(l+1)}$$ at every layer.
 - **Pillar 4 — Attention vs. Explanation Debate**: Clarifies why raw Transformer attention weights do not automatically equal causal feature importance unless validated by gradient or ablation tests.
 
 ### Worked example: Computing Exact Shapley Values for a 2-Feature Classifier
 
-Suppose a loan-approval model $v(S)$ uses two binary features: $A$ (high income) and $B$ (clean credit history), with subset outputs:
+Suppose a loan-approval model $$v(S)$$ uses two binary features: $$A$$ (high income) and $$B$$ (clean credit history), with subset outputs:
 $$v(\varnothing) = 0.20, \quad v(\{A\}) = 0.50, \quad v(\{B\}) = 0.40, \quad v(\{A, B\}) = 0.90.$$
 
-1. **Compute marginal contributions of Feature $A$ across both arrival orders** ($2! = 2$ permutations):
-   - Order $(A, B)$: $v(\{A\}) - v(\varnothing) = 0.50 - 0.20 = +0.30$.
-   - Order $(B, A)$: $v(\{A, B\}) - v(\{B\}) = 0.90 - 0.40 = +0.50$.
-   - Average Shapley value $\phi_A = \frac{0.30 + 0.50}{2} = +0.40$.
-2. **Compute marginal contributions of Feature $B$**:
-   - Order $(B, A)$: $v(\{B\}) - v(\varnothing) = 0.40 - 0.20 = +0.20$.
-   - Order $(A, B)$: $v(\{A, B\}) - v(\{A\}) = 0.90 - 0.50 = +0.40$.
-   - Average Shapley value $\phi_B = \frac{0.20 + 0.40}{2} = +0.30$.
+1. **Compute marginal contributions of Feature $$A$$ across both arrival orders** ($$2! = 2$$ permutations):
+   - Order $$(A, B)$$: $$v(\{A\}) - v(\varnothing) = 0.50 - 0.20 = +0.30$$.
+   - Order $$(B, A)$$: $$v(\{A, B\}) - v(\{B\}) = 0.90 - 0.40 = +0.50$$.
+   - Average Shapley value $$\phi_A = \frac{0.30 + 0.50}{2} = +0.40$$.
+2. **Compute marginal contributions of Feature $$B$$**:
+   - Order $$(B, A)$$: $$v(\{B\}) - v(\varnothing) = 0.40 - 0.20 = +0.20$$.
+   - Order $$(A, B)$$: $$v(\{A, B\}) - v(\{A\}) = 0.90 - 0.50 = +0.40$$.
+   - Average Shapley value $$\phi_B = \frac{0.20 + 0.40}{2} = +0.30$$.
 3. **Verify the Efficiency Axiom**:
    $$v(\varnothing) + \phi_A + \phi_B = 0.20 + 0.40 + 0.30 = 0.90 = v(\{A, B\}).$$
-4. **Takeaway**: Notice the $0.20$ synergy bonus when both $A$ and $B$ are present is split fairly ($+0.10$ each) between the two features—something single-feature leave-one-out ablation fails to conserve.
+4. **Takeaway**: Notice the $0.20$ synergy bonus when both $$A$$ and $$B$$ are present is split fairly ($+0.10$ each) between the two features—something single-feature leave-one-out ablation fails to conserve.
 
 # Model Interpretability: Understanding the Black Box
 
@@ -77,7 +77,7 @@ $$\phi_i = \sum_{S \subseteq \mathcal{F} \backslash \{i\}} \frac{|S|!(|\mathcal{
 
 where $$\mathcal{F}$$ is all features, $$S$$ are feature subsets, $$f(S)$$ is model output with only features in $$S$$ present (others set to baseline). This computes the average marginal contribution of feature $$i$$ across all possible feature coalitions—a fair allocation of prediction among features.
 
-Computing exact Shapley values requires $$2^{|\mathcal{F}|}$$ model evaluations (exponential in features), so approximations are used. Kernel SHAP approximates through weighted linear regression. For tree-based models, TreeSHAP computes exactly in polynomial time.
+Computing exact Shapley values requires $$2^{\vert \mathcal{F}\vert }$$ model evaluations (exponential in features), so approximations are used. Kernel SHAP approximates through weighted linear regression. For tree-based models, TreeSHAP computes exactly in polynomial time.
 
 ### Layer-wise Relevance Propagation (LRP)
 

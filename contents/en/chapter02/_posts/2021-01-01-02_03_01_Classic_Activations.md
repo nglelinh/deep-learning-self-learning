@@ -83,7 +83,7 @@ $$\sigma'(z) = \sigma(z)(1 - \sigma(z))$$
 - Historically popular
 
 **Disadvantages:**
-- **Vanishing gradient problem**: Gradients near 0 for $$|z| > 4$$
+- **Vanishing gradient problem**: Gradients near 0 for $$\vert z\vert  > 4$$
 - **Not zero-centered**: Outputs always positive
 - **Computationally expensive**: Requires exponential calculation
 

@@ -113,7 +113,7 @@ A **norm** is a function that assigns a "length" or "size" to a vector. It gener
 Any norm $$\|\cdot\|$$ must satisfy three properties:
 
 1. **Non-negativity:** $$\|\mathbf{x}\| \geq 0$$, and $$\|\mathbf{x}\| = 0$$ if and only if $$\mathbf{x} = \mathbf{0}$$
-2. **Homogeneity:** $$\|t\mathbf{x}\| = |t| \|\mathbf{x}\|$$ for any scalar $$t$$
+2. **Homogeneity:** $$\|t\mathbf{x}\| = \vert t\vert  \|\mathbf{x}\|$$ for any scalar $$t$$
 3. **Triangle Inequality:** $$\|\mathbf{x} + \mathbf{y}\| \leq \|\mathbf{x}\| + \|\mathbf{y}\|$$
 
 ### Common Norms
@@ -135,8 +135,8 @@ The largest component in absolute value.
 
 **Example:** For $$\mathbf{x} = \begin{pmatrix} 3 \\ -4 \\ 1 \end{pmatrix}$$:
 - $$\|\mathbf{x}\|_2 = \sqrt{3^2 + (-4)^2 + 1^2} = \sqrt{26} \approx 5.1$$
-- $$\|\mathbf{x}\|_1 = |3| + |-4| + |1| = 8$$
-- $$\|\mathbf{x}\|_\infty = \max\{|3|, |-4|, |1|\} = 4$$
+- $$\|\mathbf{x}\|_1 = \vert 3\vert  + \vert -4\vert  + \vert 1\vert  = 8$$
+- $$\|\mathbf{x}\|_\infty = \max\{\vert 3\vert , \vert -4\vert , \vert 1\vert \} = 4$$
 
 ---
 

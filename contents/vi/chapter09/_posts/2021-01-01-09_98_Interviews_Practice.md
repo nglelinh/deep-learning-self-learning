@@ -30,7 +30,7 @@ Giả sử đạo hàm từ dữ liệu bằng $$0$$ (trọng số này không g
 | Loại phạt | Công thức lực kéo (gradient phạt) | Độ lớn bước kéo $$\eta \cdot \text{grad}$$ | Giá trị $$w_{\text{new}}$$ sau 1 bước | Hệ quả hình học |
 | :--- | :---: | :---: | :---: | :--- |
 | **Phạt $$L_2$$** ($$\frac{\lambda}{2}w^2$$) | $$\lambda w = 0{,}1(0{,}05) = 0{,}005$$ | $$0{,}0025$$ | $$0{,}05 - 0{,}0025 = \mathbf{0{,}0475}$$ | Lực kéo yếu dần theo $$w$$ $$\to$$ chỉ tiệm cận 0 |
-| **Phạt $$L_1$$** ($$\lambda |w|$$) | $$\lambda \operatorname{sign}(w) = 0{,}1$$ | $$0{,}0500$$ | $$0{,}05 - 0{,}05 = \mathbf{0{,}0000}$$ | Lực kéo không đổi $$\to$$ chạm chính xác **0** (thưa!) |
+| **Phạt $$L_1$$** ($$\lambda \vert w\vert $$) | $$\lambda \operatorname{sign}(w) = 0{,}1$$ | $$0{,}0500$$ | $$0{,}05 - 0{,}05 = \mathbf{0{,}0000}$$ | Lực kéo không đổi $$\to$$ chạm chính xác **0** (thưa!) |
 
 Chỉ bằng 2 dòng tính tay như vậy trong buổi phỏng vấn, bạn đã giải thích trọn vẹn bản chất toán học của độ thưa $$L_1$$ mà không cần vẽ hình phức tạp!
 

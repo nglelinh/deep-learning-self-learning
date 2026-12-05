@@ -14,14 +14,14 @@ categories:
 ## Kiến thức cần nhớ: Nền tảng toán học phân loại các họ mô hình sinh
 
 - **Quy tắc chuỗi và mô hình tự hồi quy:** Dùng đồng nhất thức $$p(\mathbf{x}) = \prod_{i=1}^d p(x_i \mid \mathbf{x}_{<i})$$ để biến mật độ đồng thời phức tạp thành chuỗi bài toán phân loại/hồi quy có điều kiện tính được chính xác.
-- **Định lý đổi biến và chuẩn hóa luồng (Normalizing Flows):** Khai thác phép biến đổi khả nghịch $$\mathbf{x} = f(\mathbf{z})$$ cùng định thức ma trận Jacobian $$|\det J_{f^{-1}}(\mathbf{x})|$$ để vừa lấy mẫu nhanh vừa tính mật độ chính xác.
-- **Suy diễn biến phân và cận dưới ELBO:** Khi tích phân biên $$\int p(\mathbf{x}|\mathbf{z})p(\mathbf{z})d\mathbf{z}$$ bất khả tính, đưa vào phân phối xấp xỉ $$q_\phi(\mathbf{z}|\mathbf{x})$$ để tối ưu cận dưới khả tính.
+- **Định lý đổi biến và chuẩn hóa luồng (Normalizing Flows):** Khai thác phép biến đổi khả nghịch $$\mathbf{x} = f(\mathbf{z})$$ cùng định thức ma trận Jacobian $$\vert \det J_{f^{-1}}(\mathbf{x})\vert $$ để vừa lấy mẫu nhanh vừa tính mật độ chính xác.
+- **Suy diễn biến phân và cận dưới ELBO:** Khi tích phân biên $$\int p(\mathbf{x}\vert \mathbf{z})p(\mathbf{z})d\mathbf{z}$$ bất khả tính, đưa vào phân phối xấp xỉ $$q_\phi(\mathbf{z}\vert \mathbf{x})$$ để tối ưu cận dưới khả tính.
 - **Khoảng cách giữa hai phân phối (KL, FID, IS):** Liên kết lý thuyết thông tin (phân kỳ KL, entropy) với hình học xác suất (khoảng cách Fréchet giữa hai phân phối chuẩn) để đánh giá chất lượng sinh.
 
 ### Giải thích: Tính tay định thức Jacobian trong mô hình luồng và chỉ số FID trên đặc trưng 1D
 
 **Phần A — Công thức đổi biến (Normalizing Flow 1D):** Giả sử biến ẩn $$z \sim \mathcal{N}(0, 1)$$ có mật độ $$p_z(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$$, và phép biến đổi khả nghịch là $$x = f(z) = 2z + 3$$ (nên $$z = f^{-1}(x) = \frac{x - 3}{2}$$).
-1. Tính đạo hàm ngược: $$\left|\frac{df^{-1}(x)}{dx}\right| = \frac{1}{2} = 0{,}5$$.
+1. Tính đạo hàm ngược: $$\left\vert \frac{df^{-1}(x)}{dx}\right\vert  = \frac{1}{2} = 0{,}5$$.
 2. Tại điểm $$x = 5$$, ta có $$z = (5-3)/2 = 1$$ và $$p_z(1) = \frac{1}{\sqrt{2\pi}}e^{-0{,}5} \approx 0{,}2420$$.
 3. Mật độ tại $$x = 5$$ là $$p_x(5) = 0{,}2420 \times 0{,}5 = 0{,}1210$$. Hệ số Jacobian $$0{,}5$$ chính là yếu tố bảo toàn tổng xác suất bằng $$1$$ khi phép biến đổi kéo giãn trục số gấp đôi.
 
@@ -39,7 +39,7 @@ Sự khác biệt cốt lõi nằm ở mức độ hiểu cấu trúc dữ liệ
 
 Cơ sở toán học của mô hình sinh dựa trên lý thuyết xác suất và thống kê. Ta giả định dữ liệu $$\mathbf{x}$$ được lấy mẫu từ một phân phối thật chưa biết $$p_{\text{data}}(\mathbf{x})$$. Mục tiêu là học một phân phối tham số $$p_{\text{model}}(\mathbf{x}; \theta)$$ (với $$\theta$$ là trọng số mạng nơ-ron) sao cho gần với $$p_{\text{data}}$$. Nếu phép xấp xỉ đủ tốt, việc lấy mẫu từ $$p_{\text{model}}$$ sẽ tạo ra các mẫu khó phân biệt với dữ liệu thật. Khung tiếp cận này kết nối trực tiếp mô hình sinh với ước lượng hợp lý cực đại (*maximum likelihood estimation*), suy diễn biến phân (*variational inference*) và lý thuyết thông tin, đồng thời tận dụng khả năng biểu diễn hàm phi tuyến linh hoạt của mạng nơ-ron.
 
-Mỗi họ mô hình sinh mang lại sự đánh đổi riêng giữa chất lượng mẫu, độ ổn định khi huấn luyện, khả năng tính xác suất và chi phí tính toán. Mô hình tự hồi quy (*autoregressive models*) như PixelCNN biểu diễn tường minh $$p(\mathbf{x}) = \prod_i p(x_i | x_{<i})$$, phân rã quá trình sinh thành chuỗi phân phối điều kiện; chúng cho phép tính chính xác hàm hợp lý và huấn luyện ổn định, nhưng tốc độ sinh chậm do phải tạo từng phần tử tuần tự. Variational Autoencoder (VAE) đưa vào biến ẩn $$\mathbf{z}$$ với $$p(\mathbf{x}) = \int p(\mathbf{x}|\mathbf{z})p(\mathbf{z})d\mathbf{z}$$ và tối ưu cận dưới khả tính của log-hợp lý; VAE lấy mẫu nhanh và có cơ sở xác suất chặt chẽ, nhưng ảnh sinh ra thường hơi mờ. Mạng sinh đối kháng (GAN) không mô hình hóa mật độ tường minh mà dùng cơ chế đối kháng để học trực tiếp hàm lấy mẫu từ $$p_{\text{data}}$$; GAN thường tạo ảnh sắc nét hơn nhưng dễ gặp bất ổn khi huấn luyện và hiện tượng sụp đổ mode (*mode collapse*).
+Mỗi họ mô hình sinh mang lại sự đánh đổi riêng giữa chất lượng mẫu, độ ổn định khi huấn luyện, khả năng tính xác suất và chi phí tính toán. Mô hình tự hồi quy (*autoregressive models*) như PixelCNN biểu diễn tường minh $$p(\mathbf{x}) = \prod_i p(x_i \vert  x_{<i})$$, phân rã quá trình sinh thành chuỗi phân phối điều kiện; chúng cho phép tính chính xác hàm hợp lý và huấn luyện ổn định, nhưng tốc độ sinh chậm do phải tạo từng phần tử tuần tự. Variational Autoencoder (VAE) đưa vào biến ẩn $$\mathbf{z}$$ với $$p(\mathbf{x}) = \int p(\mathbf{x}\vert \mathbf{z})p(\mathbf{z})d\mathbf{z}$$ và tối ưu cận dưới khả tính của log-hợp lý; VAE lấy mẫu nhanh và có cơ sở xác suất chặt chẽ, nhưng ảnh sinh ra thường hơi mờ. Mạng sinh đối kháng (GAN) không mô hình hóa mật độ tường minh mà dùng cơ chế đối kháng để học trực tiếp hàm lấy mẫu từ $$p_{\text{data}}$$; GAN thường tạo ảnh sắc nét hơn nhưng dễ gặp bất ổn khi huấn luyện và hiện tượng sụp đổ mode (*mode collapse*).
 
 Trong thực tế, mô hình sinh được ứng dụng rộng rãi ở nhiều lĩnh vực. Trong thị giác máy tính, chúng hỗ trợ tăng cường dữ liệu, siêu phân giải (*super-resolution* — nâng độ phân giải ảnh), khôi phục vùng ảnh khuyết (*inpainting*) và chuyển đổi phong cách (*style transfer*). Trong xử lý ngôn ngữ tự nhiên, chúng là nền tảng cho sinh văn bản, dịch máy và tạo dữ liệu bổ sung cho ngôn ngữ ít tài nguyên. Trong hóa dược, mô hình sinh hỗ trợ đề xuất cấu trúc phân tử mới; trong phát hiện bất thường, chúng xác định điểm ngoại lai bằng cách đo mức độ phù hợp với phân phối đã học.
 
@@ -81,7 +81,7 @@ Với dữ liệu nhiều chiều, khó khăn chính là thiết kế hàm mật
 
 $$p(\mathbf{x}) = p(x_1) p(x_2|x_1) p(x_3|x_1, x_2) \cdots p(x_d|x_1, \ldots, x_{d-1}) = \prod_{i=1}^{d} p(x_i|\mathbf{x}_{<i})$$
 
-Mỗi phân phối điều kiện $$p(x_i|\mathbf{x}_{<i})$$ được mô hình hóa bằng mạng nơ-ron. Cách này cho phép tính chính xác $$p(\mathbf{x})$$ cho mọi điểm $$\mathbf{x}$$, nhưng tốc độ sinh mẫu chậm do phải sinh tuần tự từng chiều và phụ thuộc vào thứ tự sắp xếp các biến.
+Mỗi phân phối điều kiện $$p(x_i\vert \mathbf{x}_{<i})$$ được mô hình hóa bằng mạng nơ-ron. Cách này cho phép tính chính xác $$p(\mathbf{x})$$ cho mọi điểm $$\mathbf{x}$$, nhưng tốc độ sinh mẫu chậm do phải sinh tuần tự từng chiều và phụ thuộc vào thứ tự sắp xếp các biến.
 
 *Mô hình dựa trên luồng (flow-based models)* sử dụng phép biến đổi khả nghịch $$\mathbf{x} = f(\mathbf{z})$$ với $$\mathbf{z} \sim p_{\mathbf{z}}$$ tuân theo phân phối đơn giản (như chuẩn hóa Gaussian). Theo công thức đổi biến xác suất:
 
@@ -93,7 +93,7 @@ Cách tiếp cận này vừa đánh giá được mật độ chính xác vừa
 
 *GAN* học một bộ sinh (*generator*) $$G: \mathcal{Z} \to \mathcal{X}$$ sao cho khi $$\mathbf{z} \sim p_{\mathbf{z}}$$ thì $$G(\mathbf{z})$$ có phân phối gần với $$p_{\text{data}}$$. Ta không tính tường minh $$p_{\text{model}}$$ mà huấn luyện thông qua mục tiêu đối kháng để đổi lấy tốc độ lấy mẫu nhanh.
 
-*VAE* nằm ở nhóm trung gian (mật độ tường minh xấp xỉ): mô hình biểu diễn tường minh $$p(\mathbf{x}|\mathbf{z})$$, nhưng việc lấy tích phân biên theo biến ẩn $$\mathbf{z}$$ được xấp xỉ bằng suy diễn biến phân, tối ưu cận dưới ELBO thay vì log-hợp lý chính xác.
+*VAE* nằm ở nhóm trung gian (mật độ tường minh xấp xỉ): mô hình biểu diễn tường minh $$p(\mathbf{x}\vert \mathbf{z})$$, nhưng việc lấy tích phân biên theo biến ẩn $$\mathbf{z}$$ được xấp xỉ bằng suy diễn biến phân, tối ưu cận dưới ELBO thay vì log-hợp lý chính xác.
 
 Việc chọn họ mô hình nào phụ thuộc vào yêu cầu bài toán: cần tính xác suất chính xác (cho phát hiện bất thường, nén dữ liệu), cần lấy mẫu nhanh theo thời gian thực, hay ưu tiên độ sắc nét của mẫu hơn tính ổn định khi huấn luyện.
 
@@ -102,7 +102,7 @@ Việc chọn họ mô hình nào phụ thuộc vào yêu cầu bài toán: cầ
 Nhiều mô hình sinh đưa thêm biến ẩn $$\mathbf{z}$$ để biểu diễn các nhân tố nền tảng chi phối sự biến thiên của dữ liệu. Quy trình sinh gồm hai bước:
 
 1. Lấy mẫu mã ẩn từ phân phối tiên nghiệm: $$\mathbf{z} \sim p(\mathbf{z})$$ (thường chọn $$\mathcal{N}(0, I)$$).
-2. Sinh dữ liệu có điều kiện: $$\mathbf{x} \sim p(\mathbf{x}|\mathbf{z}; \theta)$$.
+2. Sinh dữ liệu có điều kiện: $$\mathbf{x} \sim p(\mathbf{x}\vert \mathbf{z}; \theta)$$.
 
 Phân phối biên của dữ liệu khi đó là:
 
@@ -110,7 +110,7 @@ $$p(\mathbf{x}; \theta) = \int p(\mathbf{x}|\mathbf{z}; \theta) p(\mathbf{z}) d\
 
 Khung mô hình này rất hữu ích vì các chiều của biến ẩn có thể tương ứng với những thuộc tính diễn giải được (chẳng hạn góc mặt, ánh sáng, biểu cảm đối với ảnh khuôn mặt), đồng thời biểu diễn đa tạp dữ liệu nhiều chiều trong không gian thấp chiều hơn. Khó khăn nằm ở chỗ tích phân biên theo biến liên tục $$\mathbf{z}$$ không thể tính trực tiếp. Các họ mô hình giải quyết vấn đề này theo cách khác nhau:
 
-VAE áp dụng suy diễn biến phân, giới thiệu bộ mã hóa (*encoder*) $$q(\mathbf{z}|\mathbf{x}; \phi)$$ để xấp xỉ phân phối hậu nghiệm $$p(\mathbf{z}|\mathbf{x})$$ và tối đa hóa cận dưới bằng chứng (*Evidence Lower Bound* — ELBO):
+VAE áp dụng suy diễn biến phân, giới thiệu bộ mã hóa (*encoder*) $$q(\mathbf{z}\vert \mathbf{x}; \phi)$$ để xấp xỉ phân phối hậu nghiệm $$p(\mathbf{z}\vert \mathbf{x})$$ và tối đa hóa cận dưới bằng chứng (*Evidence Lower Bound* — ELBO):
 
 $$\log p(\mathbf{x}; \theta) \geq \mathbb{E}_{\mathbf{z} \sim q(\mathbf{z}|\mathbf{x}; \phi)}[\log p(\mathbf{x}|\mathbf{z}; \theta)] - KL(q(\mathbf{z}|\mathbf{x}; \phi) \| p(\mathbf{z}))$$
 
@@ -128,7 +128,7 @@ GAN bỏ qua hoàn toàn tích phân hợp lý và huấn luyện trực tiếp 
 
 $$IS = \exp(\mathbb{E}_{\mathbf{x} \sim p_G}[KL(p(y|\mathbf{x}) \| p(y))])$$
 
-IS phản ánh đồng thời độ rõ nét (phân phối có điều kiện $$p(y|\mathbf{x})$$ tập trung vào một lớp) và độ đa dạng (phân phối biên $$p(y)$$ trải đều các lớp). Giá trị cao hơn là tốt hơn, nhưng IS bị phụ thuộc vào các lớp của ImageNet và không phát hiện được hiện tượng ghi nhớ dữ liệu.
+IS phản ánh đồng thời độ rõ nét (phân phối có điều kiện $$p(y\vert \mathbf{x})$$ tập trung vào một lớp) và độ đa dạng (phân phối biên $$p(y)$$ trải đều các lớp). Giá trị cao hơn là tốt hơn, nhưng IS bị phụ thuộc vào các lớp của ImageNet và không phát hiện được hiện tượng ghi nhớ dữ liệu.
 
 **Fréchet Inception Distance (FID)**: so sánh phân phối đặc trưng trích từ mạng Inception của tập mẫu thật và tập mẫu sinh dưới giả định phân phối chuẩn nhiều chiều:
 
@@ -154,7 +154,7 @@ Xét thêm một ví dụ đơn giản trong không gian 2D: phân phối dữ l
 
 $$p_{\text{data}}(\mathbf{x}) = 0.5 \mathcal{N}(\mathbf{x}; [2, 2], I) + 0.5 \mathcal{N}(\mathbf{x}; [-2, -2], I)$$
 
-- **Mô hình tự hồi quy** phân rã thành $$p(x_2|x_1)p(x_1)$$. Tại cụm thứ nhất có tâm [2, 2], thành phần tương ứng xấp xỉ $$p(x_1) \approx \mathcal{N}(2, 1)$$ và phân phối điều kiện $$p(x_2|x_1) \approx \mathcal{N}(2, 1)$$ (tương tự quanh [-2, -2] cho cụm thứ hai). Khi sinh mẫu, mô hình lấy mẫu $$x_1 \sim p(x_1)$$ rồi lấy mẫu $$x_2 \sim p(x_2|x_1)$$.
+- **Mô hình tự hồi quy** phân rã thành $$p(x_2\vert x_1)p(x_1)$$. Tại cụm thứ nhất có tâm [2, 2], thành phần tương ứng xấp xỉ $$p(x_1) \approx \mathcal{N}(2, 1)$$ và phân phối điều kiện $$p(x_2\vert x_1) \approx \mathcal{N}(2, 1)$$ (tương tự quanh [-2, -2] cho cụm thứ hai). Khi sinh mẫu, mô hình lấy mẫu $$x_1 \sim p(x_1)$$ rồi lấy mẫu $$x_2 \sim p(x_2\vert x_1)$$.
 - **VAE** sử dụng biến ẩn $$z \in \mathbb{R}$$, học cách ánh xạ vùng $$z < 0$$ sang cụm [-2, -2] và vùng $$z > 0$$ sang cụm [2, 2]. Khi sinh mẫu, chỉ cần lấy $$z \sim \mathcal{N}(0, 1)$$ và đưa qua bộ giải mã để thu được $$\mathbf{x}$$.
 - **GAN** huấn luyện bộ sinh ánh xạ nhiễu 1D $$z$$ sang điểm 2D sao cho bộ phân biệt không thể tách biệt với mẫu thật, ví dụ ánh xạ đoạn $$z \in [-3, 0]$$ sang cụm thứ nhất và $$z \in [0, 3]$$ sang cụm thứ hai.
 
