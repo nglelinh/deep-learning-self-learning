@@ -2,12 +2,15 @@
 layout: default
 ---
 
-<div class="post">
-  <h1 class="post-title">
+{% include textbook-lesson-head.html %}
+    <h1 class="textbook-lesson-title">
     {{ page.title }}
-  </h1>
-  {{ content }}
-</div>
+    </h1>
+  </header>
+  <div class="textbook-body">
+    {{ content }}
+  </div>
+</article>
 
 <!-- Back to Chapter Home Link -->
 {% if page.chapter %}

@@ -1,3 +1,5 @@
+require_relative 'lang_flags'
+
 module Jekyll
   class LanguageTag < Liquid::Tag
     def initialize(tag_name, lang, tokens)
@@ -106,10 +108,9 @@ module Jekyll
         other_url = "/contents/#{other_lang}/chapter00/"
       end
       
-      switch_text = site.config['t'][current_lang]['switch_language']
       baseurl = site.config['baseurl'] || ''
       
-      return "<a href=\"#{baseurl}#{other_url}\" class=\"language-switch\" title=\"#{switch_text}\">#{switch_text}</a>"
+      return Jekyll::LangFlags.render(site, current_lang, baseurl, other_url)
     end
   end
 end

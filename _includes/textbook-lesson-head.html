@@ -1,0 +1,12 @@
+{% comment %} Shared lesson shell (same look as the course template): chapter label, title, numbered sections via public/js/textbook.js. {% endcomment %}
+{% assign tb_lang = page.lang | default: site.default_lang %}
+{% assign tb_ch_raw = page.chapter | append: "" %}
+{% assign tb_ch_rest = tb_ch_raw | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" %}
+{% assign tb_prefix = "" %}
+{% if tb_ch_raw != "" and tb_ch_rest == "" %}
+  {% assign tb_ch = tb_ch_raw | plus: 0 %}
+  {% if page.order %}{% assign tb_prefix = tb_ch | append: "." | append: page.order | append: "." %}{% endif %}
+{% endif %}
+<article class="textbook-lesson post" data-tb-autonumber style="--tb-prefix: '{{ tb_prefix }}'; counter-reset: tb-section 0 tb-subsection 0 tb-example 0 tb-equation 0 tb-figure 0;">
+  <header class="textbook-chapter-header">
+    {% if tb_ch %}<p class="textbook-chapter-label">{% if tb_lang == 'vi' %}Chương{% else %}Chapter{% endif %} {{ tb_ch }}</p>{% endif %}

@@ -115,25 +115,6 @@ body {
   text-decoration: underline;
 }
 
-/* ── Language Indicator Pill (Understated Monochrome) ─────────── */
-
-.post-language,
-.post-language.lang-en,
-.post-language.lang-vi {
-  display: inline-block;
-  font-family: var(--course-sans);
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1.2;
-  padding: 0.22rem 0.6rem;
-  margin-top: 0;
-  margin-bottom: 0.85rem;
-  background-color: var(--course-bg-subtle);
-  border: 1px solid var(--course-border-strong);
-  border-radius: 3px;
-  color: var(--course-muted);
-}
-
 /* ── Blockquotes, Tables & Code ───────────────────────────────── */
 
 .container.content blockquote {
@@ -282,30 +263,60 @@ body {
   align-items: center;
 }
 
-.language-toggle a,
-.language-switch {
+/* ── Language switcher: VI / EN flags ────────────────────────── */
+
+.lang-flags {
   display: inline-flex;
   align-items: center;
-  font-family: var(--course-sans);
-  font-size: 0.84rem !important;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--course-text) !important;
-  background-color: var(--course-bg-subtle) !important;
-  border: 1px solid var(--course-border-strong) !important;
-  border-radius: 4px;
-  padding: 0.3rem 0.7rem !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  gap: 0.7rem;
+  padding: 0 0.3rem;
 }
 
-.language-toggle a:hover,
-.language-switch:hover {
-  background-color: #ecece9 !important;
-  border-color: var(--course-sidebar-bg) !important;
-  color: #000000 !important;
+.lang-flags .lang-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.2rem;
+  padding: 0 !important;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 3px;
+  background: none !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18) !important;
+  overflow: hidden;
+  line-height: 0;
+  text-decoration: none !important;
+  opacity: 0.4;
+  filter: saturate(0.55);
   transform: none !important;
+  transition: opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lang-flags .lang-flag .lang-flag-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lang-flags a.lang-flag:hover,
+.lang-flags a.lang-flag:focus-visible {
+  opacity: 0.9;
+  filter: none;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--course-accent) !important;
+}
+
+.lang-flags .lang-flag.is-current {
+  opacity: 1;
+  filter: none;
+  cursor: default;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18), 0 0 0 3px #ffffff, 0 0 0 4.5px var(--course-text) !important;
+}
+
+@media (max-width: 768px) {
+  .lang-flags { gap: 0.8rem; }
+  .lang-flags .lang-flag { width: 2rem; height: 1.35rem; }
 }
 
 .github-logo__wrapper {
