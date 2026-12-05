@@ -95,4 +95,4 @@ Kashani, S., and Ivry, A. *Deep Learning Interviews*, [arXiv:2201.00650](https:/
 
 - **xem trước** [MaDL - Information and Entropy](https://www.youtube.com/watch?v=pXh53lqPkHs) — Tübingen Machine Learning, English. Entropy is the information-theory prompt this practice set asks you to compute.
 - [MaDL - Kullback-Leibler Divergence](https://www.youtube.com/watch?v=vPvnpC0PNVQ) — Tübingen Machine Learning, English. KL divergence is the second information-theory object in these prompts.
-- [The paradox of the derivative | Chapter 2, Essence of calculus](https://www.youtube.com/watch?v=9vKqVkMQHKk) — 3Blue1Brown, English. The calculus prompts are about the derivative; this is the picture to redraw before answering.
+- [The paradox of the derivative &#124; Chapter 2, Essence of calculus](https://www.youtube.com/watch?v=9vKqVkMQHKk) — 3Blue1Brown, English. The calculus prompts are about the derivative; this is the picture to redraw before answering.

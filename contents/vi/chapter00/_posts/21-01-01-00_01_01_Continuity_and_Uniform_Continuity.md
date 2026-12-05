@@ -138,6 +138,6 @@ Ba lớp hàm trên tạo thành một quan hệ bao hàm theo chiều mạnh d�
 
 ## Video tham khảo
 
-- **Xem trước:** [Continuity at a point | Limits and continuity | AP Calculus AB | Khan Academy](https://www.youtube.com/watch?v=3KMqU5j7irw) — Khan Academy, tiếng Anh. Giải thích định nghĩa liên tục tại một điểm, là điểm khởi đầu của bài học này.
-- [Limits, L'Hôpital's rule, and epsilon delta definitions | Chapter 7, Essence of calculus](https://www.youtube.com/watch?v=kfF40MiS7zA) — 3Blue1Brown, tiếng Anh. Nửa sau video trình bày ngôn ngữ $$\varepsilon\text{-}\delta$$, công cụ dùng để mở rộng từ liên tục từng điểm lên liên tục đều.
-- [Real Analysis | Intro to uniform continuity.](https://www.youtube.com/watch?v=gioaYgOQ3AQ) — Michael Penn, tiếng Anh. Tập trung trực tiếp vào tính liên tục đều: một giá trị $$\delta$$ duy nhất dùng chung cho cả tập hợp.
+- **Xem trước:** [Continuity at a point &#124; Limits and continuity &#124; AP Calculus AB &#124; Khan Academy](https://www.youtube.com/watch?v=3KMqU5j7irw) — Khan Academy, tiếng Anh. Giải thích định nghĩa liên tục tại một điểm, là điểm khởi đầu của bài học này.
+- [Limits, L'Hôpital's rule, and epsilon delta definitions &#124; Chapter 7, Essence of calculus](https://www.youtube.com/watch?v=kfF40MiS7zA) — 3Blue1Brown, tiếng Anh. Nửa sau video trình bày ngôn ngữ $$\varepsilon\text{-}\delta$$, công cụ dùng để mở rộng từ liên tục từng điểm lên liên tục đều.
+- [Real Analysis &#124; Intro to uniform continuity.](https://www.youtube.com/watch?v=gioaYgOQ3AQ) — Michael Penn, tiếng Anh. Tập trung trực tiếp vào tính liên tục đều: một giá trị $$\delta$$ duy nhất dùng chung cho cả tập hợp.

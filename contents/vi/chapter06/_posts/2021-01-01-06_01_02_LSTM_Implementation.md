@@ -41,4 +41,4 @@ Phần cài đặt LSTM gồm hai nội dung chính:
 
 - **Xem trước:** [Illustrated Guide to LSTM's and GRU's: A step by step explanation](https://www.youtube.com/watch?v=8HyCNIVRbSU) — The AI Hacker (tiếng Anh). Theo dõi rõ từng cổng trước khi chuyển sang viết các phép toán tensor tương ứng.
 - [Long Short-Term Memory (LSTM), Clearly Explained](https://www.youtube.com/watch?v=YCzL96nL7j0) — StatQuest with Josh Starmer (tiếng Anh). Đối chiếu các phương trình toán học cần khớp với phần cài đặt.
-- [Simple Explanation of GRU (Gated Recurrent Units) | Deep Learning Tutorial 37 (Tensorflow & Python)](https://www.youtube.com/watch?v=tOuXgORsXJ4) — codebasics (tiếng Anh). Tài liệu bổ trợ cho phần cài đặt và so sánh GRU.
+- [Simple Explanation of GRU (Gated Recurrent Units) &#124; Deep Learning Tutorial 37 (Tensorflow & Python)](https://www.youtube.com/watch?v=tOuXgORsXJ4) — codebasics (tiếng Anh). Tài liệu bổ trợ cho phần cài đặt và so sánh GRU.

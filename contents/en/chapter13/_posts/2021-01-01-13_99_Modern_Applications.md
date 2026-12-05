@@ -82,4 +82,4 @@ Derive the ELBO and the reparameterization trick first. This lesson only shows *
 
 - **xem trước** [How does Stable Diffusion work? – Latent Diffusion Models EXPLAINED](https://www.youtube.com/watch?v=J87hffSMB60) — AI Coffee Break with Letitia, English. The Stable Diffusion VAE is the deployed descendant this note describes.
 - [Variational Autoencoders](https://www.youtube.com/watch?v=9zKuYvjFFS8) — Arxiv Insights, English. The ELBO that VAE still trains, even when it is only a compressor in front of diffusion.
-- [But how do AI images and videos actually work? | Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, English. What the diffusion model does with the VAE's latent.
+- [But how do AI images and videos actually work? &#124; Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, English. What the diffusion model does with the VAE's latent.

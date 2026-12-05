@@ -410,4 +410,4 @@ Lan truyền ngược áp dụng quy tắc dây chuyền một cách hiệu qu�
 
 - **Xem trước:** [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, tiếng Anh. Xây dựng từng dòng một bộ máy autograd gọn nhẹ để hiểu trọn vẹn lan truyền ngược.
 - [Neural Networks Pt. 2: Backpropagation Main Ideas](https://www.youtube.com/watch?v=IN2XmBhILt4) — StatQuest with Josh Starmer, tiếng Anh. Minh họa quy tắc dây chuyền trên đại lượng vô hướng để đối chiếu song song với mã nguồn.
-- [Xây dựng mạng nơ-ron nhân tạo từ con số 0 | Writing a Neural Network from scratch](https://www.youtube.com/watch?v=VBviWbusHd8) — Học Lập Trình cùng Phát, tiếng Việt. Hướng dẫn viết mạng neuron từ đầu bằng tiếng Việt, bao gồm cả bước lan truyền ngược.
+- [Xây dựng mạng nơ-ron nhân tạo từ con số 0 &#124; Writing a Neural Network from scratch](https://www.youtube.com/watch?v=VBviWbusHd8) — Học Lập Trình cùng Phát, tiếng Việt. Hướng dẫn viết mạng neuron từ đầu bằng tiếng Việt, bao gồm cả bước lan truyền ngược.

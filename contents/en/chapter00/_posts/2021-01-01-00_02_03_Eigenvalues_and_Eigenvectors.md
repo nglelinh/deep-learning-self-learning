@@ -226,5 +226,5 @@ Understanding eigenvalues and eigenvectors provides deep insights into the geome
 
 ## Video tham khảo
 
-- **xem trước** [Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra](https://www.youtube.com/watch?v=PFDu9oVAE-g) — 3Blue1Brown, English. The geometric definition: Av is a scaled copy of v.
+- **xem trước** [Eigenvectors and eigenvalues &#124; Chapter 14, Essence of linear algebra](https://www.youtube.com/watch?v=PFDu9oVAE-g) — 3Blue1Brown, English. The geometric definition: Av is a scaled copy of v.
 - [MaDL - Eigenvalue and Singular Value Decomposition](https://www.youtube.com/watch?v=-GcrsEqzmsA) — Tübingen Machine Learning, English. Computes eigenvalues and the SVD the lesson's diagonalization section leads into.

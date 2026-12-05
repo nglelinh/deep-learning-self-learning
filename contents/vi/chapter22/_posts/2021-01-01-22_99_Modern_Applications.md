@@ -77,4 +77,4 @@ Trước hết nên tự cài đặt một lớp truyền thông điệp cơ b�
 
 - **Xem trước** [Graph Neural Networks Explained: A Clear Guide to GNN Basics & Models](https://www.youtube.com/watch?v=eGoszzMkGfU) — IBM Technology, tiếng Anh. Ôn lại cơ chế truyền thông điệp mà Graph Transformer mở rộng bằng trọng số *attention* học được.
 - [Message Passing: How Graph Neural Networks Actually Work](https://www.youtube.com/watch?v=1DmNdMUbDkg) — The Synthetic Mind, tiếng Anh. Làm rõ một vòng truyền thông điệp cục bộ để đối chiếu với khối Graph Transformer.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Giải thích cơ chế *self-attention* toàn cục khi nút có thể trao đổi thông tin vượt ra ngoài tập láng giềng trực tiếp.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Giải thích cơ chế *self-attention* toàn cục khi nút có thể trao đổi thông tin vượt ra ngoài tập láng giềng trực tiếp.

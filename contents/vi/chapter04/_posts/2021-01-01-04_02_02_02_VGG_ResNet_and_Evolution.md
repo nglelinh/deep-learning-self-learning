@@ -389,4 +389,4 @@ Sử dụng tìm kiếm kiến trúc neuron để xây dựng mạng cơ sở hi
 
 - **Xem trước:** [Residual Networks (ResNet) \[Physics Informed Machine Learning\]](https://www.youtube.com/watch?v=w1UsKanMatM) — Steve Brunton, tiếng Anh. Diễn giải trực quan khối dư như sự kết hợp giữa các tầng tích chập kiểu VGG và đường nối tắt.
 - [C4W2L04 Why ResNets Work](https://www.youtube.com/watch?v=RYth6EbBUqM) — DeepLearningAI, tiếng Anh. Giải thích rõ vì sao đường nối tắt giúp tăng độ sâu mà không làm suy giảm quá trình huấn luyện.
-- [Lecture 9 | CNN Architectures](https://www.youtube.com/watch?v=DAOcjicFr1Y) — Stanford University School of Engineering, tiếng Anh. Tổng hợp mạch tiến hóa từ VGG đến ResNet theo dòng thời gian.
+- [Lecture 9 &#124; CNN Architectures](https://www.youtube.com/watch?v=DAOcjicFr1Y) — Stanford University School of Engineering, tiếng Anh. Tổng hợp mạch tiến hóa từ VGG đến ResNet theo dòng thời gian.

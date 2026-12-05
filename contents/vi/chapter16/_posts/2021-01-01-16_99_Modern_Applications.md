@@ -77,4 +77,4 @@ Phần suy diễn NT-Xent và công thức MLM của BERT trong các bài cốt 
 
 - **Xem trước** [DINOv2 from Meta AI - Finally a Foundational Model in Computer Vision?](https://www.youtube.com/watch?v=csEgtSh7jV4) — AI Papers Academy, tiếng Anh. Giới thiệu DINOv2, mạng xương sống thị giác đóng băng có thể dùng cho nhiều tác vụ mà không cần tinh chỉnh toàn bộ.
 - [DINO: Emerging Properties in Self-Supervised Vision Transformers (Facebook AI Research Explained)](https://www.youtube.com/watch?v=h3ij3F3cPIk) — Yannic Kilcher, tiếng Anh. Trình bày DINO, nền tảng tiền thân mà DINOv2 mở rộng.
-- [Contrastive Learning with SimCLR | Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) — Deepia, tiếng Anh. Minh họa mục tiêu học đối chiếu, tiền đề của nhiều mô hình thị giác tự giám sát hiện đại.
+- [Contrastive Learning with SimCLR &#124; Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) — Deepia, tiếng Anh. Minh họa mục tiêu học đối chiếu, tiền đề của nhiều mô hình thị giác tự giám sát hiện đại.

@@ -152,5 +152,5 @@ Như vậy, bộ phát hiện đã đồng thời nhận dạng lớp và địn
 ## Video tham khảo
 
 - **Xem trước** [How YOLO Object Detection Works](https://www.youtube.com/watch?v=svn9-xV7wjk) — DeepBean, tiếng Anh. Minh họa cách một lượt lan truyền xuôi dự đoán trực tiếp các hộp bao, bám sát thiết kế lý thuyết trong bài.
-- [Lecture 11 | Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Trình bày IoU và cách gán hộp dự đoán với nhãn thực tế — phần toán học chi tiết mà video ngắn chưa đi sâu.
+- [Lecture 11 &#124; Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Trình bày IoU và cách gán hộp dự đoán với nhãn thực tế — phần toán học chi tiết mà video ngắn chưa đi sâu.
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, tiếng Anh. Ôn lại các đặc trưng tích chập làm nền tảng cho cả hai video trên.

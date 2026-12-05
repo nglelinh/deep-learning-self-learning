@@ -280,4 +280,4 @@ with torch.no_grad():
 
 - **Xem trước:** [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, tiếng Anh. Hình dung cấu trúc hai mô-đun encoder và decoder cần xây dựng trong phần mã.
 - [PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer](https://www.youtube.com/watch?v=VVDHU_TWwUg) — Patrick Loeber, tiếng Anh. Cách ghép bộ tối ưu, hàm mất mát và bước huấn luyện quanh encoder và decoder.
-- [Lecture 13 | Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Cách đánh giá kết quả tái tạo hợp lý để phát hiện lỗi cài đặt.
+- [Lecture 13 &#124; Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Cách đánh giá kết quả tái tạo hợp lý để phát hiện lỗi cài đặt.

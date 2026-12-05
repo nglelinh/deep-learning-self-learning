@@ -80,5 +80,5 @@ Finish the Word2Vec arithmetic and the “static vs contextual” note first. Th
 ## Video tham khảo
 
 - **xem trước** [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) — 3Blue1Brown, English. A static word vector is no longer the whole model; this short video is the generated-answer stack the note describes.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. Contextual embeddings inside a transformer, the replacement for one vector per word type.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. Contextual embeddings inside a transformer, the replacement for one vector per word type.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, English. What you do with those contextual states once the model can answer.

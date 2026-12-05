@@ -566,5 +566,5 @@ Một số hình minh họa trong bài được trích từ các video sau (Mach
 ## Video tham khảo
 
 - **Xem trước:** [Attention for Neural Networks, Clearly Explained!!!](https://www.youtube.com/watch?v=PSs6nxngL6k) — StatQuest with Josh Starmer (tiếng Anh). Giải thích attention như cơ chế kết nối trực tiếp từ các trạng thái đầu vào tới từng bước giải mã trước khi sang Transformer.
-- [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Minh họa chi tiết phép tính Q, K, V tương ứng với phần toán học trong bài.
+- [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Minh họa chi tiết phép tính Q, K, V tương ứng với phần toán học trong bài.
 - [Cách cơ chế Attention trong kiến trúc Transformer](https://www.youtube.com/watch?v=L_2bT6hnGSQ) — namkuner (tiếng Việt). Trình bày cơ chế attention trong Transformer bằng tiếng Việt.

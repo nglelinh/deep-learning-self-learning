@@ -73,5 +73,5 @@ Hãy bắt đầu với bài **Cài đặt cốt lõi**.
 ## Video tham khảo
 
 - **Xem trước:** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Hướng dẫn xây dựng lần lượt từng module (attention, MLP, khối Transformer, đầu mô hình ngôn ngữ) khớp với sơ đồ bài này.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Đối chiếu các phương trình toán học tương ứng với từng module.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Đối chiếu các phương trình toán học tương ứng với từng module.
 - [Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!](https://www.youtube.com/watch?v=zxQyTK8quyY) — StatQuest with Josh Starmer (tiếng Anh). Góc nhìn trực quan bổ sung giúp khoanh vùng nhanh khi gặp lỗi kích thước tensor.

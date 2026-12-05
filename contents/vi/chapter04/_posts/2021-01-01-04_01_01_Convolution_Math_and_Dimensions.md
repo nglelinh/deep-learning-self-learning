@@ -249,5 +249,5 @@ Hiệu quả vượt trội về tham số này bắt nguồn trực tiếp từ
 ## Video tham khảo
 
 - **Xem trước:** [But what is a convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) — 3Blue1Brown, tiếng Anh. Giải thích bản chất của tổng định nghĩa tích chập.
-- [Lecture 5 | Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Trình bày công thức tính chiều cao và chiều rộng đầu ra theo kích thước nhân, padding và stride.
+- [Lecture 5 &#124; Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Trình bày công thức tính chiều cao và chiều rộng đầu ra theo kích thước nhân, padding và stride.
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, tiếng Anh. Ví dụ số trên ảnh nhỏ giúp tự kiểm chứng công thức kích thước bằng tay.

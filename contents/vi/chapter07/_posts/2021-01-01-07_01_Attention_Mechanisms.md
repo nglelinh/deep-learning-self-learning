@@ -64,6 +64,6 @@ Khi đã sẵn sàng, hãy bắt đầu với bài **Toán học Attention**.
 
 ## Video tham khảo
 
-- **Xem trước:** [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Trình bày chi tiết scaled dot-product attention, trọng tâm của phần đi sâu này.
+- **Xem trước:** [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Trình bày chi tiết scaled dot-product attention, trọng tâm của phần đi sâu này.
 - [Attention for Neural Networks, Clearly Explained!!!](https://www.youtube.com/watch?v=PSs6nxngL6k) — StatQuest with Josh Starmer (tiếng Anh). Minh họa dạng attention cho mô hình chuỗi để đối chiếu với self-attention.
 - [A Dive Into Multihead Attention, Self-Attention and Cross-Attention](https://www.youtube.com/watch?v=mmzRYGCfTzc) — Machine Learning Studio (tiếng Anh). Phân tách rõ ba dạng multi-head, self-attention và cross-attention đúng theo cấu trúc phần này.

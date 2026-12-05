@@ -327,5 +327,5 @@ Loại tác vụ?
 ## Video tham khảo
 
 - **Xem trước:** [StatQuest: Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) — StatQuest with Josh Starmer, tiếng Anh. Giới thiệu hàm mất mát logistic cho bài toán phân loại nhị phân.
-- [But what is cross-entropy? | Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Giải thích bản chất của cross-entropy từ góc độ độ dài mã hóa thay vì chỉ đưa công thức.
+- [But what is cross-entropy? &#124; Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Giải thích bản chất của cross-entropy từ góc độ độ dài mã hóa thay vì chỉ đưa công thức.
 - [Softmax Regression (C2W3L08)](https://www.youtube.com/watch?v=LLux1SW--oM) — DeepLearningAI, tiếng Anh. Trình bày hồi quy softmax cho bài toán phân loại nhiều lớp.

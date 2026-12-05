@@ -121,5 +121,5 @@ Hãy tự trình bày câu trả lời thành lời trong khoảng 90 giây trư
 ## Video tham khảo
 
 - **Xem trước** [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) — Andrej Karpathy, tiếng Anh. Hệ thống hóa quá trình huấn luyện và phục vụ LLM trước khi tự trả lời các câu hỏi phỏng vấn.
-- [But what is cross-entropy? | Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Ôn trực quan cross-entropy và đạo hàm softmax cho câu P7.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Minh họa cấu trúc khối Transformer phục vụ câu hỏi P8.
+- [But what is cross-entropy? &#124; Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Ôn trực quan cross-entropy và đạo hàm softmax cho câu P7.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Minh họa cấu trúc khối Transformer phục vụ câu hỏi P8.

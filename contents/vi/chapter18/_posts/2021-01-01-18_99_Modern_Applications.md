@@ -84,5 +84,5 @@ Trước hết cần nắm vững số học vectơ của Word2Vec và sự khá
 ## Video tham khảo
 
 - **Xem trước** [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) — 3Blue1Brown, tiếng Anh. Tổng quan ngắn gọn về cách các mô hình ngôn ngữ lớn sinh câu trả lời, vượt ra ngoài nhúng từ tĩnh.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Giải thích cơ chế biểu diễn theo ngữ cảnh bên trong Transformer thay cho một vectơ cố định cho mỗi từ.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Giải thích cơ chế biểu diễn theo ngữ cảnh bên trong Transformer thay cho một vectơ cố định cho mỗi từ.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, tiếng Anh. Trình bày cách ứng dụng và vận hành các mô hình ngôn ngữ lớn trong thực tế.

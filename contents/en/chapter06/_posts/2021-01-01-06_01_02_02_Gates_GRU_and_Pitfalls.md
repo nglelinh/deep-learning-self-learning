@@ -233,6 +233,6 @@ The LSTM's success demonstrates that careful architectural design informed by un
 
 ## Video tham khảo
 
-- **xem trước** [Simple Explanation of GRU (Gated Recurrent Units) | Deep Learning Tutorial 37 (Tensorflow & Python)](https://www.youtube.com/watch?v=tOuXgORsXJ4) — codebasics, English. GRU merges the forget and input decisions, which is this lesson's comparison.
+- **xem trước** [Simple Explanation of GRU (Gated Recurrent Units) &#124; Deep Learning Tutorial 37 (Tensorflow & Python)](https://www.youtube.com/watch?v=tOuXgORsXJ4) — codebasics, English. GRU merges the forget and input decisions, which is this lesson's comparison.
 - [Illustrated Guide to LSTM's and GRU's: A step by step explanation](https://www.youtube.com/watch?v=8HyCNIVRbSU) — The AI Hacker, English. The LSTM gates the comparison starts from.
 - [Long Short-Term Memory (LSTM), Clearly Explained](https://www.youtube.com/watch?v=YCzL96nL7j0) — StatQuest with Josh Starmer, English. Where those gates fail if the sequence is still longer than the cell can carry.

@@ -46,5 +46,5 @@ Bạn nên đọc tuần tự từng mục trước khi chuyển sang phần t�
 ## Video tham khảo
 
 - **Xem trước:** [But what is a convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) — 3Blue1Brown, tiếng Anh. Giới thiệu trực giác chung về phép tích chập trước khi đi sâu vào công thức và mã nguồn.
-- [Lecture 5 | Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Mở rộng phép tích chập thành tầng nhiều kênh trong mạng CNN.
+- [Lecture 5 &#124; Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Mở rộng phép tích chập thành tầng nhiều kênh trong mạng CNN.
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, tiếng Anh. Minh họa trọn vẹn cách một tầng tích chập xử lý ảnh cụ thể.

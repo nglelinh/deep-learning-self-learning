@@ -914,6 +914,6 @@ document.addEventListener('keydown', function(event) {
 
 ## Video tham khảo
 
-- **Xem trước:** [Continuity at a point | Limits and continuity | AP Calculus AB | Khan Academy](https://www.youtube.com/watch?v=3KMqU5j7irw) — Khan Academy, tiếng Anh. Phù hợp để ôn lại khái niệm giới hạn và tính liên tục tại một điểm.
-- [Vectors | Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, tiếng Anh. Trực quan hóa bản chất của vector trong không gian $$\mathbb{R}^n$$ để hỗ trợ các câu hỏi đại số tuyến tính.
+- **Xem trước:** [Continuity at a point &#124; Limits and continuity &#124; AP Calculus AB &#124; Khan Academy](https://www.youtube.com/watch?v=3KMqU5j7irw) — Khan Academy, tiếng Anh. Phù hợp để ôn lại khái niệm giới hạn và tính liên tục tại một điểm.
+- [Vectors &#124; Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, tiếng Anh. Trực quan hóa bản chất của vector trong không gian $$\mathbb{R}^n$$ để hỗ trợ các câu hỏi đại số tuyến tính.
 - [L01.4 Probability Axioms](https://www.youtube.com/watch?v=pA83XtLeVig) — MIT OpenCourseWare, tiếng Anh. Ôn lại các tiên đề xác suất cơ bản trước khi làm các câu hỏi phần xác suất.

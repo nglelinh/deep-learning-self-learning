@@ -251,6 +251,6 @@ Tầng tích chập là thành phần trung tâm của thị giác máy tính tr
 
 ## Video tham khảo
 
-- **Xem trước:** [Lecture 5 | Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Phân tích rõ các lỗi kích thước dễ gặp khi kết hợp số kênh, padding và stride.
+- **Xem trước:** [Lecture 5 &#124; Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Phân tích rõ các lỗi kích thước dễ gặp khi kết hợp số kênh, padding và stride.
 - [MIT 6.S191 (2024): Convolutional Neural Networks](https://www.youtube.com/watch?v=2xqkSUhmmXU) — Alexander Amini, tiếng Anh. Cập nhật góc nhìn hiện đại về các lựa chọn thiết kế và cạm bẫy trong CNN.
 - [C4W2L04 Why ResNets Work](https://www.youtube.com/watch?v=RYth6EbBUqM) — DeepLearningAI, tiếng Anh. Giải thích nguyên nhân mạng tích chập thuần bị suy giảm hiệu năng khi tăng độ sâu và cách ResNet khắc phục.

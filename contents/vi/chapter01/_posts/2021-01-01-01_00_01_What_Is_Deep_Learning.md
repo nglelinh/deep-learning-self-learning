@@ -208,6 +208,6 @@ Một số hình minh họa trong bài được trích từ video của kênh *M
 
 ## Video tham khảo
 
-- **Xem trước:** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Giới thiệu trực quan mạng nơ-ron nhiều tầng như một bộ xấp xỉ hàm, sát với định nghĩa trong bài.
+- **Xem trước:** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Giới thiệu trực quan mạng nơ-ron nhiều tầng như một bộ xấp xỉ hàm, sát với định nghĩa trong bài.
 - [The Essential Main Ideas of Neural Networks](https://www.youtube.com/watch?v=CqOfi41LfDw) — StatQuest with Josh Starmer, tiếng Anh. Trình bày chậm rãi về nút, trọng số và ý tưởng khớp đường cong, giải thích rõ từng đại lượng.
 - [Tất tần tật về Neural Network trong 12 phút](https://www.youtube.com/watch?v=sWPNm_GhhCA) — Việt Nguyễn AI, tiếng Việt. Giải thích cấu trúc mạng nơ-ron nhiều tầng bằng tiếng Việt, phù hợp để ôn nhanh khái niệm.

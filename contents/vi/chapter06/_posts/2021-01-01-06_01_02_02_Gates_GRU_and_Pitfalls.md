@@ -236,6 +236,6 @@ Thành công của LSTM cũng cho thấy một bài học quan trọng trong thi
 
 ## Video tham khảo
 
-- **Xem trước:** [Simple Explanation of GRU (Gated Recurrent Units) | Deep Learning Tutorial 37 (Tensorflow & Python)](https://www.youtube.com/watch?v=tOuXgORsXJ4) — codebasics (tiếng Anh). Giải thích cách GRU gộp quyết định quên và ghi mới, khớp trực tiếp với phần so sánh trong bài.
+- **Xem trước:** [Simple Explanation of GRU (Gated Recurrent Units) &#124; Deep Learning Tutorial 37 (Tensorflow & Python)](https://www.youtube.com/watch?v=tOuXgORsXJ4) — codebasics (tiếng Anh). Giải thích cách GRU gộp quyết định quên và ghi mới, khớp trực tiếp với phần so sánh trong bài.
 - [Illustrated Guide to LSTM's and GRU's: A step by step explanation](https://www.youtube.com/watch?v=8HyCNIVRbSU) — The AI Hacker (tiếng Anh). Ôn lại chi tiết từng cổng LSTM làm nền cho phần đối chiếu với GRU.
 - [Long Short-Term Memory (LSTM), Clearly Explained](https://www.youtube.com/watch?v=YCzL96nL7j0) — StatQuest with Josh Starmer (tiếng Anh). Làm rõ cơ chế hoạt động và giới hạn dung lượng của trạng thái tế bào khi chuỗi quá dài.

@@ -87,5 +87,5 @@ Bạn nên hoàn thành phần cài đặt attention bằng NumPy và bài về 
 ## Video tham khảo
 
 - **Xem trước:** [How FlashAttention Accelerates Generative AI Revolution](https://www.youtube.com/watch?v=gBMO1JZav44) — Jia-Bin Huang (tiếng Anh). Giải thích trực quan cách FlashAttention giữ nguyên kết quả attention trong khi giảm mạnh lưu lượng truy cập bộ nhớ.
-- [FlashAttention - Tri Dao | Stanford MLSys #67](https://www.youtube.com/watch?v=gMOAud7hZg4) — Stanford MLSys Seminars (tiếng Anh). Buổi trình bày gốc của tác giả Tri Dao về thuật toán FlashAttention (nên xem sau video ngắn).
-- [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Ôn lại công thức attention chính xác mà FlashAttention tính toán không cần xấp xỉ.
+- [FlashAttention - Tri Dao &#124; Stanford MLSys #67](https://www.youtube.com/watch?v=gMOAud7hZg4) — Stanford MLSys Seminars (tiếng Anh). Buổi trình bày gốc của tác giả Tri Dao về thuật toán FlashAttention (nên xem sau video ngắn).
+- [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Ôn lại công thức attention chính xác mà FlashAttention tính toán không cần xấp xỉ.

@@ -318,6 +318,6 @@ Understanding topology and real analysis provides the rigorous foundation needed
 
 ## Video tham khảo
 
-- **xem trước** [Intro to Open Sets (with Examples) | Real Analysis](https://www.youtube.com/watch?v=pnWgj8jjs3w) — Wrath of Math, English. An open set is defined by a ball around every point, which is this lesson's starting definition.
-- [Identifying Open, Closed, and Compact Sets | Real Analysis Exercises](https://www.youtube.com/watch?v=0_mottmadEU) — Wrath of Math, English. Works examples that separate open, closed, and compact sets, including boundary and closure.
-- [Open Covers, Finite Subcovers, and Compact Sets | Real Analysis](https://www.youtube.com/watch?v=dAz9ax-bjzU) — Wrath of Math, English. Compactness via open covers is the theorem-level definition the lesson uses for extreme-value arguments.
+- **xem trước** [Intro to Open Sets (with Examples) &#124; Real Analysis](https://www.youtube.com/watch?v=pnWgj8jjs3w) — Wrath of Math, English. An open set is defined by a ball around every point, which is this lesson's starting definition.
+- [Identifying Open, Closed, and Compact Sets &#124; Real Analysis Exercises](https://www.youtube.com/watch?v=0_mottmadEU) — Wrath of Math, English. Works examples that separate open, closed, and compact sets, including boundary and closure.
+- [Open Covers, Finite Subcovers, and Compact Sets &#124; Real Analysis](https://www.youtube.com/watch?v=dAz9ax-bjzU) — Wrath of Math, English. Compactness via open covers is the theorem-level definition the lesson uses for extreme-value arguments.

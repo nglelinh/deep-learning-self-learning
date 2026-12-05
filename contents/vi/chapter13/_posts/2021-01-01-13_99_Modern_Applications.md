@@ -79,4 +79,4 @@ Bạn nên tự suy ra ELBO và nắm vững thủ thuật tái tham số hóa t
 
 - **Xem trước:** [How does Stable Diffusion work? – Latent Diffusion Models EXPLAINED](https://www.youtube.com/watch?v=J87hffSMB60) — AI Coffee Break with Letitia, tiếng Anh. Giải thích vai trò của VAE trong Stable Diffusion như phần trình bày của bài.
 - [Variational Autoencoders](https://www.youtube.com/watch?v=9zKuYvjFFS8) — Arxiv Insights, tiếng Anh. Ôn lại mục tiêu ELBO mà VAE vẫn tối ưu khi làm bộ nén cho khuếch tán.
-- [But how do AI images and videos actually work? | Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, tiếng Anh. Minh họa cách mô hình khuếch tán thao tác trên không gian ẩn của VAE.
+- [But how do AI images and videos actually work? &#124; Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, tiếng Anh. Minh họa cách mô hình khuếch tán thao tác trên không gian ẩn của VAE.

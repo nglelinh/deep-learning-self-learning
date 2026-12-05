@@ -328,5 +328,5 @@ Tiếp theo là bài về **Chuẩn hóa Batch (Batch Normalization)** — kỹ 
 ## Video tham khảo
 
 - **Xem trước:** [Dropout Regularization (C2W1L06)](https://www.youtube.com/watch?v=D8PJAL-MZv8) — DeepLearningAI (tiếng Anh). Giải thích cách tạo mặt nạ và hệ số inverted dropout trước khi cài đặt.
-- [Lecture 6 | Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering (tiếng Anh). Minh họa cách tích hợp dropout đúng chế độ train/eval trong vòng huấn luyện.
+- [Lecture 6 &#124; Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering (tiếng Anh). Minh họa cách tích hợp dropout đúng chế độ train/eval trong vòng huấn luyện.
 - [Regularization (C2W1L04)](https://www.youtube.com/watch?v=6g0t3Phly2M) — DeepLearningAI (tiếng Anh). Nêu rõ lưu ý khi đánh giá mô hình có sử dụng dropout.

@@ -241,6 +241,6 @@ Understanding set theory provides the rigorous mathematical foundation needed to
 
 ## Video tham khảo
 
-- **xem trước** [Intro to Sets | Examples, Notation & Properties](https://www.youtube.com/watch?v=B1v2-nGXNzs) — Dr. Trefor Bazett, English. Set notation, operations, and what a function's domain and codomain are.
+- **xem trước** [Intro to Sets &#124; Examples, Notation & Properties](https://www.youtube.com/watch?v=B1v2-nGXNzs) — Dr. Trefor Bazett, English. Set notation, operations, and what a function's domain and codomain are.
 - [INTRODUCTION to SET THEORY - DISCRETE MATHEMATICS](https://www.youtube.com/watch?v=tyDKR4FG3Yw) — TrevTutor, English. A fuller pass over unions, intersections, and the number sets the lesson lists.
 - [MaDL - Sets, Scalars, Vectors, Matrices and Tensors](https://www.youtube.com/watch?v=JzIjCkouIGg) — Tübingen Machine Learning, English. Connects those sets to the scalars, vectors, and tensors the rest of the course actually computes with.

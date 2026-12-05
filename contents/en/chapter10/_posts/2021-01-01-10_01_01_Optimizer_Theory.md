@@ -165,4 +165,4 @@ Consider a concrete scenario: training a neural network on a dataset with rare b
 
 - **xem trước** [Optimization for Deep Learning (Momentum, RMSprop, AdaGrad, Adam)](https://www.youtube.com/watch?v=NE88eqLngkg) — DeepBean, English. Each method is an average of past gradients, which is the theory.
 - [Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8) — StatQuest with Josh Starmer, English. The un-averaged step those methods start from.
-- [Gradient descent, how neural networks learn | Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, English. Why any of this is descending a cost, before the moment bookkeeping.
+- [Gradient descent, how neural networks learn &#124; Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, English. Why any of this is descending a cost, before the moment bookkeeping.

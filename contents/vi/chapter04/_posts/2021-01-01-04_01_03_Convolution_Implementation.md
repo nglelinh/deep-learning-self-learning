@@ -41,5 +41,5 @@ Phần này hướng dẫn cài đặt các tầng tích chập theo hai mức �
 ## Video tham khảo
 
 - **Xem trước:** [PyTorch Tutorial 14 - Convolutional Neural Network (CNN)](https://www.youtube.com/watch?v=pDdP0TFzsoQ) — Patrick Loeber, tiếng Anh. Hướng dẫn sử dụng `nn.Conv2d` tương ứng với phần PyTorch của bài.
-- [Lecture 5 | Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Giải thích các quy ước về kích thước tensor khi gọi tầng tích chập.
+- [Lecture 5 &#124; Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Giải thích các quy ước về kích thước tensor khi gọi tầng tích chập.
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, tiếng Anh. Minh họa trực tiếp phép trượt và tính tổng mà phiên bản NumPy đang cài đặt.

@@ -173,5 +173,5 @@ Nếu giáo viên sinh kèm chuỗi lập luận, phần lập luận đó đư�
 ## Video tham khảo
 
 - **Xem trước** [Knowledge Distillation: How LLMs train each other](https://www.youtube.com/watch?v=jrJKRYAdh7I) — Julia Turc, tiếng Anh. Giải thích cách mô hình ngôn ngữ lớn huấn luyện mô hình nhỏ hơn, bám sát phần chưng cất hiện đại trong bài.
-- [2.3 Knowledge Distillation | Geoffery Hinton | Soft Labels | Softmax with Temperature](https://www.youtube.com/watch?v=g1r4Esohw-g) — AI_Snippets, tiếng Anh. Ôn lại chưng cất nhãn mềm và nhiệt độ của Hinton từ Chương 23.
-- [How LLMs survive in low precision | Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giúp thấy bối cảnh chi phí bộ nhớ khi làm việc với từ vựng lớn, làm rõ hạn chế của KD logit thuần túy.
+- [2.3 Knowledge Distillation &#124; Geoffery Hinton &#124; Soft Labels &#124; Softmax with Temperature](https://www.youtube.com/watch?v=g1r4Esohw-g) — AI_Snippets, tiếng Anh. Ôn lại chưng cất nhãn mềm và nhiệt độ của Hinton từ Chương 23.
+- [How LLMs survive in low precision &#124; Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giúp thấy bối cảnh chi phí bộ nhớ khi làm việc với từ vựng lớn, làm rõ hạn chế của KD logit thuần túy.

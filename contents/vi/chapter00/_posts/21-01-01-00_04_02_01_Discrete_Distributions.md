@@ -370,5 +370,5 @@ canvas {
 ## Video tham khảo
 
 - **Xem trước:** [The Binomial Distribution and Test, Clearly Explained!!!](https://www.youtube.com/watch?v=J8jNoF-K8E8) — StatQuest with Josh Starmer, tiếng Anh. Giải thích rõ phép thử Bernoulli và phân phối nhị thức — hai mô hình rời rạc trọng tâm của bài.
-- [Binomial distributions | Probabilities of probabilities, part 1](https://www.youtube.com/watch?v=8idr1WZ1A7Q) — 3Blue1Brown, tiếng Anh. Trình bày góc nhìn trực quan về phân phối nhị thức khi số lần thành công là biến ngẫu nhiên.
+- [Binomial distributions &#124; Probabilities of probabilities, part 1](https://www.youtube.com/watch?v=8idr1WZ1A7Q) — 3Blue1Brown, tiếng Anh. Trình bày góc nhìn trực quan về phân phối nhị thức khi số lần thành công là biến ngẫu nhiên.
 - [An Introduction to the Poisson Distribution](https://www.youtube.com/watch?v=jmqZG6roVqU) — jbstatistics, tiếng Anh. Giới thiệu phân phối Poisson, họ phân phối rời rạc còn lại được khảo sát trong bài.

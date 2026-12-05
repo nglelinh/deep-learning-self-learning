@@ -59,6 +59,6 @@ Hãy bắt đầu với bài **Lý thuyết Transformer**.
 
 ## Video tham khảo
 
-- **Xem trước:** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Trình bày luồng dữ liệu xuyên suốt cả phần lý thuyết và phần cài đặt.
+- **Xem trước:** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Trình bày luồng dữ liệu xuyên suốt cả phần lý thuyết và phần cài đặt.
 - [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Đích thực hành của phần cài đặt: xây dựng mô hình GPT từ các khối cơ bản.
 - [Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!](https://www.youtube.com/watch?v=zxQyTK8quyY) — StatQuest with Josh Starmer (tiếng Anh). Giải thích chi tiết từng tensor trước khi đọc mã nguồn.

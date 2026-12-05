@@ -247,6 +247,6 @@ Nắm vững ma trận và phép biến đổi tuyến tính giúp ta mô hình 
 
 ## Video tham khảo
 
-- **Xem trước:** [Linear transformations and matrices | Chapter 3, Essence of linear algebra](https://www.youtube.com/watch?v=kYB8IZa5AuE) — 3Blue1Brown, tiếng Anh. Giải thích bản chất ma trận như một phép biến đổi tuyến tính chứ không chỉ là bảng số.
-- [Matrix multiplication as composition | Chapter 4, Essence of linear algebra](https://www.youtube.com/watch?v=XkY2DOUCWMU) — 3Blue1Brown, tiếng Anh. Minh họa phép nhân ma trận chính là phép hợp hai phép biến đổi tuyến tính liên tiếp.
-- [Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra](https://www.youtube.com/watch?v=uQhTuRlWMxw) — 3Blue1Brown, tiếng Anh. Trình bày trực quan về ma trận nghịch đảo, không gian cột và không gian hạch, gắn với điều kiện giải hệ phương trình ở cuối bài.
+- **Xem trước:** [Linear transformations and matrices &#124; Chapter 3, Essence of linear algebra](https://www.youtube.com/watch?v=kYB8IZa5AuE) — 3Blue1Brown, tiếng Anh. Giải thích bản chất ma trận như một phép biến đổi tuyến tính chứ không chỉ là bảng số.
+- [Matrix multiplication as composition &#124; Chapter 4, Essence of linear algebra](https://www.youtube.com/watch?v=XkY2DOUCWMU) — 3Blue1Brown, tiếng Anh. Minh họa phép nhân ma trận chính là phép hợp hai phép biến đổi tuyến tính liên tiếp.
+- [Inverse matrices, column space and null space &#124; Chapter 7, Essence of linear algebra](https://www.youtube.com/watch?v=uQhTuRlWMxw) — 3Blue1Brown, tiếng Anh. Trình bày trực quan về ma trận nghịch đảo, không gian cột và không gian hạch, gắn với điều kiện giải hệ phương trình ở cuối bài.

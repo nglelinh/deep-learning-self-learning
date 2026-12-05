@@ -164,4 +164,4 @@ Xét thêm một tình huống thực tế: huấn luyện mạng nơ-ron trên 
 
 - **Xem trước:** [Optimization for Deep Learning (Momentum, RMSprop, AdaGrad, Adam)](https://www.youtube.com/watch?v=NE88eqLngkg) — DeepBean, tiếng Anh. Giải thích cách mỗi thuật toán lấy trung bình các gradient quá khứ, bám sát phần lý thuyết của bài.
 - [Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8) — StatQuest with Josh Starmer, tiếng Anh. Ôn lại bước cập nhật cơ bản trước khi bổ sung trung bình hóa và moment.
-- [Gradient descent, how neural networks learn | Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, tiếng Anh. Trực giác hình học về việc tối thiểu hóa hàm chi phí trước khi đi vào các thuật toán theo dõi moment.
+- [Gradient descent, how neural networks learn &#124; Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, tiếng Anh. Trực giác hình học về việc tối thiểu hóa hàm chi phí trước khi đi vào các thuật toán theo dõi moment.

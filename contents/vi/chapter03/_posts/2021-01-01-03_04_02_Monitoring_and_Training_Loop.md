@@ -327,4 +327,4 @@ Chương tiếp theo sẽ giới thiệu **Mạng Neuron Tích chập (CNN)** ch
 
 - **Xem trước:** [Other Regularization Methods (C2W1L08)](https://www.youtube.com/watch?v=BOCLq2gpcGU) — DeepLearningAI, tiếng Anh. Trình bày dừng sớm (*early stopping*) cùng các phương pháp chính quy hóa liên quan.
 - [PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer](https://www.youtube.com/watch?v=VVDHU_TWwUg) — Patrick Loeber, tiếng Anh. Minh họa vòng lặp huấn luyện chuẩn ghi nhận loss và cập nhật tham số.
-- [Lecture 7 | Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering, tiếng Anh. Phân tích cách đọc đường cong huấn luyện và lựa chọn siêu tham số.
+- [Lecture 7 &#124; Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering, tiếng Anh. Phân tích cách đọc đường cong huấn luyện và lựa chọn siêu tham số.

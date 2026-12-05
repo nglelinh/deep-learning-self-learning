@@ -157,6 +157,6 @@ Học tự giám sát tạo tín hiệu giám sát tự động từ cấu trúc
 
 ## Video tham khảo
 
-- **Xem trước** [Contrastive Learning with SimCLR | Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) — Deepia, tiếng Anh. Giải thích trực quan hàm mất mát NT-Xent trên hai phiên bản tăng cường của cùng một ảnh.
+- **Xem trước** [Contrastive Learning with SimCLR &#124; Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) — Deepia, tiếng Anh. Giải thích trực quan hàm mất mát NT-Xent trên hai phiên bản tăng cường của cùng một ảnh.
 - [DINO: Emerging Properties in Self-Supervised Vision Transformers (Facebook AI Research Explained)](https://www.youtube.com/watch?v=h3ij3F3cPIk) — Yannic Kilcher, tiếng Anh. Phân tích cơ chế tự chưng cất và khả năng phân đoạn tự phát sinh của DINO.
-- [But what is cross-entropy? | Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Giải thích hàm cross-entropy, nền tảng cho tác vụ dự đoán phần bị che kiểu BERT song song với NT-Xent.
+- [But what is cross-entropy? &#124; Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Giải thích hàm cross-entropy, nền tảng cho tác vụ dự đoán phần bị che kiểu BERT song song với NT-Xent.

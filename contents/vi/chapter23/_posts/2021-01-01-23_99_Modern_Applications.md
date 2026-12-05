@@ -81,6 +81,6 @@ Phần lý thuyết cắt tỉa, chưng cất và MobileNet trong bài cốt lõ
 
 ## Video tham khảo
 
-- **Xem trước** [How LLMs survive in low precision | Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giải thích lượng tử hóa sau huấn luyện cho mô hình ngôn ngữ lớn, bám sát trọng tâm của bài.
-- [QLoRA: Efficient Finetuning of Quantized LLMs | Tim Dettmers](https://www.youtube.com/watch?v=fQirE9N5q_Y) — AMLD Intelligence Summit, tiếng Anh. Tim Dettmers trình bày QLoRA — kỹ thuật tinh chỉnh trực tiếp trên mô hình nền 4-bit.
+- **Xem trước** [How LLMs survive in low precision &#124; Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giải thích lượng tử hóa sau huấn luyện cho mô hình ngôn ngữ lớn, bám sát trọng tâm của bài.
+- [QLoRA: Efficient Finetuning of Quantized LLMs &#124; Tim Dettmers](https://www.youtube.com/watch?v=fQirE9N5q_Y) — AMLD Intelligence Summit, tiếng Anh. Tim Dettmers trình bày QLoRA — kỹ thuật tinh chỉnh trực tiếp trên mô hình nền 4-bit.
 - [Knowledge Distillation: How LLMs train each other](https://www.youtube.com/watch?v=jrJKRYAdh7I) — Julia Turc, tiếng Anh. Giới thiệu chưng cất tri thức như một hướng khác để tạo mô hình triển khai nhỏ gọn hơn.

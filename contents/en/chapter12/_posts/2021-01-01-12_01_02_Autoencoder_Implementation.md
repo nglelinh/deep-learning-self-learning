@@ -39,5 +39,5 @@ Autoencoder implementation:
 ## Video tham khảo
 
 - **xem trước** [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, English. So the code has an architecture to match.
-- [Lecture 13 | Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, English. The loss and the latent-space plots the implementation lessons ask for.
+- [Lecture 13 &#124; Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, English. The loss and the latent-space plots the implementation lessons ask for.
 - [PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer](https://www.youtube.com/watch?v=VVDHU_TWwUg) — Patrick Loeber, English. The training step you wrap around an encoder and a decoder.

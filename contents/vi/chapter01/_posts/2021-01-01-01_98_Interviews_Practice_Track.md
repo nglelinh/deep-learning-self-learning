@@ -152,6 +152,6 @@ Ngân hàng câu hỏi có lời giải thuộc quyền tác giả của cuốn 
 
 ## Video tham khảo
 
-- **Xem trước:** [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Cung cấp khung đề cương tổng thể tương ứng với bản đồ các chủ đề phỏng vấn trong lộ trình này.
+- **Xem trước:** [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Cung cấp khung đề cương tổng thể tương ứng với bản đồ các chủ đề phỏng vấn trong lộ trình này.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, tiếng Anh. Bổ sung mảng kiến thức hiện đại về mô hình ngôn ngữ lớn — phần chưa có mặt khi các tài liệu phỏng vấn trước đây được biên soạn.
 - [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, tiếng Anh. Hướng dẫn tự triển khai chi tiết thuật toán lan truyền ngược, hỗ trợ trực tiếp cho kỹ năng tự suy diễn công thức khi phỏng vấn.

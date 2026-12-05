@@ -205,4 +205,4 @@ Các phân tích lý thuyết và thực nghiệm cho thấy BatchNorm làm bề
 
 - **Xem trước:** [Why Does Batch Norm Work? (C2W3L06)](https://www.youtube.com/watch?v=nUUqwaxLnWs) — DeepLearningAI (tiếng Anh). Trình bày công thức chuẩn hóa theo trung bình–phương sai và cơ chế co giãn lại bằng $$\gamma, \beta$$.
 - [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) — Andrej Karpathy (tiếng Anh). Minh họa trực tiếp cách tính thống kê batch theo từng kênh trong mã nguồn.
-- [Lecture 6 | Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering (tiếng Anh). Phân tích vai trò ổn định huấn luyện của BatchNorm trong bài giảng mạng sâu.
+- [Lecture 6 &#124; Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering (tiếng Anh). Phân tích vai trò ổn định huấn luyện của BatchNorm trong bài giảng mạng sâu.

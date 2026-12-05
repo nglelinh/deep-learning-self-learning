@@ -79,5 +79,5 @@ Trước hết cần nắm vững cơ chế ghép cặp dự đoán và quy trì
 ## Video tham khảo
 
 - **Xem trước** [Explaining the Segment Anything Model - Network architecture, Dataset, Training](https://www.youtube.com/watch?v=OhxJkqD1vuE) — Neural Breakdown with AVB, tiếng Anh. Giải thích kiến trúc, dữ liệu và cách huấn luyện của Segment Anything — mô hình phân đoạn theo prompt trong bài.
-- [Lecture 11 | Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Ôn lại bài toán phát hiện và phân đoạn cổ điển mà SAM tổng quát hóa.
+- [Lecture 11 &#124; Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Ôn lại bài toán phát hiện và phân đoạn cổ điển mà SAM tổng quát hóa.
 - [MIT 6.S191 (2024): Convolutional Neural Networks](https://www.youtube.com/watch?v=2xqkSUhmmXU) — Alexander Amini, tiếng Anh. Nền tảng về mạng xương sống thị giác bên dưới các mô hình phân đoạn theo prompt.

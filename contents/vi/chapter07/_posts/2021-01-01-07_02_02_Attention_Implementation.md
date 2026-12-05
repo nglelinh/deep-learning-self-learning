@@ -60,6 +60,6 @@ Hãy bắt đầu từ bài **Cài đặt cốt lõi**, sau đó tiếp tục sa
 
 ## Video tham khảo
 
-- **Xem trước:** [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Ôn nhanh công thức toán học trước khi chuyển sang phần cài đặt.
+- **Xem trước:** [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Ôn nhanh công thức toán học trước khi chuyển sang phần cài đặt.
 - [A Dive Into Multihead Attention, Self-Attention and Cross-Attention](https://www.youtube.com/watch?v=mmzRYGCfTzc) — Machine Learning Studio (tiếng Anh). Sơ đồ phân biệt các module self-attention, cross-attention và multi-head.
 - [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Cài đặt trực tiếp cơ chế attention bằng Python, sát với mục tiêu thực hành của mục này.

@@ -94,6 +94,6 @@ Kashani, S., và Ivry, A. *Deep Learning Interviews*, [arXiv:2201.00650](https:/
 
 ## Video tham khảo
 
-- **Xem trước:** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Nên xem trước khi làm các câu hỏi về neuron và hàm kích hoạt.
+- **Xem trước:** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Nên xem trước khi làm các câu hỏi về neuron và hàm kích hoạt.
 - [Neural Networks Pt. 3: ReLU In Action!!!](https://www.youtube.com/watch?v=68BZ5f7P94E) — StatQuest with Josh Starmer, tiếng Anh. Minh họa trực quan điểm gãy của ReLU — chủ đề rất hay xuất hiện khi phỏng vấn.
 - [Why Non-linear Activation Functions (C1W3L07)](https://www.youtube.com/watch?v=NkOv_k7r6no) — DeepLearningAI, tiếng Anh. Giải thích rõ vì sao hàm kích hoạt phải phi tuyến (liên quan trực tiếp tới câu Q1).

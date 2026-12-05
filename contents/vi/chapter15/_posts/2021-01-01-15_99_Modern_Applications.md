@@ -76,6 +76,6 @@ Bạn nên hoàn thành phần thực hành tinh chỉnh ResNet/BERT trước. B
 
 ## Video tham khảo
 
-- **Xem trước:** [QLoRA: Efficient Finetuning of Quantized LLMs | Tim Dettmers](https://www.youtube.com/watch?v=fQirE9N5q_Y) — AMLD Intelligence Summit, tiếng Anh. Bài thuyết trình của chính tác giả Tim Dettmers về QLoRA, phương pháp tinh chỉnh hạng thấp trên mô hình lượng tử hóa được trình bày trong bài.
-- [How LLMs survive in low precision | Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giải thích nền tảng số học độ chính xác thấp mà QLoRA dựa vào.
+- **Xem trước:** [QLoRA: Efficient Finetuning of Quantized LLMs &#124; Tim Dettmers](https://www.youtube.com/watch?v=fQirE9N5q_Y) — AMLD Intelligence Summit, tiếng Anh. Bài thuyết trình của chính tác giả Tim Dettmers về QLoRA, phương pháp tinh chỉnh hạng thấp trên mô hình lượng tử hóa được trình bày trong bài.
+- [How LLMs survive in low precision &#124; Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giải thích nền tảng số học độ chính xác thấp mà QLoRA dựa vào.
 - [Fine-tuning a Neural Network explained](https://www.youtube.com/watch?v=5T-iXNNiwIs) — deeplizard, tiếng Anh. Ôn lại tinh chỉnh truyền thống để thấy QLoRA thay đổi phương thức tính toán chứ không thay đổi mục tiêu chuyển giao.

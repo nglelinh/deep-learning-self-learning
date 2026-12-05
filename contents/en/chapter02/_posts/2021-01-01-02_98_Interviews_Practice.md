@@ -88,6 +88,6 @@ Kashani, S., and Ivry, A. *Deep Learning Interviews*, [arXiv:2201.00650](https:/
 
 ## Video tham khảo
 
-- **xem trước** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Before the neuron and activation prompts.
+- **xem trước** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Before the neuron and activation prompts.
 - [Neural Networks Pt. 3: ReLU In Action!!!](https://www.youtube.com/watch?v=68BZ5f7P94E) — StatQuest with Josh Starmer, English. ReLU's kink is a common prompt; the video computes it.
 - [Why Non-linear Activation Functions (C1W3L07)](https://www.youtube.com/watch?v=NkOv_k7r6no) — DeepLearningAI, English. Why the activation cannot be linear is the other standard prompt.

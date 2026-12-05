@@ -228,6 +228,6 @@ Armed with the conceptual understanding from this introduction and the detailed 
 
 ## Video tham khảo
 
-- **xem trước** [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, English. How a serious intro course sequences prerequisites, loss, and training, matching this guide's roadmap.
+- **xem trước** [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, English. How a serious intro course sequences prerequisites, loss, and training, matching this guide's roadmap.
 - [AI, Machine Learning, Deep Learning and Generative AI Explained](https://www.youtube.com/watch?v=qYNweeDHiyU) — IBM Technology, English. Use this to place the applications section (vision, language, generative models) before choosing a path through the chapters.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, English. The later chapters point at large language models; this talk is the map of that destination.

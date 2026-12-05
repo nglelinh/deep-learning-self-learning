@@ -94,4 +94,4 @@ Bạn nên nắm vững Adam và phần so sánh trên hàm Rosenbrock trước.
 
 - **Xem trước:** [Optimization for Deep Learning (Momentum, RMSprop, AdaGrad, Adam)](https://www.youtube.com/watch?v=NE88eqLngkg) — DeepBean, tiếng Anh. Lion, Sophia và Muon là các bước mở rộng tiếp theo từ nhóm momentum/Adam được trình bày trong video này.
 - [Adam Optimization Algorithm (C2W2L08)](https://www.youtube.com/watch?v=JXQT_vxqwIs) — DeepLearningAI, tiếng Anh. Adam là mốc so sánh chuẩn để đánh giá các phương pháp giai đoạn 2023–2024.
-- [Lecture 7 | Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering, tiếng Anh. Đặt vai trò của bộ tối ưu trong bức tranh huấn luyện tổng thể cùng dữ liệu và lịch trình học.
+- [Lecture 7 &#124; Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering, tiếng Anh. Đặt vai trò của bộ tối ưu trong bức tranh huấn luyện tổng thể cùng dữ liệu và lịch trình học.

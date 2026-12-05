@@ -288,5 +288,5 @@ def train_val_test_split(X, Y, train_ratio=0.8, val_ratio=0.1):
 ## Video tham khảo
 
 - **Xem trước:** [L11.6 Xavier Glorot and Kaiming He Initialization](https://www.youtube.com/watch?v=ScWTYHQra5E) — Sebastian Raschka, tiếng Anh. Giải thích cơ sở toán học của quy tắc khởi tạo Xavier và He được trình bày trong bài.
-- [Lecture 6 | Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering, tiếng Anh. Bối cảnh tổng thể về khởi tạo trọng số, tiền xử lý dữ liệu và xử lý theo batch.
+- [Lecture 6 &#124; Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering, tiếng Anh. Bối cảnh tổng thể về khởi tạo trọng số, tiền xử lý dữ liệu và xử lý theo batch.
 - [Train, Test, & Validation Sets explained](https://www.youtube.com/watch?v=Zi-0rlM4RDs) — deeplizard, tiếng Anh. Giải thích rõ mục đích của việc chia dữ liệu thành ba tập trước khi huấn luyện.

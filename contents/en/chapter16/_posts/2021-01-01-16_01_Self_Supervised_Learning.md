@@ -155,6 +155,6 @@ Self-supervised learning creates supervision automatically from data structure, 
 
 ## Video tham khảo
 
-- **xem trước** [Contrastive Learning with SimCLR | Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) — Deepia, English. The NT-Xent loss on two views of one image is the contrastive section.
+- **xem trước** [Contrastive Learning with SimCLR &#124; Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) — Deepia, English. The NT-Xent loss on two views of one image is the contrastive section.
 - [DINO: Emerging Properties in Self-Supervised Vision Transformers (Facebook AI Research Explained)](https://www.youtube.com/watch?v=h3ij3F3cPIk) — Yannic Kilcher, English. DINO's emerging segmentation is the paper the lesson cites for self-distillation.
-- [But what is cross-entropy? | Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, English. Cross-entropy on a masked target is the language pretext (BERT-style) the lesson writes next to NT-Xent.
+- [But what is cross-entropy? &#124; Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, English. Cross-entropy on a masked target is the language pretext (BERT-style) the lesson writes next to NT-Xent.

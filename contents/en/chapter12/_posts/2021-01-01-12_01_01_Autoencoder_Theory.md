@@ -120,5 +120,5 @@ Denoising autoencoders add an interesting twist. Suppose we corrupt a "7" by ran
 ## Video tham khảo
 
 - **xem trước** [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, English. Reconstruction as the training signal, with no labels.
-- [Lecture 13 | Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, English. The undercomplete versus overcomplete distinction the theory section needs.
+- [Lecture 13 &#124; Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, English. The undercomplete versus overcomplete distinction the theory section needs.
 - [MIT 6.S191 (2024): Deep Generative Modeling](https://www.youtube.com/watch?v=Dmm4UG-6jxA) — Alexander Amini, English. The information-bottleneck view of the same objective.

@@ -177,5 +177,5 @@ Transformer Explainer was created by Aeree Cho, Grace C. Kim, Alexander Karpekov
 ## Video tham khảo
 
 - **xem trước** [Transformer Explainer Demo](https://www.youtube.com/watch?v=TFUc41G2ikY) — Polo Club / Georgia Tech, English. A short walk through the live GPT-2 visualization this lesson uses.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. The same embedding → attention → MLP → softmax story, in animation rather than in a live model.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. The same embedding → attention → MLP → softmax story, in animation rather than in a live model.
 - [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy, English. The nanoGPT implementation that the in-browser model is derived from.

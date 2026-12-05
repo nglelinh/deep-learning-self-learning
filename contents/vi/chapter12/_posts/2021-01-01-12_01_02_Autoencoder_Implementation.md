@@ -36,5 +36,5 @@ Phần cài đặt autoencoder gồm hai bài:
 ## Video tham khảo
 
 - **Xem trước:** [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, tiếng Anh. Ôn lại kiến trúc encoder–decoder tương ứng với phần mã cài đặt.
-- [Lecture 13 | Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Giải thích hàm mất mát tái tạo và cách trực quan hóa không gian ẩn trong các bài thực hành.
+- [Lecture 13 &#124; Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Giải thích hàm mất mát tái tạo và cách trực quan hóa không gian ẩn trong các bài thực hành.
 - [PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer](https://www.youtube.com/watch?v=VVDHU_TWwUg) — Patrick Loeber, tiếng Anh. Cấu trúc vòng lặp huấn luyện PyTorch áp dụng cho bộ mã hóa và bộ giải mã.

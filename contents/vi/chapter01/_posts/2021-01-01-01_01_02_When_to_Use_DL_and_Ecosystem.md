@@ -328,5 +328,5 @@ Một số hình minh họa trong bài được trích từ video của kênh *M
 ## Video tham khảo
 
 - **Xem trước:** [AI, Machine Learning, Deep Learning and Generative AI Explained](https://www.youtube.com/watch?v=qYNweeDHiyU) — IBM Technology, tiếng Anh. Giúp xác định một bài toán thực sự cần học sâu hay chỉ cần học máy cổ điển.
-- [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Giới thiệu các framework và yêu cầu quy mô dữ liệu gắn với phần hệ sinh thái trong bài.
+- [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Giới thiệu các framework và yêu cầu quy mô dữ liệu gắn với phần hệ sinh thái trong bài.
 - [Machine Learning vs Deep Learning](https://www.youtube.com/watch?v=q6kJ71tEYqM) — IBM Technology, tiếng Anh. Cung cấp tiêu chí đối chiếu nhanh trước khi quyết định dùng mô hình sâu thay cho mô hình đơn giản hơn.

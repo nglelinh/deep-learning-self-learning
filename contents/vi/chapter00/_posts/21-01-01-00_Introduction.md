@@ -43,5 +43,5 @@ Tối ưu hóa giữ vai trò trung tâm trong khoa học dữ liệu. Dù bạn
 ## Video tham khảo
 
 - **Xem trước:** [MaDL - Introduction](https://www.youtube.com/watch?v=gq0m_2Glz0g) — Tübingen Machine Learning, tiếng Anh. Video giới thiệu ngắn gọn các kiến thức đại số tuyến tính, giải tích và xác suất mà chương này giả định trước khi đi vào mạng nơ-ron.
-- [Vectors | Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, tiếng Anh. Cách tiếp cận vector trong video này cũng là cách các bài sau biểu diễn trọng số, giá trị kích hoạt và điểm dữ liệu.
+- [Vectors &#124; Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, tiếng Anh. Cách tiếp cận vector trong video này cũng là cách các bài sau biểu diễn trọng số, giá trị kích hoạt và điểm dữ liệu.
 - [L01.4 Probability Axioms](https://www.youtube.com/watch?v=pA83XtLeVig) — MIT OpenCourseWare, tiếng Anh. Ba tiên đề xác suất trong bài giảng này là nền tảng xuyên suốt nửa sau của chương.

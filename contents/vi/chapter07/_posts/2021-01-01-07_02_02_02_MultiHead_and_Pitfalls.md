@@ -349,5 +349,5 @@ Một số hình minh họa trong bài được trích từ các video sau (Mach
 ## Video tham khảo
 
 - **Xem trước:** [A Dive Into Multihead Attention, Self-Attention and Cross-Attention](https://www.youtube.com/watch?v=mmzRYGCfTzc) — Machine Learning Studio (tiếng Anh). Làm rõ bản chất của multi-head là nhiều bản đồ attention song song thay vì một lớp softmax lớn hơn.
-- [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Trình bày trực quan kỹ thuật che (masking) cho ràng buộc nhân quả trong phần bẫy thường gặp.
+- [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Trình bày trực quan kỹ thuật che (masking) cho ràng buộc nhân quả trong phần bẫy thường gặp.
 - [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Cài đặt mặt nạ nhân quả trực tiếp trong mã nguồn, giúp thấy rõ hậu quả nếu thiếu bước này.

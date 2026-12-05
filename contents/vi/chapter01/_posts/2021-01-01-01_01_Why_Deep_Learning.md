@@ -40,5 +40,5 @@ Mục này giải thích lý do học sâu đạt hiệu quả cao và khi nào 
 ## Video tham khảo
 
 - **Xem trước:** [Machine Learning vs Deep Learning](https://www.youtube.com/watch?v=q6kJ71tEYqM) — IBM Technology, tiếng Anh. So sánh những điểm học sâu bổ sung so với học máy cổ điển, trả lời trực tiếp câu hỏi trọng tâm của phần này.
-- [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Phần mở đầu trình bày các yếu tố về quy mô dữ liệu và tính toán giúp học sâu phát triển, làm rõ bối cảnh của bài học.
-- [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Minh họa cách biểu diễn đặc trưng phân cấp giúp mạng sâu xử lý ảnh hiệu quả.
+- [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Phần mở đầu trình bày các yếu tố về quy mô dữ liệu và tính toán giúp học sâu phát triển, làm rõ bối cảnh của bài học.
+- [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Minh họa cách biểu diễn đặc trưng phân cấp giúp mạng sâu xử lý ảnh hiệu quả.

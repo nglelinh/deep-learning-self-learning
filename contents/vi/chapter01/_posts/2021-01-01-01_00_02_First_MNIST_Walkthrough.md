@@ -258,5 +258,5 @@ ResNet đưa ra kết nối tắt (*skip connection*), tạo đường truyền 
 ## Video tham khảo
 
 - **Xem trước:** [PyTorch Course (2022), Part 4: Image Classification (MNIST)](https://www.youtube.com/watch?v=gBw0u_5u0qU) — Mr. P Solver, tiếng Anh. Hướng dẫn trực tiếp cách chạy vòng lặp huấn luyện phân loại MNIST bằng PyTorch tương ứng với đoạn mã trong bài.
-- [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Trình bày mô hình trực giác của mạng nhận dạng chữ số đứng sau vòng lặp huấn luyện trên.
-- [Lecture 4 | Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, tiếng Anh. Bài giảng về mạng nơ-ron của Stanford, đặt bộ phân loại cơ bản vào khung lý thuyết của các bài học tiếp theo.
+- [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Trình bày mô hình trực giác của mạng nhận dạng chữ số đứng sau vòng lặp huấn luyện trên.
+- [Lecture 4 &#124; Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, tiếng Anh. Bài giảng về mạng nơ-ron của Stanford, đặt bộ phân loại cơ bản vào khung lý thuyết của các bài học tiếp theo.

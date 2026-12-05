@@ -35,5 +35,5 @@ Chủ đề phát hiện đối tượng (*object detection*) được chia thà
 ## Video tham khảo
 
 - **Xem trước** [How YOLO Object Detection Works](https://www.youtube.com/watch?v=svn9-xV7wjk) — DeepBean, tiếng Anh. Trình bày cách chia lưới, dự đoán hộp bao và điểm tin cậy đối tượng (*objectness*).
-- [Lecture 11 | Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Đặt YOLO trong bức tranh chung cùng các bộ phát hiện hai giai đoạn được so sánh trong bài.
+- [Lecture 11 &#124; Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Đặt YOLO trong bức tranh chung cùng các bộ phát hiện hai giai đoạn được so sánh trong bài.
 - [MIT 6.S191 (2024): Convolutional Neural Networks](https://www.youtube.com/watch?v=2xqkSUhmmXU) — Alexander Amini, tiếng Anh. Làm rõ loại đặc trưng mà mạng xương sống tích chập cần trích xuất trước khi gắn thêm đầu phát hiện.

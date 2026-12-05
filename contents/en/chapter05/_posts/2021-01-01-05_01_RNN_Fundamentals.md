@@ -35,5 +35,5 @@ This lesson introduces recurrent neural networks for sequential data:
 ## Video tham khảo
 
 - **xem trước** [Recurrent Neural Networks (RNNs), Clearly Explained!!!](https://www.youtube.com/watch?v=AsNTP8Kwu80) — StatQuest with Josh Starmer, English. Before the theory and code lessons.
-- [Lecture 10 | Recurrent Neural Networks](https://www.youtube.com/watch?v=6niqTuYFZLQ) — Stanford University School of Engineering, English. The lecture version of the same recurrence, including backprop through time.
+- [Lecture 10 &#124; Recurrent Neural Networks](https://www.youtube.com/watch?v=6niqTuYFZLQ) — Stanford University School of Engineering, English. The lecture version of the same recurrence, including backprop through time.
 - [Sequence-to-Sequence (seq2seq) Encoder-Decoder Neural Networks, Clearly Explained!!!](https://www.youtube.com/watch?v=L8HKweZIOmg) — StatQuest with Josh Starmer, English. Sequence-to-sequence is the architecture type the introduction lists and the code lesson reaches.

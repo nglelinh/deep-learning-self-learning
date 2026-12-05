@@ -186,5 +186,5 @@ If the teacher also wrote a rationale, store it *inside* `completion` (or as a s
 ## Video tham khảo
 
 - **xem trước** [Knowledge Distillation: How LLMs train each other](https://www.youtube.com/watch?v=jrJKRYAdh7I) — Julia Turc, English. How a large language model teaches a smaller one, which is this lesson's modern half.
-- [2.3 Knowledge Distillation | Geoffery Hinton | Soft Labels | Softmax with Temperature](https://www.youtube.com/watch?v=g1r4Esohw-g) — AI_Snippets, English. Classical soft-label distillation and the temperature, the Chapter 23 refresh.
-- [How LLMs survive in low precision | Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, English. Why matching a full vocabulary distribution is expensive, the lesson's objection to naive logit KD.
+- [2.3 Knowledge Distillation &#124; Geoffery Hinton &#124; Soft Labels &#124; Softmax with Temperature](https://www.youtube.com/watch?v=g1r4Esohw-g) — AI_Snippets, English. Classical soft-label distillation and the temperature, the Chapter 23 refresh.
+- [How LLMs survive in low precision &#124; Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, English. Why matching a full vocabulary distribution is expensive, the lesson's objection to naive logit KD.

@@ -302,6 +302,6 @@ Một số hình minh họa trong bài được trích từ video của Machine 
 
 ## Video tham khảo
 
-- **Xem trước:** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Giải thích vai trò của việc tăng độ sâu trước khi đi vào các mẫu thiết kế.
+- **Xem trước:** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Giải thích vai trò của việc tăng độ sâu trước khi đi vào các mẫu thiết kế.
 - [Vanishing/Exploding Gradients (C2W1L10)](https://www.youtube.com/watch?v=qhXZsFVxGKo) — DeepLearningAI, tiếng Anh. Phân tích hiện tượng gradient biến mất — nguyên nhân khiến việc tăng độ sâu thiếu kiểm soát dễ thất bại.
 - [The GELU, SiLU and SwiGLU activation functions, clearly explained!!!](https://www.youtube.com/watch?v=2FaI2Fen1mQ) — StatQuest with Josh Starmer, tiếng Anh. Giới thiệu các hàm kích hoạt hiện đại như GELU, SiLU và SwiGLU dùng trong các thiết kế mạng ngày nay.

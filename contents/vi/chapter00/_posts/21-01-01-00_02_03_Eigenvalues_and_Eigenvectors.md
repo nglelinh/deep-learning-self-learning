@@ -228,6 +228,6 @@ Hiểu rõ giá trị riêng và vector riêng giúp nắm bắt sâu cấu trú
 
 ## Video tham khảo
 
-- **Xem trước:** [Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra](https://www.youtube.com/watch?v=PFDu9oVAE-g) — 3Blue1Brown, tiếng Anh. Trực quan hóa định nghĩa hình học: $$\mathbf{A}\mathbf{v}$$ chỉ là bản co giãn của $$\mathbf{v}$$ dọc theo cùng một phương.
+- **Xem trước:** [Eigenvectors and eigenvalues &#124; Chapter 14, Essence of linear algebra](https://www.youtube.com/watch?v=PFDu9oVAE-g) — 3Blue1Brown, tiếng Anh. Trực quan hóa định nghĩa hình học: $$\mathbf{A}\mathbf{v}$$ chỉ là bản co giãn của $$\mathbf{v}$$ dọc theo cùng một phương.
 - [MaDL - Eigenvalue and Singular Value Decomposition](https://www.youtube.com/watch?v=-GcrsEqzmsA) — Tübingen Machine Learning, tiếng Anh. Trình bày phân tích giá trị riêng và phân tích giá trị suy biến (SVD), nối tiếp phần chéo hóa trong bài.
-- [Phân tích giá trị riêng | Khoa học dữ liệu cơ bản](https://www.youtube.com/watch?v=OnLGH_5Ovg4) — Mat-chan, tiếng Việt. Video tiếng Việt giải thích phân tích giá trị riêng gắn với ngữ cảnh khoa học dữ liệu.
+- [Phân tích giá trị riêng &#124; Khoa học dữ liệu cơ bản](https://www.youtube.com/watch?v=OnLGH_5Ovg4) — Mat-chan, tiếng Việt. Video tiếng Việt giải thích phân tích giá trị riêng gắn với ngữ cảnh khoa học dữ liệu.

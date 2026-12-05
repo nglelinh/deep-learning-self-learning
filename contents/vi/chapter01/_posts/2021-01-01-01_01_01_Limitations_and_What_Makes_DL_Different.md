@@ -137,4 +137,4 @@ Theo **định lý xấp xỉ phổ quát**, một mạng nơ-ron chỉ cần m�
 
 - **Xem trước:** [Machine Learning vs Deep Learning](https://www.youtube.com/watch?v=q6kJ71tEYqM) — IBM Technology, tiếng Anh. Phân tích sự khác biệt giữa thiết kế đặc trưng thủ công và học biểu diễn tự động.
 - [The Essential Main Ideas of Neural Networks](https://www.youtube.com/watch?v=CqOfi41LfDw) — StatQuest with Josh Starmer, tiếng Anh. Minh họa ví dụ dữ liệu mà mô hình tuyến tính không khớp được nhưng một mạng nơ-ron nhỏ có thể giải quyết, làm rõ hạn chế được nêu trong bài.
-- [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Đặt sự khác biệt giữa học máy cổ điển và học sâu vào bức tranh tổng thể về dữ liệu, tính toán và độ sâu mô hình.
+- [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Đặt sự khác biệt giữa học máy cổ điển và học sâu vào bức tranh tổng thể về dữ liệu, tính toán và độ sâu mô hình.

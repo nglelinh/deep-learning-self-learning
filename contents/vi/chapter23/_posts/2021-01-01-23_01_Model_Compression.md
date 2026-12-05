@@ -159,6 +159,6 @@ Nén mô hình giúp triển khai học sâu hiệu quả trên thiết bị h�
 
 ## Video tham khảo
 
-- **Xem trước** [Lecture 15 | Efficient Methods and Hardware for Deep Learning](https://www.youtube.com/watch?v=eZdOkDtYMoo) — Stanford University School of Engineering, tiếng Anh. Trình bày tổng hợp cắt tỉa, lượng tử hóa và các ràng buộc phần cứng.
-- [How LLMs survive in low precision | Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giải thích cơ chế biểu diễn trọng số ở độ chính xác thấp, bổ sung trực quan cho phần lượng tử hóa.
-- [2.3 Knowledge Distillation | Geoffery Hinton | Soft Labels | Softmax with Temperature](https://www.youtube.com/watch?v=g1r4Esohw-g) — AI_Snippets, tiếng Anh. Minh họa nhãn mềm và tham số nhiệt độ của Hinton — nội dung chưng cất cổ điển trước khi chuyển sang Chương 26.
+- **Xem trước** [Lecture 15 &#124; Efficient Methods and Hardware for Deep Learning](https://www.youtube.com/watch?v=eZdOkDtYMoo) — Stanford University School of Engineering, tiếng Anh. Trình bày tổng hợp cắt tỉa, lượng tử hóa và các ràng buộc phần cứng.
+- [How LLMs survive in low precision &#124; Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Giải thích cơ chế biểu diễn trọng số ở độ chính xác thấp, bổ sung trực quan cho phần lượng tử hóa.
+- [2.3 Knowledge Distillation &#124; Geoffery Hinton &#124; Soft Labels &#124; Softmax with Temperature](https://www.youtube.com/watch?v=g1r4Esohw-g) — AI_Snippets, tiếng Anh. Minh họa nhãn mềm và tham số nhiệt độ của Hinton — nội dung chưng cất cổ điển trước khi chuyển sang Chương 26.

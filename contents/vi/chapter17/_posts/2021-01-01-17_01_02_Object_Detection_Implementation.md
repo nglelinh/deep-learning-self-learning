@@ -357,5 +357,5 @@ Phát hiện đối tượng mở rộng phân loại ảnh sang định vị v�
 ## Video tham khảo
 
 - **Xem trước** [How YOLO Object Detection Works](https://www.youtube.com/watch?v=svn9-xV7wjk) — DeepBean, tiếng Anh. Giúp đối chiếu cấu trúc tensor trong đoạn mã cài đặt với đầu ra của một bộ phát hiện thực tế.
-- [Lecture 11 | Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Giải thích các thành phần mất mát (phân loại, hộp bao, *objectness*) cần cộng gộp khi cài đặt.
+- [Lecture 11 &#124; Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, tiếng Anh. Giải thích các thành phần mất mát (phân loại, hộp bao, *objectness*) cần cộng gộp khi cài đặt.
 - [PyTorch Tutorial 14 - Convolutional Neural Network (CNN)](https://www.youtube.com/watch?v=pDdP0TFzsoQ) — Patrick Loeber, tiếng Anh. Hướng dẫn cài đặt mạng xương sống tích chập trong PyTorch trước khi gắn đầu phát hiện.

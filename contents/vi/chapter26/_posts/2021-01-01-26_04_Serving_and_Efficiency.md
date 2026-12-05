@@ -145,5 +145,5 @@ Nên cân nhắc chưng cất (**26-05**) khi đáp ứng ít nhất một trong
 ## Video tham khảo
 
 - **Xem trước** [Faster LLMs: Accelerate Inference with Speculative Decoding](https://www.youtube.com/watch?v=VkWlLSTdHs8) — IBM Technology, tiếng Anh. Giải thích trực quan cơ chế đề xuất–xác nhận của *speculative decoding*.
-- [How LLMs survive in low precision | Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Trình bày nền tảng lượng tử hóa — bước tối ưu phục vụ chi phí thấp đầu tiên.
+- [How LLMs survive in low precision &#124; Quantization Fundamentals](https://www.youtube.com/watch?v=qoQJq5UwV1c) — Julia Turc, tiếng Anh. Trình bày nền tảng lượng tử hóa — bước tối ưu phục vụ chi phí thấp đầu tiên.
 - [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy, tiếng Anh. Có phần cài đặt lấy mẫu theo nhiệt độ để đối chiếu trực tiếp với *top-k* và *top-p* trong bài.

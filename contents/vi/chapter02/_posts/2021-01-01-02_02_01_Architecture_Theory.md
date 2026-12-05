@@ -331,6 +331,6 @@ Một số hình minh họa trong bài được trích từ các video của Mac
 
 ## Video tham khảo
 
-- **Xem trước:** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Diễn giải mỗi lớp như một ánh xạ affine kết hợp phi tuyến, khớp với công thức trong bài.
+- **Xem trước:** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Diễn giải mỗi lớp như một ánh xạ affine kết hợp phi tuyến, khớp với công thức trong bài.
 - [The Essential Main Ideas of Neural Networks](https://www.youtube.com/watch?v=CqOfi41LfDw) — StatQuest with Josh Starmer, tiếng Anh. Minh họa chi tiết một lớp ẩn với kích thước ma trận hiển thị rõ ràng.
-- [Lecture 4 | Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, tiếng Anh. Bài giảng trình bày phương trình các lớp và lý giải vai trò của phép hợp hàm trong mạng sâu.
+- [Lecture 4 &#124; Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, tiếng Anh. Bài giảng trình bày phương trình các lớp và lý giải vai trò của phép hợp hàm trong mạng sâu.

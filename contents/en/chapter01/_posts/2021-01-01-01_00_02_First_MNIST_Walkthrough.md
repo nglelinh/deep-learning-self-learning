@@ -256,5 +256,5 @@ ResNet introduced skip connections that enabled training networks hundreds of la
 ## Video tham khảo
 
 - **xem trước** [PyTorch Course (2022), Part 4: Image Classification (MNIST)](https://www.youtube.com/watch?v=gBw0u_5u0qU) — Mr. P Solver, English. If you are about to run the MNIST training loop the lesson sketches.
-- [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. The handwritten-digit network is the conceptual model behind that loop.
-- [Lecture 4 | Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, English. Stanford's neural-net lecture puts the same classifier in the language of the later math lessons.
+- [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. The handwritten-digit network is the conceptual model behind that loop.
+- [Lecture 4 &#124; Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, English. Stanford's neural-net lecture puts the same classifier in the language of the later math lessons.

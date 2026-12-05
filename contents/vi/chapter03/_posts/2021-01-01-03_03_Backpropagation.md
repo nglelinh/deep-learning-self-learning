@@ -40,6 +40,6 @@ Phần này trình bày thuật toán lan truyền ngược (*backpropagation*) 
 
 ## Video tham khảo
 
-- **Xem trước:** [Backpropagation, intuitively | Deep Learning Chapter 3](https://www.youtube.com/watch?v=Ilg3gGewQ5U) — 3Blue1Brown, tiếng Anh. Diễn giải trực quan cách mỗi mẫu dữ liệu điều chỉnh từng trọng số trong mạng.
-- [Backpropagation calculus | Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, tiếng Anh. Phép tính quy tắc dây chuyền đứng sau quá trình cập nhật trọng số.
+- **Xem trước:** [Backpropagation, intuitively &#124; Deep Learning Chapter 3](https://www.youtube.com/watch?v=Ilg3gGewQ5U) — 3Blue1Brown, tiếng Anh. Diễn giải trực quan cách mỗi mẫu dữ liệu điều chỉnh từng trọng số trong mạng.
+- [Backpropagation calculus &#124; Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, tiếng Anh. Phép tính quy tắc dây chuyền đứng sau quá trình cập nhật trọng số.
 - [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, tiếng Anh. Cài đặt hoàn chỉnh thuật toán lan truyền ngược bằng mã nguồn, tương ứng với bài thứ hai trong phần này.

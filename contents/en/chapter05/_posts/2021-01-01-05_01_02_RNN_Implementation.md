@@ -38,6 +38,6 @@ RNN implementation:
 
 ## Video tham khảo
 
-- **xem trước** [Lecture 10 | Recurrent Neural Networks](https://www.youtube.com/watch?v=6niqTuYFZLQ) — Stanford University School of Engineering, English. The implementation contract: an RNN cell plus a loss over the sequence.
+- **xem trước** [Lecture 10 &#124; Recurrent Neural Networks](https://www.youtube.com/watch?v=6niqTuYFZLQ) — Stanford University School of Engineering, English. The implementation contract: an RNN cell plus a loss over the sequence.
 - [The spelled-out intro to language modeling: building makemore](https://www.youtube.com/watch?v=PaCmpygFfXo) — Andrej Karpathy, English. A character-level language model built in code, which is the lesson's programming target.
 - [Recurrent Neural Networks (RNNs), Clearly Explained!!!](https://www.youtube.com/watch?v=AsNTP8Kwu80) — StatQuest with Josh Starmer, English. Keep this beside the code for the shapes of h and x.

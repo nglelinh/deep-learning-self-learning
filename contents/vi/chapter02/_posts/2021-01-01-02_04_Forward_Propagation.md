@@ -460,4 +460,4 @@ Một số hình minh họa trong bài được trích từ các video của Mac
 
 - **Xem trước:** [Forward Propagation in a Deep Network (C1W4L02)](https://www.youtube.com/watch?v=a8i2eJin0lY) — DeepLearningAI, tiếng Anh. Trình bày từng phương trình lan truyền xuôi qua từng lớp, khớp trực tiếp với nội dung bài học.
 - [Forward and Backward Propagation (C1W4L06)](https://www.youtube.com/watch?v=qzPQ8cEsVK8) — DeepLearningAI, tiếng Anh. Đặt lượt xuôi bên cạnh lượt ngược để thấy cách sử dụng các giá trị lưu đệm vừa tính.
-- [Xây dựng mạng nơ-ron nhân tạo từ con số 0 | Writing a Neural Network from scratch](https://www.youtube.com/watch?v=VBviWbusHd8) — Học Lập Trình cùng Phát, tiếng Việt. Hướng dẫn cài đặt lan truyền xuôi từ đầu bằng tiếng Việt.
+- [Xây dựng mạng nơ-ron nhân tạo từ con số 0 &#124; Writing a Neural Network from scratch](https://www.youtube.com/watch?v=VBviWbusHd8) — Học Lập Trình cùng Phát, tiếng Việt. Hướng dẫn cài đặt lan truyền xuôi từ đầu bằng tiếng Việt.

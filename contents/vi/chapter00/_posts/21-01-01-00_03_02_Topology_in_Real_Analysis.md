@@ -325,6 +325,6 @@ Các khái niệm tôpô và giải tích thực cung cấp cơ sở chặt ch�
 
 ## Video tham khảo
 
-- **Xem trước:** [Intro to Open Sets (with Examples) | Real Analysis](https://www.youtube.com/watch?v=pnWgj8jjs3w) — Wrath of Math, tiếng Anh. Trình bày định nghĩa tập mở bằng hình cầu mở quanh từng điểm, khớp với phần mở đầu của bài.
-- [Identifying Open, Closed, and Compact Sets | Real Analysis Exercises](https://www.youtube.com/watch?v=0_mottmadEU) — Wrath of Math, tiếng Anh. Hướng dẫn qua ví dụ cách phân biệt tập mở, tập đóng và tập compact, kèm khái niệm biên và bao đóng.
-- [Open Covers, Finite Subcovers, and Compact Sets | Real Analysis](https://www.youtube.com/watch?v=dAz9ax-bjzU) — Wrath of Math, tiếng Anh. Giới thiệu định nghĩa tính compact qua phủ mở — nền tảng cho các định lý cực trị trong bài.
+- **Xem trước:** [Intro to Open Sets (with Examples) &#124; Real Analysis](https://www.youtube.com/watch?v=pnWgj8jjs3w) — Wrath of Math, tiếng Anh. Trình bày định nghĩa tập mở bằng hình cầu mở quanh từng điểm, khớp với phần mở đầu của bài.
+- [Identifying Open, Closed, and Compact Sets &#124; Real Analysis Exercises](https://www.youtube.com/watch?v=0_mottmadEU) — Wrath of Math, tiếng Anh. Hướng dẫn qua ví dụ cách phân biệt tập mở, tập đóng và tập compact, kèm khái niệm biên và bao đóng.
+- [Open Covers, Finite Subcovers, and Compact Sets &#124; Real Analysis](https://www.youtube.com/watch?v=dAz9ax-bjzU) — Wrath of Math, tiếng Anh. Giới thiệu định nghĩa tính compact qua phủ mở — nền tảng cho các định lý cực trị trong bài.

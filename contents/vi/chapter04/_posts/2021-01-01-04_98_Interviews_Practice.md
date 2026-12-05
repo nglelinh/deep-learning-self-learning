@@ -93,5 +93,5 @@ Kashani, S., và Ivry, A. *Deep Learning Interviews*, [arXiv:2201.00650](https:/
 ## Video tham khảo
 
 - **Xem trước:** [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, tiếng Anh. Nên xem trước khi làm các câu hỏi tính toán về tích chập.
-- [Lecture 5 | Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Ôn lại công thức tính kích thước đầu ra dùng cho câu Q2.
+- [Lecture 5 &#124; Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Ôn lại công thức tính kích thước đầu ra dùng cho câu Q2.
 - [But what is a convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) — 3Blue1Brown, tiếng Anh. Hữu ích khi cần giải thích trực quan bộ lọc đang phát hiện đặc trưng gì.

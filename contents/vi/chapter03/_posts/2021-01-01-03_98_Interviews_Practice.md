@@ -102,5 +102,5 @@ Kashani, S., và Ivry, A. *Deep Learning Interviews*, [arXiv:2201.00650](https:/
 ## Video tham khảo
 
 - **Xem trước:** [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, tiếng Anh. Hữu ích cho các câu hỏi về vi phân tự động (autodiff).
-- [Backpropagation calculus | Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, tiếng Anh. Ôn lại quy tắc dây chuyền vô hướng cần dùng khi chứng minh các công thức đạo hàm.
+- [Backpropagation calculus &#124; Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, tiếng Anh. Ôn lại quy tắc dây chuyền vô hướng cần dùng khi chứng minh các công thức đạo hàm.
 - [StatQuest: Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) — StatQuest with Josh Starmer, tiếng Anh. Ôn lại hồi quy logistic — nhóm chủ đề thứ ba trong bài luyện này.

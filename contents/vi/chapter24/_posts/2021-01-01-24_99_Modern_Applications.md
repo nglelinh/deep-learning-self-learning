@@ -75,6 +75,6 @@ Trước hết cần thực hành thành thạo LIME, SHAP và bản đồ *sali
 
 ## Video tham khảo
 
-- **Xem trước** [A Window  Into LLMs | Sparse Autoencoders Explained](https://www.youtube.com/watch?v=TKozVZoXAYs) — Papers Are Wonderful, tiếng Anh. Giải thích cách *autoencoder* thưa trích xuất đặc trưng diễn giải được từ giá trị kích hoạt của LLM.
+- **Xem trước** [A Window  Into LLMs &#124; Sparse Autoencoders Explained](https://www.youtube.com/watch?v=TKozVZoXAYs) — Papers Are Wonderful, tiếng Anh. Giải thích cách *autoencoder* thưa trích xuất đặc trưng diễn giải được từ giá trị kích hoạt của LLM.
 - [The Dark Matter of AI \[Mechanistic Interpretability\]](https://www.youtube.com/watch?v=UGO_Ehywuxc) — Welch Labs, tiếng Anh. Tổng quan về chương trình nghiên cứu diễn giải cơ chế, nơi các *autoencoder* thưa được ứng dụng.
-- [Lecture 12 | Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, tiếng Anh. Nền tảng trực quan hóa mạng nơ-ron trước đó mà hướng diễn giải cơ chế tiếp nối.
+- [Lecture 12 &#124; Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, tiếng Anh. Nền tảng trực quan hóa mạng nơ-ron trước đó mà hướng diễn giải cơ chế tiếp nối.

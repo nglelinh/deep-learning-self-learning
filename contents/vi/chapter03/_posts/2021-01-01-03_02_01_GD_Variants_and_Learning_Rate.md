@@ -258,6 +258,6 @@ $$\eta_t = \eta_0 \cdot \min\left(1, \frac{t}{T_{\text{warmup}}}\right)$$
 
 ## Video tham khảo
 
-- **Xem trước:** [Gradient descent, how neural networks learn | Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, tiếng Anh. Minh họa trực quan vai trò của tốc độ học như độ dài bước đi trên bề mặt hàm chi phí.
+- **Xem trước:** [Gradient descent, how neural networks learn &#124; Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, tiếng Anh. Minh họa trực quan vai trò của tốc độ học như độ dài bước đi trên bề mặt hàm chi phí.
 - [Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8) — StatQuest with Josh Starmer, tiếng Anh. Tính chi tiết từng bước cập nhật bằng tay giúp phân biệt rõ batch, stochastic và mini-batch.
-- [Gradient Descent là gì? | Tự học AI từ con số 0](https://www.youtube.com/watch?v=f3h5CU1808g) — Gà AI, tiếng Việt. Giải thích gradient descent qua ví dụ trực quan bằng tiếng Việt.
+- [Gradient Descent là gì? &#124; Tự học AI từ con số 0](https://www.youtube.com/watch?v=f3h5CU1808g) — Gà AI, tiếng Việt. Giải thích gradient descent qua ví dụ trực quan bằng tiếng Việt.

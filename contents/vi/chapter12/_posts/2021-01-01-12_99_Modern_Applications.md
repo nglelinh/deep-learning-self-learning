@@ -80,4 +80,4 @@ Bạn nên hoàn thành phần cài đặt autoencoder bằng PyTorch và bài v
 
 - **Xem trước:** [How does Stable Diffusion work? – Latent Diffusion Models EXPLAINED](https://www.youtube.com/watch?v=J87hffSMB60) — AI Coffee Break with Letitia, tiếng Anh. Giải thích vai trò của autoencoder tạo không gian ẩn cho Stable Diffusion.
 - [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, tiếng Anh. Ôn lại mô hình autoencoder thuần — điểm xuất phát của các bộ nén hiện đại.
-- [But how do AI images and videos actually work? | Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, tiếng Anh. Minh họa quá trình khuếch tán hoạt động trên không gian ẩn đó.
+- [But how do AI images and videos actually work? &#124; Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, tiếng Anh. Minh họa quá trình khuếch tán hoạt động trên không gian ẩn đó.

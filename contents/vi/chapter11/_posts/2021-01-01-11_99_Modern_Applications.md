@@ -81,5 +81,5 @@ Bạn nên học vững MLE, sự khác biệt giữa mật độ tường minh 
 ## Video tham khảo
 
 - **Xem trước:** [Flow-Matching vs Diffusion Models explained side by side](https://www.youtube.com/watch?v=firXjwZ_6KI) — AI Coffee Break with Letitia, tiếng Anh. So sánh trực tiếp flow matching và khuếch tán khử nhiễu, khớp với bức tranh giai đoạn 2022–2026 trong bài.
-- [But how do AI images and videos actually work? | Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, tiếng Anh. Giải thích cách mô hình khuếch tán biến nhiễu thành ảnh, bao gồm cả kỹ thuật classifier-free guidance.
+- [But how do AI images and videos actually work? &#124; Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, tiếng Anh. Giải thích cách mô hình khuếch tán biến nhiễu thành ảnh, bao gồm cả kỹ thuật classifier-free guidance.
 - [How does Stable Diffusion work? – Latent Diffusion Models EXPLAINED](https://www.youtube.com/watch?v=J87hffSMB60) — AI Coffee Break with Letitia, tiếng Anh. Trình bày mô hình khuếch tán trong không gian ẩn — dạng triển khai thực tế phổ biến nhất của các ý tưởng này.

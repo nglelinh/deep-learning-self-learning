@@ -145,6 +145,6 @@ The solved question bank is the authors' work. This course only cites the title,
 
 ## Video tham khảo
 
-- **xem trước** [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, English. The syllabus-level picture this practice track maps interview topics onto.
+- **xem trước** [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, English. The syllabus-level picture this practice track maps interview topics onto.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, English. Use this for the modern half of the track (models that did not exist when older interview books were written).
 - [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, English. The track expects you to derive a backward pass; this is the worked derivation.

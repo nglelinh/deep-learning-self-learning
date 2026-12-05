@@ -196,6 +196,6 @@ Khung lý thuyết về không gian vector cung cấp ngôn ngữ toán học ch
 
 ## Video tham khảo
 
-- **Xem trước:** [Vectors | Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, tiếng Anh. Giới thiệu khái niệm vector trước khi bước vào không gian sinh (*span*), cơ sở và số chiều.
-- [Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra](https://www.youtube.com/watch?v=k7RM-ot2NWY) — 3Blue1Brown, tiếng Anh. Trực quan hóa tổ hợp tuyến tính, không gian sinh và cơ sở, tương ứng với phần độc lập tuyến tính và số chiều trong bài.
-- [Dot products and duality | Chapter 9, Essence of linear algebra](https://www.youtube.com/watch?v=LyGKycYT2v0) — 3Blue1Brown, tiếng Anh. Giải thích tích vô hướng và mối liên hệ với chuẩn Euclid — độ dài được cảm sinh trực tiếp từ tích vô hướng.
+- **Xem trước:** [Vectors &#124; Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, tiếng Anh. Giới thiệu khái niệm vector trước khi bước vào không gian sinh (*span*), cơ sở và số chiều.
+- [Linear combinations, span, and basis vectors &#124; Chapter 2, Essence of linear algebra](https://www.youtube.com/watch?v=k7RM-ot2NWY) — 3Blue1Brown, tiếng Anh. Trực quan hóa tổ hợp tuyến tính, không gian sinh và cơ sở, tương ứng với phần độc lập tuyến tính và số chiều trong bài.
+- [Dot products and duality &#124; Chapter 9, Essence of linear algebra](https://www.youtube.com/watch?v=LyGKycYT2v0) — 3Blue1Brown, tiếng Anh. Giải thích tích vô hướng và mối liên hệ với chuẩn Euclid — độ dài được cảm sinh trực tiếp từ tích vô hướng.

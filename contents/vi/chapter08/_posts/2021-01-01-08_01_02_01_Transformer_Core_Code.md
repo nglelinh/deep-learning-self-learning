@@ -331,5 +331,5 @@ Một số hình minh họa trong bài được trích từ các video sau (Mach
 ## Video tham khảo
 
 - **Xem trước:** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Hướng dẫn cài đặt chi tiết từ đầu các module cốt lõi của Transformer (video dài, rất sát với bài này).
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Sơ đồ luồng dữ liệu trực quan để đối chiếu song song khi viết mã.
-- [Positional embeddings in transformers EXPLAINED | Demystifying positional encodings.](https://www.youtube.com/watch?v=1biZfFLPRSY) — AI Coffee Break with Letitia (tiếng Anh). Giải thích chi tiết vai trò của mã hóa vị trí khi mô hình cần nhận diện thứ tự chuỗi.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Sơ đồ luồng dữ liệu trực quan để đối chiếu song song khi viết mã.
+- [Positional embeddings in transformers EXPLAINED &#124; Demystifying positional encodings.](https://www.youtube.com/watch?v=1biZfFLPRSY) — AI Coffee Break with Letitia (tiếng Anh). Giải thích chi tiết vai trò của mã hóa vị trí khi mô hình cần nhận diện thứ tự chuỗi.

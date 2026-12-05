@@ -154,6 +154,6 @@ Vì cung cấp đồng thời cả hướng di chuyển lẫn tốc độ biến
 
 ## Video tham khảo
 
-- **Xem trước:** [Directional Derivatives | What's the slope in any direction?](https://www.youtube.com/watch?v=GJODOGq7cAY) — Dr. Trefor Bazett, tiếng Anh. Trực quan hóa đạo hàm theo hướng như độ dốc theo một hướng bất kỳ và vai trò của gradient là hướng tăng nhanh nhất.
+- **Xem trước:** [Directional Derivatives &#124; What's the slope in any direction?](https://www.youtube.com/watch?v=GJODOGq7cAY) — Dr. Trefor Bazett, tiếng Anh. Trực quan hóa đạo hàm theo hướng như độ dốc theo một hướng bất kỳ và vai trò của gradient là hướng tăng nhanh nhất.
 - [MaDL - Vector Calculus](https://www.youtube.com/watch?v=rh885pI4lPA) — Tübingen Machine Learning, tiếng Anh. Trình bày gradient, đạo hàm theo hướng và ma trận Jacobian theo hệ thống ký hiệu dùng cho ánh xạ nhận giá trị vector trong khóa học.
-- [Continuity vs Partial Derivatives vs Differentiability | My Favorite Multivariable Function](https://www.youtube.com/watch?v=6Wi1kT9kR1M) — Dr. Trefor Bazett, tiếng Anh. Minh họa vì sao sự tồn tại của đạo hàm riêng là điều kiện yếu hơn khả vi toàn phần — điểm phân biệt quan trọng cho phần đường mức.
+- [Continuity vs Partial Derivatives vs Differentiability &#124; My Favorite Multivariable Function](https://www.youtube.com/watch?v=6Wi1kT9kR1M) — Dr. Trefor Bazett, tiếng Anh. Minh họa vì sao sự tồn tại của đạo hàm riêng là điều kiện yếu hơn khả vi toàn phần — điểm phân biệt quan trọng cho phần đường mức.

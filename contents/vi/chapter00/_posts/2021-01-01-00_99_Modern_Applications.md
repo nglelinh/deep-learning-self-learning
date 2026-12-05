@@ -96,6 +96,6 @@ Bạn vẫn cần dùng các bài giải tích và đại số tuyến tính c�
 
 ## Video tham khảo
 
-- **Xem trước:** [Backpropagation calculus | Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, tiếng Anh. Giải thích giải tích đằng sau lan truyền ngược — chính là quy tắc dây chuyền chế độ ngược mà PyTorch và JAX cài đặt.
+- **Xem trước:** [Backpropagation calculus &#124; Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, tiếng Anh. Giải thích giải tích đằng sau lan truyền ngược — chính là quy tắc dây chuyền chế độ ngược mà PyTorch và JAX cài đặt.
 - [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, tiếng Anh. Tự xây dựng bộ máy vi phân tự động chế độ ngược từ đầu bằng mã nguồn, minh họa trực tiếp kiến thức giải tích của chương.
-- [Visualizing the chain rule and product rule | Chapter 4, Essence of calculus](https://www.youtube.com/watch?v=YG15m2VwSjA) — 3Blue1Brown, tiếng Anh. Minh họa quy tắc dây chuyền một biến, cơ sở của đẳng thức $$Df = Dg \cdot Dh$$ trong bài.
+- [Visualizing the chain rule and product rule &#124; Chapter 4, Essence of calculus](https://www.youtube.com/watch?v=YG15m2VwSjA) — 3Blue1Brown, tiếng Anh. Minh họa quy tắc dây chuyền một biến, cơ sở của đẳng thức $$Df = Dg \cdot Dh$$ trong bài.

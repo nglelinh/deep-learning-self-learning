@@ -87,6 +87,6 @@ Các bài về perceptron và hàm kích hoạt giúp bạn hiểu rõ $$z$$ và
 
 ## Video tham khảo
 
-- **Xem trước:** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Minh họa khối MLP bên trong Transformer — dạng lớp liên kết đầy đủ hiện đại được đề cập trong bài.
+- **Xem trước:** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Minh họa khối MLP bên trong Transformer — dạng lớp liên kết đầy đủ hiện đại được đề cập trong bài.
 - [The GELU, SiLU and SwiGLU activation functions, clearly explained!!!](https://www.youtube.com/watch?v=2FaI2Fen1mQ) — StatQuest with Josh Starmer, tiếng Anh. Giải thích chi tiết SwiGLU — hàm kích hoạt được sử dụng phổ biến trong các khối MLP hiện đại.
-- [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Ôn lại cấu trúc mạng neuron xếp chồng cơ bản để thấy rõ sự phát triển từ một neuron tới MLP của Transformer.
+- [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Ôn lại cấu trúc mạng neuron xếp chồng cơ bản để thấy rõ sự phát triển từ một neuron tới MLP của Transformer.

@@ -154,5 +154,5 @@ The detector has identified all objects, classified them, and localized them wit
 ## Video tham khảo
 
 - **xem trước** [How YOLO Object Detection Works](https://www.youtube.com/watch?v=svn9-xV7wjk) — DeepBean, English. One forward pass predicts boxes, which is the theory's main design.
-- [Lecture 11 | Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, English. IoU and the assignment of predictions to ground truth, the math the short video skips.
+- [Lecture 11 &#124; Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, English. IoU and the assignment of predictions to ground truth, the math the short video skips.
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, English. The convolutional features both videos assume.

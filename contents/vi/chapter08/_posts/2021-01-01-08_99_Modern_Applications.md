@@ -95,6 +95,6 @@ Bạn nên hoàn thành phần suy diễn encoder–decoder và cài đặt Tran
 
 ## Video tham khảo
 
-- **Xem trước:** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Ôn lại khung khối Transformer chuẩn mà các mô hình hiện đại vẫn kế thừa.
-- [How might LLMs store facts | Deep Learning Chapter 7](https://www.youtube.com/watch?v=9-Jl0dxWQs8) — 3Blue1Brown (tiếng Anh). Góc nhìn về vai trò lưu trữ tri thức của khối MLP trong các mô hình decoder hiện đại.
+- **Xem trước:** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Ôn lại khung khối Transformer chuẩn mà các mô hình hiện đại vẫn kế thừa.
+- [How might LLMs store facts &#124; Deep Learning Chapter 7](https://www.youtube.com/watch?v=9-Jl0dxWQs8) — 3Blue1Brown (tiếng Anh). Góc nhìn về vai trò lưu trữ tri thức của khối MLP trong các mô hình decoder hiện đại.
 - [How FlashAttention Accelerates Generative AI Revolution](https://www.youtube.com/watch?v=gBMO1JZav44) — Jia-Bin Huang (tiếng Anh). Giải thích FlashAttention dưới góc độ tối ưu hóa hệ thống mà không thay đổi công thức attention.

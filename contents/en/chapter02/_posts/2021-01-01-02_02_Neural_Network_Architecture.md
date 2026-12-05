@@ -44,6 +44,6 @@ Neural network architecture from neurons to deep systems:
 
 ## Video tham khảo
 
-- **xem trước** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Depth as a stack of learned functions.
+- **xem trước** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Depth as a stack of learned functions.
 - [The Essential Main Ideas of Neural Networks](https://www.youtube.com/watch?v=CqOfi41LfDw) — StatQuest with Josh Starmer, English. Makes width concrete: more hidden units, a more flexible squiggle.
-- [Lecture 4 | Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, English. Stanford's architecture picture for fully connected nets, before later chapters change the wiring.
+- [Lecture 4 &#124; Introduction to Neural Networks](https://www.youtube.com/watch?v=d14TUNcbn1k) — Stanford University School of Engineering, English. Stanford's architecture picture for fully connected nets, before later chapters change the wiring.

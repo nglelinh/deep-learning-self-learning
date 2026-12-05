@@ -158,6 +158,6 @@ trong đó $$\delta$$ là siêu tham số ngưỡng.
 
 ## Video tham khảo
 
-- **Xem trước:** [Gradient descent, how neural networks learn | Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, tiếng Anh. Minh họa trực quan sai số bình phương giữa dự đoán và nhãn thật — chính là hàm mất mát hồi quy trong bài.
-- [Lecture 3 | Loss Functions and Optimization](https://www.youtube.com/watch?v=h7iBpEHGVNc) — Stanford University School of Engineering, tiếng Anh. Đặt MSE trong bức tranh tổng thể cùng các hàm mất mát khác.
+- **Xem trước:** [Gradient descent, how neural networks learn &#124; Deep Learning Chapter 2](https://www.youtube.com/watch?v=IHZwWFHWa-w) — 3Blue1Brown, tiếng Anh. Minh họa trực quan sai số bình phương giữa dự đoán và nhãn thật — chính là hàm mất mát hồi quy trong bài.
+- [Lecture 3 &#124; Loss Functions and Optimization](https://www.youtube.com/watch?v=h7iBpEHGVNc) — Stanford University School of Engineering, tiếng Anh. Đặt MSE trong bức tranh tổng thể cùng các hàm mất mát khác.
 - [Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8) — StatQuest with Josh Starmer, tiếng Anh. Minh họa từng bước sự thay đổi của mặt mất mát hồi quy khi cập nhật tham số.

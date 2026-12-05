@@ -109,6 +109,6 @@ Nếu vùng nền cỏ có giá trị SHAP lớn, ta phát hiện được thiê
 
 ## Video tham khảo
 
-- **Xem trước** [SHAP values for beginners | What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) — A Data Odyssey, tiếng Anh. Giải thích giá trị SHAP như cách phân bổ đóng góp công bằng cho từng đặc trưng, tương ứng với định nghĩa trong bài.
-- [Lecture 12 | Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, tiếng Anh. Trình bày nhánh trực quan hóa đặc trưng (xem một nơ-ron phản ứng với mẫu ảnh nào).
-- [Explainable AI explained! | #3 LIME](https://www.youtube.com/watch?v=d6j6bofhj2M) — DeepFindr, tiếng Anh. Giới thiệu LIME — phương pháp xấp xỉ tuyến tính cục bộ bổ sung cạnh SHAP.
+- **Xem trước** [SHAP values for beginners &#124; What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) — A Data Odyssey, tiếng Anh. Giải thích giá trị SHAP như cách phân bổ đóng góp công bằng cho từng đặc trưng, tương ứng với định nghĩa trong bài.
+- [Lecture 12 &#124; Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, tiếng Anh. Trình bày nhánh trực quan hóa đặc trưng (xem một nơ-ron phản ứng với mẫu ảnh nào).
+- [Explainable AI explained! &#124; #3 LIME](https://www.youtube.com/watch?v=d6j6bofhj2M) — DeepFindr, tiếng Anh. Giới thiệu LIME — phương pháp xấp xỉ tuyến tính cục bộ bổ sung cạnh SHAP.

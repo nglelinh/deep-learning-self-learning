@@ -83,6 +83,6 @@ Use the perceptron and activation lessons to understand $$z$$ and $$\sigma$$. Th
 
 ## Video tham khảo
 
-- **xem trước** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. The MLP block inside a transformer is the modern fully connected layer this note describes.
+- **xem trước** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. The MLP block inside a transformer is the modern fully connected layer this note describes.
 - [The GELU, SiLU and SwiGLU activation functions, clearly explained!!!](https://www.youtube.com/watch?v=2FaI2Fen1mQ) — StatQuest with Josh Starmer, English. SwiGLU is the activation that block actually uses.
-- [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. The original stacked-neuron picture, so the note's 'from one neuron to an MLP' comparison stays grounded.
+- [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. The original stacked-neuron picture, so the note's 'from one neuron to an MLP' comparison stays grounded.

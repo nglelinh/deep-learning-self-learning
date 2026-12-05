@@ -264,4 +264,4 @@ Bạn đã hoàn thành mạch kiến thức cốt lõi của Chương 08 từ g
 
 - **Xem trước:** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Minh họa quá trình huấn luyện, lấy mẫu và các lỗi thường gặp khi thiếu mặt nạ nhân quả hoặc cấu hình sai.
 - [Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!](https://www.youtube.com/watch?v=zxQyTK8quyY) — StatQuest with Josh Starmer (tiếng Anh). Trình bày rõ vai trò của từng kết nối (như đường phần dư) và hậu quả khi thiếu chúng.
-- [How might LLMs store facts | Deep Learning Chapter 7](https://www.youtube.com/watch?v=9-Jl0dxWQs8) — 3Blue1Brown (tiếng Anh). Phân tích cách khối MLP bên trong Transformer lưu trữ tri thức, mở rộng góc nhìn sau khi chạy demo.
+- [How might LLMs store facts &#124; Deep Learning Chapter 7](https://www.youtube.com/watch?v=9-Jl0dxWQs8) — 3Blue1Brown (tiếng Anh). Phân tích cách khối MLP bên trong Transformer lưu trữ tri thức, mở rộng góc nhìn sau khi chạy demo.

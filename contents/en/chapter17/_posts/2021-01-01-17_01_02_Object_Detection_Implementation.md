@@ -363,5 +363,5 @@ Object detection extends classification to localizing and recognizing multiple o
 ## Video tham khảo
 
 - **xem trước** [How YOLO Object Detection Works](https://www.youtube.com/watch?v=svn9-xV7wjk) — DeepBean, English. So the tensors you allocate match a real detector's outputs.
-- [Lecture 11 | Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, English. The loss terms (classification, box, objectness) an implementation has to sum.
+- [Lecture 11 &#124; Detection and Segmentation](https://www.youtube.com/watch?v=nDPWywWRIRo) — Stanford University School of Engineering, English. The loss terms (classification, box, objectness) an implementation has to sum.
 - [PyTorch Tutorial 14 - Convolutional Neural Network (CNN)](https://www.youtube.com/watch?v=pDdP0TFzsoQ) — Patrick Loeber, English. The conv backbone the detection head attaches to.

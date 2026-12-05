@@ -239,6 +239,6 @@ Nắm vững lý thuyết tập hợp giúp đặt bài toán tối ưu hóa m�
 
 ## Video tham khảo
 
-- **Xem trước:** [Intro to Sets | Examples, Notation & Properties](https://www.youtube.com/watch?v=B1v2-nGXNzs) — Dr. Trefor Bazett, tiếng Anh. Giới thiệu ký hiệu tập hợp, các phép toán cơ bản cùng miền xác định và miền giá trị của hàm số.
+- **Xem trước:** [Intro to Sets &#124; Examples, Notation & Properties](https://www.youtube.com/watch?v=B1v2-nGXNzs) — Dr. Trefor Bazett, tiếng Anh. Giới thiệu ký hiệu tập hợp, các phép toán cơ bản cùng miền xác định và miền giá trị của hàm số.
 - [INTRODUCTION to SET THEORY - DISCRETE MATHEMATICS](https://www.youtube.com/watch?v=tyDKR4FG3Yw) — TrevTutor, tiếng Anh. Trình bày đầy đủ hơn về phép hợp, phép giao và các tập số xuất hiện trong bài.
 - [MaDL - Sets, Scalars, Vectors, Matrices and Tensors](https://www.youtube.com/watch?v=JzIjCkouIGg) — Tübingen Machine Learning, tiếng Anh. Kết nối ngôn ngữ tập hợp với vô hướng, vector, ma trận và tensor dùng xuyên suốt khóa học.

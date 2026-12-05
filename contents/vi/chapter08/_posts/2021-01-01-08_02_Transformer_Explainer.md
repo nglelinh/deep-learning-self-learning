@@ -177,5 +177,5 @@ Transformer Explainer do Aeree Cho, Grace C. Kim, Alexander Karpekov, Alec Helbl
 ## Video tham khảo
 
 - **Xem trước:** [Transformer Explainer Demo](https://www.youtube.com/watch?v=TFUc41G2ikY) — Polo Club / Georgia Tech (tiếng Anh). Giới thiệu nhanh cách tương tác với công cụ trực quan hóa GPT-2 dùng trong bài.
-- [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Minh họa bằng hoạt hình cùng luồng embedding → attention → MLP → softmax.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Minh họa bằng hoạt hình cùng luồng embedding → attention → MLP → softmax.
 - [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Mã nguồn nanoGPT làm nền chuyển đổi cho mô hình chạy trên trình duyệt.

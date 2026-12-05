@@ -236,6 +236,6 @@ Khi kết hợp nền tảng khái niệm từ phần giới thiệu này với 
 
 ## Video tham khảo
 
-- **Xem trước:** [MIT Introduction to Deep Learning (2024) | 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Minh họa cách một khóa nhập môn bài bản sắp xếp kiến thức tiên quyết, hàm mất mát và quy trình huấn luyện, tương đồng với lộ trình trong hướng dẫn này.
+- **Xem trước:** [MIT Introduction to Deep Learning (2024) &#124; 6.S191](https://www.youtube.com/watch?v=ErnWZxJovaM) — Alexander Amini, tiếng Anh. Minh họa cách một khóa nhập môn bài bản sắp xếp kiến thức tiên quyết, hàm mất mát và quy trình huấn luyện, tương đồng với lộ trình trong hướng dẫn này.
 - [AI, Machine Learning, Deep Learning and Generative AI Explained](https://www.youtube.com/watch?v=qYNweeDHiyU) — IBM Technology, tiếng Anh. Giúp định vị rõ các nhóm ứng dụng (thị giác, ngôn ngữ, mô hình sinh) trước khi chọn hướng đi qua các chương.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, tiếng Anh. Cung cấp bức tranh tổng quan về mô hình ngôn ngữ lớn — một trong những chủ đề trọng tâm ở các chương sau.

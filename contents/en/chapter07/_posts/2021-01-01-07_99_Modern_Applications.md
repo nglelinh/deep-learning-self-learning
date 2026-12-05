@@ -84,5 +84,5 @@ Write the NumPy attention and multi-head pitfalls first. This lesson only adds *
 ## Video tham khảo
 
 - **xem trước** [How FlashAttention Accelerates Generative AI Revolution](https://www.youtube.com/watch?v=gBMO1JZav44) — Jia-Bin Huang, English. FlashAttention computes the same attention with less memory traffic, which is this note's claim.
-- [FlashAttention - Tri Dao | Stanford MLSys #67](https://www.youtube.com/watch?v=gMOAud7hZg4) — Stanford MLSys Seminars, English. Tri Dao's own seminar on that algorithm. It is long and canonical; use it after the short version.
-- [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown, English. The exact attention formula FlashAttention is not approximating away.
+- [FlashAttention - Tri Dao &#124; Stanford MLSys #67](https://www.youtube.com/watch?v=gMOAud7hZg4) — Stanford MLSys Seminars, English. Tri Dao's own seminar on that algorithm. It is long and canonical; use it after the short version.
+- [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown, English. The exact attention formula FlashAttention is not approximating away.

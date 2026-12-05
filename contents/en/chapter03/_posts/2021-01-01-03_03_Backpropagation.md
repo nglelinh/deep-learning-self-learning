@@ -44,6 +44,6 @@ Backpropagation — the engine of deep learning:
 
 ## Video tham khảo
 
-- **xem trước** [Backpropagation, intuitively | Deep Learning Chapter 3](https://www.youtube.com/watch?v=Ilg3gGewQ5U) — 3Blue1Brown, English. The intuition: each example nudges every weight.
-- [Backpropagation calculus | Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, English. The chain-rule calculus behind that nudge.
+- **xem trước** [Backpropagation, intuitively &#124; Deep Learning Chapter 3](https://www.youtube.com/watch?v=Ilg3gGewQ5U) — 3Blue1Brown, English. The intuition: each example nudges every weight.
+- [Backpropagation calculus &#124; Deep Learning Chapter 4](https://www.youtube.com/watch?v=tIeHLnjs5U8) — 3Blue1Brown, English. The chain-rule calculus behind that nudge.
 - [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) — Andrej Karpathy, English. The same algorithm implemented, which is the second lesson in this block.

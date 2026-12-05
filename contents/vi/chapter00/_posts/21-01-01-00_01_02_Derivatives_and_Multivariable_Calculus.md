@@ -153,6 +153,6 @@ Ví dụ này cho thấy cách các khái niệm giải tích đa biến phối 
 
 ## Video tham khảo
 
-- **Xem trước:** [The paradox of the derivative | Chapter 2, Essence of calculus](https://www.youtube.com/watch?v=9vKqVkMQHKk) — 3Blue1Brown, tiếng Anh. Giới thiệu đạo hàm một biến dưới góc nhìn tốc độ biến thiên.
+- **Xem trước:** [The paradox of the derivative &#124; Chapter 2, Essence of calculus](https://www.youtube.com/watch?v=9vKqVkMQHKk) — 3Blue1Brown, tiếng Anh. Giới thiệu đạo hàm một biến dưới góc nhìn tốc độ biến thiên.
 - [What are derivatives in 3D? Intro to Partial Derivatives](https://www.youtube.com/watch?v=EoEV5-_mLeM) — Dr. Trefor Bazett, tiếng Anh. Giải thích đạo hàm riêng như tốc độ biến thiên theo từng trục tọa độ khi đầu vào là vector.
-- [Visualizing the chain rule and product rule | Chapter 4, Essence of calculus](https://www.youtube.com/watch?v=YG15m2VwSjA) — 3Blue1Brown, tiếng Anh. Minh họa trực quan quy tắc dây chuyền ở trường hợp một biến; dạng đa biến trong bài là sự mở rộng trực tiếp của quy tắc này dọc theo phép hợp hàm.
+- [Visualizing the chain rule and product rule &#124; Chapter 4, Essence of calculus](https://www.youtube.com/watch?v=YG15m2VwSjA) — 3Blue1Brown, tiếng Anh. Minh họa trực quan quy tắc dây chuyền ở trường hợp một biến; dạng đa biến trong bài là sự mở rộng trực tiếp của quy tắc này dọc theo phép hợp hàm.

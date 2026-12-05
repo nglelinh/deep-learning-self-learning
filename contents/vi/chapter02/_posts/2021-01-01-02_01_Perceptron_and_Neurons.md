@@ -476,5 +476,5 @@ Một số hình minh họa trong bài được trích từ video của Machine 
 ## Video tham khảo
 
 - **Xem trước:** [The Perceptron Explained](https://www.youtube.com/watch?v=i1G7PXZMnSc) — Alice Heiman, tiếng Anh. Giải thích perceptron như tổng có trọng số cộng ngưỡng, khớp với mô hình mở đầu của bài.
-- [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Minh họa điều gì thay đổi khi xếp chồng nhiều perceptron và thay ngưỡng cứng bằng hàm kích hoạt trơn.
+- [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, tiếng Anh. Minh họa điều gì thay đổi khi xếp chồng nhiều perceptron và thay ngưỡng cứng bằng hàm kích hoạt trơn.
 - [Tất tần tật về Neural Network trong 12 phút](https://www.youtube.com/watch?v=sWPNm_GhhCA) — Việt Nguyễn AI, tiếng Việt. Giới thiệu mạch phát triển từ một neuron đến cả mạng bằng tiếng Việt.

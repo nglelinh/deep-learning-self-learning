@@ -80,4 +80,4 @@ Implement the NumPy/PyTorch autoencoder and the latent-space pitfalls first. Thi
 
 - **xem trước** [How does Stable Diffusion work? – Latent Diffusion Models EXPLAINED](https://www.youtube.com/watch?v=J87hffSMB60) — AI Coffee Break with Letitia, English. Stable Diffusion's latent is the autoencoder this note says diffusion now lives in.
 - [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, English. The plain autoencoder that latent was generalized from.
-- [But how do AI images and videos actually work? | Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, English. The diffusion process that runs in that latent space.
+- [But how do AI images and videos actually work? &#124; Guest video by Welch Labs](https://www.youtube.com/watch?v=iv-5mZ_9CPY) — 3Blue1Brown, English. The diffusion process that runs in that latent space.

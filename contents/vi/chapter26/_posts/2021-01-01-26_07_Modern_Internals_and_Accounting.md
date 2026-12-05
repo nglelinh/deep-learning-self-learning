@@ -241,6 +241,6 @@ Các hệ thống huấn luyện quy mô lớn thường kết hợp cả ba chi
 
 ## Video tham khảo
 
-- **Xem trước** [Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Minh họa trực quan khối decoder (attention và MLP) làm nền cho sơ đồ kiến trúc trong bài.
+- **Xem trước** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Minh họa trực quan khối decoder (attention và MLP) làm nền cho sơ đồ kiến trúc trong bài.
 - [How FlashAttention Accelerates Generative AI Revolution](https://www.youtube.com/watch?v=gBMO1JZav44) — Jia-Bin Huang, tiếng Anh. Giải thích FlashAttention dưới góc nhìn lưu lượng bộ nhớ HBM/SRAM.
 - [Chinchilla Explained: Compute-Optimal Massive Language Models](https://www.youtube.com/watch?v=PZXN7jm9IC0) — Edan Meyer, tiếng Anh. Trình bày phân tích định luật mở rộng Chinchilla tương ứng với phần hạch toán trong bài.

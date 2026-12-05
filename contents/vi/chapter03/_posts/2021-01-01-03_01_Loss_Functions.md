@@ -40,6 +40,6 @@ Phần này trình bày các hàm mất mát (*loss functions*) thường dùng 
 
 ## Video tham khảo
 
-- **Xem trước:** [Lecture 3 | Loss Functions and Optimization](https://www.youtube.com/watch?v=h7iBpEHGVNc) — Stanford University School of Engineering, tiếng Anh. Giới thiệu vai trò của hàm mất mát trước khi phân tách sang hồi quy và phân loại.
+- **Xem trước:** [Lecture 3 &#124; Loss Functions and Optimization](https://www.youtube.com/watch?v=h7iBpEHGVNc) — Stanford University School of Engineering, tiếng Anh. Giới thiệu vai trò của hàm mất mát trước khi phân tách sang hồi quy và phân loại.
 - [StatQuest: Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) — StatQuest with Josh Starmer, tiếng Anh. Trình bày hồi quy logistic gắn với hàm mất mát phân loại nhị phân ở bài thứ hai.
-- [But what is cross-entropy? | Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Diễn giải trực quan về cross-entropy — hàm mất mát trung tâm cho phân loại đa lớp và mô hình ngôn ngữ.
+- [But what is cross-entropy? &#124; Compression is Intelligence Part 2](https://www.youtube.com/watch?v=GlYgs6v2YfU) — 3Blue1Brown, tiếng Anh. Diễn giải trực quan về cross-entropy — hàm mất mát trung tâm cho phân loại đa lớp và mô hình ngôn ngữ.

@@ -114,5 +114,5 @@ Với autoencoder khử nhiễu, giả sử ta xóa ngẫu nhiên 20% điểm �
 ## Video tham khảo
 
 - **Xem trước:** [What are Autoencoders?](https://www.youtube.com/watch?v=qiUEgSCyY5o) — IBM Technology, tiếng Anh. Minh họa cách tín hiệu tái tạo tự đóng vai trò mục tiêu huấn luyện không cần nhãn.
-- [Lecture 13 | Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Phân biệt kiến trúc *undercomplete* và *overcomplete* được đề cập trong phần lý thuyết.
+- [Lecture 13 &#124; Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Phân biệt kiến trúc *undercomplete* và *overcomplete* được đề cập trong phần lý thuyết.
 - [MIT 6.S191 (2024): Deep Generative Modeling](https://www.youtube.com/watch?v=Dmm4UG-6jxA) — Alexander Amini, tiếng Anh. Góc nhìn nút thắt thông tin đối với cùng mục tiêu tái tạo.

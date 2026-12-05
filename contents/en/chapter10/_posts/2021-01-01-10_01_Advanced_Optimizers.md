@@ -37,4 +37,4 @@ This lesson covers modern optimizers beyond vanilla gradient descent:
 
 - **xem trước** [Optimization for Deep Learning (Momentum, RMSprop, AdaGrad, Adam)](https://www.youtube.com/watch?v=NE88eqLngkg) — DeepBean, English. The family the theory and code lessons split.
 - [Adam Optimization Algorithm (C2W2L08)](https://www.youtube.com/watch?v=JXQT_vxqwIs) — DeepLearningAI, English. Adam's two moment estimates, the update you will code.
-- [Lecture 7 | Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering, English. Stanford's optimization lecture for the same family in a full training context.
+- [Lecture 7 &#124; Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering, English. Stanford's optimization lecture for the same family in a full training context.

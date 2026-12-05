@@ -46,5 +46,5 @@ Deep Learning is at the heart of data science. Whether you're training a neural 
 ## Video tham khảo
 
 - **xem trước** [MaDL - Introduction](https://www.youtube.com/watch?v=gq0m_2Glz0g) — Tübingen Machine Learning, English. It is a guided tour of the linear algebra, calculus, and probability this chapter assumes before any network.
-- [Vectors | Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, English. The vector picture here is the one later lessons use for weights, activations, and data points.
+- [Vectors &#124; Chapter 1, Essence of linear algebra](https://www.youtube.com/watch?v=fNk_zzaMoSs) — 3Blue1Brown, English. The vector picture here is the one later lessons use for weights, activations, and data points.
 - [L01.4 Probability Axioms](https://www.youtube.com/watch?v=pA83XtLeVig) — MIT OpenCourseWare, English. The three probability axioms are the rules the probability half of this chapter never leaves.

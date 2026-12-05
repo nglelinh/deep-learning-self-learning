@@ -84,6 +84,6 @@ Bạn nên hoàn thành phần cài đặt RNN gốc và bài về các bẫy th
 
 ## Video tham khảo
 
-- **Xem trước:** [MAMBA and State Space Models explained | SSM explained](https://www.youtube.com/watch?v=vrF3MtGwD0Y) — AI Coffee Break with Letitia (tiếng Anh). Giải thích mô hình không gian trạng thái — lý do cơ chế hồi quy quay trở lại trong giai đoạn 2023–2024.
+- **Xem trước:** [MAMBA and State Space Models explained &#124; SSM explained](https://www.youtube.com/watch?v=vrF3MtGwD0Y) — AI Coffee Break with Letitia (tiếng Anh). Giải thích mô hình không gian trạng thái — lý do cơ chế hồi quy quay trở lại trong giai đoạn 2023–2024.
 - [Recurrent Neural Networks (RNNs), Clearly Explained!!!](https://www.youtube.com/watch?v=AsNTP8Kwu80) — StatQuest with Josh Starmer (tiếng Anh). Ôn lại khái niệm trạng thái ẩn mà các kiến trúc hồi quy mới vẫn kế thừa.
 - [MIT 6.S191 (2024): Recurrent Neural Networks, Transformers, and Attention](https://www.youtube.com/watch?v=dqoEU9Ac3ek) — Alexander Amini (tiếng Anh). Cho thấy cách các khóa học hiện đại đặt RNN cạnh attention trong cùng một khung phân tích.

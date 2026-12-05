@@ -244,6 +244,6 @@ Understanding matrices and linear transformations provides the tools to formulat
 
 ## Video tham khảo
 
-- **xem trước** [Linear transformations and matrices | Chapter 3, Essence of linear algebra](https://www.youtube.com/watch?v=kYB8IZa5AuE) — 3Blue1Brown, English. A matrix is the linear map the lesson studies, not a grid of numbers.
-- [Matrix multiplication as composition | Chapter 4, Essence of linear algebra](https://www.youtube.com/watch?v=XkY2DOUCWMU) — 3Blue1Brown, English. Matrix multiplication as composition is the product rule for stacking the layers this lesson describes.
-- [Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra](https://www.youtube.com/watch?v=uQhTuRlWMxw) — 3Blue1Brown, English. Inverses, column space, and null space are the special matrices and solvability facts at the end of the lesson.
+- **xem trước** [Linear transformations and matrices &#124; Chapter 3, Essence of linear algebra](https://www.youtube.com/watch?v=kYB8IZa5AuE) — 3Blue1Brown, English. A matrix is the linear map the lesson studies, not a grid of numbers.
+- [Matrix multiplication as composition &#124; Chapter 4, Essence of linear algebra](https://www.youtube.com/watch?v=XkY2DOUCWMU) — 3Blue1Brown, English. Matrix multiplication as composition is the product rule for stacking the layers this lesson describes.
+- [Inverse matrices, column space and null space &#124; Chapter 7, Essence of linear algebra](https://www.youtube.com/watch?v=uQhTuRlWMxw) — 3Blue1Brown, English. Inverses, column space, and null space are the special matrices and solvability facts at the end of the lesson.

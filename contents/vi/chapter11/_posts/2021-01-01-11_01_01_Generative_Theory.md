@@ -163,5 +163,5 @@ Nếu được huấn luyện phù hợp, cả ba cách tiếp cận đều có 
 ## Video tham khảo
 
 - **Xem trước:** [MIT 6.S191 (2024): Deep Generative Modeling](https://www.youtube.com/watch?v=Dmm4UG-6jxA) — Alexander Amini, tiếng Anh. Giải thích mục tiêu khớp $$p_{\text{model}}$$ với $$p_{\text{data}}$$ xuyên suốt phần lý thuyết của bài.
-- [Lecture 13 | Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Trình bày ba hướng tiếp cận chính: tự hồi quy, biến ẩn và huấn luyện đối kháng.
+- [Lecture 13 &#124; Generative Models](https://www.youtube.com/watch?v=5WoItGTWV54) — Stanford University School of Engineering, tiếng Anh. Trình bày ba hướng tiếp cận chính: tự hồi quy, biến ẩn và huấn luyện đối kháng.
 - [In Statistics, Probability is not Likelihood.](https://www.youtube.com/watch?v=pYxNSUDSFH4) — StatQuest with Josh Starmer, tiếng Anh. Phân biệt rõ xác suất và hàm hợp lý, giúp hiểu chính xác mục tiêu MLE trong bài.

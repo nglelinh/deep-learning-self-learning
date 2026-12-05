@@ -343,4 +343,4 @@ print(f"  Bước huấn luyện - Loss: {loss:.4f}, Accuracy: {acc:.4f}")
 
 - **Xem trước:** [PyTorch Tutorial 14 - Convolutional Neural Network (CNN)](https://www.youtube.com/watch?v=pDdP0TFzsoQ) — Patrick Loeber, tiếng Anh. Hướng dẫn sử dụng `nn.Conv2d` và ghép thành một mạng CNN hoàn chỉnh bằng PyTorch.
 - [MIT 6.S191 (2024): Convolutional Neural Networks](https://www.youtube.com/watch?v=2xqkSUhmmXU) — Alexander Amini, tiếng Anh. Minh họa cách các khối tích chập được xếp chồng trong các kiến trúc CNN thực tế.
-- [Lecture 5 | Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Giải thích quy ước chiều tensor `(N, C, H, W)` mà `nn.Conv2d` sử dụng.
+- [Lecture 5 &#124; Convolutional Neural Networks](https://www.youtube.com/watch?v=bNb2fEVKeEo) — Stanford University School of Engineering, tiếng Anh. Giải thích quy ước chiều tensor `(N, C, H, W)` mà `nn.Conv2d` sử dụng.

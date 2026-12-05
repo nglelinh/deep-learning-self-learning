@@ -354,6 +354,6 @@ Neural network interpretability enables understanding why models make prediction
 
 ## Video tham khảo
 
-- **xem trước** [Explainable AI explained! | #3 LIME](https://www.youtube.com/watch?v=d6j6bofhj2M) — DeepFindr, English. A method you can implement as a weighted local model.
-- [SHAP values for beginners | What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) — A Data Odyssey, English. What the SHAP library is computing if you call it instead of writing the sum.
-- [Lecture 12 | Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, English. The visualization pitfalls (interpretations that look meaningful and are not).
+- **xem trước** [Explainable AI explained! &#124; #3 LIME](https://www.youtube.com/watch?v=d6j6bofhj2M) — DeepFindr, English. A method you can implement as a weighted local model.
+- [SHAP values for beginners &#124; What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) — A Data Odyssey, English. What the SHAP library is computing if you call it instead of writing the sum.
+- [Lecture 12 &#124; Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, English. The visualization pitfalls (interpretations that look meaningful and are not).

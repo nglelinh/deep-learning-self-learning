@@ -97,4 +97,4 @@ Kashani, S., và Ivry, A. *Deep Learning Interviews*, [arXiv:2201.00650](https:/
 
 - **Xem trước:** [MaDL - Information and Entropy](https://www.youtube.com/watch?v=pXh53lqPkHs) — Tübingen Machine Learning, tiếng Anh. Trình bày khái niệm entropy dùng trực tiếp trong các câu hỏi lý thuyết thông tin của bài.
 - [MaDL - Kullback-Leibler Divergence](https://www.youtube.com/watch?v=vPvnpC0PNVQ) — Tübingen Machine Learning, tiếng Anh. Giải thích phân kỳ KL — đại lượng lý thuyết thông tin trọng tâm thứ hai trong bài luyện tập.
-- [The paradox of the derivative | Chapter 2, Essence of calculus](https://www.youtube.com/watch?v=9vKqVkMQHKk) — 3Blue1Brown, tiếng Anh. Củng cố trực giác về đạo hàm, nền tảng cho các câu hỏi giải tích và vi phân tự động.
+- [The paradox of the derivative &#124; Chapter 2, Essence of calculus](https://www.youtube.com/watch?v=9vKqVkMQHKk) — 3Blue1Brown, tiếng Anh. Củng cố trực giác về đạo hàm, nền tảng cho các câu hỏi giải tích và vi phân tự động.

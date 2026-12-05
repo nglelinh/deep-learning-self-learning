@@ -206,5 +206,5 @@ Some figures in this lesson are screenshots from the following videos (Machine L
 
 ## Video tham khảo
 
-- **xem trước** [But what is a neural network? | Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Layered neurons as a function approximator are the definition this lesson builds.
+- **xem trước** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Layered neurons as a function approximator are the definition this lesson builds.
 - [The Essential Main Ideas of Neural Networks](https://www.youtube.com/watch?v=CqOfi41LfDw) — StatQuest with Josh Starmer, English. A slower pass over the same nodes, weights, and squiggle-fitting idea, with every quantity labeled.

@@ -45,5 +45,5 @@ Bạn nên đọc bài về tầng gộp trước rồi chuyển sang phần kh�
 ## Video tham khảo
 
 - **Xem trước:** [Max Pooling in Convolutional Neural Networks explained](https://www.youtube.com/watch?v=ZjM_XQa5s6s) — deeplizard, tiếng Anh. Trình bày max pooling — thành phần giảm mẫu cốt lõi của phần đầu.
-- [Lecture 9 | CNN Architectures](https://www.youtube.com/watch?v=DAOcjicFr1Y) — Stanford University School of Engineering, tiếng Anh. Tổng quan các kiến trúc kinh điển từ LeNet đến ResNet.
+- [Lecture 9 &#124; CNN Architectures](https://www.youtube.com/watch?v=DAOcjicFr1Y) — Stanford University School of Engineering, tiếng Anh. Tổng quan các kiến trúc kinh điển từ LeNet đến ResNet.
 - [Residual Networks (ResNet) \[Physics Informed Machine Learning\]](https://www.youtube.com/watch?v=w1UsKanMatM) — Steve Brunton, tiếng Anh. Phân tích kết nối tắt trong ResNet — kiến trúc trọng tâm ở cuối phần này.

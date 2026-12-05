@@ -338,4 +338,4 @@ Các kỹ thuật chính quy hóa khác như L1/L2, dừng sớm và tăng cư�
 
 - **Xem trước:** [Why Does Batch Norm Work? (C2W3L06)](https://www.youtube.com/watch?v=nUUqwaxLnWs) — DeepLearningAI (tiếng Anh). Cơ chế nền tảng giúp đánh giá việc đặt BatchNorm trước hay sau hàm kích hoạt.
 - [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) — Andrej Karpathy (tiếng Anh). Trình bày vị trí đặt chuẩn hóa trong khối mạng hiện đại và hiện tượng suy giảm khi batch quá nhỏ.
-- [Lecture 7 | Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering (tiếng Anh). Giới thiệu LayerNorm và các biến thể chuẩn hóa trong phần kiến trúc mạng hiện đại.
+- [Lecture 7 &#124; Training Neural Networks II](https://www.youtube.com/watch?v=_JB0AO7QxSA) — Stanford University School of Engineering (tiếng Anh). Giới thiệu LayerNorm và các biến thể chuẩn hóa trong phần kiến trúc mạng hiện đại.

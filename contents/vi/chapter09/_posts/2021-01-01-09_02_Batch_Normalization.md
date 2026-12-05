@@ -42,4 +42,4 @@ Mục này trình bày kỹ thuật chuẩn hóa theo lô (*Batch Normalization*
 
 - **Xem trước:** [Why Does Batch Norm Work? (C2W3L06)](https://www.youtube.com/watch?v=nUUqwaxLnWs) — DeepLearningAI (tiếng Anh). Giải thích lý do chuẩn hóa theo mini-batch cải thiện đáng kể quá trình huấn luyện.
 - [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) — Andrej Karpathy (tiếng Anh). Cài đặt thực tế BatchNorm trong vòng huấn luyện và phân tích tương tác với hàm kích hoạt.
-- [Lecture 6 | Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering (tiếng Anh). Đặt BatchNorm trong hệ thống các kỹ thuật tối ưu và huấn luyện mạng sâu.
+- [Lecture 6 &#124; Training Neural Networks I](https://www.youtube.com/watch?v=wEoyxE0GP2M) — Stanford University School of Engineering (tiếng Anh). Đặt BatchNorm trong hệ thống các kỹ thuật tối ưu và huấn luyện mạng sâu.

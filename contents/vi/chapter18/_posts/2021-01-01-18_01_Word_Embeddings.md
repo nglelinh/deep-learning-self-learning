@@ -415,4 +415,4 @@ Một số hình minh họa trong bài được trích từ các video sau (Mach
 
 - **Xem trước** [Word Embedding and Word2Vec, Clearly Explained!!!](https://www.youtube.com/watch?v=viZrOnJclY0) — StatQuest with Josh Starmer, tiếng Anh. Giải thích rõ ràng skip-gram và giả thuyết phân bố — trọng tâm của bài.
 - [The Illustrated Word2vec - A Gentle Intro to Word Embeddings in Machine Learning](https://www.youtube.com/watch?v=ISPId9Lhc1g) — Jay Alammar, tiếng Anh. Trình bày trực quan không gian vectơ từ và các ví dụ loại suy.
-- [Lecture 2 | Word Vector Representations: word2vec](https://www.youtube.com/watch?v=ERibwqs9p38) — Stanford University School of Engineering, tiếng Anh. Đi sâu vào hàm mục tiêu softmax và kỹ thuật lấy mẫu âm như phần nền tảng toán học trong bài.
+- [Lecture 2 &#124; Word Vector Representations: word2vec](https://www.youtube.com/watch?v=ERibwqs9p38) — Stanford University School of Engineering, tiếng Anh. Đi sâu vào hàm mục tiêu softmax và kỹ thuật lấy mẫu âm như phần nền tảng toán học trong bài.

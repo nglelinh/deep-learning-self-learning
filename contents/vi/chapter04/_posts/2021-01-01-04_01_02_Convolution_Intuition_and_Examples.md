@@ -157,4 +157,4 @@ Nhận xét này từ kiến trúc VGGNet (2014) đã ảnh hưởng sâu rộng
 
 - **Xem trước:** [But what is a convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) — 3Blue1Brown, tiếng Anh. Diễn giải trực quan bộ lọc như bộ phát hiện cạnh và mẫu cục bộ.
 - [Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)](https://www.youtube.com/watch?v=HGwBXDKFk9I) — StatQuest with Josh Starmer, tiếng Anh. Minh họa các bộ lọc dò đặc trưng trên mảng ảnh cụ thể.
-- [CNN là gì? | Hiểu Nhanh Mạng Nơ-ron Tích Chập \[PODCAST\]](https://www.youtube.com/watch?v=YlgdXkzjo3Q) — Gà AI, tiếng Việt. Giải thích trực giác cửa sổ trượt bằng tiếng Việt.
+- [CNN là gì? &#124; Hiểu Nhanh Mạng Nơ-ron Tích Chập \[PODCAST\]](https://www.youtube.com/watch?v=YlgdXkzjo3Q) — Gà AI, tiếng Việt. Giải thích trực giác cửa sổ trượt bằng tiếng Việt.

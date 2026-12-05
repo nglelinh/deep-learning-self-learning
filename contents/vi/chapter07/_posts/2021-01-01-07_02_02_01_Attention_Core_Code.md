@@ -300,5 +300,5 @@ Bài tiếp theo sẽ mở rộng sang **multi-head attention**, minh họa mô 
 ## Video tham khảo
 
 - **Xem trước:** [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY) — Andrej Karpathy (tiếng Anh). Cài đặt chi tiết từng dòng scaled dot-product attention (video dài; phần attention khớp trực tiếp với bài này).
-- [Attention in transformers, step-by-step | Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Đối chiếu kích thước của Q, K, V khi viết mã.
+- [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Đối chiếu kích thước của Q, K, V khi viết mã.
 - [A Dive Into Multihead Attention, Self-Attention and Cross-Attention](https://www.youtube.com/watch?v=mmzRYGCfTzc) — Machine Learning Studio (tiếng Anh). Gợi ý các bước mở rộng sau khi đã hoàn thiện phiên bản một head.

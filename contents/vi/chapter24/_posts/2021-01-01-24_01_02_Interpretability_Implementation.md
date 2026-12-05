@@ -361,6 +361,6 @@ Diễn giải mô hình giúp hiểu cơ chế ra quyết định thông qua quy
 
 ## Video tham khảo
 
-- **Xem trước** [Explainable AI explained! | #3 LIME](https://www.youtube.com/watch?v=d6j6bofhj2M) — DeepFindr, tiếng Anh. Minh họa cách cài đặt một phương pháp giải thích cục bộ bằng mô hình có trọng số.
-- [SHAP values for beginners | What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) — A Data Odyssey, tiếng Anh. Giúp hiểu rõ đại lượng mà thư viện SHAP tính toán phía sau giao diện gọi hàm.
-- [Lecture 12 | Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, tiếng Anh. Phân tích các bẫy phổ biến khi trực quan hóa (những hình ảnh trông hợp lý nhưng chưa chắc phản ánh đúng cơ chế của mô hình).
+- **Xem trước** [Explainable AI explained! &#124; #3 LIME](https://www.youtube.com/watch?v=d6j6bofhj2M) — DeepFindr, tiếng Anh. Minh họa cách cài đặt một phương pháp giải thích cục bộ bằng mô hình có trọng số.
+- [SHAP values for beginners &#124; What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) — A Data Odyssey, tiếng Anh. Giúp hiểu rõ đại lượng mà thư viện SHAP tính toán phía sau giao diện gọi hàm.
+- [Lecture 12 &#124; Visualizing and Understanding](https://www.youtube.com/watch?v=6wcs6szJWMY) — Stanford University School of Engineering, tiếng Anh. Phân tích các bẫy phổ biến khi trực quan hóa (những hình ảnh trông hợp lý nhưng chưa chắc phản ánh đúng cơ chế của mô hình).

@@ -178,4 +178,4 @@ Mạng nơ-ron đồ thị xử lý dữ liệu dạng đồ thị bằng cơ ch
 
 - **Xem trước** [Graph Neural Networks Explained: A Clear Guide to GNN Basics & Models](https://www.youtube.com/watch?v=eGoszzMkGfU) — IBM Technology, tiếng Anh. Minh họa nút, cạnh và phép cập nhật bất biến hoán vị trong GNN.
 - [Message Passing: How Graph Neural Networks Actually Work](https://www.youtube.com/watch?v=1DmNdMUbDkg) — The Synthetic Mind, tiếng Anh. Giải thích chi tiết bước tổng hợp thông tin từ láng giềng tương ứng với công thức trong bài.
-- [Linear transformations and matrices | Chapter 3, Essence of linear algebra](https://www.youtube.com/watch?v=kYB8IZa5AuE) — 3Blue1Brown, tiếng Anh. Ôn lại ý nghĩa hình học của phép nhân ma trận tuyến tính áp dụng ngay sau bước tổng hợp láng giềng.
+- [Linear transformations and matrices &#124; Chapter 3, Essence of linear algebra](https://www.youtube.com/watch?v=kYB8IZa5AuE) — 3Blue1Brown, tiếng Anh. Ôn lại ý nghĩa hình học của phép nhân ma trận tuyến tính áp dụng ngay sau bước tổng hợp láng giềng.
