@@ -183,7 +183,16 @@ body {
   margin: 2rem 0;
 }
 
-/* ── Top Navbar / Masthead (Sticky, Clean, Vertically Centered) ─ */
+/* ── Header (masthead) ───────────────────────────────────────────
+   One row, everything vertically centred on a 60px bar:
+   [☰]  Title (aligned with the lesson text)  ·····  [VI][EN]  (avatar name  Đăng xuất)  [GitHub]
+   Items on the right share one 0.75rem gap and a 32px row height. */
+
+:root {
+  --hdr-h: 3.75rem;
+  --hdr-item-h: 2rem;
+  --hdr-gap: 0.75rem;
+}
 
 .masthead {
   position: sticky !important;
@@ -191,13 +200,13 @@ body {
   left: 0;
   right: 0;
   width: 100%;
-  min-height: 3.75rem;
+  min-height: var(--hdr-h);
   display: flex;
   align-items: center;
   background-color: var(--course-bg);
   border-bottom: 1px solid var(--course-border);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  padding: 0.65rem 0 !important;
+  padding: 0.5rem 0 !important;
   margin-bottom: 0;
   z-index: 20;
   font-family: var(--course-sans);
@@ -209,24 +218,35 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-left: 4.25rem;
+  padding-left: 4.25rem;   /* room for the fixed ☰ button */
   padding-right: 1rem;
 }
 
+/* Desktop: the title lines up with the lesson text column (42rem + 1rem padding each side). */
 @media (min-width: 64em) {
   .masthead .container {
+    max-width: 44rem;
     padding-left: 1rem;
+  }
+  body:not(:has(.textbook-lesson)) .masthead .container {
+    max-width: 48rem;
   }
 }
 
 .masthead-title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0 !important;
+  padding: 0 !important;
   font-family: var(--course-sans);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--course-text);
   text-align: left !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .masthead-title a {
@@ -254,8 +274,16 @@ body {
   margin: 0 !important;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--hdr-gap);
   flex-shrink: 0;
+  height: var(--hdr-item-h);
+}
+
+.header-actions > * {
+  display: inline-flex;
+  align-items: center;
+  height: var(--hdr-item-h);
+  margin: 0 !important;
 }
 
 .language-toggle {
@@ -263,34 +291,36 @@ body {
   align-items: center;
 }
 
-/* ── Language switcher: VI / EN flags ────────────────────────── */
+/* ── Language switcher: VI / EN flags (same 28×20 size, rounded) ─ */
 
 .lang-flags {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0 0.3rem;
+  gap: 0.5rem;
+  padding: 0;
 }
 
 .lang-flags .lang-flag {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.2rem;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 20px;
   padding: 0 !important;
   margin: 0;
   border: 0 !important;
-  border-radius: 3px;
+  border-radius: 4px;
   background: none !important;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) !important;
   overflow: hidden;
   line-height: 0;
   text-decoration: none !important;
-  opacity: 0.4;
-  filter: saturate(0.55);
+  opacity: 0.85;
+  filter: grayscale(0.55);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   transform: none !important;
-  transition: opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  transition: opacity 0.15s ease, outline-color 0.15s ease;
 }
 
 .lang-flags .lang-flag .lang-flag-svg {
@@ -301,38 +331,134 @@ body {
 
 .lang-flags a.lang-flag:hover,
 .lang-flags a.lang-flag:focus-visible {
-  opacity: 0.9;
+  opacity: 1;
   filter: none;
-  outline: none;
-  box-shadow: 0 0 0 2px var(--course-accent) !important;
+  outline-color: var(--course-border-strong);
 }
 
 .lang-flags .lang-flag.is-current {
   opacity: 1;
   filter: none;
   cursor: default;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18), 0 0 0 3px #ffffff, 0 0 0 4.5px var(--course-text) !important;
+  outline-color: var(--course-accent);
 }
 
-@media (max-width: 768px) {
-  .lang-flags { gap: 0.8rem; }
-  .lang-flags .lang-flag { width: 2rem; height: 1.35rem; }
+/* ── Mezon login widget inside the header ───────────────────────── */
+
+.header-actions .mezon-login {
+  gap: 0.5rem;
+  font-family: var(--course-sans);
+  font-size: 0.85rem;
+  line-height: 1;
 }
+
+.header-actions .mezon-login__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-actions .mezon-login__avatar {
+  display: block;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.header-actions .mezon-login__avatar[hidden],
+.header-actions .mezon-login [hidden] {
+  display: none !important;
+}
+
+.header-actions .mezon-login__name {
+  color: var(--course-text);
+  font-weight: 500;
+  max-width: 9rem;
+}
+
+.header-actions .mezon-login__logout,
+.header-actions .mezon-login__button {
+  display: inline-flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  font-family: var(--course-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.header-actions .mezon-login__logout {
+  color: var(--course-text);
+  background: var(--course-bg);
+  border: 1px solid var(--course-border-strong);
+}
+
+.header-actions .mezon-login__logout:hover {
+  background: var(--course-bg-subtle);
+  border-color: var(--course-muted);
+}
+
+.header-actions .mezon-login__button {
+  color: #ffffff;
+  background: #5865f2;
+  border: 1px solid #5865f2;
+}
+
+.header-actions .mezon-login__button:hover {
+  background: #4752c4;
+  border-color: #4752c4;
+}
+
+/* ── GitHub icon ─────────────────────────────────────────────────── */
 
 .github-logo__wrapper {
   display: inline-flex;
   align-items: center;
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
+  justify-content: center;
+  width: var(--hdr-item-h);
+  height: var(--hdr-item-h);
+  border-radius: 6px;
+  opacity: 0.8;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
 .github-logo__wrapper:hover {
   opacity: 1;
+  background-color: var(--course-bg-subtle);
 }
 
-.github-logo {
-  width: 28px !important;
-  height: 28px !important;
+.github-logo,
+.github-logo__wrapper .github-logo {
+  display: block;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* ── Header on small screens ─────────────────────────────────────── */
+
+@media (max-width: 48em) {
+  :root { --hdr-gap: 0.5rem; }
+  .masthead .container { padding-left: 3.75rem; padding-right: 0.75rem; gap: 0.5rem; }
+  .masthead-title { font-size: 0.95rem; }
+  .masthead-title small { display: none; }
+  .header-actions .mezon-login__name { display: none; }
+  .github-logo__wrapper { width: 1.75rem; }
+}
+
+@media (max-width: 23em) {
+  .header-actions { gap: 0.375rem; }
+  .masthead .container { gap: 0.5rem; }
+  .header-actions .mezon-login__logout { padding: 0 0.55rem; font-size: 0.75rem; }
+  .header-actions .lang-flag { width: 24px; height: 17px; }
 }
 
 /* ── Dark Charcoal Sidebar (#202020, matching discrete-math) ──── */
@@ -412,26 +538,39 @@ a.sidebar-nav-item:focus {
    Open:   the floating ☰ is hidden and a ✕ button sits inside the sidebar
            panel (top-right of its header), so nothing floats outside it. */
 
-.sidebar-toggle {
+.sidebar-toggle,
+.sidebar-toggle:active,
+#sidebar-checkbox:focus ~ .sidebar-toggle {
   position: fixed !important;
-  top: 0.7rem !important;
+  top: calc((var(--hdr-h) - 2.25rem) / 2) !important;
   left: 0.75rem !important;
-  padding: 0.2rem 0.45rem;
-  color: #202020;
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--course-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 !important;
+  color: var(--course-text);
+  background-color: transparent !important;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-shadow: none;
   transform: none !important;
 }
 
-.sidebar-toggle::before {
-  width: 28px;
-  height: 28px;
-  background-size: contain !important;
+.sidebar-toggle::before,
+.sidebar-toggle:active::before,
+#sidebar-checkbox:focus ~ .sidebar-toggle::before {
+  width: 22px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='%231a1a1a' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M2.5 11.5A.5.5 0 013 11h10a.5.5 0 010 1H3a.5.5 0 01-.5-.5zm0-4A.5.5 0 013 7h10a.5.5 0 010 1H3a.5.5 0 01-.5-.5zm0-4A.5.5 0 013 3h10a.5.5 0 010 1H3a.5.5 0 01-.5-.5z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain !important;
 }
 
-.sidebar-toggle:hover {
-  color: #000000;
-  background-color: var(--course-bg-subtle);
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible {
+  background-color: var(--course-bg-subtle) !important;
+  border-color: var(--course-border);
+  outline: none;
 }
 
 #sidebar-checkbox:checked ~ .sidebar-toggle {
