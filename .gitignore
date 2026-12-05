@@ -10,3 +10,5 @@ _site/
 # Python bytecode
 __pycache__/
 *.pyc
+.dev.vars
+.wrangler/

@@ -1,0 +1,61 @@
+name: Deploy to Cloudflare Pages
+
+# Builds the site (both configs) and deploys it plus functions/ (Mezon login) to the
+# Cloudflare Pages project "deep-learning-self-learning" as production. Needs repo secrets
+# CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: "cloudflare-pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Build with Jekyll (Cloudflare config)
+        run: bundle exec jekyll build --config _config.yml,_config.cloudflare.yml
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check that no private or student folders are published
+        run: |
+          bad=0
+          for p in 2026 students student-data grades private functions tests .dev.vars; do
+            if [ -e "_site/$p" ]; then echo "::error::_site/$p must not be published"; bad=1; fi
+          done
+          exit $bad
+
+      - name: Unit tests for the login functions
+        run: node --test tests/mezon-auth/auth.test.mjs
+
+      - name: Deploy to Cloudflare Pages (production)
+        if: env.HAS_CF_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=deep-learning-self-learning --branch=main --commit-hash=${{ github.sha }}
+
+      - name: Deploy skipped
+        if: env.HAS_CF_TOKEN != 'true'
+        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set; built and checked, but not deployed."

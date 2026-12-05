@@ -1,33 +1,4 @@
 <head>
-  {% assign access_gate = site.access_gate_payload | default: site.access_gate %}
-  {% if access_gate and access_gate.enabled %}
-  <script>
-    window.__ACCESS_GATE__ = {
-      enabled: {{ access_gate.enabled | jsonify }},
-      password_hash: {{ access_gate.password_hash | jsonify }},
-      session_key: {{ access_gate.session_key | jsonify }}
-    };
-    (function() {
-      var root = document.documentElement;
-      var payload = window.__ACCESS_GATE__;
-      var storedHash = null;
-
-      root.classList.add('access-gate-enabled');
-
-      try {
-        storedHash = window.sessionStorage.getItem(payload.session_key);
-      } catch (error) {
-        storedHash = null;
-      }
-
-      if (storedHash === payload.password_hash) {
-        root.classList.add('access-gate-unlocked');
-      } else {
-        root.classList.add('access-gate-locked');
-      }
-    })();
-  </script>
-  {% endif %}
   <link href="http://gmpg.org/xfn/11" rel="profile">
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
 
@@ -74,7 +45,6 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/github-markdown.css">
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/multilang.css">
 <link rel="stylesheet" href="{{ site.baseurl }}/public/css/content-boxes.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/public/css/access-gate.css">
   <link rel="stylesheet" href="{{ site.baseurl }}/public/css/course-theme.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,4 +64,5 @@
     ga('send', 'pageview');
   </script>
   {% endif %}
+  {% if site.mezon_login.enabled %}<link rel="stylesheet" href="{{ site.baseurl }}/public/css/mezon-login.css">{% endif %}
 </head>

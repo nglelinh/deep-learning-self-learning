@@ -1,0 +1,22 @@
+{%- comment -%}
+  "Login with Mezon" button / user badge. Reusable: copy this file, public/js/mezon-login.js,
+  public/css/mezon-login.css, login.html and the functions/ folder to another Jekyll course
+  (see MEZON_LOGIN.md). Renders nothing unless _config.yml has mezon_login.enabled: true.
+  The /auth/* endpoints live at the site root (Cloudflare Pages Functions), NOT under site.baseurl.
+{%- endcomment -%}
+{%- assign mezon_cfg = site.mezon_login -%}
+{%- if mezon_cfg and mezon_cfg.enabled -%}
+  {%- assign mezon_lang = page.lang | default: site.default_lang | default: "en" -%}
+  <div class="mezon-login" id="mezon-login"
+       data-auth-base="{{ mezon_cfg.auth_base }}"
+       data-label-login="{% if mezon_lang == 'vi' %}Đăng nhập bằng Mezon{% else %}Login with Mezon{% endif %}"
+       data-label-logout="{% if mezon_lang == 'vi' %}Đăng xuất{% else %}Log out{% endif %}"
+       data-label-error="{% if mezon_lang == 'vi' %}Đăng nhập Mezon chưa thành công. Vui lòng thử lại.{% else %}Mezon login failed. Please try again.{% endif %}">
+    <button type="button" class="mezon-login__button" data-mezon-action="login" hidden></button>
+    <span class="mezon-login__user" hidden>
+      <img class="mezon-login__avatar" alt="" width="24" height="24" hidden>
+      <span class="mezon-login__name"></span>
+      <button type="button" class="mezon-login__logout" data-mezon-action="logout"></button>
+    </span>
+  </div>
+{%- endif -%}

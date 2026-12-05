@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) for `wrangler pages dev`. Never commit real values.
+MEZON_CLIENT_ID=your-client-id-from-mezon-developer-portal
+MEZON_CLIENT_SECRET=your-client-secret
+SESSION_SECRET=generate-with-openssl-rand-base64-48

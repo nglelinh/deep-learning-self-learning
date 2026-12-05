@@ -1,0 +1,8 @@
+# Config for the Cloudflare Pages build (site served from the domain root, with Mezon login).
+# Build:  bundle exec jekyll build --config _config.yml,_config.cloudflare.yml
+url: "https://deep-learning-self-learning.pages.dev"
+baseurl: ""
+imgurl: /img
+
+mezon_login:
+  enabled: true
