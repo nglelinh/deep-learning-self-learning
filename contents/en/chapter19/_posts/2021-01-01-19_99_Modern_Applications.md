@@ -40,7 +40,7 @@ Whisper processes $$30\text{ s}$$ of $$16\text{ kHz}$$ audio using a $$10\text{ 
 
 $$p(y\mid x) = \prod_t p(y_t \mid y_{<t}, x),$$
 
-where $$x$$ is a log-mel spectrogram. Later **large-v2 / large-v3** checkpoints and [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (CTranslate2) are what data teams call from Python. The architecture is Chapter 08; the application is robust ASR without a language-specific HMM.
+where $$x$$ is a log-mel spectrogram. Later **large-v2 / large-v3** checkpoints and faster-whisper (CTranslate2) are what data teams call from Python. The architecture is Chapter 08; the application is robust ASR without a language-specific HMM.
 
 ## 2. Concrete applications
 
@@ -54,13 +54,13 @@ where $$x$$ is a log-mel spectrogram. Later **large-v2 / large-v3** checkpoints 
 
 ### Diarization and meeting DS
 
-Whisper + [pyannote](https://github.com/pyannote/pyannote-audio) is the 2023–2026 meeting-notes pipeline: ASR, then speaker labels, then an LLM summary (Chapter 18 optional).
+Whisper + pyannote is the 2023–2026 meeting-notes pipeline: ASR, then speaker labels, then an LLM summary (Chapter 18 optional).
 
 ## 3. Widely used software
 
-- [openai/whisper](https://github.com/openai/whisper) and [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper).
-- [facebookresearch/seamless_communication](https://github.com/facebookresearch/seamless_communication).
-- [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) (MusicGen) and [coqui-ai/TTS](https://github.com/coqui-ai/TTS).
+- openai/whisper and SYSTRAN/faster-whisper.
+- facebookresearch/seamless_communication.
+- facebookresearch/audiocraft (MusicGen) and coqui-ai/TTS.
 
 ## 4. Citations (2022–2026)
 

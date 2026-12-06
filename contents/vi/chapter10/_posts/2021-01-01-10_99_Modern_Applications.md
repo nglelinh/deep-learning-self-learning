@@ -73,9 +73,9 @@ Nhóm tác giả báo cáo giúp giảm đáng kể số bước huấn luyện 
 ## 4. Ứng dụng và thư viện
 
 - **Tiếp tục dùng AdamW** cho các lần chạy đầu tiên với LLM hoặc ConvNeXt (`torch.optim.AdamW`).
-- **Lion**: [lucidrains/lion-pytorch](https://github.com/lucidrains/lion-pytorch) và một số công thức huấn luyện trong `timm`.
+- **Lion**: lucidrains/lion-pytorch và một số công thức huấn luyện trong `timm`.
 - **Sophia**: mã nguồn tham chiếu đi kèm bài báo.
-- **Muon**: [KellerJordan/Muon](https://github.com/KellerJordan/Muon) và các thử nghiệm tốc độ trong [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt).
+- **Muon**: KellerJordan/Muon và các thử nghiệm tốc độ trong modded-nanogpt.
 - **Schedule-free AdamW** ([Defazio et al., 2024](https://arxiv.org/abs/2405.15682)) — cho phép bỏ qua lịch trình warmup và cosine tường minh trong một số bài toán.
 
 ## 5. Tài liệu tham khảo (2022–2026)

@@ -63,9 +63,9 @@ Hướng tiếp cận theo phương trình vi phân thường (ODE) với quỹ 
 
 ## 4. Thư viện và mã nguồn phổ biến
 
-- [Hugging Face diffusers](https://github.com/huggingface/diffusers) — cung cấp pipeline cho DDPM, LDM và flow matching.
-- [Stability-AI / SD3](https://github.com/Stability-AI/sd3) và [black-forest-labs/flux](https://github.com/black-forest-labs/flux).
-- [openai/guided-diffusion](https://github.com/openai/guided-diffusion) — mã nguồn huấn luyện tham chiếu giai đoạn 2022.
+- Hugging Face diffusers — cung cấp pipeline cho DDPM, LDM và flow matching.
+- Stability-AI / SD3 và black-forest-labs/flux.
+- openai/guided-diffusion — mã nguồn huấn luyện tham chiếu giai đoạn 2022.
 
 ## 5. Tài liệu tham khảo (2022–2026)
 

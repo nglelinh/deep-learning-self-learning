@@ -72,8 +72,8 @@ và đặt lớp chuẩn hóa này trước nhánh residual (*pre-norm*). Đây 
 
 ## 3. Thư viện và phần mềm phổ biến
 
-- `torch.nn.SiLU`, `RMSNorm` và khối SwiGLU trong [LLaMA](https://github.com/meta-llama/llama) và [Hugging Face transformers](https://github.com/huggingface/transformers).
-- [timm](https://github.com/huggingface/pytorch-image-models) — thư viện cung cấp các khối MLP và ConvNeXt hiện đại cho thị giác máy tính.
+- `torch.nn.SiLU`, `RMSNorm` và khối SwiGLU trong LLaMA và Hugging Face transformers.
+- timm — thư viện cung cấp các khối MLP và ConvNeXt hiện đại cho thị giác máy tính.
 
 ## 4. Trích dẫn (2022–2026)
 

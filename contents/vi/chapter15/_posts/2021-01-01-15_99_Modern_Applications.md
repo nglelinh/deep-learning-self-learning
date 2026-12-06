@@ -42,7 +42,7 @@ $$W' = W + \frac{\alpha}{r} BA, \quad B\in\mathbb{R}^{d\times r},\; A\in\mathbb{
 
 ## 1. QLoRA và chuyển giao trên mô hình lượng tử hóa
 
-[Dettmers et al., 2023](https://arxiv.org/abs/2305.14314) giữ nguyên bộ trọng số nền ở định dạng lượng tử hóa 4-bit (NF4) và chỉ huấn luyện các ma trận LoRA ở độ chính xác 16-bit, giúp tinh chỉnh mô hình 65B trên một GPU 48 GB. Sự kết hợp giữa [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) và [Hugging Face PEFT](https://github.com/huggingface/peft) đã biến QLoRA thành lựa chọn phổ biến trong khoa học dữ liệu ứng dụng.
+[Dettmers et al., 2023](https://arxiv.org/abs/2305.14314) giữ nguyên bộ trọng số nền ở định dạng lượng tử hóa 4-bit (NF4) và chỉ huấn luyện các ma trận LoRA ở độ chính xác 16-bit, giúp tinh chỉnh mô hình 65B trên một GPU 48 GB. Sự kết hợp giữa bitsandbytes và Hugging Face PEFT đã biến QLoRA thành lựa chọn phổ biến trong khoa học dữ liệu ứng dụng.
 
 ## 2. Một số ứng dụng tiêu biểu
 
@@ -60,9 +60,9 @@ Với mạng CNN cỡ nhỏ, mô hình dữ liệu bảng huấn luyện từ đ
 
 ## 3. Thư viện và mã nguồn phổ biến
 
-- [huggingface/peft](https://github.com/huggingface/peft) — hỗ trợ LoRA, AdaLoRA, IA3 và prefix-tuning.
-- [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) kết hợp [QLoRA](https://github.com/artidoro/qlora).
-- [unsloth](https://github.com/unslothai/unsloth) — thư viện tăng tốc huấn luyện LoRA phổ biến trong giai đoạn 2024–2026.
+- huggingface/peft — hỗ trợ LoRA, AdaLoRA, IA3 và prefix-tuning.
+- bitsandbytes kết hợp QLoRA.
+- unsloth — thư viện tăng tốc huấn luyện LoRA phổ biến trong giai đoạn 2024–2026.
 
 ## 4. Tài liệu tham khảo (2022–2026)
 

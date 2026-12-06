@@ -54,7 +54,7 @@ than to a bigger pretrained $$N$$ alone ([Snell et al., 2024](https://arxiv.org/
 
 ### Tool-using agents
 
-Production “agents” (2024–2026) are loops: LM → tool (SQL, browser, code) → observation. Software: [OpenAI Agents / Responses tools](https://platform.openai.com), [LangGraph](https://github.com/langchain-ai/langgraph), [smolagents](https://github.com/huggingface/smolagents). The research risk is still reliability, not a new neuron.
+Production “agents” (2024–2026) are loops: LM → tool (SQL, browser, code) → observation. Software: [OpenAI Agents / Responses tools](https://platform.openai.com), LangGraph, smolagents. The research risk is still reliability, not a new neuron.
 
 ### Native multimodal
 
@@ -66,9 +66,9 @@ Serving 70B models for every click is not a “future problem”: quantization (
 
 ## 3. Widely used software
 
-- [vLLM](https://github.com/vllm-project/vllm) / [SGLang](https://github.com/sgl-project/sglang) — high-throughput + speculative / structured decode.
-- [huggingface/transformers](https://github.com/huggingface/transformers) reasoning-model cards (DeepSeek-R1 distillations, etc.).
-- Open evaluation: [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness).
+- vLLM / SGLang — high-throughput + speculative / structured decode.
+- huggingface/transformers reasoning-model cards (DeepSeek-R1 distillations, etc.).
+- Open evaluation: lm-evaluation-harness.
 
 ## 4. Citations (2022–2026)
 

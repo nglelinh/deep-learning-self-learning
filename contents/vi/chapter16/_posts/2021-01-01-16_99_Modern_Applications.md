@@ -59,9 +59,9 @@ MLM và cơ chế ghép cặp ảnh–văn bản kiểu CLIP vẫn là nền t�
 
 ## 3. Phần mềm phổ biến
 
-- [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2).
+- facebookresearch/dinov2.
 - Trọng số SigLIP trong OpenCLIP trên Hugging Face Hub.
-- [facebookresearch/jepa](https://github.com/facebookresearch/jepa).
+- facebookresearch/jepa.
 
 ## 4. Trích dẫn (2022–2026)
 

@@ -46,7 +46,7 @@ Các phương trình trong chương này mô tả *những gì Transformer tính
 Bạn nên mở công cụ trước rồi dùng bài này như tài liệu hướng dẫn đối chiếu:
 
 - **Demo trực tiếp:** [poloclub.github.io/transformer-explainer](https://poloclub.github.io/transformer-explainer/)
-- **Mã nguồn:** [github.com/poloclub/transformer-explainer](https://github.com/poloclub/transformer-explainer)
+- **Mã nguồn:** 
 - **Bài báo (CHI 2026):** [Cho et al., “Transformer Explainer…”](https://doi.org/10.1145/3772318.3791725) ([PDF](https://poloclub.github.io/papers/26-chi-transformer-explainer.pdf), [arXiv:2408.04619](https://arxiv.org/abs/2408.04619))
 - **Video demo:** [YouTube](https://www.youtube.com/watch?v=TFUc41G2ikY)
 
@@ -162,7 +162,7 @@ Hãy mở [demo trực tiếp](https://poloclub.github.io/transformer-explainer/
 
 ## Ghi nguồn và giấy phép
 
-Transformer Explainer do Aeree Cho, Grace C. Kim, Alexander Karpekov, Alec Helbling, Jay Wang, Seongmin Lee, Benjamin Hoover và Polo Chau phát triển tại Georgia Institute of Technology (Polo Club of Data Science), phát hành theo [giấy phép MIT](https://github.com/poloclub/transformer-explainer/blob/main/LICENSE). Các hình trong bài được trích hoặc điều chỉnh kích thước từ thư mục chính thức `static/preview` và `static/article_assets` trong [kho mã nguồn công khai](https://github.com/poloclub/transformer-explainer) (hình teaser được thu từ 8135×3895 xuống 2400×1149 cho trang khóa học). Khi trích dẫn công cụ, sử dụng mục BibTeX sau:
+Transformer Explainer do Aeree Cho, Grace C. Kim, Alexander Karpekov, Alec Helbling, Jay Wang, Seongmin Lee, Benjamin Hoover và Polo Chau phát triển tại Georgia Institute of Technology (Polo Club of Data Science), phát hành theo giấy phép MIT. Các hình trong bài được trích hoặc điều chỉnh kích thước từ thư mục chính thức `static/preview` và `static/article_assets` trong kho mã nguồn công khai (hình teaser được thu từ 8135×3895 xuống 2400×1149 cho trang khóa học). Khi trích dẫn công cụ, sử dụng mục BibTeX sau:
 
 ```bibtex
 @inproceedings{cho2026transformer,

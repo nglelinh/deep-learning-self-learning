@@ -46,7 +46,7 @@ The equations in this chapter tell you *what* a Transformer computes. [Transform
 Open the tool first, then use this lesson as a guided map:
 
 - **Live demo:** [poloclub.github.io/transformer-explainer](https://poloclub.github.io/transformer-explainer/)
-- **Source code:** [github.com/poloclub/transformer-explainer](https://github.com/poloclub/transformer-explainer)
+- **Source code:** 
 - **Paper (CHI 2026):** [Cho et al., “Transformer Explainer…”](https://doi.org/10.1145/3772318.3791725) ([PDF](https://poloclub.github.io/papers/26-chi-transformer-explainer.pdf), [arXiv:2408.04619](https://arxiv.org/abs/2408.04619))
 - **Demo video:** [YouTube](https://www.youtube.com/watch?v=TFUc41G2ikY)
 
@@ -162,7 +162,7 @@ Open the [live demo](https://poloclub.github.io/transformer-explainer/) and work
 
 ## Attribution and license
 
-Transformer Explainer was created by Aeree Cho, Grace C. Kim, Alexander Karpekov, Alec Helbling, Jay Wang, Seongmin Lee, Benjamin Hoover, and Polo Chau at the Georgia Institute of Technology (Polo Club of Data Science). The software is released under the [MIT License](https://github.com/poloclub/transformer-explainer/blob/main/LICENSE). The figures in this lesson are copied or resized from the project’s official `static/preview` and `static/article_assets` files in the [public repository](https://github.com/poloclub/transformer-explainer); the teaser was resized from 8135×3895 to 2400×1149 for the course site. Please cite the CHI 2026 paper if you use the tool in written work:
+Transformer Explainer was created by Aeree Cho, Grace C. Kim, Alexander Karpekov, Alec Helbling, Jay Wang, Seongmin Lee, Benjamin Hoover, and Polo Chau at the Georgia Institute of Technology (Polo Club of Data Science). The software is released under the MIT License. The figures in this lesson are copied or resized from the project’s official `static/preview` and `static/article_assets` files in the public repository; the teaser was resized from 8135×3895 to 2400×1149 for the course site. Please cite the CHI 2026 paper if you use the tool in written work:
 
 ```bibtex
 @inproceedings{cho2026transformer,

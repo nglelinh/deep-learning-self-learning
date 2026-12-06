@@ -53,7 +53,7 @@ bổ sung cho hướng chỉ tăng số tham số $$N$$ khi tiền huấn luyệ
 
 ### Tác tử sử dụng công cụ (Tool-Using Agents)
 
-Các hệ thống “tác tử” (*agent*) trong thực tế giai đoạn 2024–2026 vận hành theo vòng lặp: mô hình ngôn ngữ → gọi công cụ (SQL, trình duyệt, thực thi mã) → quan sát kết quả và lặp lại. Hệ sinh thái công cụ phổ biến gồm Agents / Responses API của OpenAI, [LangGraph](https://github.com/langchain-ai/langgraph) và [smolagents](https://github.com/huggingface/smolagents). Thách thức nghiên cứu chính hiện nay nằm ở độ tin cậy và kiểm soát lỗi, hơn là thiết kế một loại nơ-ron hoàn toàn mới.
+Các hệ thống “tác tử” (*agent*) trong thực tế giai đoạn 2024–2026 vận hành theo vòng lặp: mô hình ngôn ngữ → gọi công cụ (SQL, trình duyệt, thực thi mã) → quan sát kết quả và lặp lại. Hệ sinh thái công cụ phổ biến gồm Agents / Responses API của OpenAI, LangGraph và smolagents. Thách thức nghiên cứu chính hiện nay nằm ở độ tin cậy và kiểm soát lỗi, hơn là thiết kế một loại nơ-ron hoàn toàn mới.
 
 ### Mô hình đa phương thức nguyên bản
 
@@ -65,9 +65,9 @@ Việc dùng mô hình 70B cho mọi yêu cầu người dùng không còn là c
 
 ## 3. Phần mềm phổ biến
 
-- [vLLM](https://github.com/vllm-project/vllm) và [SGLang](https://github.com/sgl-project/sglang) — phục vụ thông lượng cao, hỗ trợ giải mã suy luận và xuất định dạng có cấu trúc.
+- vLLM và SGLang — phục vụ thông lượng cao, hỗ trợ giải mã suy luận và xuất định dạng có cấu trúc.
 - Các bản mô hình suy luận công khai trên Hugging Face (như các phiên bản chưng cất từ DeepSeek-R1).
-- Bộ khung đánh giá mở: [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness).
+- Bộ khung đánh giá mở: lm-evaluation-harness.
 
 ## 4. Trích dẫn (2022–2026)
 

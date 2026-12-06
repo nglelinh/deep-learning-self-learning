@@ -48,7 +48,7 @@ Số hạng phạt KL giữ cho chính sách mới không lệch quá xa chính 
 
 ### Contextual Bandit trong bài toán xếp hạng
 
-Các hệ thống bảng tin và gửi thông báo thường được mô hình hóa bằng **contextual bandit** thay vì MDP đầy đủ: chỉ có một bước hành động và phần thưởng phản hồi ngay lập tức (như lượt nhấp chuột). Các thư viện phổ biến gồm [Vowpal Wabbit](https://github.com/VowpalWabbit/vowpal_wabbit) và [Ray RLlib](https://github.com/ray-project/ray), dựa trực tiếp trên lý thuyết đánh đổi khám phá–khai thác của chương này.
+Các hệ thống bảng tin và gửi thông báo thường được mô hình hóa bằng **contextual bandit** thay vì MDP đầy đủ: chỉ có một bước hành động và phần thưởng phản hồi ngay lập tức (như lượt nhấp chuột). Các thư viện phổ biến gồm Vowpal Wabbit và Ray RLlib, dựa trực tiếp trên lý thuyết đánh đổi khám phá–khai thác của chương này.
 
 ### RL ngoại tuyến (Offline / Batch RL) trên dữ liệu log
 
@@ -60,9 +60,9 @@ Trong robot và hệ thống quảng cáo, môi trường mô phỏng (*simulato
 
 ## 3. Phần mềm phổ biến
 
-- [Gymnasium](https://github.com/Farama-Foundation/Gymnasium) — nhánh kế thừa từ năm 2023 trở đi của OpenAI Gym.
-- [huggingface/trl](https://github.com/huggingface/trl) — thư viện huấn luyện RLHF (xem thêm Chương 21).
-- [vw](https://github.com/VowpalWabbit/vowpal_wabbit) — công cụ triển khai bandit trong sản phẩm thực tế.
+- Gymnasium — nhánh kế thừa từ năm 2023 trở đi của OpenAI Gym.
+- huggingface/trl — thư viện huấn luyện RLHF (xem thêm Chương 21).
+- vw — công cụ triển khai bandit trong sản phẩm thực tế.
 
 ## 4. Trích dẫn (2022–2026)
 

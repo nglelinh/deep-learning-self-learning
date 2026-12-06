@@ -68,8 +68,8 @@ Nhận diện từ khóa trên thiết bị biên (on-device keyword spotting), 
 
 ## 3. Thư viện và mã nguồn phổ biến
 
-- [state-spaces/mamba](https://github.com/state-spaces/mamba) — mã nguồn và kernel chính thức của Mamba.
-- [BlinkDL/RWKV-LM](https://github.com/BlinkDL/RWKV-LM) — mã nguồn huấn luyện và suy luận cho RWKV.
+- state-spaces/mamba — mã nguồn và kernel chính thức của Mamba.
+- BlinkDL/RWKV-LM — mã nguồn huấn luyện và suy luận cho RWKV.
 - PyTorch `nn.RNN` — API tiêu chuẩn cho các bài tập cốt lõi trong chương này.
 
 ## 4. Trích dẫn (2022–2026)

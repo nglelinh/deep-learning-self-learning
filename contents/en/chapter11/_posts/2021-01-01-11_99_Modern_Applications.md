@@ -64,9 +64,9 @@ This is the 2023–2025 “cleaner ODE” story that many new image/video models
 
 ## 4. Widely used software
 
-- [Hugging Face diffusers](https://github.com/huggingface/diffusers) — DDPM, LDM, flow-matching pipelines.
-- [Stability-AI / SD3](https://github.com/Stability-AI/sd3) and [black-forest-labs/flux](https://github.com/black-forest-labs/flux).
-- [openai/guided-diffusion](https://github.com/openai/guided-diffusion) — the 2022 reference trainer.
+- Hugging Face diffusers — DDPM, LDM, flow-matching pipelines.
+- Stability-AI / SD3 and black-forest-labs/flux.
+- openai/guided-diffusion — the 2022 reference trainer.
 
 ## 5. Citations (2022–2026)
 

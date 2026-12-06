@@ -69,8 +69,8 @@ A common 2024–2026 pattern: Transformer (or Mamba) for the backbone, **LSTM de
 ## 3. Widely used software
 
 - PyTorch `nn.LSTM` / `nn.GRU` — production-quality CuDNN/cuDNN-like kernels.
-- [NX-AI/xlstm](https://github.com/NX-AI/xlstm) — official xLSTM implementations.
-- [sktime](https://github.com/sktime/sktime) / [GluonTS](https://github.com/awslabs/gluonts) — forecasting libraries that still expose RNN estimators.
+- NX-AI/xlstm — official xLSTM implementations.
+- sktime / GluonTS — forecasting libraries that still expose RNN estimators.
 
 ## 4. Citations (2022–2026)
 

@@ -50,7 +50,6 @@ Chuẩn bị phỏng vấn Deep Learning mà chỉ học tủ danh sách câu h�
 Khóa học này **không** sao chép lại nội dung sách. Bạn hãy truy cập trực tiếp các nguồn chính thức:
 
 - PDF và tóm tắt: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)
-- Kho mã nguồn kèm theo: [github.com/BoltzmannEntropy/interviews.ai](https://github.com/BoltzmannEntropy/interviews.ai)
 - Trang của tác giả: [interviews.ai](http://www.interviews.ai/)
 
 Hãy tải tệp PDF từ arXiv hoặc liên kết chính thức của tác giả, tuân thủ điều khoản sử dụng trên các trang đó và không dán các đoạn trích dài vào ghi chú, issue hay lời giải công khai.
@@ -146,7 +145,7 @@ Mỗi bài bổ trợ gồm 3–6 câu hỏi **gốc** kèm gợi ý ngắn, kh�
 
 ## Ghi công và lưu ý bản quyền
 
-Kashani, S., và Ivry, A. *Deep Learning Interviews*. arXiv:2201.00650. GitHub: [BoltzmannEntropy/interviews.ai](https://github.com/BoltzmannEntropy/interviews.ai).
+Kashani, S., và Ivry, A. *Deep Learning Interviews*. arXiv:2201.00650.
 
 Ngân hàng câu hỏi có lời giải thuộc quyền tác giả của cuốn sách. Khóa học này chỉ dẫn tiêu đề, tên tác giả, mã arXiv và tên chủ đề khái quát, đồng thời bổ sung bộ câu hỏi luyện tập riêng. **Người học tự tải sách từ arXiv** (hoặc trang GitHub / interviews.ai chính thức); không đưa tệp PDF vào kho lưu trữ này và không dán các đoạn trích nguyên văn lớn từ sách vào *pull request*.
 

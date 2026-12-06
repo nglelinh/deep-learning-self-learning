@@ -59,9 +59,9 @@ High-resolution dense prediction, strict latency on mobile NPUs, and small-data 
 
 ## 3. Widely used software
 
-- [timm](https://github.com/huggingface/pytorch-image-models) — ConvNeXt, EfficientNetV2, pretrained recipes.
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) — convolutional detectors (YOLOv8/v11) used in industry.
-- [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2) and [facebookresearch/sam2](https://github.com/facebookresearch/sam2).
+- timm — ConvNeXt, EfficientNetV2, pretrained recipes.
+- Ultralytics YOLO — convolutional detectors (YOLOv8/v11) used in industry.
+- facebookresearch/dinov2 and facebookresearch/sam2.
 
 ## 4. Citations (2022–2026)
 

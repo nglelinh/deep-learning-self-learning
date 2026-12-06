@@ -45,7 +45,7 @@ Nhúng từ tĩnh vẫn là mô hình dẫn nhập trực quan cho nguyên lý �
 
 Một dịch vụ NLP trong giai đoạn 2024–2026 thường gồm ba thành phần chính:
 
-1. Tokenizer tách dưới từ (BPE / Unigram: [tiktoken](https://github.com/openai/tiktoken), SentencePiece).
+1. Tokenizer tách dưới từ (BPE / Unigram: tiktoken, SentencePiece).
 2. Mô hình Transformer tinh chỉnh theo chỉ dẫn (xem bài tùy chọn Chương 08).
 3. **RAG** (tùy chọn): nhúng câu truy vấn, truy xuất các đoạn tài liệu liên quan rồi đưa vào ngữ cảnh của mô hình ngôn ngữ.
 
@@ -67,8 +67,8 @@ Cách chia từ vựng dưới từ (*subword*) ảnh hưởng trực tiếp đ�
 
 ## 3. Phần mềm phổ biến
 
-- [huggingface/transformers](https://github.com/huggingface/transformers) và [datasets](https://github.com/huggingface/datasets).
-- [langchain](https://github.com/langchain-ai/langchain) và [llama_index](https://github.com/run-llama/llama_index) — khung tích hợp RAG (thuật toán cốt lõi vẫn là nhúng–truy hồi–sinh).
+- huggingface/transformers và datasets.
+- langchain và llama_index — khung tích hợp RAG (thuật toán cốt lõi vẫn là nhúng–truy hồi–sinh).
 - Sentence-Transformers và E5 — các mô hình nhúng phục vụ truy hồi.
 
 ## 4. Trích dẫn (2022–2026)

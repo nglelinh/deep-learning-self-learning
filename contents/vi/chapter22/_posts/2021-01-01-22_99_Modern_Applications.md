@@ -59,9 +59,9 @@ Các hệ thống gợi ý thực tế vẫn sử dụng phổ biến **GNN trê
 
 ### Phần mềm phổ biến
 
-- [pyg-team/pytorch_geometric](https://github.com/pyg-team/pytorch_geometric) 2.x — hỗ trợ `TransformerConv` và ví dụ GraphGPS.
-- [dmlc/dgl](https://github.com/dmlc/dgl).
-- [google-deepmind/alphafold3](https://github.com/google-deepmind/alphafold3) (mã suy luận phát hành từ 2024).
+- pyg-team/pytorch_geometric 2.x — hỗ trợ `TransformerConv` và ví dụ GraphGPS.
+- dmlc/dgl.
+- google-deepmind/alphafold3 (mã suy luận phát hành từ 2024).
 
 ## 3. Trích dẫn (2022–2026)
 

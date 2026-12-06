@@ -49,7 +49,7 @@ pretrained LM  →  SFT (demonstrations)  →  preference optimization
 
 [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155) (InstructGPT) popularized this loop with PPO. Chapter 21 already has actor–critic; **21-99** writes the LM version.
 
-**Stage C — preference optimization without a sampling loop.** [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) (DPO) rewrite the constrained RL optimum as a classification loss on the same pairs $$(y_w, y_l)$$, comparing $$\pi_\theta$$ to a frozen reference $$\pi_{\mathrm{ref}}$$. No reward model and no PPO sampler at train time. Open-source stacks (for example [trl](https://github.com/huggingface/trl)) made this the default recipe for many 2024–2025 instruct models.
+**Stage C — preference optimization without a sampling loop.** [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) (DPO) rewrite the constrained RL optimum as a classification loss on the same pairs $$(y_w, y_l)$$, comparing $$\pi_\theta$$ to a frozen reference $$\pi_{\mathrm{ref}}$$. No reward model and no PPO sampler at train time. Open-source stacks (for example trl) made this the default recipe for many 2024–2025 instruct models.
 
 The next section writes the **high-level objectives** so you can read a paper abstract. You do **not** need to re-derive DPO here. Remember the contract:
 

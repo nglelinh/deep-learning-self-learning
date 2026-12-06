@@ -68,8 +68,8 @@ Mã hóa vị trí sin–cos trong bài lý thuyết vẫn là nền tảng đú
 
 ### Hệ thống phục vụ và suy luận cục bộ
 
-- [vLLM](https://github.com/vllm-project/vllm) — ghép batch liên tục (*continuous batching*) kết hợp PagedAttention.
-- [llama.cpp](https://github.com/ggerganov/llama.cpp) — suy luận mô hình lượng tử hóa định dạng GGUF trên CPU và Apple Silicon.
+- vLLM — ghép batch liên tục (*continuous batching*) kết hợp PagedAttention.
+- llama.cpp — suy luận mô hình lượng tử hóa định dạng GGUF trên CPU và Apple Silicon.
 - Giải mã suy đoán (*Speculative decoding*, [Leviathan et al., 2023](https://arxiv.org/abs/2211.17192)) — mô hình nhỏ dự đoán trước nhiều token để mô hình lớn kiểm chứng song song.
 
 ### Transformer đa phương thức
@@ -78,9 +78,9 @@ Các hệ thống kết hợp Vision Transformer (ViT) với decoder ngôn ngữ
 
 ## 3. Thư viện và phần mềm phổ biến
 
-- [Hugging Face transformers](https://github.com/huggingface/transformers) — định nghĩa kiến trúc mô hình và giao diện `generate()`.
-- [vLLM](https://github.com/vllm-project/vllm) và [SGLang](https://github.com/sgl-project/sglang) — hệ thống phục vụ suy luận thông lượng cao.
-- [llama.cpp](https://github.com/ggerganov/llama.cpp) — chạy mô hình GGUF cục bộ.
+- Hugging Face transformers — định nghĩa kiến trúc mô hình và giao diện `generate`.
+- vLLM và SGLang — hệ thống phục vụ suy luận thông lượng cao.
+- llama.cpp — chạy mô hình GGUF cục bộ.
 
 ## 4. Trích dẫn (2022–2026)
 

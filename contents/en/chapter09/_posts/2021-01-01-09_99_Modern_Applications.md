@@ -66,7 +66,7 @@ LayerNorm / RMSNorm replaced BatchNorm in sequence models (already in Chapter 09
 
 ## 3. Widely used software
 
-- `timm` `DropPath` and SAM implementations in [pytorch-optimizer](https://github.com/jettify/pytorch-optimizer) / [sam](https://github.com/davda54/sam).
+- `timm` `DropPath` and SAM implementations in pytorch-optimizer / sam.
 - PyTorch `torch.optim.AdamW` + `weight_decay` (see Chapter 10).
 - Hugging Face training recipes (`Trainer`, `trl`) — weight decay defaults, little hidden dropout.
 

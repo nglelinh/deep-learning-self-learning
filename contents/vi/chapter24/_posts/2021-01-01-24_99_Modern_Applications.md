@@ -59,9 +59,9 @@ Diễn giải cơ chế ngày càng được dùng làm đầu vào cho **quản
 
 ## 3. Phần mềm phổ biến
 
-- [captum](https://github.com/pytorch/captum) — thư viện quy kết cho PyTorch trong sản xuất.
-- [openai/sparse_autoencoder](https://github.com/openai/sparse_autoencoder) và [SAELens](https://github.com/decoderesearch/SAELens).
-- [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) — công cụ phân tích mạch Transformer thông qua cơ chế *hook*.
+- captum — thư viện quy kết cho PyTorch trong sản xuất.
+- openai/sparse_autoencoder và SAELens.
+- TransformerLens — công cụ phân tích mạch Transformer thông qua cơ chế *hook*.
 
 ## 4. Trích dẫn (2022–2026)
 

@@ -70,8 +70,8 @@ where $$\widehat{\nabla \mathcal{L}}$$ was computed in BF16/FP16. Overflow is av
 ## 3. Widely used software
 
 - [PyTorch 2](https://pytorch.org/) — `torch.compile`, `torch.func`, `torch.utils.checkpoint`.
-- [JAX](https://github.com/google/jax) — `grad`, `value_and_grad`, XLA.
-- [Triton](https://github.com/triton-lang/triton) — write the backward kernel when the compiler is not enough.
+- JAX — `grad`, `value_and_grad`, XLA.
+- Triton — write the backward kernel when the compiler is not enough.
 
 ## 4. Citations (2022–2026)
 

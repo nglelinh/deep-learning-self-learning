@@ -52,7 +52,7 @@ Theo [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155) và [Bai et al., 20
 
 $$\mathcal{L}_{\mathrm{DPO}} = -\log\sigma\Big(\beta\log\frac{\pi_\theta(y_w|x)}{\pi_{\mathrm{ref}}(y_w|x)} - \beta\log\frac{\pi_\theta(y_l|x)}{\pi_{\mathrm{ref}}(y_l|x)}\Big).$$
 
-Phương pháp này không cần vòng lặp lấy mẫu trực tuyến khi huấn luyện. DPO cùng các biến thể (IPO, KTO, ORPO) trở thành công thức căn chỉnh phổ biến trong hệ sinh thái mã nguồn mở giai đoạn 2024–2025 (ví dụ thư viện [trl](https://github.com/huggingface/trl)).
+Phương pháp này không cần vòng lặp lấy mẫu trực tuyến khi huấn luyện. DPO cùng các biến thể (IPO, KTO, ORPO) trở thành công thức căn chỉnh phổ biến trong hệ sinh thái mã nguồn mở giai đoạn 2024–2025 (ví dụ thư viện trl).
 
 ## 3. Ứng dụng cụ thể
 
@@ -66,9 +66,9 @@ Phương pháp này không cần vòng lặp lấy mẫu trực tuyến khi hu�
 
 ### Phần mềm phổ biến
 
-- [huggingface/trl](https://github.com/huggingface/trl) — bộ công cụ huấn luyện PPO, DPO và GRPO.
-- [OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) và [verl](https://github.com/volcengine/verl) — khung huấn luyện RLHF phân tán.
-- [CleanRL](https://github.com/vwxyzjn/cleanrl) và [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) — thư viện deep RL cổ điển (ngoài LLM).
+- huggingface/trl — bộ công cụ huấn luyện PPO, DPO và GRPO.
+- OpenRLHF và verl — khung huấn luyện RLHF phân tán.
+- CleanRL và Stable-Baselines3 — thư viện deep RL cổ điển (ngoài LLM).
 
 ## 4. Trích dẫn (2022–2026)
 

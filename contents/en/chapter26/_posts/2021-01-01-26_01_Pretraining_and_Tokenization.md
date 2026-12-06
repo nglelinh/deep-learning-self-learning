@@ -156,7 +156,7 @@ Characters make sequences very long and waste capacity on spelling. Whole words 
 
 Two families you will actually meet:
 
-**Byte Pair Encoding (BPE).** Start from characters (or bytes). Repeatedly merge the most frequent adjacent pair. The merge table *is* the tokenizer. [Sennrich et al., 2016](https://arxiv.org/abs/1508.07909) introduced BPE for neural MT; GPT-2-style tokenizers are a widely used descendant. OpenAI’s [tiktoken](https://github.com/openai/tiktoken) is an engineering implementation of this idea, not a new algorithm.
+**Byte Pair Encoding (BPE).** Start from characters (or bytes). Repeatedly merge the most frequent adjacent pair. The merge table *is* the tokenizer. [Sennrich et al., 2016](https://arxiv.org/abs/1508.07909) introduced BPE for neural MT; GPT-2-style tokenizers are a widely used descendant. OpenAI’s tiktoken is an engineering implementation of this idea, not a new algorithm.
 
 **Unigram / SentencePiece.** Instead of greedy merges, a unigram model keeps a large candidate vocabulary and drops tokens that hurt a likelihood objective. [Kudo & Richardson, 2018](https://arxiv.org/abs/1808.06226) (SentencePiece) is the usual package: it trains from raw text and can emit either BPE or unigram vocabularies. Many multilingual open LMs use this stack.
 

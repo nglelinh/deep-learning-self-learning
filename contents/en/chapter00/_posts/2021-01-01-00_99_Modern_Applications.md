@@ -54,7 +54,7 @@ Physics-informed neural networks still minimize a residual that mixes data loss 
 
 $$\mathcal{L}_{\text{PDE}} = \mathbb{E}_{\mathbf{x}}\big\|\mathcal{N}[\hat{u}](\mathbf{x})\big\|^2,$$
 
-where derivatives of the network $$\hat{u}$$ come from autodiff, not finite differences. NVIDIA’s [Modulus](https://docs.nvidia.com/deeplearning/modulus/index.html) and the JAX ecosystem ([JAX-CFD](https://github.com/google/jax-cfd), [JAX-MD](https://github.com/jax-md/jax-md)) made this pattern routine after 2022.
+where derivatives of the network $$\hat{u}$$ come from autodiff, not finite differences. NVIDIA’s [Modulus](https://docs.nvidia.com/deeplearning/modulus/index.html) and the JAX ecosystem (JAX-CFD, JAX-MD) made this pattern routine after 2022.
 
 ### Differentiable programming beyond neural nets
 
@@ -70,15 +70,15 @@ which is the same likelihood / expectation language as the probability notes, ap
 
 ## 3. Widely used software
 
-- [JAX](https://github.com/google/jax) — composable `grad` / `vmap` / `jit` (Google).
+- JAX — composable `grad` / `vmap` / `jit` (Google).
 - [PyTorch 2](https://pytorch.org/get-started/pytorch-2.0/) `torch.compile` — graph capture of the same autograd tape ([Ansel et al., 2024](https://arxiv.org/abs/2404.14294)).
-- [tinygrad](https://github.com/tinygrad/tinygrad) and [MLX](https://github.com/ml-explore/mlx) — small autodiff engines that make the calculus explicit.
+- tinygrad and MLX — small autodiff engines that make the calculus explicit.
 
 ## 4. Citations (2022–2026)
 
 - [Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)](https://arxiv.org/abs/2203.15556) — Chinchilla scaling laws: allocate tokens and parameters jointly.
 - [PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation (Ansel et al., 2024)](https://arxiv.org/abs/2404.14294) — compiler for the autograd graph.
-- [JAX: composable transformations of Python+NumPy programs](https://github.com/google/jax) — the standard research stack for autodiff + SIMD batching.
+- JAX: composable transformations of Python+NumPy programs — the standard research stack for autodiff + SIMD batching.
 
 ## 5. How this complements the core notes
 

@@ -43,7 +43,7 @@ is unchanged. The market share changed: text-to-image is mostly diffusion/flow; 
 
 ## 1. StyleGAN3 and the 2022–2023 face stack
 
-[Karras et al., 2021](https://arxiv.org/abs/2106.12423) (StyleGAN3, used throughout 2022–2024) remove texture sticking via alias-free convs. Industry still uses StyleGAN2/3 for identity, aging, and editing because the **W / W+** latent is invertible and editable ([Richardson et al., e4e / pSp](https://github.com/omertov/encoder4editing) pipelines). Diffusion inversion exists, but StyleGAN inversion is cheaper and more mature.
+[Karras et al., 2021](https://arxiv.org/abs/2106.12423) (StyleGAN3, used throughout 2022–2024) remove texture sticking via alias-free convs. Industry still uses StyleGAN2/3 for identity, aging, and editing because the **W / W+** latent is invertible and editable (Richardson et al., e4e / pSp pipelines). Diffusion inversion exists, but StyleGAN inversion is cheaper and more mature.
 
 ## 2. Concrete applications
 
@@ -63,9 +63,9 @@ Many one-step generators (SD-Turbo, LCM-LoRA-style distillations, UFOGen-class w
 
 ## 3. Widely used software
 
-- [NVlabs/stylegan3](https://github.com/NVlabs/stylegan3) and [NVlabs/stylegan2-ada-pytorch](https://github.com/NVlabs/stylegan2-ada-pytorch).
-- [mingukkang/GigaGAN](https://github.com/mingukkang/GigaGAN) (paper code).
-- [huggingface/diffusers](https://github.com/huggingface/diffusers) — some turbo/adversarial distill checkpoints.
+- NVlabs/stylegan3 and NVlabs/stylegan2-ada-pytorch.
+- mingukkang/GigaGAN (paper code).
+- huggingface/diffusers — some turbo/adversarial distill checkpoints.
 
 ## 4. Citations (2022–2026)
 

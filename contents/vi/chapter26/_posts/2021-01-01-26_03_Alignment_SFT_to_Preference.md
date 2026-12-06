@@ -51,7 +51,7 @@ LM tiền huấn luyện  →  SFT (minh họa)  →  tối ưu sở thích
 
 [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155) (InstructGPT) phổ biến hóa quy trình này với thuật toán PPO (xem thêm Chương 21 và bài **21-99**).
 
-**Giai đoạn C — Tối ưu sở thích trực tiếp không cần vòng lấy mẫu RL.** [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) (DPO) biến đổi bài toán tối ưu có ràng buộc KL thành một hàm mất mát phân loại trực tiếp trên các cặp $$(y_w, y_l)$$, đối chiếu $$\pi_\theta$$ với mô hình tham chiếu đóng băng $$\pi_{\mathrm{ref}}$$. Do không cần huấn luyện mô hình phần thưởng riêng và không cần vòng lấy mẫu trực tuyến của PPO, DPO trở thành lựa chọn phổ biến trong hệ sinh thái mã nguồn mở giai đoạn 2024–2025 (như thư viện [trl](https://github.com/huggingface/trl)).
+**Giai đoạn C — Tối ưu sở thích trực tiếp không cần vòng lấy mẫu RL.** [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) (DPO) biến đổi bài toán tối ưu có ràng buộc KL thành một hàm mất mát phân loại trực tiếp trên các cặp $$(y_w, y_l)$$, đối chiếu $$\pi_\theta$$ với mô hình tham chiếu đóng băng $$\pi_{\mathrm{ref}}$$. Do không cần huấn luyện mô hình phần thưởng riêng và không cần vòng lấy mẫu trực tuyến của PPO, DPO trở thành lựa chọn phổ biến trong hệ sinh thái mã nguồn mở giai đoạn 2024–2025 (như thư viện trl).
 
 Nguyên tắc cốt lõi cần nhớ về vai trò của hai bước:
 

@@ -41,7 +41,7 @@ Static embeddings are still the right first model of “nearby = similar.” Alm
 
 A 2024–2026 NLP service is usually:
 
-1. Tokenizer (BPE / Unigram: [tiktoken](https://github.com/openai/tiktoken), SentencePiece).
+1. Tokenizer (BPE / Unigram: tiktoken, SentencePiece).
 2. Instruction-tuned Transformer (Chapter 08 optional).
 3. Optional **RAG**: embed the query, fetch chunks, condition the LM.
 
@@ -63,8 +63,8 @@ Subword vocabularies decide cost and multilingual quality. [Sennrich et al., BPE
 
 ## 3. Widely used software
 
-- [huggingface/transformers](https://github.com/huggingface/transformers) + [datasets](https://github.com/huggingface/datasets).
-- [langchain](https://github.com/langchain-ai/langchain) / [llama_index](https://github.com/run-llama/llama_index) — RAG glue (use carefully; the algorithm is still embed–retrieve–generate).
+- huggingface/transformers + datasets.
+- langchain / llama_index — RAG glue (use carefully; the algorithm is still embed–retrieve–generate).
 - Sentence-Transformers / [intfloat/e5](https://huggingface.co/intfloat) — retrieval embeddings.
 
 ## 4. Citations (2022–2026)

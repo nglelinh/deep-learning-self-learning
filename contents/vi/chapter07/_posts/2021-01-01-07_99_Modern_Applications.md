@@ -68,9 +68,9 @@ Attention **cửa sổ trượt** (*sliding-window*, như trong Mistral) và cá
 
 ## 3. Thư viện và phần mềm phổ biến
 
-- PyTorch `F.scaled_dot_product_attention` (SDPA) / [FlashAttention](https://github.com/Dao-AILab/flash-attention).
-- [vLLM](https://github.com/vllm-project/vllm) — hệ thống phục vụ LLM sử dụng PagedAttention.
-- [xFormers](https://github.com/facebookresearch/xformers) — thư viện toán tử attention tiết kiệm bộ nhớ.
+- PyTorch `F.scaled_dot_product_attention` (SDPA) / FlashAttention.
+- vLLM — hệ thống phục vụ LLM sử dụng PagedAttention.
+- xFormers — thư viện toán tử attention tiết kiệm bộ nhớ.
 
 ## 4. Trích dẫn (2022–2026)
 

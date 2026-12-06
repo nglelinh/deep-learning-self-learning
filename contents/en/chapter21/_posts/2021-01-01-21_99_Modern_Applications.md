@@ -52,7 +52,7 @@ That is Chapter 21’s actor–critic applied to tokens. It is expensive (value 
 
 $$\mathcal{L}_{\mathrm{DPO}} = -\log\sigma\Big(\beta\log\frac{\pi_\theta(y_w|x)}{\pi_{\mathrm{ref}}(y_w|x)} - \beta\log\frac{\pi_\theta(y_l|x)}{\pi_{\mathrm{ref}}(y_l|x)}\Big).$$
 
-No sampling loop at train time. DPO and cousins (IPO, KTO, ORPO) became the default open-source alignment recipe in 2024–2025 ([trl](https://github.com/huggingface/trl)).
+No sampling loop at train time. DPO and cousins (IPO, KTO, ORPO) became the default open-source alignment recipe in 2024–2025 (trl).
 
 ## 3. Concrete applications
 
@@ -66,9 +66,9 @@ No sampling loop at train time. DPO and cousins (IPO, KTO, ORPO) became the defa
 
 ### Software
 
-- [huggingface/trl](https://github.com/huggingface/trl) — PPO, DPO, GRPO trainers.
-- [OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) / [verl](https://github.com/volcengine/verl) — distributed RLHF.
-- [CleanRL](https://github.com/vwxyzjn/cleanrl) and [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) — classic deep RL, not LLMs.
+- huggingface/trl — PPO, DPO, GRPO trainers.
+- OpenRLHF / verl — distributed RLHF.
+- CleanRL and Stable-Baselines3 — classic deep RL, not LLMs.
 
 ## 4. Citations (2022–2026)
 

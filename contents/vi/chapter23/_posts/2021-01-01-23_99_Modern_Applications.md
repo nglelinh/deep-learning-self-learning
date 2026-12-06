@@ -45,7 +45,7 @@ vẫn giữ nguyên nguyên lý. Điểm mới nằm ở **lượng tử hóa 4-
 
 - [GPTQ (Frantar et al., 2023)](https://arxiv.org/abs/2210.17323) — phương pháp PTQ dùng thông tin đạo hàm bậc hai theo từng lớp, là nền tảng của nhiều trọng số định dạng `gptq` trên Hugging Face Hub.
 - [AWQ (Lin et al., 2024)](https://arxiv.org/abs/2306.00978) — lượng tử hóa nhận biết kích hoạt (*activation-aware*), bảo vệ các kênh trọng số quan trọng trước khi làm tròn xuống 4-bit.
-- [GGUF / llama.cpp](https://github.com/ggerganov/llama.cpp) — định dạng nén nhiều mức bit (*k-quant* như `Q4_K_M`) tối ưu cho suy luận trên CPU và Apple Silicon.
+- GGUF / llama.cpp — định dạng nén nhiều mức bit (*k-quant* như `Q4_K_M`) tối ưu cho suy luận trên CPU và Apple Silicon.
 
 Các phương pháp này bổ sung cho lý thuyết lượng tử hóa tổng quát của chương bằng những công thức và nhân tính toán (*kernel*) chuyên biệt cho khối *attention*.
 
@@ -65,8 +65,8 @@ Như đã giới thiệu ở bài tùy chọn Chương 15, QLoRA giữ mô hình
 
 ## 3. Phần mềm phổ biến
 
-- [AutoGPTQ](https://github.com/AutoGPTQ/AutoGPTQ), [mit-han-lab/llm-awq](https://github.com/mit-han-lab/llm-awq), [bitsandbytes](https://github.com/TimDettmers/bitsandbytes).
-- [ggerganov/llama.cpp](https://github.com/ggerganov/llama.cpp) và [vllm-project/vllm](https://github.com/vllm-project/vllm).
+- AutoGPTQ, mit-han-lab/llm-awq, bitsandbytes.
+- ggerganov/llama.cpp và vllm-project/vllm.
 
 ## 4. Trích dẫn (2022–2026)
 

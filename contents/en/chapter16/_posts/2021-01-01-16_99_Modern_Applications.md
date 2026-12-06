@@ -63,9 +63,9 @@ Masked language modeling and CLIP-style pairing are still the NLP/multimodal wor
 
 ## 3. Widely used software
 
-- [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2).
-- [google-research/big_vision](https://github.com/google-research/big_vision) / OpenCLIP SigLIP weights on the Hub.
-- [facebookresearch/jepa](https://github.com/facebookresearch/jepa).
+- facebookresearch/dinov2.
+- google-research/big_vision / OpenCLIP SigLIP weights on the Hub.
+- facebookresearch/jepa.
 
 ## 4. Citations (2022–2026)
 

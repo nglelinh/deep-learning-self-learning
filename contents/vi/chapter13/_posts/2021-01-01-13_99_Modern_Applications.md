@@ -61,9 +61,9 @@ Hướng tách nhân tố bằng $$\beta$$-VAE không còn là tâm điểm như
 
 ## 3. Thư viện và mã nguồn phổ biến
 
-- [diffusers](https://github.com/huggingface/diffusers) với `AutoencoderKL` và `AutoencoderTiny` (TAESD).
+- diffusers với `AutoencoderKL` và `AutoencoderTiny` (TAESD).
 - Các checkpoint VAE của Stability-AI trên Hugging Face Hub.
-- [openai/consistency_models](https://github.com/openai/consistency_models).
+- openai/consistency_models.
 
 ## 4. Tài liệu tham khảo (2022–2026)
 

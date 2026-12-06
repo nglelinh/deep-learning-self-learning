@@ -61,9 +61,9 @@ VQ-VAE và VQGAN tiếp tục giữ vai trò nút thắt rời rạc trong các 
 
 ## 3. Thư viện và mã nguồn phổ biến
 
-- [diffusers](https://github.com/huggingface/diffusers) với lớp `AutoencoderKL` — bộ mã hóa không gian ẩn theo kiểu Stable Diffusion.
-- [facebookresearch/encodec](https://github.com/facebookresearch/encodec) và [descriptinc/descript-audio-codec](https://github.com/descriptinc/descript-audio-codec).
-- [facebookresearch/mae](https://github.com/facebookresearch/mae).
+- diffusers với lớp `AutoencoderKL` — bộ mã hóa không gian ẩn theo kiểu Stable Diffusion.
+- facebookresearch/encodec và descriptinc/descript-audio-codec.
+- facebookresearch/mae.
 
 ## 4. Tài liệu tham khảo (2022–2026)
 

@@ -61,9 +61,9 @@ Ultralytics **YOLOv8 / YOLO11** keep the convolutional one-stage recipe. Use the
 
 ## 3. Widely used software
 
-- [facebookresearch/sam2](https://github.com/facebookresearch/sam2) and [facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything).
-- [IDEA-Research/GroundingDINO](https://github.com/IDEA-Research/GroundingDINO).
-- [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) and [lyuwenyu/RT-DETR](https://github.com/lyuwenyu/RT-DETR).
+- facebookresearch/sam2 and facebookresearch/segment-anything.
+- IDEA-Research/GroundingDINO.
+- ultralytics/ultralytics and lyuwenyu/RT-DETR.
 
 ## 4. Citations (2022–2026)
 

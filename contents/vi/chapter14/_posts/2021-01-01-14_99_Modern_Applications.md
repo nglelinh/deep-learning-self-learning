@@ -63,9 +63,9 @@ Nhiều bộ sinh một bước hoặc vài bước (như SD-Turbo, các phươn
 
 ## 3. Thư viện và mã nguồn phổ biến
 
-- [NVlabs/stylegan3](https://github.com/NVlabs/stylegan3) và StyleGAN2-ADA.
-- [mingukkang/GigaGAN](https://github.com/mingukkang/GigaGAN).
-- [diffusers](https://github.com/huggingface/diffusers) — cung cấp một số checkpoint turbo sử dụng chưng cất đối kháng.
+- NVlabs/stylegan3 và StyleGAN2-ADA.
+- mingukkang/GigaGAN.
+- diffusers — cung cấp một số checkpoint turbo sử dụng chưng cất đối kháng.
 
 ## 4. Tài liệu tham khảo (2022–2026)
 

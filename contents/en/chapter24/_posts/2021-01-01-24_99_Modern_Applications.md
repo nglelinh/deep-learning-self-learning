@@ -63,9 +63,9 @@ Interpretability is now a **governance** input: can we locate a “deception” 
 
 ## 3. Widely used software
 
-- [captum](https://github.com/pytorch/captum) — production attribution.
-- [openai/sparse_autoencoder](https://github.com/openai/sparse_autoencoder) and [decoderesearch/SAELens](https://github.com/decoderesearch/SAELens).
-- [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) — hook-based circuit work.
+- captum — production attribution.
+- openai/sparse_autoencoder and decoderesearch/SAELens.
+- TransformerLens — hook-based circuit work.
 
 ## 4. Citations (2022–2026)
 

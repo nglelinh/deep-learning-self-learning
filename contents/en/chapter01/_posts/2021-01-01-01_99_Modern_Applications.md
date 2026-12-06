@@ -53,7 +53,7 @@ That is still supervised or self-supervised learning. The change is the **initia
 
 ### Data science copilots
 
-Tabular and SQL workflows now wrap an LLM around a classical pipeline (pandas, scikit-learn, warehouse queries). The model does not replace the loss or the split; it writes code and explanations. Hugging Face [transformers](https://github.com/huggingface/transformers) plus [datasets](https://github.com/huggingface/datasets) is the common research glue.
+Tabular and SQL workflows now wrap an LLM around a classical pipeline (pandas, scikit-learn, warehouse queries). The model does not replace the loss or the split; it writes code and explanations. Hugging Face transformers plus datasets is the common research glue.
 
 ### Compute-optimal training
 
@@ -61,13 +61,13 @@ Tabular and SQL workflows now wrap an LLM around a classical pipeline (pandas, s
 
 ### Open model ecosystem
 
-Meta’s [LLaMA](https://arxiv.org/abs/2302.13971) / [Llama 2](https://arxiv.org/abs/2307.09288) / [Llama 3](https://ai.meta.com/blog/meta-llama-3/) and later open families (Mistral, Qwen, Gemma) made it normal to run a capable LM on a single workstation with [llama.cpp](https://github.com/ggerganov/llama.cpp) or [vLLM](https://github.com/vllm-project/vllm). The MNIST walkthrough still teaches the loop; these stacks are where the loop is deployed.
+Meta’s [LLaMA](https://arxiv.org/abs/2302.13971) / [Llama 2](https://arxiv.org/abs/2307.09288) / [Llama 3](https://ai.meta.com/blog/meta-llama-3/) and later open families (Mistral, Qwen, Gemma) made it normal to run a capable LM on a single workstation with llama.cpp or vLLM. The MNIST walkthrough still teaches the loop; these stacks are where the loop is deployed.
 
 ## 3. Widely used software
 
 - [PyTorch](https://pytorch.org/) 2.x with `torch.compile` as the default accelerator path.
 - [Hugging Face Hub](https://huggingface.co/) — model cards, tokenizers, and evaluation harnesses.
-- [JAX](https://github.com/google/jax) / Flax — research training of large models at Google-scale labs.
+- JAX / Flax — research training of large models at Google-scale labs.
 
 ## 4. Citations (2022–2026)
 

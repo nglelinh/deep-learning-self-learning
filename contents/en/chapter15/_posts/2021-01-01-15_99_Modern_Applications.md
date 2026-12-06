@@ -46,7 +46,7 @@ That is [LoRA (Hu et al., 2021/2022)](https://arxiv.org/abs/2106.09685). It is s
 
 ## 1. QLoRA and quantized transfer
 
-[Dettmers et al., 2023](https://arxiv.org/abs/2305.14314) keep the base weights in 4-bit (NF4) and train LoRA in 16-bit. A 65B model becomes fine-tunable on a single 48 GB GPU. [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) plus [Hugging Face PEFT](https://github.com/huggingface/peft) made this the applied-DS default.
+[Dettmers et al., 2023](https://arxiv.org/abs/2305.14314) keep the base weights in 4-bit (NF4) and train LoRA in 16-bit. A 65B model becomes fine-tunable on a single 48 GB GPU. bitsandbytes plus Hugging Face PEFT made this the applied-DS default.
 
 ## 2. Concrete applications
 
@@ -64,9 +64,9 @@ Tiny CNNs, from-scratch tabular nets, and cases where the whole representation m
 
 ## 3. Widely used software
 
-- [huggingface/peft](https://github.com/huggingface/peft) — LoRA, AdaLoRA, IA3, prefix-tuning.
-- [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) + [QLoRA](https://github.com/artidoro/qlora).
-- [unsloth](https://github.com/unslothai/unsloth) — faster LoRA trainers used in 2024–2026 tutorials.
+- huggingface/peft — LoRA, AdaLoRA, IA3, prefix-tuning.
+- bitsandbytes + QLoRA.
+- unsloth — faster LoRA trainers used in 2024–2026 tutorials.
 
 ## 4. Citations (2022–2026)
 

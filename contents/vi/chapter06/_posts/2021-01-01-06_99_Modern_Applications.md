@@ -73,8 +73,8 @@ Một mẫu thiết kế phổ biến giai đoạn 2024–2026 là dùng Transfo
 ## 3. Thư viện và mã nguồn phổ biến
 
 - PyTorch `nn.LSTM` / `nn.GRU` — các cài đặt tối ưu dùng trong sản xuất.
-- [NX-AI/xlstm](https://github.com/NX-AI/xlstm) — mã nguồn chính thức của xLSTM.
-- [sktime](https://github.com/sktime/sktime) / [GluonTS](https://github.com/awslabs/gluonts) — các thư viện dự báo chuỗi thời gian hỗ trợ mô hình hồi quy.
+- NX-AI/xlstm — mã nguồn chính thức của xLSTM.
+- sktime / GluonTS — các thư viện dự báo chuỗi thời gian hỗ trợ mô hình hồi quy.
 
 ## 4. Trích dẫn (2022–2026)
 

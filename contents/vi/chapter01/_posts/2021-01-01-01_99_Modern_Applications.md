@@ -59,7 +59,7 @@ Bản chất vẫn dựa trên học có giám sát hoặc học tự giám sát
 
 ### Trợ lý cho khoa học dữ liệu
 
-Các quy trình xử lý dữ liệu dạng bảng và SQL hiện thường tích hợp LLM quanh `pandas`, `scikit-learn` và truy vấn kho dữ liệu. Mô hình không thay thế hàm mất mát hay quy tắc chia tập dữ liệu, mà hỗ trợ viết mã nguồn và giải thích kết quả. Hai thư viện [transformers](https://github.com/huggingface/transformers) và [datasets](https://github.com/huggingface/datasets) của Hugging Face đóng vai trò kết nối phổ biến trong nghiên cứu và phát triển.
+Các quy trình xử lý dữ liệu dạng bảng và SQL hiện thường tích hợp LLM quanh `pandas`, `scikit-learn` và truy vấn kho dữ liệu. Mô hình không thay thế hàm mất mát hay quy tắc chia tập dữ liệu, mà hỗ trợ viết mã nguồn và giải thích kết quả. Hai thư viện transformers và datasets của Hugging Face đóng vai trò kết nối phổ biến trong nghiên cứu và phát triển.
 
 ### Huấn luyện tối ưu theo ngân sách tính toán
 
@@ -67,13 +67,13 @@ Nghiên cứu [Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556) chỉ ra
 
 ### Hệ sinh thái mô hình trọng số mở
 
-Các thế hệ [LLaMA](https://arxiv.org/abs/2302.13971), [Llama 2](https://arxiv.org/abs/2307.09288) và Llama 3 của Meta, cùng nhiều họ mô hình mở khác (Mistral, Qwen, Gemma), đã giúp việc chạy mô hình ngôn ngữ chất lượng tốt ngay trên một máy trạm với [llama.cpp](https://github.com/ggerganov/llama.cpp) hoặc [vLLM](https://github.com/vllm-project/vllm) trở nên phổ biến. Bài toán MNIST vẫn dạy đúng vòng lặp huấn luyện nền tảng, còn các công cụ trên là môi trường triển khai thực tế của vòng lặp đó.
+Các thế hệ [LLaMA](https://arxiv.org/abs/2302.13971), [Llama 2](https://arxiv.org/abs/2307.09288) và Llama 3 của Meta, cùng nhiều họ mô hình mở khác (Mistral, Qwen, Gemma), đã giúp việc chạy mô hình ngôn ngữ chất lượng tốt ngay trên một máy trạm với llama.cpp hoặc vLLM trở nên phổ biến. Bài toán MNIST vẫn dạy đúng vòng lặp huấn luyện nền tảng, còn các công cụ trên là môi trường triển khai thực tế của vòng lặp đó.
 
 ## 3. Công cụ phần mềm phổ biến
 
 - [PyTorch](https://pytorch.org/) 2.x với `torch.compile` là lựa chọn tăng tốc mặc định.
 - [Hugging Face Hub](https://huggingface.co/) — nơi lưu trữ *model card*, *tokenizer* và bộ công cụ đánh giá chuẩn hóa.
-- [JAX](https://github.com/google/jax) / Flax — được dùng rộng rãi trong huấn luyện nghiên cứu quy mô lớn.
+- JAX / Flax — được dùng rộng rãi trong huấn luyện nghiên cứu quy mô lớn.
 
 ## 4. Tài liệu tham khảo (2022–2026)
 

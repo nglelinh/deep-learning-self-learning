@@ -68,8 +68,8 @@ and place it *before* the residual branch (pre-norm). That is an activation-scal
 
 ## 3. Widely used software
 
-- `torch.nn.SiLU`, `RMSNorm`, and SwiGLU implementations inside [LLaMA](https://github.com/meta-llama/llama) / [Hugging Face transformers](https://github.com/huggingface/transformers).
-- [timm](https://github.com/huggingface/pytorch-image-models) — modern MLP and ConvNeXt blocks for vision.
+- `torch.nn.SiLU`, `RMSNorm`, and SwiGLU implementations inside LLaMA / Hugging Face transformers.
+- timm — modern MLP and ConvNeXt blocks for vision.
 
 ## 4. Citations (2022–2026)
 

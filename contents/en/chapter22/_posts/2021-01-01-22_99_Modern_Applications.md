@@ -56,9 +56,9 @@ Production recommenders still run **bipartite GNNs** or two-tower embeddings (Pi
 
 ### Software
 
-- [pyg-team/pytorch_geometric](https://github.com/pyg-team/pytorch_geometric) 2.x — `TransformerConv`, GraphGPS examples.
-- [dmlc/dgl](https://github.com/dmlc/dgl).
-- [google-deepmind/alphafold3](https://github.com/google-deepmind/alphafold3) (inference code, 2024+).
+- pyg-team/pytorch_geometric 2.x — `TransformerConv`, GraphGPS examples.
+- dmlc/dgl.
+- google-deepmind/alphafold3 (inference code, 2024+).
 
 ## 3. Citations (2022–2026)
 

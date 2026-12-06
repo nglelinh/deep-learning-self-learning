@@ -64,8 +64,8 @@ The theory lesson’s sin–cos PE is still the right first model; RoPE is the o
 
 ### Serving and local inference
 
-- [vLLM](https://github.com/vllm-project/vllm) — continuous batching + PagedAttention.
-- [llama.cpp](https://github.com/ggerganov/llama.cpp) — GGUF quantized inference on CPUs and Apple Silicon.
+- vLLM — continuous batching + PagedAttention.
+- llama.cpp — GGUF quantized inference on CPUs and Apple Silicon.
 - Speculative decoding ([Leviathan et al., 2023](https://arxiv.org/abs/2211.17192)) — a small draft model proposes tokens; the large model verifies in parallel.
 
 ### Multimodal Transformers
@@ -74,9 +74,9 @@ ViT ([Dosovitskiy et al., 2021](https://arxiv.org/abs/2010.11929)) plus a langua
 
 ## 3. Widely used software
 
-- [Hugging Face transformers](https://github.com/huggingface/transformers) — model definitions and `generate()`.
-- [vLLM](https://github.com/vllm-project/vllm) and [SGLang](https://github.com/sgl-project/sglang) — high-throughput serving.
-- [llama.cpp](https://github.com/ggerganov/llama.cpp) — local GGUF.
+- Hugging Face transformers — model definitions and `generate`.
+- vLLM and SGLang — high-throughput serving.
+- llama.cpp — local GGUF.
 
 ## 4. Citations (2022–2026)
 

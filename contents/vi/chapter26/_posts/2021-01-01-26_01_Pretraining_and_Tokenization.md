@@ -156,7 +156,7 @@ Tách theo từng ký tự khiến chuỗi đầu vào quá dài và tiêu tốn
 
 Hai thuật toán phổ biến nhất trong thực tế:
 
-- **Byte Pair Encoding (BPE):** Bắt đầu từ tập ký tự (hoặc byte) rồi lặp lại việc gộp cặp token liền kề xuất hiện nhiều nhất thành một token mới; bảng các quy tắc gộp tạo thành bộ tokenizer. [Sennrich et al., 2016](https://arxiv.org/abs/1508.07909) áp dụng BPE cho dịch máy nơ-ron, và các tokenizer kiểu GPT-2 kế thừa trực tiếp phương pháp này. Thư viện [tiktoken](https://github.com/openai/tiktoken) của OpenAI là bản cài đặt tối ưu tốc độ của BPE.
+- **Byte Pair Encoding (BPE):** Bắt đầu từ tập ký tự (hoặc byte) rồi lặp lại việc gộp cặp token liền kề xuất hiện nhiều nhất thành một token mới; bảng các quy tắc gộp tạo thành bộ tokenizer. [Sennrich et al., 2016](https://arxiv.org/abs/1508.07909) áp dụng BPE cho dịch máy nơ-ron, và các tokenizer kiểu GPT-2 kế thừa trực tiếp phương pháp này. Thư viện tiktoken của OpenAI là bản cài đặt tối ưu tốc độ của BPE.
 - **Unigram / SentencePiece:** Thay vì gộp tham lam từ dưới lên, mô hình Unigram khởi tạo một tập từ vựng ứng viên lớn rồi loại bỏ dần các token ít làm giảm hàm likelihood. [Kudo & Richardson, 2018](https://arxiv.org/abs/1808.06226) (SentencePiece) là công cụ phổ biến cho phép huấn luyện trực tiếp trên văn bản thô (hỗ trợ cả BPE và Unigram), được dùng rộng rãi trong nhiều mô hình đa ngôn ngữ mở.
 
 Một số đặc điểm thực hành quan trọng:

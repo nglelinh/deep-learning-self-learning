@@ -64,9 +64,9 @@ $$\beta$$-VAE-style disentanglement is less fashionable than in 2018, but **vari
 
 ## 3. Widely used software
 
-- [diffusers](https://github.com/huggingface/diffusers) `AutoencoderKL` / `AutoencoderTiny` (TAESD).
+- diffusers `AutoencoderKL` / `AutoencoderTiny` (TAESD).
 - [Stability-AI SD VAE checkpoints](https://huggingface.co/stabilityai) on the Hub.
-- [openai/consistency_models](https://github.com/openai/consistency_models).
+- openai/consistency_models.
 
 ## 4. Citations (2022–2026)
 

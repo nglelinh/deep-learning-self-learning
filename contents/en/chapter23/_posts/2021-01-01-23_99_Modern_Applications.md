@@ -44,7 +44,7 @@ is the same idea. The new work is **weight-only 4-bit** for Transformers and **d
 
 - [GPTQ (Frantar et al., 2023)](https://arxiv.org/abs/2210.17323) — layer-wise second-order PTQ; foundation of many Hub `gptq` models.
 - [AWQ (Lin et al., 2024)](https://arxiv.org/abs/2306.00978) — protect *salient* channels (activation-aware) before 4-bit rounding; strong on instruction-tuned LMs.
-- [GGUF / llama.cpp](https://github.com/ggerganov/llama.cpp) — k-quants (`Q4_K_M`, …) for CPU and Apple Silicon.
+- GGUF / llama.cpp — k-quants (`Q4_K_M`, …) for CPU and Apple Silicon.
 
 These complement, not duplicate, the chapter’s general quantizer: they are **recipe + kernel** for attention blocks.
 
@@ -64,8 +64,8 @@ Already sketched in Chapter 15 optional: 4-bit base, 16-bit adapters. Serving th
 
 ## 3. Widely used software
 
-- [AutoGPTQ](https://github.com/AutoGPTQ/AutoGPTQ), [mit-han-lab/llm-awq](https://github.com/mit-han-lab/llm-awq), [bitsandbytes](https://github.com/TimDettmers/bitsandbytes).
-- [ggerganov/llama.cpp](https://github.com/ggerganov/llama.cpp) and [vllm-project/vllm](https://github.com/vllm-project/vllm).
+- AutoGPTQ, mit-han-lab/llm-awq, bitsandbytes.
+- ggerganov/llama.cpp and vllm-project/vllm.
 
 ## 4. Citations (2022–2026)
 

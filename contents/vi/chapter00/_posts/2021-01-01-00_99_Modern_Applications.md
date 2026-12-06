@@ -64,7 +64,7 @@ Mạng nơ-ron tích hợp vật lý (PINN — *Physics-Informed Neural Networks
 
 $$\mathcal{L}_{\text{PDE}} = \mathbb{E}_{\mathbf{x}}\big\|\mathcal{N}[\hat{u}](\mathbf{x})\big\|^2,$$
 
-trong đó đạo hàm của mạng $$\hat{u}$$ được tính bằng vi phân tự động thay vì sai phân hữu hạn. Các thư viện như [Modulus](https://docs.nvidia.com/deeplearning/modulus/index.html) của NVIDIA cùng hệ sinh thái JAX ([JAX-CFD](https://github.com/google/jax-cfd), [JAX-MD](https://github.com/jax-md/jax-md)) đã đưa cách tiếp cận này trở thành công cụ phổ biến từ sau năm 2022.
+trong đó đạo hàm của mạng $$\hat{u}$$ được tính bằng vi phân tự động thay vì sai phân hữu hạn. Các thư viện như [Modulus](https://docs.nvidia.com/deeplearning/modulus/index.html) của NVIDIA cùng hệ sinh thái JAX (JAX-CFD, JAX-MD) đã đưa cách tiếp cận này trở thành công cụ phổ biến từ sau năm 2022.
 
 ### Lập trình khả vi ngoài mạng nơ-ron
 
@@ -80,15 +80,15 @@ vận dụng cùng ngôn ngữ kỳ vọng và hàm hợp lý trong các bài x�
 
 ## 3. Công cụ phần mềm phổ biến
 
-- [JAX](https://github.com/google/jax) — hỗ trợ kết hợp linh hoạt `grad`, `vmap` và `jit`.
+- JAX — hỗ trợ kết hợp linh hoạt `grad`, `vmap` và `jit`.
 - [PyTorch 2](https://pytorch.org/get-started/pytorch-2.0/) `torch.compile` — biên dịch đồ thị autograd để tối ưu hiệu năng ([Ansel et al., 2024](https://arxiv.org/abs/2404.14294)).
-- [tinygrad](https://github.com/tinygrad/tinygrad) và [MLX](https://github.com/ml-explore/mlx) — các bộ máy vi phân tự động gọn nhẹ, thể hiện rõ bản chất giải tích bên dưới.
+- tinygrad và MLX — các bộ máy vi phân tự động gọn nhẹ, thể hiện rõ bản chất giải tích bên dưới.
 
 ## 4. Tài liệu tham khảo (2022–2026)
 
 - [Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)](https://arxiv.org/abs/2203.15556) — quy luật Chinchilla về việc cân đối đồng thời số lượng token và số tham số.
 - [PyTorch 2 (Ansel et al., 2024)](https://arxiv.org/abs/2404.14294) — trình biên dịch cho đồ thị autograd.
-- [JAX](https://github.com/google/jax) — nền tảng nghiên cứu phổ biến cho vi phân tự động và xử lý song song theo lô (*SIMD batching*).
+- JAX — nền tảng nghiên cứu phổ biến cho vi phân tự động và xử lý song song theo lô (*SIMD batching*).
 
 ## 5. Vai trò của bài này đối với phần cốt lõi
 

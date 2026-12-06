@@ -61,9 +61,9 @@ Các bài toán dự đoán dày đặc ở độ phân giải cao, yêu cầu �
 
 ## 3. Thư viện và Phần mềm Phổ biến
 
-- [timm](https://github.com/huggingface/pytorch-image-models) — cung cấp ConvNeXt, EfficientNetV2 cùng nhiều mô hình tiền huấn luyện.
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) — bộ phát hiện đối tượng dựa trên tích chập (YOLOv8/v11) phổ biến trong công nghiệp.
-- [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2) và [facebookresearch/sam2](https://github.com/facebookresearch/sam2).
+- timm — cung cấp ConvNeXt, EfficientNetV2 cùng nhiều mô hình tiền huấn luyện.
+- Ultralytics YOLO — bộ phát hiện đối tượng dựa trên tích chập (YOLOv8/v11) phổ biến trong công nghiệp.
+- facebookresearch/dinov2 và facebookresearch/sam2.
 
 ## 4. Trích dẫn (2022–2026)
 

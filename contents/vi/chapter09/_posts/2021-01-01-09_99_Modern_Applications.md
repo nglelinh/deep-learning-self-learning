@@ -71,7 +71,7 @@ LayerNorm và RMSNorm thay thế BatchNorm trong hầu hết mô hình chuỗi h
 
 ## 3. Thư viện và mã nguồn phổ biến
 
-- `DropPath` trong thư viện `timm`, cùng các cài đặt SAM trong [pytorch-optimizer](https://github.com/jettify/pytorch-optimizer) và [sam](https://github.com/davda54/sam).
+- `DropPath` trong thư viện `timm`, cùng các cài đặt SAM trong pytorch-optimizer và sam.
 - `torch.optim.AdamW` với tham số `weight_decay` trong PyTorch (xem thêm Chương 10).
 - Các công thức huấn luyện mặc định của Hugging Face (`Trainer`, `trl`) thường ưu tiên weight decay và dùng rất ít hidden dropout.
 

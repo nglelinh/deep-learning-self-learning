@@ -38,7 +38,7 @@ Chỉ vài năm trước, muốn xây dựng một hệ thống nhận dạng ti
 
 $$p(y\mid x) = \prod_t p(y_t \mid y_{<t}, x),$$
 
-trong đó $$x$$ là phổ đồ log-mel (*log-mel spectrogram*). Các phiên bản trọng số **large-v2 / large-v3** cùng thư viện [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (dựa trên CTranslate2) là lựa chọn phổ biến trong quy trình Python thực tế. Về kiến trúc, mô hình dựa trên Transformer ở Chương 08, nhưng cho phép nhận dạng tiếng nói ổn định mà không cần xây dựng hệ thống HMM riêng cho từng ngôn ngữ.
+trong đó $$x$$ là phổ đồ log-mel (*log-mel spectrogram*). Các phiên bản trọng số **large-v2 / large-v3** cùng thư viện faster-whisper (dựa trên CTranslate2) là lựa chọn phổ biến trong quy trình Python thực tế. Về kiến trúc, mô hình dựa trên Transformer ở Chương 08, nhưng cho phép nhận dạng tiếng nói ổn định mà không cần xây dựng hệ thống HMM riêng cho từng ngôn ngữ.
 
 ## 2. Ứng dụng cụ thể
 
@@ -52,13 +52,13 @@ trong đó $$x$$ là phổ đồ log-mel (*log-mel spectrogram*). Các phiên b�
 
 ### Phân tách người nói và ghi chú cuộc họp
 
-Kết hợp Whisper với [pyannote](https://github.com/pyannote/pyannote-audio) là quy trình phổ biến cho hệ thống ghi chú cuộc họp giai đoạn 2023–2026: trước tiên nhận dạng tiếng nói (ASR), tiếp theo gán nhãn người nói (*speaker diarization*), và cuối cùng tóm tắt nội dung bằng LLM (xem bài tùy chọn Chương 18).
+Kết hợp Whisper với pyannote là quy trình phổ biến cho hệ thống ghi chú cuộc họp giai đoạn 2023–2026: trước tiên nhận dạng tiếng nói (ASR), tiếp theo gán nhãn người nói (*speaker diarization*), và cuối cùng tóm tắt nội dung bằng LLM (xem bài tùy chọn Chương 18).
 
 ## 3. Phần mềm phổ biến
 
-- [openai/whisper](https://github.com/openai/whisper) và [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper).
-- [facebookresearch/seamless_communication](https://github.com/facebookresearch/seamless_communication).
-- [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) và [coqui-ai/TTS](https://github.com/coqui-ai/TTS).
+- openai/whisper và SYSTRAN/faster-whisper.
+- facebookresearch/seamless_communication.
+- facebookresearch/audiocraft và coqui-ai/TTS.
 
 ## 4. Trích dẫn (2022–2026)
 

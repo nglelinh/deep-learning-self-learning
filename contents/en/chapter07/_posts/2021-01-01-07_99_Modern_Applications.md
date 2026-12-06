@@ -65,9 +65,9 @@ Mistral-style **sliding-window** attention and various linear-attention papers t
 
 ## 3. Widely used software
 
-- PyTorch `F.scaled_dot_product_attention` (SDPA) / [FlashAttention](https://github.com/Dao-AILab/flash-attention).
-- [vLLM](https://github.com/vllm-project/vllm) — PagedAttention serving.
-- [xFormers](https://github.com/facebookresearch/xformers) — memory-efficient attention ops.
+- PyTorch `F.scaled_dot_product_attention` (SDPA) / FlashAttention.
+- vLLM — PagedAttention serving.
+- xFormers — memory-efficient attention ops.
 
 ## 4. Citations (2022–2026)
 

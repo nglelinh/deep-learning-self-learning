@@ -61,9 +61,9 @@ Các phiên bản Ultralytics **YOLOv8 / YOLO11** vẫn giữ thiết kế tích
 
 ## 3. Phần mềm phổ biến
 
-- [facebookresearch/sam2](https://github.com/facebookresearch/sam2) và Segment Anything.
-- [IDEA-Research/GroundingDINO](https://github.com/IDEA-Research/GroundingDINO).
-- [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) và [lyuwenyu/RT-DETR](https://github.com/lyuwenyu/RT-DETR).
+- facebookresearch/sam2 và Segment Anything.
+- IDEA-Research/GroundingDINO.
+- ultralytics/ultralytics và lyuwenyu/RT-DETR.
 
 ## 4. Trích dẫn (2022–2026)
 

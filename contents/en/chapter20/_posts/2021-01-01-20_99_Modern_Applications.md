@@ -49,7 +49,7 @@ The KL term is the same “don’t leave the behavior policy” idea as in conse
 
 ### Contextual bandits in ranking
 
-News feeds and notifications are often **bandits**, not full MDPs: one action, immediate reward (click). Libraries: [Vowpal Wabbit](https://github.com/VowpalWabbit/vowpal_wabbit), [Ray RLlib](https://github.com/ray-project/ray). The exploration–exploitation section of this chapter is the theory.
+News feeds and notifications are often **bandits**, not full MDPs: one action, immediate reward (click). Libraries: Vowpal Wabbit, Ray RLlib. The exploration–exploitation section of this chapter is the theory.
 
 ### Offline / batch RL for logs
 
@@ -61,9 +61,8 @@ Robotics and ads still build a simulator so the MDP is cheap. The definition of 
 
 ## 3. Widely used software
 
-- [openai/gymnasium](https://github.com/Farama-Foundation/Gymnasium) — the 2023+ fork of Gym.
-- [huggingface/trl](https://github.com/huggingface/trl) — RLHF trainers (see Chapter 21).
-- [vw](https://github.com/VowpalWabbit/vowpal_wabbit) — production bandits.
+- huggingface/trl — RLHF trainers (see Chapter 21).
+- vw — production bandits.
 
 ## 4. Citations (2022–2026)
 

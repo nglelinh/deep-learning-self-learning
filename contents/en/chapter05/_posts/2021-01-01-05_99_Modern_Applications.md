@@ -69,8 +69,8 @@ On-device keyword spotting, some forecasting baselines, and teaching labs still 
 
 ## 3. Widely used software
 
-- [state-spaces/mamba](https://github.com/state-spaces/mamba) — official Mamba kernels.
-- [BlinkDL/RWKV-LM](https://github.com/BlinkDL/RWKV-LM) — RWKV training and inference.
+- state-spaces/mamba — official Mamba kernels.
+- BlinkDL/RWKV-LM — RWKV training and inference.
 - PyTorch `nn.RNN` — still the right API for the core homework.
 
 ## 4. Citations (2022–2026)

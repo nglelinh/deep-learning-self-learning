@@ -61,9 +61,9 @@ VQ-VAE / VQGAN remain the discrete bottleneck for image and video tokenizers (Ma
 
 ## 3. Widely used software
 
-- [diffusers](https://github.com/huggingface/diffusers) `AutoencoderKL` — SD-style latents.
-- [facebookresearch/encodec](https://github.com/facebookresearch/encodec) and [descriptinc/descript-audio-codec](https://github.com/descriptinc/descript-audio-codec).
-- [facebookresearch/mae](https://github.com/facebookresearch/mae).
+- diffusers `AutoencoderKL` — SD-style latents.
+- facebookresearch/encodec and descriptinc/descript-audio-codec.
+- facebookresearch/mae.
 
 ## 4. Citations (2022–2026)
 

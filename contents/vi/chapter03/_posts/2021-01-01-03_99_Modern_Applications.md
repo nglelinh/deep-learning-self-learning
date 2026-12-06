@@ -76,8 +76,8 @@ trong đó $$\widehat{\nabla \mathcal{L}}$$ được tính bằng BF16 hoặc FP
 ## 3. Thư viện và công cụ phổ biến
 
 - [PyTorch 2](https://pytorch.org/) — `torch.compile`, `torch.func`, `torch.utils.checkpoint`.
-- [JAX](https://github.com/google/jax) — `grad`, `value_and_grad`, trình biên dịch XLA.
-- [Triton](https://github.com/triton-lang/triton) — ngôn ngữ viết nhân GPU tùy chỉnh cho lượt xuôi/ngược khi trình biên dịch mặc định chưa đủ tối ưu.
+- JAX — `grad`, `value_and_grad`, trình biên dịch XLA.
+- Triton — ngôn ngữ viết nhân GPU tùy chỉnh cho lượt xuôi/ngược khi trình biên dịch mặc định chưa đủ tối ưu.
 
 ## 4. Trích dẫn (2022–2026)
 

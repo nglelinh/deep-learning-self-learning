@@ -237,7 +237,7 @@ Một dự án học sâu điển hình trải qua 7 bước lặp lại:
 
 ### 5. **Deep Learning Interviews** — Shlomo Kashani và Amir Ivry
 - Tuyển tập bài toán phỏng vấn và thi cử kèm lời giải miễn phí.
-- PDF: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650) — GitHub: [interviews.ai](https://github.com/BoltzmannEntropy/interviews.ai).
+- PDF: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650).
 - Khóa học này ánh xạ các *chủ đề* trong sách (không sao chép lại câu hỏi) sang các bài `*-98` tùy chọn.
 - **Phù hợp cho:** luyện phỏng vấn sau khi học xong phần lý thuyết tương ứng; bắt đầu từ bài **01-98**.
 

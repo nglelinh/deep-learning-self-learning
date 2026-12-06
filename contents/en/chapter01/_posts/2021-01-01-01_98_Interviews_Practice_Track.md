@@ -43,7 +43,6 @@ An interviewer tells you: *"We trained a 5-class classifier on 50,000 images. Af
 This course does **not** reprint the book. Open the official sources yourself:
 
 - PDF / abstract: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)
-- Companion repository: [github.com/BoltzmannEntropy/interviews.ai](https://github.com/BoltzmannEntropy/interviews.ai)
 - Author site: [interviews.ai](http://www.interviews.ai/)
 
 Download the PDF from arXiv (or the authors' links). Respect the authors' terms on those pages. Do not paste long excerpts into notes, issues, or shared answer keys.
@@ -139,7 +138,7 @@ Each companion has 3–6 **original** prompts with short hints. They do not rewr
 
 ## Attribution and license reminder
 
-Kashani, S., and Ivry, A. *Deep Learning Interviews*. arXiv:2201.00650. GitHub: [BoltzmannEntropy/interviews.ai](https://github.com/BoltzmannEntropy/interviews.ai).
+Kashani, S., and Ivry, A. *Deep Learning Interviews*. arXiv:2201.00650.
 
 The solved question bank is the authors' work. This course only cites the title, authors, arXiv id, and theme names, then adds original practice of its own. **Students download the book from arXiv** (or the official GitHub / interviews.ai links). Do not vendor a local copy of the PDF in this repository and do not paste substantial book text into pull requests.
 

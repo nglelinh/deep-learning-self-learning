@@ -68,9 +68,9 @@ Reported to cut GPT-style steps versus AdamW at similar quality. Still a researc
 ## 4. Concrete applications and software
 
 - **Stay on AdamW** for a first LLM or ConvNeXt run (`torch.optim.AdamW`, fused CUDA kernels in Apex / `torch`).
-- **Lion**: [lucidrains/lion-pytorch](https://github.com/lucidrains/lion-pytorch); some `timm` recipes.
-- **Sophia**: [Liuhongwei95/Sophia](https://github.com/Liuhongwei95/Sophia) (paper code).
-- **Muon**: [KellerJordan/Muon](https://github.com/KellerJordan/Muon) and the [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt) speedrun.
+- **Lion**: lucidrains/lion-pytorch; some `timm` recipes.
+- **Sophia**: Liuhongwei95/Sophia (paper code).
+- **Muon**: KellerJordan/Muon and the modded-nanogpt speedrun.
 - **Schedule-free AdamW** ([Defazio et al., 2024](https://arxiv.org/abs/2405.15682)) — removes explicit warmup/cosine for some workloads.
 
 ## 5. Citations (2022–2026)
