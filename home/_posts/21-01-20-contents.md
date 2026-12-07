@@ -46,7 +46,7 @@ Cách tiếp cận học thuật chặt chẽ với nền tảng lý thuyết v�
 
 **5. Deep Learning Interviews**  
 *Tác giả*: Shlomo Kashani và Amir Ivry  
-*Trực tuyến*: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650) (PDF miễn phí) · GitHub  
+*Trực tuyến*: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650) (PDF miễn phí)  
 Bài toán phỏng vấn / thi cử đã giải. Khóa này thêm lộ trình luyện tùy chọn — bắt đầu từ **01-98 Lộ trình luyện Deep Learning Interviews** — chỉ với câu gốc. Tải sách từ arXiv; đừng chờ bản in lại ở đây.
 
 ## Tài liệu bổ sung

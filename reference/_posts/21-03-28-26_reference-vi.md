@@ -130,7 +130,6 @@ categories:
 
 - [ArXiv.org](https://arxiv.org/) cho bài báo mới  
 - [Papers with Code](https://paperswithcode.com/) cho cài đặt kèm paper  
-- Kho GitHub của khóa học cho ví dụ mã và notebook  
 
 ## Video theo chương
 
