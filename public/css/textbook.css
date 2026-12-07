@@ -724,28 +724,6 @@
   margin: 0 0 0.4rem;
 }
 
-.textbook-toc-badge {
-  display: inline-block;
-  font-family: var(--tb-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--tb-border);
-  color: var(--tb-muted);
-}
-
-.textbook-toc-badge.required {
-  border-color: #9a3412;
-  color: #9a3412;
-}
-
-.textbook-toc-badge.optional {
-  border-color: var(--tb-muted);
-  color: var(--tb-muted);
-}
-
 /* Hide legacy chapter intro on converted pages */
 .textbook-chapter-page .chapter-intro,
 .textbook-chapter-page .post-preview {

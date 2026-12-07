@@ -216,15 +216,10 @@
   color: #999;
 }
 
-.search-result-owner,
-.search-result-type {
+.search-result-owner {
   padding: 2px 6px;
   background: #f0f0f0;
   border-radius: 4px;
-}
-
-.search-result-type {
-  text-transform: capitalize;
 }
 
 /* Highlight */
@@ -365,8 +360,7 @@ body.search-active {
     color: #a0aec0;
   }
   
-  .search-result-owner,
-  .search-result-type {
+  .search-result-owner {
     background: #4a5568;
     color: #e2e8f0;
   }

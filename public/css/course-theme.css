@@ -626,37 +626,6 @@ a.sidebar-nav-item:focus {
   .sidebar-close-row { display: none; }
 }
 
-/* ── Understated Monochrome Badges ────────────────────────────── */
-
-.lesson-badge {
-  font-family: var(--course-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  border-radius: 3px;
-  padding: 0.12rem 0.45rem;
-  letter-spacing: 0.02em;
-}
-
-.lesson-badge.required {
-  background-color: #202020;
-  color: #ffffff;
-}
-
-.lesson-badge.optional {
-  background-color: #ecece9;
-  color: #404040;
-}
-
-.sidebar .lesson-badge.required {
-  background-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
-.sidebar .lesson-badge.optional {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.72);
-}
-
 /* ── Content Boxes Typography Alignment ───────────────────────── */
 
 .content-box {
