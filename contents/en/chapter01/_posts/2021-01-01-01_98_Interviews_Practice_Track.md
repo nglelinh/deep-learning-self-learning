@@ -140,7 +140,7 @@ Each companion has 3–6 **original** prompts with short hints. They do not rewr
 
 Kashani, S., and Ivry, A. *Deep Learning Interviews*. arXiv:2201.00650.
 
-The solved question bank is the authors' work. This course only cites the title, authors, arXiv id, and theme names, then adds original practice of its own. **Students download the book from arXiv** (or the official GitHub / interviews.ai links). Do not vendor a local copy of the PDF in this repository and do not paste substantial book text into pull requests.
+The solved question bank is the authors' work. This course only cites the title, authors, arXiv id, and theme names, then adds original practice of its own. **Students download the book from arXiv** (or the official interviews.ai site). The course does not republish the PDF or long verbatim excerpts from the book.
 
 ## Video tham khảo
 

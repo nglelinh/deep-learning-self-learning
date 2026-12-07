@@ -72,7 +72,7 @@ Bài toán phỏng vấn / thi cử đã giải. Khóa này thêm lộ trình lu
 
 ## Học liệu trong khóa
 
-Toàn bộ ghi chép bài giảng, ví dụ mã nguồn và bài tập nằm trong kho lưu trữ này. Mỗi chương gồm:
+Toàn bộ ghi chép bài giảng, ví dụ code và bài tập đều có ngay trên trang này. Mỗi chương gồm:
 
 - Giải thích lý thuyết kèm nền tảng toán  
 - Cài đặt Python/NumPy phục vụ học tập  

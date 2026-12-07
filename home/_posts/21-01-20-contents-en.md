@@ -72,7 +72,7 @@ Solved interview- and exam-style problems. This course adds an optional practice
 
 ## Course Materials
 
-All lecture notes, code examples, and assignments are available in this repository. Each chapter includes:
+All lecture notes, code examples, and assignments are available on this site. Each chapter includes:
 - Theoretical explanations with mathematical foundations
 - Python/NumPy implementations for educational clarity
 - Practical examples using PyTorch and TensorFlow
