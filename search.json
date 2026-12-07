@@ -1,0 +1,38 @@
+---
+layout: null
+---
+{%- assign lessons = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- assign ch = post.chapter | append: "" -%}
+  {%- if ch == "" -%}
+    {%- assign cats = post.categories | join: " " -%}
+    {%- assign parts = cats | split: "chapter" -%}
+    {%- if parts.size > 1 -%}
+      {%- assign ch = parts[1] | split: " " | first -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- unless post.url contains "/reference/" -%}
+  {%- if ch != "" and ch != "home" and post.layout == "post" -%}
+    {%- assign lessons = lessons | push: post -%}
+  {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+[
+{%- for post in lessons %}
+  {%- assign ch = post.chapter | append: "" -%}
+  {%- if ch == "" -%}
+    {%- assign cats = post.categories | join: " " -%}
+    {%- assign parts = cats | split: "chapter" -%}
+    {%- assign ch = parts[1] | split: " " | first -%}
+  {%- endif %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "chapter": {{ ch | jsonify }},
+    "order": {{ post.order | default: 0 | jsonify }},
+    "lang": {{ post.lang | default: site.default_lang | default: "vi" | jsonify }},
+    "excerpt": {{ post.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify }},
+    "content": {{ post.content | strip_html | strip_newlines | truncate: 1200 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

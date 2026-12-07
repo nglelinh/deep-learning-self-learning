@@ -1,0 +1,8 @@
+{%- comment -%}
+  Instant lesson search (Spotlight-style modal). Include once, right before </body>.
+  The modal, header button and sidebar button are created by public/js/course-search.js
+  from /search.json (generated at build time). Shortcuts: "/" or Ctrl/Cmd+K.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/public/css/course-search.css' | relative_url }}">
+<script>window.COURSE_SEARCH_URL = {{ '/search.json' | relative_url | jsonify }};window.COURSE_SEARCH_LANG = {% if site.languages %}{{ page.lang | default: site.default_lang | default: "vi" | jsonify }}{% else %}"vi"{% endif %};window.COURSE_SEARCH_ALL_LANGS = {% if site.languages %}false{% else %}true{% endif %};</script>
+<script src="{{ '/public/js/course-search.js' | relative_url }}" defer></script>

@@ -39,5 +39,6 @@
     <script src='{{ site.baseurl }}/public/js/script.js'></script>
     <script src='{{ site.baseurl }}/public/js/multilang.js'></script>
     {% if site.mezon_login.enabled %}<script src='{{ site.baseurl }}/public/js/mezon-login.js' defer></script>{% endif %}
-</body>
+    {% include course-search.html %}
+  </body>
 </html>
