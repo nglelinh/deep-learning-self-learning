@@ -47,7 +47,7 @@ GNN được ứng dụng trong nhiều lĩnh vực: trong hóa học để dự
 
 ## 2. Nền tảng toán học
 
-Một đồ thị $$\mathcal{G} = (\mathcal{V}, \mathcal{E})$$ gồm tập nút $$\mathcal{V} = \{v_1, \ldots, v_n\}$$ và tập cạnh $$\mathcal{E} \subseteq \mathcal{V} \times \mathcal{V}$$. Mỗi nút có vectơ đặc trưng $$\mathbf{x}_i \in \mathbb{R}^d$$, và mỗi cạnh có thể kèm đặc trưng $$\mathbf{e}_{ij}$$. Ma trận kề $$\mathbf{A} \in \{0,1\}^{n \times n}$$ mã hóa cấu trúc kết nối: $$A_{ij} = 1$$ nếu $$(v_i, v_j) \in \mathcal{E}$$ và bằng 0 trong trường hợp ngược lại.
+Một đồ thị $$\mathcal{G} = (\mathcal{V}, \mathcal{E})$$ gồm tập nút $$\mathcal{V} = \{v_1, \ldots, v_n\}$$ và tập cạnh $$\mathcal{E} \subseteq \mathcal{V} \times \mathcal{V}$$. Mỗi nút có vector đặc trưng $$\mathbf{x}_i \in \mathbb{R}^d$$, và mỗi cạnh có thể kèm đặc trưng $$\mathbf{e}_{ij}$$. Ma trận kề $$\mathbf{A} \in \{0,1\}^{n \times n}$$ mã hóa cấu trúc kết nối: $$A_{ij} = 1$$ nếu $$(v_i, v_j) \in \mathcal{E}$$ và bằng 0 trong trường hợp ngược lại.
 
 ### Khung truyền thông điệp (Message Passing)
 

@@ -319,7 +319,7 @@ class ScheduledDropout:
 
 - **Dropout** vô hiệu hóa ngẫu nhiên một phần neuron trong lúc huấn luyện để ngăn đồng thích nghi và tạo hiệu ứng tổ hợp.
 - **Tỷ lệ tham khảo**: khoảng 0.5 cho tầng kết nối đầy đủ, 0.1–0.3 cho tầng tích chập và khoảng 0.1–0.2 cho tầng đầu vào.
-- **Chia tỉ lệ (inverted dropout)**: nhân các đơn vị giữ lại với $$\frac{1}{1-p}$$ khi huấn luyện để giữ nguyên kỳ vọng khi suy luận.
+- **Chia tỷ lệ (inverted dropout)**: nhân các đơn vị giữ lại với $$\frac{1}{1-p}$$ khi huấn luyện để giữ nguyên kỳ vọng khi suy luận.
 - **Chế độ vận hành**: luôn nhớ chuyển `model.train()` khi huấn luyện và `model.eval()` khi đánh giá.
 - **Bối cảnh hiện đại**: ít dùng nặng ở các tầng tích chập đã có BatchNorm, nhưng vẫn là kỹ thuật nền tảng cần nắm vững.
 

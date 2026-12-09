@@ -52,7 +52,7 @@ Diễn giải mô hình cũng luôn đi kèm các sự đánh đổi: mô hình 
 
 ## 2. Nền tảng toán học
 
-Các phương pháp quy kết hình thức hóa câu hỏi “đặc trưng đầu vào nào ảnh hưởng nhiều nhất đến dự đoán?” bằng một vectơ quy kết $$\mathbf{a}$$ cho đầu vào $$\mathbf{x}$$ và mô hình $$f$$, trong đó $$a_i$$ biểu thị mức độ quan trọng của thành phần đầu vào thứ $$i$$ đối với $$f(\mathbf{x})$$.
+Các phương pháp quy kết hình thức hóa câu hỏi “đặc trưng đầu vào nào ảnh hưởng nhiều nhất đến dự đoán?” bằng một vector quy kết $$\mathbf{a}$$ cho đầu vào $$\mathbf{x}$$ và mô hình $$f$$, trong đó $$a_i$$ biểu thị mức độ quan trọng của thành phần đầu vào thứ $$i$$ đối với $$f(\mathbf{x})$$.
 
 ### Bản đồ nổi bật dựa trên Gradient (Gradient-based Saliency)
 

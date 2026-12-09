@@ -16,8 +16,8 @@ Khi huấn luyện một mạng nơ-ron nhỏ nhất cũng có hàng nghìn tr�
 1. **Đạo hàm riêng (Partial Derivatives)**:
    Đóng băng tất cả các biến khác và chỉ đo độ nhạy của hàm theo duy nhất một tọa độ $$x_i$$, tương ứng với độ dốc khi cắt mặt cong bằng một mặt phẳng song song trục tọa độ.
 
-2. **Đường mức (Level Curves / Contours)**:
-   Tập hợp các điểm có cùng giá trị hàm $$f(x, y) = c$$. Nhìn vào bản đồ đường mức (giống bản đồ địa hình), ta nhận diện ngay đáy thung lũng, yên ngựa và vùng khe hẹp khó hội tụ.
+2. **Đường đồng mức (Level Curves / Contours)**:
+   Tập hợp các điểm có cùng giá trị hàm $$f(x, y) = c$$. Nhìn vào bản đồ đường đồng mức (giống bản đồ địa hình), ta nhận diện ngay đáy thung lũng, yên ngựa và vùng khe hẹp khó hội tụ.
 
 3. **Ma trận Jacobian và Hessian**:
    Jacobian tổng hợp toàn bộ đạo hàm riêng bậc nhất cho hàm nhận vector và trả về vector (như một lớp mạng nơ-ron), còn Hessian lưu đạo hàm bậc hai mô tả độ cong lồi/lõm của bề mặt mất mát.
@@ -58,19 +58,19 @@ $$f'(x_0) = \lim_{x_1 \to x_0} \frac{f(x_1) - f(x_0)}{x_1 - x_0} = \lim_{\Delta 
 
 Đạo hàm cho biết hàm số thay đổi nhanh hay chậm tại từng điểm, từ đó hỗ trợ tìm các điểm tối ưu — nơi tốc độ biến thiên bằng không.
 
-### Đường mức của hàm số
+### Đường đồng mức của hàm số
 
-Đường mức là công cụ quen thuộc trong giải tích đa biến để trực quan hóa hàm hai biến $$f(x, y)$$, cho phép biểu diễn một bề mặt trong không gian 3D trên mặt phẳng 2D.
+Đường đồng mức là công cụ quen thuộc trong giải tích đa biến để trực quan hóa hàm hai biến $$f(x, y)$$, cho phép biểu diễn một bề mặt trong không gian 3D trên mặt phẳng 2D.
 
-Một **đường mức** của hàm số $$f(x, y)$$ là tập hợp tất cả các điểm $$(x, y)$$ trong miền xác định sao cho hàm số nhận cùng một giá trị hằng số:
+Một **đường đồng mức** của hàm số $$f(x, y)$$ là tập hợp tất cả các điểm $$(x, y)$$ trong miền xác định sao cho hàm số nhận cùng một giá trị hằng số:
 
 $$f(x, y) = c$$
 
 **Ví dụ:**
-- Với $$f(x, y) = x^2 + y^2$$, các đường mức là những đường tròn đồng tâm: $$x^2 + y^2 = c$$.
-- Với $$f(x, y) = x + y$$, các đường mức là những đường thẳng song song: $$x + y = c$$.
+- Với $$f(x, y) = x^2 + y^2$$, các đường đồng mức là những đường tròn đồng tâm: $$x^2 + y^2 = c$$.
+- Với $$f(x, y) = x + y$$, các đường đồng mức là những đường thẳng song song: $$x + y = c$$.
 
-Đường mức giúp ta nhận diện:
+Đường đồng mức giúp ta nhận diện:
 1. Hình dạng địa hình của hàm số.
 2. Hướng tăng và hướng giảm dốc nhất.
 3. Vị trí của các điểm cực trị tiềm năng.
@@ -93,7 +93,7 @@ $$\frac{\partial f}{\partial x_i} = \lim_{h \to 0} \frac{f(x_1, \ldots, x_i + h,
 
 $$\nabla f(\mathbf{x}) = \begin{pmatrix} \frac{\partial f}{\partial x_1} \\ \frac{\partial f}{\partial x_2} \\ \vdots \\ \frac{\partial f}{\partial x_n} \end{pmatrix}$$
 
-Gradient chỉ theo hướng tăng dốc nhất của hàm số và luôn vuông góc với các đường mức.
+Gradient chỉ theo hướng tăng dốc nhất của hàm số và luôn vuông góc với các đường đồng mức.
 
 ### Ma trận Hessian
 

@@ -20,7 +20,7 @@ Thế giới thực không bao giờ sạch sẽ như sách giáo khoa: cảm bi
    Bernoulli/Categorical mô hình hóa bài toán phân loại; phân phối Chuẩn (Gaussian) mô hình hóa nhiễu hồi quy và khởi tạo trọng số (Xavier/He); phân phối đa biến mô tả tương quan giữa các đặc trưng.
 
 3. **Ước lượng Hợp lý Cực đại (MLE) và MAP**:
-   Cầu nối kỳ diệu nối xác suất với tối ưu hóa: tối đa hóa log-likelihood của dữ liệu cho ra ngay hàm mất mát MSE (với nhiễu Gaussian) và Cross-Entropy (với phân phối Categorical); thêm prior Gaussian cho ra ngay $$L_2$$ Regularization!
+   Cầu nối trực tiếp giữa xác suất và tối ưu hóa: tối đa hóa log-likelihood của dữ liệu cho ra ngay hàm mất mát MSE (với nhiễu Gaussian) và Cross-Entropy (với phân phối Categorical); thêm prior Gaussian cho ra ngay $$L_2$$ Regularization!
 
 4. **Kỳ vọng, Phương sai và Luật số lớn**:
    Giải thích vì sao Mini-Batch Stochastic Gradient Descent (SGD) chỉ dùng 32 hoặc 64 mẫu mỗi bước vẫn cho ước lượng không chệch của gradient toàn tập dữ liệu hàng triệu mẫu.

@@ -1,0 +1,20 @@
+---
+description: Chuẩn thuật ngữ và văn phong tiếng Việt tự nhiên cho bài giảng và giao diện tương tác
+globs: contents/**,interactives/**
+---
+
+# Quy chuẩn dịch và biên tập tiếng Việt tự nhiên
+
+## 1. Thuật ngữ chuẩn hóa
+- Dùng **đường đồng mức** (không dùng *đường mức*), **mặt đồng mức** (không dùng *mặt mức*), **tập đồng mức** cho *level set* (chỉ giữ *tập mức rời rạc* khi nói về lượng tử hóa).
+- Dùng thống nhất **vector** (không dùng *vectơ*, *véctơ*, *véc-tơ*).
+- Dùng thống nhất **tỷ lệ** (không dùng *tỉ lệ*).
+- Gọi công cụ tương tác là **Minh hoạ** (không gọi là *Explainer*, trừ tên riêng `Transformer Explainer`).
+- Dùng **tích có hướng** cho *cross product* (giữ *số hạng tích chéo* cho *cross-term* trong dạng toàn phương/hồi quy).
+- Dùng **địa phương** cho tô-pô/giải tích (*locally compact*, *khả tích địa phương*) và **cục bộ** cho tối ưu/thuật toán (*cực trị cục bộ*, *tìm kiếm cục bộ*).
+- Giữ song song các cặp thuật ngữ toán học đang dùng hợp lệ: *quả cầu mở / hình cầu mở*, *hạt nhân / không gian hạch*, *đồng biến–nghịch biến / tăng–giảm*.
+
+## 2. Văn phong trực tiếp, tự nhiên
+- Tránh khung câu dịch sát chữ tiếng Anh: thay *"một cách tự nhiên / chính thức / trực giác / tổng quát..."*, *"hãy xem xét..."*, *"chúng ta có thể thấy..."*, *"điều này có nghĩa là..."* bằng diễn đạt tiếng Việt ngắn gọn, chủ động.
+- Không dùng tính từ văn hoa (*tinh tế*, *kỳ diệu*, *đầy mê hoặc*, *truyền cảm hứng*); ưu tiên câu trực tiếp, chính xác về mặt toán–kỹ thuật.
+- Luôn bảo toàn YAML frontmatter kỹ thuật, mã nhúng `{% include ... %}`, liên kết `{{ site.baseurl }}`, code block và công thức LaTeX (`$...$`, `$$...$$`).

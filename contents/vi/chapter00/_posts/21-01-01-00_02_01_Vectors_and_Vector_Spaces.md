@@ -9,7 +9,7 @@ categories:
 - chapter00
 ---
 
-Trong những mô hình ngôn ngữ nổi tiếng, phép toán huyền thoại $$\text{vector}(\text{"Vua"}) - \text{vector}(\text{"Nam"}) + \text{vector}(\text{"Nữ"}) \approx \text{vector}(\text{"Hoàng hậu"})$$ từng khiến cả giới công nghệ kinh ngạc. Điều kỳ diệu ấy không phải phép thuật—nó là hệ quả trực tiếp của cấu trúc **không gian vector**, nơi ngữ nghĩa được ánh xạ thành hướng và khoảng cách hình học. Bài học này xây dựng nền tảng chặt chẽ về vector, tổ hợp tuyến tính, độc lập tuyến tính, chuẩn và tích vô hướng để bạn làm chủ ngôn ngữ biểu diễn dữ liệu của Deep Learning.
+Trong những mô hình ngôn ngữ nổi tiếng, phép toán huyền thoại $$\text{vector}(\text{"Vua"}) - \text{vector}(\text{"Nam"}) + \text{vector}(\text{"Nữ"}) \approx \text{vector}(\text{"Hoàng hậu"})$$ từng khiến cả giới công nghệ kinh ngạc. Kết quả ấy không phải ngẫu nhiên—nó là hệ quả trực tiếp của cấu trúc **không gian vector**, nơi ngữ nghĩa được ánh xạ thành hướng và khoảng cách hình học. Bài học này xây dựng nền tảng chặt chẽ về vector, tổ hợp tuyến tính, độc lập tuyến tính, chuẩn và tích vô hướng để bạn làm chủ ngôn ngữ biểu diễn dữ liệu của Deep Learning.
 
 ## Kiến thức cần nhớ: Bốn khái niệm xương sống của Không gian Vector
 
@@ -189,7 +189,7 @@ Vector và không gian vector là công cụ nền tảng trong tối ưu hóa �
 2. **Gradient:** gradient của hàm mục tiêu là vector chỉ theo hướng tăng dốc nhất.
 3. **Ràng buộc:** ràng buộc tuyến tính được viết gọn bằng tích vô hướng: $$\mathbf{a}^T \mathbf{x} \leq b$$.
 4. **Khoảng cách và độ tương đồng:** các loại chuẩn khác nhau giúp đo khoảng cách giữa các nghiệm hoặc độ lớn của bước cập nhật.
-5. **Tính trực giao:** nhiều tính chất tối ưu dựa trên quan hệ vuông góc, chẳng hạn gradient vuông góc với đường mức.
+5. **Tính trực giao:** nhiều tính chất tối ưu dựa trên quan hệ vuông góc, chẳng hạn gradient vuông góc với đường đồng mức.
 6. **Tổ hợp tuyến tính:** miền khả thi thường được mô tả qua tổ hợp tuyến tính của các vector (bao lồi, nón lồi, v.v.).
 
 Khung lý thuyết về không gian vector cung cấp ngôn ngữ toán học chặt chẽ để phát biểu và giải quyết các bài toán tối ưu hóa một cách có hệ thống.

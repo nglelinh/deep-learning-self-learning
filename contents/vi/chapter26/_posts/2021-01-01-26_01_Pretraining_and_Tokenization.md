@@ -49,7 +49,7 @@ Quá trình huấn luyện tối thiểu hóa log-likelihood âm trung bình (h�
 
 $$\mathcal{L}(\theta) = -\frac{1}{T}\sum_{t=1}^{T} \log p_\theta(x_t \mid x_{<t}).$$
 
-Tại mỗi vị trí, mạng xuất ra vectơ logit $$z \in \mathbb{R}^{V}$$ (với $$V$$ là kích thước từ vựng), sau đó hàm softmax chuyển đổi thành phân bố $$p_\theta(\cdot \mid x_{<t})$$. Vì “nhãn” chính là token kế tiếp có sẵn trong văn bản gốc mà không cần gán nhãn thủ công, đây là dạng **học tự giám sát** theo tinh thần Chương 16 dù hàm mất mát có dạng phân loại thông thường.
+Tại mỗi vị trí, mạng xuất ra vector logit $$z \in \mathbb{R}^{V}$$ (với $$V$$ là kích thước từ vựng), sau đó hàm softmax chuyển đổi thành phân bố $$p_\theta(\cdot \mid x_{<t})$$. Vì “nhãn” chính là token kế tiếp có sẵn trong văn bản gốc mà không cần gán nhãn thủ công, đây là dạng **học tự giám sát** theo tinh thần Chương 16 dù hàm mất mát có dạng phân loại thông thường.
 
 Hai hệ quả trực tiếp ảnh hưởng đến các bài sau trong chương:
 
@@ -77,7 +77,7 @@ Các mục dưới đây tóm tắt phần toán học trực tiếp tại tần
 
 ## 2. Softmax, cross-entropy và $$\partial\mathcal{L}/\partial z = p - t$$
 
-Tại mỗi vị trí, mô hình sinh ra vectơ logit $$z \in \mathbb{R}^{V}$$. Hàm softmax cho xác suất từng token:
+Tại mỗi vị trí, mô hình sinh ra vector logit $$z \in \mathbb{R}^{V}$$. Hàm softmax cho xác suất từng token:
 
 $$p_i = \frac{e^{z_i}}{\sum_{j=1}^{V} e^{z_j}}.$$
 
@@ -85,7 +85,7 @@ Với nhãn mục tiêu dạng *one-hot* $$t$$ (chỉ bằng 1 tại chỉ số 
 
 $$\mathcal{L} = -\sum_{i=1}^{V} t_i \log p_i = -\log p_{t^*}.$$
 
-Lấy đạo hàm theo vectơ logit $$z$$ thu được hằng đẳng thức quen thuộc:
+Lấy đạo hàm theo vector logit $$z$$ thu được hằng đẳng thức quen thuộc:
 
 $$\frac{\partial \mathcal{L}}{\partial z} = p - t.$$
 
@@ -107,7 +107,7 @@ Kỹ thuật **log-sum-exp** này có thể cập nhật *tăng dần* theo từ
 
 $$s \leftarrow s\, e^{m - m_{\mathrm{new}}} + \sum_{\text{new}} e^{z - m_{\mathrm{new}}}, \quad m_{\mathrm{new}} = \max(m, m').$$
 
-Kết hợp cập nhật tương tự cho tổng có trọng số của các vectơ *value*, ta thu được **softmax trực tuyến** (*online softmax*) — nền tảng số học của [FlashAttention](https://arxiv.org/abs/2205.14135). Nhờ đó, như sẽ thấy ở bài **26-07**, GPU không cần lưu toàn bộ ma trận điểm $$L \times L$$ xuống bộ nhớ HBM.
+Kết hợp cập nhật tương tự cho tổng có trọng số của các vector *value*, ta thu được **softmax trực tuyến** (*online softmax*) — nền tảng số học của [FlashAttention](https://arxiv.org/abs/2205.14135). Nhờ đó, như sẽ thấy ở bài **26-07**, GPU không cần lưu toàn bộ ma trận điểm $$L \times L$$ xuống bộ nhớ HBM.
 
 ## 4. Tầng tuyến tính: Quy ước toán học $$XW$$ và PyTorch
 
@@ -148,7 +148,7 @@ Nếu cộng trực tiếp số hạng chính quy hóa L2 vào hàm mất mát t
 
 $$\theta_t = \theta_{t-1} - \eta \left( \frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\varepsilon} + \lambda \theta_{t-1} \right).$$
 
-**Tham số nào nhận $$\lambda > 0$$?** Theo quy ước phổ biến trong các trình huấn luyện LLM (như Hugging Face `AdamW` hay các cấu hình họ Llama), *weight decay* được áp dụng cho các **ma trận trọng số 2-D** (các phép chiếu *attention*, FFN, và thường cả bảng nhúng / đầu LM), nhưng **không** áp dụng cho các tensor 1-D như hệ số điều chỉnh (*bias*) và hệ số tỉ lệ (*gain*) của RMSNorm / LayerNorm để tránh xung đột với vai trò chuẩn hóa của chúng (xem thêm **10-01**).
+**Tham số nào nhận $$\lambda > 0$$?** Theo quy ước phổ biến trong các trình huấn luyện LLM (như Hugging Face `AdamW` hay các cấu hình họ Llama), *weight decay* được áp dụng cho các **ma trận trọng số 2-D** (các phép chiếu *attention*, FFN, và thường cả bảng nhúng / đầu LM), nhưng **không** áp dụng cho các tensor 1-D như hệ số điều chỉnh (*bias*) và hệ số tỷ lệ (*gain*) của RMSNorm / LayerNorm để tránh xung đột với vai trò chuẩn hóa của chúng (xem thêm **10-01**).
 
 ## 7. Tại sao dùng tokenization dưới từ thay vì ký tự hoặc từ nguyên vẹn?
 
@@ -165,7 +165,7 @@ Một số đặc điểm thực hành quan trọng:
 - Cùng một từ có thể tương ứng 1 token ở bộ từ vựng này nhưng 3 token ở bộ từ vựng khác; do đó **chi phí và độ dài ngữ cảnh luôn được tính theo token, không phải theo từ**.
 - Các token đặc biệt (`<bos>`, `<eos>`, thẻ định dạng hội thoại, thẻ gọi công cụ) là thành phần chính thức của từ vựng; cấu hình sai chúng có thể làm lãng phí ngữ cảnh hoặc phá vỡ khuôn mẫu hội thoại.
 
-Bảng nhúng $$E \in \mathbb{R}^{V \times d}$$ của Chương 18 chính là tầng đầu tiên (tầng 0) của mô hình ngôn ngữ: mỗi ID token được ánh xạ thành một vectơ, sau đó thông tin vị trí (như RoPE, bài tùy chọn **08-99**) được đưa vào bên trong cơ chế *attention*.
+Bảng nhúng $$E \in \mathbb{R}^{V \times d}$$ của Chương 18 chính là tầng đầu tiên (tầng 0) của mô hình ngôn ngữ: mỗi ID token được ánh xạ thành một vector, sau đó thông tin vị trí (như RoPE, bài tùy chọn **08-99**) được đưa vào bên trong cơ chế *attention*.
 
 ## 8. Cửa sổ ngữ cảnh
 
@@ -175,7 +175,7 @@ Trong thực tế, cửa sổ ngữ cảnh quy định ba điều:
 
 - Mô hình chỉ điều kiện hóa trực tiếp trên tối đa $$L$$ token (gồm prompt, lịch sử hội thoại, đoạn truy hồi RAG từ Chương 18-99 và phần đã sinh).
 - Các tài liệu quá dài phải được chia nhỏ, tóm tắt hoặc truy hồi theo đoạn; việc một ứng dụng xử lý tài liệu PDF 200 trang thường dựa vào hệ thống truy hồi đưa các đoạn liên quan vào trong giới hạn $$L$$.
-- Khi giải mã, các vectơ *key* và *value* của toàn bộ tiền tố được lưu lại trong **KV-cache** để tái sử dụng (xem bài **26-04**).
+- Khi giải mã, các vector *key* và *value* của toàn bộ tiền tố được lưu lại trong **KV-cache** để tái sử dụng (xem bài **26-04**).
 
 Các cải tiến như cửa sổ trượt (*sliding window*), *grouped-query attention* hay mở rộng RoPE giúp giảm hằng số tính toán và bộ nhớ, nhưng không thay đổi bản chất rằng mô hình vẫn làm việc trên một vùng nhớ ngữ cảnh hữu hạn.
 

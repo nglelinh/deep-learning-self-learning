@@ -408,14 +408,14 @@ Trước khi làm bài tập, hãy ôn lại các khái niệm chính trong chư
         <div class="question" id="q19" style="display: none;">
             <h3>Câu 19: Gradient của hàm số tại một điểm luôn:</h3>
             <div class="options">
-                <label><input type="radio" name="q19" value="a"> A) Vuông góc với đường mức tại điểm đó</label>
-                <label><input type="radio" name="q19" value="b"> B) Song song với đường mức tại điểm đó</label>
-                <label><input type="radio" name="q19" value="c"> C) Tạo góc 45° với đường mức</label>
-                <label><input type="radio" name="q19" value="d"> D) Không có mối quan hệ với đường mức</label>
+                <label><input type="radio" name="q19" value="a"> A) Vuông góc với đường đồng mức tại điểm đó</label>
+                <label><input type="radio" name="q19" value="b"> B) Song song với đường đồng mức tại điểm đó</label>
+                <label><input type="radio" name="q19" value="c"> C) Tạo góc 45° với đường đồng mức</label>
+                <label><input type="radio" name="q19" value="d"> D) Không có mối quan hệ với đường đồng mức</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) Vuông góc với đường mức tại điểm đó</strong><br>
-                Gradient luôn vuông góc với đường mức vì đường mức là tập hợp các điểm có cùng giá trị hàm số.
+                <strong>Đáp án đúng: A) Vuông góc với đường đồng mức tại điểm đó</strong><br>
+                Gradient luôn vuông góc với đường đồng mức vì đường đồng mức là tập hợp các điểm có cùng giá trị hàm số.
             </div>
         </div>
 

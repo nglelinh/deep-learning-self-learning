@@ -221,7 +221,7 @@ for s in [1, 1000, 4000, 10000]:
 ## 7. Cạm bẫy thường gặp và mẹo thực hành
 ### Các lỗi nghiêm trọng
 
-1. **Thiếu tín hiệu vị trí** — mô hình trở thành tập hợp vectơ không phân biệt thứ tự.
+1. **Thiếu tín hiệu vị trí** — mô hình trở thành tập hợp vector không phân biệt thứ tự.
 2. **Đảo ngược quy ước mặt nạ** — gây rò rỉ tương lai hoặc tạo hàng toàn $$-\infty$$ dẫn tới `NaN` sau softmax.
 3. **Không che token đệm (`PAD`)** — làm nhiễu quá trình huấn luyện và giảm chất lượng đánh giá.
 4. **Quên hệ số $$1/\sqrt{d_k}$$** — gây bão hòa softmax và làm huấn luyện khó hội tụ khi chiều lớn.

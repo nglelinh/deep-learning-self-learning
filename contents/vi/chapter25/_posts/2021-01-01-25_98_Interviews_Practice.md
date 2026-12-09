@@ -54,7 +54,7 @@ Hãy chứng minh rằng việc cực đại hóa hậu nghiệm $$p(\mathbf{w}\
 
 **Gợi ý.** Lấy $$-\log$$ hai vế của phân bố hậu nghiệm; phân bố tiên nghiệm Gauss sẽ cho ra một số hạng bậc hai theo $$\mathbf{w}$$.
 
-**Thảo luận.** Ta có $$-\log p(\mathbf{w}) = \frac{\lambda}{2}\|\mathbf{w}\|_2^2 + \mathrm{const}$$. Dưới giả định hợp lý (*likelihood*) Gauss, $$-\log p(\mathcal{D}\mid\mathbf{w})$$ chính là MSE (sai khác một hệ số tỉ lệ và hằng số). Do đó, ước lượng cực đại hậu nghiệm (MAP) với tiên nghiệm Gauss tương đương hoàn toàn với hồi quy có chính quy hóa L2. Đây là cầu nối trực tiếp từ Chương 00 và Chương 09 sang ngôn ngữ Bayes. Tuy nhiên, MAP chỉ trả về một ước lượng điểm nên tự nó **không** cung cấp khoảng tin cậy.
+**Thảo luận.** Ta có $$-\log p(\mathbf{w}) = \frac{\lambda}{2}\|\mathbf{w}\|_2^2 + \mathrm{const}$$. Dưới giả định hợp lý (*likelihood*) Gauss, $$-\log p(\mathcal{D}\mid\mathbf{w})$$ chính là MSE (sai khác một hệ số tỷ lệ và hằng số). Do đó, ước lượng cực đại hậu nghiệm (MAP) với tiên nghiệm Gauss tương đương hoàn toàn với hồi quy có chính quy hóa L2. Đây là cầu nối trực tiếp từ Chương 00 và Chương 09 sang ngôn ngữ Bayes. Tuy nhiên, MAP chỉ trả về một ước lượng điểm nên tự nó **không** cung cấp khoảng tin cậy.
 
 ### Q3. Vì sao mạng ước lượng điểm thường quá tự tin?
 
@@ -66,7 +66,7 @@ Một mạng dùng hàm softmax được huấn luyện bằng cross-entropy tr�
 
 ### Q4. MC Dropout như phép xấp xỉ hậu nghiệm chi phí thấp
 
-Giả sử bạn giữ bật *dropout* lúc kiểm thử, chạy cùng một mạng $$T=20$$ lần và lấy trung bình các vectơ softmax. Cách làm này xấp xỉ không chính thức đối tượng Bayes nào, và có những hạn chế gì?
+Giả sử bạn giữ bật *dropout* lúc kiểm thử, chạy cùng một mạng $$T=20$$ lần và lấy trung bình các vector softmax. Cách làm này xấp xỉ không chính thức đối tượng Bayes nào, và có những hạn chế gì?
 
 **Gợi ý.** Mỗi mặt nạ *dropout* tạo ra một hàm dự đoán khác nhau; trung bình của chúng tạo thành một phân bố hỗn hợp.
 

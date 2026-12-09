@@ -34,16 +34,16 @@ $$\mathcal{L} = -\ln \sigma(\mathbf{u}_+^\top \mathbf{v}) - \sum_{k=1}^{2} \ln \
    - **Tổng loss:** $$\mathcal{L} \approx 0{,}3132 + 0{,}5130 + 0{,}6931 = 1{,}5193$$.
 3. **Hiệu quả tốc độ:** Thay vì tính $$50{,}000$$ tích vô hướng cho Softmax, bước cập nhật này chỉ cần đúng $$3$$ tích vô hướng (nhanh hơn hơn **16.000 lần**) mà vẫn đẩy `mèo` lại gần `ngủ` và tách xa `búa`, `thuế`!
 
-# Nhúng Từ: Biểu diễn Ngôn ngữ trong Không gian Vectơ
+# Nhúng Từ: Biểu diễn Ngôn ngữ trong Không gian Vector
 
 ![Word2Vec Visualization](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Word2vec.png/800px-Word2vec.png)
-*Hình ảnh: Minh họa nhúng Word2Vec trong không gian vectơ. Nguồn: Wikimedia Commons*
+*Hình ảnh: Minh họa nhúng Word2Vec trong không gian vector. Nguồn: Wikimedia Commons*
 
 ## 1. Tổng quan khái niệm
 
-Nhúng từ (*word embedding*) là một trong những kỹ thuật nền tảng của xử lý ngôn ngữ tự nhiên, thay đổi cách biểu diễn và xử lý văn bản trong các hệ thống học máy. Ý tưởng cốt lõi khá đơn giản: biểu diễn mỗi từ bằng một vectơ dày đặc các số thực (thường có 100–300 chiều) sao cho các từ gần nghĩa có vectơ gần nhau. Biểu diễn liên tục này thay thế các biểu diễn thưa trước đây như mã hóa *one-hot* (vectơ hàng nghìn chiều, toàn số 0 trừ một vị trí) bằng các vectơ gọn hơn, phản ánh quan hệ ngữ nghĩa thông qua cấu trúc hình học trong không gian vectơ.
+Nhúng từ (*word embedding*) là một trong những kỹ thuật nền tảng của xử lý ngôn ngữ tự nhiên, thay đổi cách biểu diễn và xử lý văn bản trong các hệ thống học máy. Ý tưởng cốt lõi khá đơn giản: biểu diễn mỗi từ bằng một vector dày đặc các số thực (thường có 100–300 chiều) sao cho các từ gần nghĩa có vector gần nhau. Biểu diễn liên tục này thay thế các biểu diễn thưa trước đây như mã hóa *one-hot* (vector hàng nghìn chiều, toàn số 0 trừ một vị trí) bằng các vector gọn hơn, phản ánh quan hệ ngữ nghĩa thông qua cấu trúc hình học trong không gian vector.
 
-Để thấy rõ vai trò của nhúng từ, cần xét hạn chế của biểu diễn rời rạc. Các phương pháp truyền thống coi từ là các ký hiệu độc lập — “king”, “queen” và “car” cách đều nhau và không chia sẻ cấu trúc nào. Với từ vựng 50.000 từ, mã hóa *one-hot* tạo ra các vectơ 50.000 chiều trực giao đôi một, không mang thông tin về độ tương tự. Điều này cản trở khả năng tổng quát hóa: nếu mô hình học được mẫu câu “king lives in palace”, nó vẫn phải học lại độc lập với “queen lives in palace” dù hai từ gần nghĩa.
+Để thấy rõ vai trò của nhúng từ, cần xét hạn chế của biểu diễn rời rạc. Các phương pháp truyền thống coi từ là các ký hiệu độc lập — “king”, “queen” và “car” cách đều nhau và không chia sẻ cấu trúc nào. Với từ vựng 50.000 từ, mã hóa *one-hot* tạo ra các vector 50.000 chiều trực giao đôi một, không mang thông tin về độ tương tự. Điều này cản trở khả năng tổng quát hóa: nếu mô hình học được mẫu câu “king lives in palace”, nó vẫn phải học lại độc lập với “queen lives in palace” dù hai từ gần nghĩa.
 
 ### Từ văn bản → token → one-hot / bag-of-words
 
@@ -61,7 +61,7 @@ Bước đầu tiên luôn là **tokenization** (tách văn bản thành các t�
 ![Hạn chế one-hot / BoW]({{ site.baseurl }}/img/chapter_img/chapter18/emb_onehot_limitations.jpg)
 *Hình: Ba hạn chế chính — mất thứ tự từ, biểu diễn thưa với số chiều lớn và thiếu quan hệ ngữ nghĩa. (Minh họa từ video Word Embedding / Transformer)*
 
-Nhúng từ khắc phục vấn đề này bằng cách học biểu diễn liên tục, trong đó các từ tương tự nằm gần nhau. Khoảng cách giữa vectơ “king” và “queen” nhỏ (cùng thuộc nhóm hoàng gia), còn “king” và “car” nằm xa nhau. Hơn nữa, không gian nhúng còn thể hiện các quan hệ loại suy qua phép toán vectơ: hướng từ “man” đến “woman” tương tự hướng từ “king” đến “queen”, phản ánh quan hệ giới tính. Nhờ đó, ta có thể tính loại suy bằng số học vectơ: `king − man + woman ≈ queen`. Cấu trúc này không được lập trình sẵn mà tự hình thành trong quá trình huấn luyện trên văn bản.
+Nhúng từ khắc phục vấn đề này bằng cách học biểu diễn liên tục, trong đó các từ tương tự nằm gần nhau. Khoảng cách giữa vector “king” và “queen” nhỏ (cùng thuộc nhóm hoàng gia), còn “king” và “car” nằm xa nhau. Hơn nữa, không gian nhúng còn thể hiện các quan hệ loại suy qua phép toán vector: hướng từ “man” đến “woman” tương tự hướng từ “king” đến “queen”, phản ánh quan hệ giới tính. Nhờ đó, ta có thể tính loại suy bằng số học vector: `king − man + woman ≈ queen`. Cấu trúc này không được lập trình sẵn mà tự hình thành trong quá trình huấn luyện trên văn bản.
 
 ![Không gian nhúng 2D]({{ site.baseurl }}/img/chapter_img/chapter18/emb_semantic_space_2d.jpg)
 *Hình: Các từ gần nghĩa gom cụm với nhau (vua/nữ hoàng/nam/nữ…); khoảng cách phản ánh quan hệ giữa chúng. (Minh họa từ video Word Embedding / Transformer)*
@@ -74,13 +74,13 @@ Mục tiêu huấn luyện nhúng từ dựa trên *giả thuyết phân bố* (
 ![Ngữ cảnh phân bố quanh “vua”]({{ site.baseurl }}/img/chapter_img/chapter18/emb_distributional_context.jpg)
 *Hình: Từ “vua” thường đi cùng ngữ cảnh chiến đấu, nam giới, mạnh mẽ… — các từ đồng xuất hiện trong ngữ cảnh tương tự sẽ có embedding gần nhau. (Minh họa từ video Word Embedding / Transformer)*
 
-Các mô hình như Word2Vec và GloVe học nhúng từ bằng cách dự đoán từ ngữ cảnh từ từ đích (hoặc ngược lại), hoặc phân rã ma trận thống kê đồng xuất hiện. Các vectơ học được lưu giữ thông tin về ngữ nghĩa từ vựng, quy luật cú pháp và một phần tri thức thế giới chỉ từ thống kê đồng xuất hiện mà không cần nhãn thủ công.
+Các mô hình như Word2Vec và GloVe học nhúng từ bằng cách dự đoán từ ngữ cảnh từ từ đích (hoặc ngược lại), hoặc phân rã ma trận thống kê đồng xuất hiện. Các vector học được lưu giữ thông tin về ngữ nghĩa từ vựng, quy luật cú pháp và một phần tri thức thế giới chỉ từ thống kê đồng xuất hiện mà không cần nhãn thủ công.
 
 Nhúng từ đặt nền móng cho học sâu trong xử lý ngôn ngữ tự nhiên, cho phép mạng nơ-ron tận dụng kho văn bản chưa gán nhãn quy mô lớn để học biểu diễn và chuyển giao sang các tác vụ hạ nguồn. Trong giai đoạn 2013–2018, các bộ nhúng tiền huấn luyện như Word2Vec và GloVe là thành phần tiêu chuẩn trong hầu hết hệ thống NLP. Dù ngày nay nhúng theo ngữ cảnh từ BERT và GPT đã thay thế nhúng tĩnh ở nhiều tác vụ, việc nắm vững nhúng tĩnh vẫn cần thiết để hiểu sự phát triển của học biểu diễn trong NLP, cũng như phục vụ những ứng dụng ưu tiên tính đơn giản và hiệu quả tính toán.
 
 ## 2. Nền tảng toán học
 
-Nhúng từ ánh xạ các ký hiệu rời rạc (từ) sang vectơ liên tục sao cho bảo toàn độ tương tự ngữ nghĩa. Cụ thể, với tập từ vựng $$V$$ có kích thước $$\vert V\vert $$, ta học ma trận nhúng $$\mathbf{E} \in \mathbb{R}^{d \times \vert V\vert }$$, trong đó mỗi cột $$\mathbf{e}_w \in \mathbb{R}^d$$ là vectơ nhúng của từ $$w$$. Số chiều nhúng thường là $$d = 100\text{–}300$$, nhỏ hơn rất nhiều so với kích thước từ vựng (10.000–100.000).
+Nhúng từ ánh xạ các ký hiệu rời rạc (từ) sang vector liên tục sao cho bảo toàn độ tương tự ngữ nghĩa. Cụ thể, với tập từ vựng $$V$$ có kích thước $$\vert V\vert $$, ta học ma trận nhúng $$\mathbf{E} \in \mathbb{R}^{d \times \vert V\vert }$$, trong đó mỗi cột $$\mathbf{e}_w \in \mathbb{R}^d$$ là vector nhúng của từ $$w$$. Số chiều nhúng thường là $$d = 100\text{–}300$$, nhỏ hơn rất nhiều so với kích thước từ vựng (10.000–100.000).
 
 ### Word2Vec: Mô hình Skip-gram
 
@@ -109,7 +109,7 @@ Xác suất có điều kiện được tính qua hàm softmax:
 
 $$p(w_O | w_I) = \frac{\exp(\mathbf{v}_{w_O}^T \mathbf{v}_{w_I})}{\sum_{w=1}^{|V|} \exp(\mathbf{v}_w^T \mathbf{v}_{w_I})}$$
 
-trong đó $$\mathbf{v}_{w_I}$$ là vectơ nhúng đầu vào của từ $$w_I$$ và $$\mathbf{v}_{w_O}$$ là vectơ nhúng đầu ra của từ $$w_O$$. Vì mẫu số phải tính tổng trên toàn bộ từ vựng nên chi phí tính toán rất cao, đòi hỏi các phương pháp xấp xỉ.
+trong đó $$\mathbf{v}_{w_I}$$ là vector nhúng đầu vào của từ $$w_I$$ và $$\mathbf{v}_{w_O}$$ là vector nhúng đầu ra của từ $$w_O$$. Vì mẫu số phải tính tổng trên toàn bộ từ vựng nên chi phí tính toán rất cao, đòi hỏi các phương pháp xấp xỉ.
 
 **Lấy mẫu âm** (*negative sampling*) xấp xỉ hàm softmax bằng cách chỉ lấy một vài từ âm thay vì tính tổng trên cả từ vựng:
 
@@ -117,7 +117,7 @@ $$\log \sigma(\mathbf{v}_{w_O}^T \mathbf{v}_{w_I}) + \sum_{i=1}^k \mathbb{E}_{w_
 
 trong đó $$\sigma$$ là hàm sigmoid, $$k$$ là số mẫu âm (thường từ 5 đến 20), và $$P_n(w)$$ là phân bố nhiễu (thường lấy phân bố unigram lũy thừa 3/4 để tăng xác suất chọn các từ hiếm). Cách này chuyển bài toán phân loại đa lớp trên toàn bộ từ vựng thành $$k+1$$ bài toán phân loại nhị phân, giúp huấn luyện khả thi với từ vựng lớn.
 
-Một tính chất đáng chú ý của Word2Vec là các quan hệ ngữ nghĩa thường tương ứng với phép tịnh tiến tuyến tính trong không gian vectơ:
+Một tính chất đáng chú ý của Word2Vec là các quan hệ ngữ nghĩa thường tương ứng với phép tịnh tiến tuyến tính trong không gian vector:
 
 $$\mathbf{e}_{\text{queen}} \approx \mathbf{e}_{\text{king}} - \mathbf{e}_{\text{man}} + \mathbf{e}_{\text{woman}}$$
 
@@ -131,7 +131,7 @@ GloVe đi theo hướng khác bằng cách phân rã trực tiếp ma trận th�
 
 $$J = \sum_{i,j=1}^{|V|} f(X_{ij})(\mathbf{w}_i^T \tilde{\mathbf{w}}_j + b_i + \tilde{b}_j - \log X_{ij})^2$$
 
-trong đó $$\mathbf{w}_i$$ và $$\tilde{\mathbf{w}}_j$$ lần lượt là vectơ nhúng của từ và từ ngữ cảnh, $$b_i, \tilde{b}_j$$ là các hệ số điều chỉnh (*bias*), còn $$f(X_{ij})$$ là hàm trọng số:
+trong đó $$\mathbf{w}_i$$ và $$\tilde{\mathbf{w}}_j$$ lần lượt là vector nhúng của từ và từ ngữ cảnh, $$b_i, \tilde{b}_j$$ là các hệ số điều chỉnh (*bias*), còn $$f(X_{ij})$$ là hàm trọng số:
 
 $$f(x) = \begin{cases} (x/x_{\max})^\alpha & \text{if } x < x_{\max} \\ 1 & \text{otherwise} \end{cases}$$
 
@@ -139,14 +139,14 @@ Hàm trọng số này giới hạn ảnh hưởng của các cặp từ đồng
 
 ## 3. Ví dụ và trực giác
 
-Xét bài toán học nhúng cho một tập từ vựng nhỏ: `{cat, dog, car, truck, animal, vehicle}`. Ban đầu, các vectơ được khởi tạo ngẫu nhiên. Khi duyệt qua kho văn bản:
+Xét bài toán học nhúng cho một tập từ vựng nhỏ: `{cat, dog, car, truck, animal, vehicle}`. Ban đầu, các vector được khởi tạo ngẫu nhiên. Khi duyệt qua kho văn bản:
 
 - `"The cat is an animal"` → `"cat"` và `"animal"` đồng xuất hiện.
 - `"The dog is an animal"` → `"dog"` và `"animal"` đồng xuất hiện.
 - `"The car is a vehicle"` → `"car"` và `"vehicle"` đồng xuất hiện.
 - `"The truck is a vehicle"` → `"truck"` và `"vehicle"` đồng xuất hiện.
 
-Mô hình dần điều chỉnh các vectơ sao cho:
+Mô hình dần điều chỉnh các vector sao cho:
 - `"cat"` và `"dog"` nằm gần nhau (cùng xuất hiện với `"animal"`).
 - `"car"` và `"truck"` nằm gần nhau (cùng xuất hiện với `"vehicle"`).
 - `"cat"` và `"car"` nằm xa nhau (xuất hiện trong các ngữ cảnh khác biệt).
@@ -170,7 +170,7 @@ Các nhóm ngữ nghĩa (động vật và phương tiện) tách cụm rõ rệ
 - `"cat" − "animal" ≈ "dog" − "animal"` (cùng biểu diễn quan hệ từ phạm trù chung đến thực thể cụ thể).
 - `"car" + "vehicle" ≈ "truck"` (nằm trong cùng cụm phương tiện).
 
-Cấu trúc hình học này giúp mô hình tổng quát hóa: thông tin học được về `"cat"` có thể chuyển giao sang `"dog"` thông qua độ tương tự giữa hai vectơ.
+Cấu trúc hình học này giúp mô hình tổng quát hóa: thông tin học được về `"cat"` có thể chuyển giao sang `"dog"` thông qua độ tương tự giữa hai vector.
 
 ## 4. Mã minh họa
 
@@ -361,15 +361,15 @@ Trong **mô hình hai tháp (*two-tower*)**, một tháp mã hóa người dùng
 ![Two-tower: khớp hai vector 128-d]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
 *Hình: So khớp hai vector nhúng cùng số chiều (user và item) — cơ chế cốt lõi của truy xuất two-tower. (Minh họa từ video giải thích recommendation system)*
 
-So với Word2Vec, thay vì ngữ cảnh từ xung quanh, tín hiệu huấn luyện ở đây là **hành vi tương tác** (nhấp chuột, xem hết video, mua hàng). Giả thuyết phân bố trở thành: người dùng hoặc sản phẩm xuất hiện trong các ngữ cảnh tương tác tương tự sẽ có vectơ nhúng gần nhau.
+So với Word2Vec, thay vì ngữ cảnh từ xung quanh, tín hiệu huấn luyện ở đây là **hành vi tương tác** (nhấp chuột, xem hết video, mua hàng). Giả thuyết phân bố trở thành: người dùng hoặc sản phẩm xuất hiện trong các ngữ cảnh tương tác tương tự sẽ có vector nhúng gần nhau.
 
 ## 6. Khái niệm liên quan
 
-Nhúng từ bắt nguồn từ ngữ nghĩa học phân bố (*distributional semantics*) — quan điểm cho rằng nghĩa của một từ được xác định bởi ngữ cảnh sử dụng nó. Việc học vectơ sao cho các từ có ngữ cảnh tương tự nằm gần nhau chính là cách hiện thực hóa tính toán cho lý thuyết ngôn ngữ học này.
+Nhúng từ bắt nguồn từ ngữ nghĩa học phân bố (*distributional semantics*) — quan điểm cho rằng nghĩa của một từ được xác định bởi ngữ cảnh sử dụng nó. Việc học vector sao cho các từ có ngữ cảnh tương tự nằm gần nhau chính là cách hiện thực hóa tính toán cho lý thuyết ngôn ngữ học này.
 
-Xét về mặt biểu diễn dữ liệu, nhúng từ cũng gần với các kỹ thuật giảm chiều như PCA hoặc autoencoder: vectơ *one-hot* có số chiều bằng kích thước từ vựng được nén xuống vectơ dày đặc chiều thấp nhưng vẫn giữ được cấu trúc ngữ nghĩa. Điều này cho thấy số chiều nội tại cần thiết để biểu diễn nghĩa của từ nhỏ hơn rất nhiều so với tổng số từ.
+Xét về mặt biểu diễn dữ liệu, nhúng từ cũng gần với các kỹ thuật giảm chiều như PCA hoặc autoencoder: vector *one-hot* có số chiều bằng kích thước từ vựng được nén xuống vector dày đặc chiều thấp nhưng vẫn giữ được cấu trúc ngữ nghĩa. Điều này cho thấy số chiều nội tại cần thiết để biểu diễn nghĩa của từ nhỏ hơn rất nhiều so với tổng số từ.
 
-Quá trình phát triển từ nhúng tĩnh (Word2Vec, GloVe) sang nhúng theo ngữ cảnh (ELMo, BERT) khắc phục hạn chế của từ đa nghĩa. Nhúng tĩnh chỉ gán một vectơ duy nhất cho mỗi từ, nên “bank” (ngân hàng) và “bank” (bờ sông) có cùng biểu diễn. Ngược lại, nhúng theo ngữ cảnh sinh ra vectơ khác nhau tùy theo câu chứa nó.
+Quá trình phát triển từ nhúng tĩnh (Word2Vec, GloVe) sang nhúng theo ngữ cảnh (ELMo, BERT) khắc phục hạn chế của từ đa nghĩa. Nhúng tĩnh chỉ gán một vector duy nhất cho mỗi từ, nên “bank” (ngân hàng) và “bank” (bờ sông) có cùng biểu diễn. Ngược lại, nhúng theo ngữ cảnh sinh ra vector khác nhau tùy theo câu chứa nó.
 
 ![Không gian vector: trái cây vs công ty]({{ site.baseurl }}/img/chapter_img/chapter18/sa_vector_space_fruit_vs_companies.jpg)
 *Hình: Cụm “táo / chuối / cam…” tách khỏi cụm “Google / Microsoft / DeepSeek…”. (Minh họa từ video Transformer / Self-Attention nhập môn)*
@@ -383,11 +383,11 @@ Sự chuyển dịch này đánh dấu bước tiến từ biểu diễn cố đ
 
 **["Efficient Estimation of Word Representations in Vector Space" (2013)](https://arxiv.org/abs/1301.3781)**  
 *Tác giả*: Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean  
-Word2Vec giới thiệu hai kiến trúc hiệu quả (skip-gram và CBOW) cùng kỹ thuật lấy mẫu âm để học nhúng từ trên kho dữ liệu hàng tỷ từ. Bài báo cũng chỉ ra khả năng giải các phép loại suy ngữ nghĩa bằng số học vectơ, đưa nhúng từ trở thành thành phần phổ biến trong NLP.
+Word2Vec giới thiệu hai kiến trúc hiệu quả (skip-gram và CBOW) cùng kỹ thuật lấy mẫu âm để học nhúng từ trên kho dữ liệu hàng tỷ từ. Bài báo cũng chỉ ra khả năng giải các phép loại suy ngữ nghĩa bằng số học vector, đưa nhúng từ trở thành thành phần phổ biến trong NLP.
 
 **["GloVe: Global Vectors for Word Representation" (2014)](https://aclanthology.org/D14-1162/)**  
 *Tác giả*: Jeffrey Pennington, Richard Socher, Christopher Manning  
-GloVe kết hợp ưu điểm của phân rã ma trận toàn cục và cửa sổ ngữ cảnh cục bộ bằng cách phân rã ma trận đồng xuất hiện của từ. Phương pháp đạt chất lượng ngang bằng hoặc tốt hơn Word2Vec, đồng thời gắn trực tiếp các phép toán vectơ với tỷ số xác suất đồng xuất hiện.
+GloVe kết hợp ưu điểm của phân rã ma trận toàn cục và cửa sổ ngữ cảnh cục bộ bằng cách phân rã ma trận đồng xuất hiện của từ. Phương pháp đạt chất lượng ngang bằng hoặc tốt hơn Word2Vec, đồng thời gắn trực tiếp các phép toán vector với tỷ số xác suất đồng xuất hiện.
 
 **["Deep contextualized word representations" (2018)](https://arxiv.org/abs/1802.05365)**  
 *Tác giả*: Matthew Peters, Mark Neumann, Mohit Iyyer, Matt Gardner, Christopher Clark, Kenton Lee, Luke Zettlemoyer  
@@ -399,7 +399,7 @@ Sử dụng nhúng từ tiền huấn luyện mà không xử lý sự lệch t�
 
 ## Điểm chính cần nhớ
 
-Nhúng từ biểu diễn từ bằng các vectơ thực dày đặc, trong đó độ tương tự ngữ nghĩa tương ứng với sự gần gũi về mặt hình học, giúp mạng nơ-ron tổng quát hóa giữa các từ gần nghĩa. Word2Vec (skip-gram với lấy mẫu âm) và GloVe (phân rã ma trận đồng xuất hiện) đều học từ văn bản chưa gán nhãn dựa trên giả thuyết phân bố. Không gian nhúng học được thể hiện các tính chất như gom cụm ngữ nghĩa và phép toán loại suy (`king − man + woman ≈ queen`) mà không cần giám sát tường minh. Cùng cấu trúc hình học đó cũng được ứng dụng rộng rãi trong **hệ thống gợi ý** qua *user/item embedding* và mô hình *two-tower*. Trong khi các mô hình nhúng theo ngữ cảnh như BERT giải quyết tốt hiện tượng đa nghĩa, nhúng tĩnh vẫn hữu ích nhờ tốc độ và tính dễ diễn giải, đồng thời là nền tảng để hiểu học biểu diễn trong NLP và nhiều lĩnh vực khác.
+Nhúng từ biểu diễn từ bằng các vector thực dày đặc, trong đó độ tương tự ngữ nghĩa tương ứng với sự gần gũi về mặt hình học, giúp mạng nơ-ron tổng quát hóa giữa các từ gần nghĩa. Word2Vec (skip-gram với lấy mẫu âm) và GloVe (phân rã ma trận đồng xuất hiện) đều học từ văn bản chưa gán nhãn dựa trên giả thuyết phân bố. Không gian nhúng học được thể hiện các tính chất như gom cụm ngữ nghĩa và phép toán loại suy (`king − man + woman ≈ queen`) mà không cần giám sát tường minh. Cùng cấu trúc hình học đó cũng được ứng dụng rộng rãi trong **hệ thống gợi ý** qua *user/item embedding* và mô hình *two-tower*. Trong khi các mô hình nhúng theo ngữ cảnh như BERT giải quyết tốt hiện tượng đa nghĩa, nhúng tĩnh vẫn hữu ích nhờ tốc độ và tính dễ diễn giải, đồng thời là nền tảng để hiểu học biểu diễn trong NLP và nhiều lĩnh vực khác.
 
 <!-- video-references -->
 
@@ -414,5 +414,5 @@ Một số hình minh họa trong bài được trích từ các video sau (Mach
 ## Video tham khảo
 
 - **Xem trước** [Word Embedding and Word2Vec, Clearly Explained!!!](https://www.youtube.com/watch?v=viZrOnJclY0) — StatQuest with Josh Starmer, tiếng Anh. Giải thích rõ ràng skip-gram và giả thuyết phân bố — trọng tâm của bài.
-- [The Illustrated Word2vec - A Gentle Intro to Word Embeddings in Machine Learning](https://www.youtube.com/watch?v=ISPId9Lhc1g) — Jay Alammar, tiếng Anh. Trình bày trực quan không gian vectơ từ và các ví dụ loại suy.
+- [The Illustrated Word2vec - A Gentle Intro to Word Embeddings in Machine Learning](https://www.youtube.com/watch?v=ISPId9Lhc1g) — Jay Alammar, tiếng Anh. Trình bày trực quan không gian vector từ và các ví dụ loại suy.
 - [Lecture 2 &#124; Word Vector Representations: word2vec](https://www.youtube.com/watch?v=ERibwqs9p38) — Stanford University School of Engineering, tiếng Anh. Đi sâu vào hàm mục tiêu softmax và kỹ thuật lấy mẫu âm như phần nền tảng toán học trong bài.

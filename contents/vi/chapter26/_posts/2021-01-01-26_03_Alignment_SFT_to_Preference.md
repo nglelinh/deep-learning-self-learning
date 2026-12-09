@@ -85,7 +85,7 @@ Trong bối cảnh LLM, hành động $$a_t$$ là token tại bước $$t$$ và 
 
 $$\mathcal{L}_{\mathrm{DPO}}(\theta) = -\log\sigma\Big(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)} - \beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}\Big).$$
 
-Về trực giác, DPO tăng khoảng cách phần thưởng ẩn giữa phản hồi thắng và phản hồi thua, đo bằng tỉ lệ log-xác suất so với mô hình tham chiếu $$\pi_{\mathrm{ref}}$$, mà không cần mô hình $$r_\phi$$ hay vòng *rollout* của PPO.
+Về trực giác, DPO tăng khoảng cách phần thưởng ẩn giữa phản hồi thắng và phản hồi thua, đo bằng tỷ lệ log-xác suất so với mô hình tham chiếu $$\pi_{\mathrm{ref}}$$, mà không cần mô hình $$r_\phi$$ hay vòng *rollout* của PPO.
 
 ```mermaid
 flowchart LR

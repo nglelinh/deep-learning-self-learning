@@ -50,7 +50,7 @@ Phần toán học xác định rõ attention tính những đại lượng nào
 | Hạng mục kiểm tra | Lý do quan trọng |
 |-------------------|------------------|
 | Softmax trên trục **key** | Trọng số phải tạo thành phân phối xác suất trên các vị trí bộ nhớ |
-| Chia tỉ lệ cho $$\sqrt{d_k}$$ | Tránh bão hòa softmax khi số chiều lớn |
+| Chia tỷ lệ cho $$\sqrt{d_k}$$ | Tránh bão hòa softmax khi số chiều lớn |
 | Áp mask **trước** softmax bằng số âm lớn / $$-\infty$$ | Đảm bảo trọng số bằng 0 và gradient chính xác |
 | Causal mask cho decoder tự hồi quy | Ngăn rò rỉ thông tin từ các token tương lai |
 | Padding mask khi huấn luyện theo batch | Tránh phân bổ trọng số vào các token `PAD` |

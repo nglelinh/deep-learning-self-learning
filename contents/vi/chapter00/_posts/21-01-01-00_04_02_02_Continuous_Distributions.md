@@ -87,7 +87,7 @@ Mô hình hóa thời gian chờ giữa hai sự kiện liên tiếp trong một
 
 #### Phân phối Beta
 
-Phân phối liên tục linh hoạt trên đoạn $$[0,1]$$, thường dùng để mô hình hóa các đại lượng mang ý nghĩa xác suất hoặc tỉ lệ.
+Phân phối liên tục linh hoạt trên đoạn $$[0,1]$$, thường dùng để mô hình hóa các đại lượng mang ý nghĩa xác suất hoặc tỷ lệ.
 
 **Tham số:** $$\alpha, \beta > 0$$ (các tham số hình dạng)
 

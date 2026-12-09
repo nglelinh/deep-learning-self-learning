@@ -75,7 +75,7 @@ Cho $$f(\mathbf{w}) = \sigma(\mathbf{w}^\top\mathbf{x})$$ với $$\sigma(z) = (1
 
 ### Q4. Vì sao chế độ ngược hiệu quả hơn khi hàm mất mát là vô hướng
 
-Xét một mạng nơ-ron ánh xạ $$\mathbb{R}^n\to\mathbb{R}$$ (một giá trị mất mát duy nhất). Vì sao vi phân tự động chế độ ngược chỉ tốn chi phí cỡ “một lượt xuôi + một lượt ngược” và gần như không phụ thuộc $$n$$, trong khi chế độ xuôi có chi phí tỉ lệ với $$n$$?
+Xét một mạng nơ-ron ánh xạ $$\mathbb{R}^n\to\mathbb{R}$$ (một giá trị mất mát duy nhất). Vì sao vi phân tự động chế độ ngược chỉ tốn chi phí cỡ “một lượt xuôi + một lượt ngược” và gần như không phụ thuộc $$n$$, trong khi chế độ xuôi có chi phí tỷ lệ với $$n$$?
 
 **Gợi ý.** Chế độ xuôi lan truyền từng hướng đầu vào một; chế độ ngược lan truyền từ đầu ra vô hướng duy nhất.
 
@@ -87,7 +87,7 @@ Với $$f(\mathbf{x}) = \tfrac12\mathbf{x}^\top A\mathbf{x}$$ và $$A$$ là ma t
 
 **Gợi ý.** Liên hệ với khai triển Taylor bậc hai trong bài giải tích: Hessian là ma trận của số hạng bậc hai.
 
-**Thảo luận.** Ta có $$\nabla^2 f = A$$. Khi số điều kiện $$\kappa(A)=\lambda_{\max}/\lambda_{\min}$$ lớn, các đường mức bị kéo dài thành thung lũng hẹp khiến gradient descent dao động zic-zac: độ dài bước đủ an toàn để không phân kỳ theo trục dốc lại quá nhỏ để tiến nhanh dọc theo trục phẳng. Trong phỏng vấn, câu trả lời mang trực giác hình học này thường là bước đệm trước khi chuyển sang các câu hỏi về Adam hoặc phương pháp Newton.
+**Thảo luận.** Ta có $$\nabla^2 f = A$$. Khi số điều kiện $$\kappa(A)=\lambda_{\max}/\lambda_{\min}$$ lớn, các đường đồng mức bị kéo dài thành thung lũng hẹp khiến gradient descent dao động zic-zac: độ dài bước đủ an toàn để không phân kỳ theo trục dốc lại quá nhỏ để tiến nhanh dọc theo trục phẳng. Trong phỏng vấn, câu trả lời mang trực giác hình học này thường là bước đệm trước khi chuyển sang các câu hỏi về Adam hoặc phương pháp Newton.
 
 ## Ghi công
 

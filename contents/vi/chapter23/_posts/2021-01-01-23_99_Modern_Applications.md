@@ -29,7 +29,7 @@ Giả sử mô hình lớn (target) mất $$T_L = 40\text{ ms}$$ cho một lư�
    $$\frac{56\text{ ms}}{4{,}0\text{ token}} = 14\text{ ms/token}.$$
 3. **Hệ số tăng tốc so với giải mã thường ($$40\text{ ms/token}$$):**
    $$\frac{40}{14} \approx 2{,}86\times\text{ nhanh hơn!}$$
-   Điểm kỳ diệu nhất: nhờ quy tắc chấp nhận–từ chối chuẩn xác (rejection sampling), phân phối xác suất đầu ra **khớp toán học 100%** với việc chạy nguyên mô hình lớn!
+   Điểm mấu chốt: nhờ quy tắc chấp nhận–từ chối chuẩn xác (rejection sampling), phân phối xác suất đầu ra **khớp toán học 100%** với việc chạy nguyên mô hình lớn!
 
 # Tùy chọn: LLM hiệu quả — GPTQ, AWQ, GGUF và Speculative Decoding
 

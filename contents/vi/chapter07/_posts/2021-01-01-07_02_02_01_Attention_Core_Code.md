@@ -69,7 +69,7 @@ $$e_{i} = \mathbf{v}^\top \tanh(\mathbf{W}_h\mathbf{h}_i + \mathbf{W}_s\mathbf{s
 $$\mathbf{A}=\mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}+\mathbf{M}\right),\quad
 \mathbf{Y}=\mathbf{A}\mathbf{V}.$$
 
-**Softmax ổn định số học** cho vectơ $$\mathbf{z}$$:
+**Softmax ổn định số học** cho vector $$\mathbf{z}$$:
 
 $$\mathrm{softmax}(\mathbf{z})_i=\frac{\exp(z_i-\max_j z_j)}{\sum_j\exp(z_j-\max_j z_j)}.$$
 
@@ -160,7 +160,7 @@ for y in target:
     assert context.shape == (d,)
 ```
 
-### 4.4 Scaled self-attention (NumPy véc-tơ hóa)
+### 4.4 Scaled self-attention (NumPy vector hóa)
 
 ```python
 def scaled_dot_product_attention(Q, K, V, mask=None):
@@ -257,7 +257,7 @@ show_attn_shapes(torch.randn(2, 5, 16), torch.randn(2, 9, 16), torch.randn(2, 9,
 ## 5. Khái niệm liên quan
 
 - **Teacher forcing trong seq2seq**: trong huấn luyện, decoder nhận token nhãn đúng của bước trước làm đầu vào, còn cơ chế attention vẫn chạy ở từng bước.
-- **Input feeding (Luong)**: đưa vectơ ngữ cảnh của bước trước quay lại làm một phần đầu vào cho bước decoder tiếp theo, thường giúp cải thiện chất lượng dịch máy.
+- **Input feeding (Luong)**: đưa vector ngữ cảnh của bước trước quay lại làm một phần đầu vào cho bước decoder tiếp theo, thường giúp cải thiện chất lượng dịch máy.
 - **`torch.nn.MultiheadAttention` và SDPA**: các cài đặt tối ưu dùng trong sản xuất; nên hiểu rõ cách cài đặt thủ công trong bài trước khi sử dụng chúng như thành phần đóng gói sẵn.
 - **Đệm theo batch (batch padding)**: bắt buộc dùng padding mask khi huấn luyện theo batch gồm các chuỗi có độ dài khác nhau.
 
@@ -291,7 +291,7 @@ show_attn_shapes(torch.randn(2, 5, 16), torch.randn(2, 9, 16), torch.randn(2, 9,
 ## 8. Tóm tắt các điểm chính
 
 1. Luồng cài đặt attention luôn theo thứ tự: **tính điểm số → áp mask → softmax → nhân với values**.
-2. Cài đặt Bahdanau giúp dễ hình dung cơ chế từng bước, còn phép nhân ma trận có chia tỉ lệ là dạng chuẩn trong thực tế.
+2. Cài đặt Bahdanau giúp dễ hình dung cơ chế từng bước, còn phép nhân ma trận có chia tỷ lệ là dạng chuẩn trong thực tế.
 3. Các bước đảm bảo **ổn định số học** (trừ giá trị cực đại, chia `sqrt(d_k)`, dùng `-inf` cho mask) là phần thiết yếu của thuật toán.
 4. Viết kiểm thử đơn vị trên tensor nhỏ giúp phát hiện sớm phần lớn lỗi liên quan đến chiều và mask.
 

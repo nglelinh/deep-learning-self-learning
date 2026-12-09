@@ -56,7 +56,7 @@ Nêu hai lý do khiến một nhóm kỹ sư chỉ sử dụng API hội thoại
 
 **Gợi ý.** Quyền truy cập và kích thước từ vựng $$V$$.
 
-**Thảo luận.** Thứ nhất, hầu hết API chỉ trả về văn bản (hoặc vài *logprob* đầu), không cung cấp toàn bộ vectơ phân bố $$V$$ chiều tại mỗi bước. Thứ hai, ngay cả khi có logit, việc lưu trữ và tính toán trên vectơ kích thước $$V$$ cho các chuỗi dài vẫn rất tốn kém; do đó văn bản đầu ra là tín hiệu khả thi hơn về mặt kỹ thuật (và chỉ được phép sử dụng khi điều khoản dịch vụ cho phép).
+**Thảo luận.** Thứ nhất, hầu hết API chỉ trả về văn bản (hoặc vài *logprob* đầu), không cung cấp toàn bộ vector phân bố $$V$$ chiều tại mỗi bước. Thứ hai, ngay cả khi có logit, việc lưu trữ và tính toán trên vector kích thước $$V$$ cho các chuỗi dài vẫn rất tốn kém; do đó văn bản đầu ra là tín hiệu khả thi hơn về mặt kỹ thuật (và chỉ được phép sử dụng khi điều khoản dịch vụ cho phép).
 
 ## P4. Vai trò của nhiệt độ $$T$$ trong chưng cất
 
@@ -96,7 +96,7 @@ Phác thảo một tầng decoder hiện đại (RMSNorm → attention nhân qu�
 
 **Gợi ý.** $$2N$$ FLOPs; trọng số cộng KV-cache.
 
-**Thảo luận.** Lan truyền xuôi tốn khoảng $$2 N_{\mathrm{params}}$$ FLOPs cho mỗi token, lan truyền ngược tốn khoảng gấp đôi ($$\approx 4 N_{\mathrm{params}}$$), nên toàn bộ huấn luyện xấp xỉ $$6 N T$$ FLOPs. Bộ nhớ suy luận gồm dung lượng lưu trọng số cộng KV-cache; phần KV-cache tăng tuyến tính theo độ dài chuỗi $$L$$ và tỉ lệ với số đầu $$n_{\mathrm{kv}}$$ (giảm nhờ GQA). Khi ước lượng cụ thể, luôn tính từ $$d$$, $$n_{\mathrm{layers}}$$ và $$V$$ thay vì đoán số.
+**Thảo luận.** Lan truyền xuôi tốn khoảng $$2 N_{\mathrm{params}}$$ FLOPs cho mỗi token, lan truyền ngược tốn khoảng gấp đôi ($$\approx 4 N_{\mathrm{params}}$$), nên toàn bộ huấn luyện xấp xỉ $$6 N T$$ FLOPs. Bộ nhớ suy luận gồm dung lượng lưu trọng số cộng KV-cache; phần KV-cache tăng tuyến tính theo độ dài chuỗi $$L$$ và tỷ lệ với số đầu $$n_{\mathrm{kv}}$$ (giảm nhờ GQA). Khi ước lượng cụ thể, luôn tính từ $$d$$, $$n_{\mathrm{layers}}$$ và $$V$$ thay vì đoán số.
 
 ## P9. Speculative Decoding khác gì với chưng cất?
 
@@ -110,7 +110,7 @@ Một đồng nghiệp nói: “*Speculative decoding* là cách chúng ta huấ
 
 Với ngân sách FLOP huấn luyện cố định $$C \approx 6NT$$, kết luận ban đầu của Kaplan et al. nhấn mạnh điều gì và nghiên cứu Chinchilla của Hoffmann et al. đã điều chỉnh ra sao (không cần nêu số mũ thực nghiệm)?
 
-**Gợi ý.** Tỉ lệ cân đối giữa số tham số $$N$$ và số token $$T$$.
+**Gợi ý.** Tỷ lệ cân đối giữa số tham số $$N$$ và số token $$T$$.
 
 **Thảo luận.** Kaplan et al. (2020) cho thấy trong thiết lập của họ, tăng số tham số $$N$$ nhanh hơn số token $$T$$ có vẻ hiệu quả hơn. Hoffmann et al. (2022) chạy lại thí nghiệm theo đường đồng mức FLOP (*isoFLOP*) và chỉ ra nhiều mô hình trước đó bị thiếu dữ liệu huấn luyện, nên cần mở rộng **đồng thời cả $$N$$ và $$T$$**. Trong thực tế sản phẩm sau này, nhiều mô hình còn được huấn luyện *vượt* ngưỡng Chinchilla (nhiều token hơn cho cùng $$N$$) để đổi lấy mô hình nhỏ hơn và rẻ hơn khi phục vụ suy luận (**26-07**).
 

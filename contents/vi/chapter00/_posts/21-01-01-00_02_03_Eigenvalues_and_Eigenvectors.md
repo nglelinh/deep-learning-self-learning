@@ -46,7 +46,7 @@ Bài học này trình bày giá trị riêng (*eigenvalue*) và vector riêng (
 
 ## Định nghĩa và trực giác
 
-Khi một ma trận tác động lên vector, thông thường cả hướng lẫn độ dài của vector đều thay đổi. Tuy nhiên, **vector riêng** là những vector đặc biệt: dưới tác động của ma trận, phương của chúng không đổi mà chỉ bị co giãn theo một hệ số tỉ lệ.
+Khi một ma trận tác động lên vector, thông thường cả hướng lẫn độ dài của vector đều thay đổi. Tuy nhiên, **vector riêng** là những vector đặc biệt: dưới tác động của ma trận, phương của chúng không đổi mà chỉ bị co giãn theo một hệ số tỷ lệ.
 
 ### Định nghĩa toán học
 

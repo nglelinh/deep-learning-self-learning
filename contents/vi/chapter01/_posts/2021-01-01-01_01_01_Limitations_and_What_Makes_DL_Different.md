@@ -14,7 +14,7 @@ Trước năm 2012, một nhóm nghiên cứu muốn xây dựng hệ thống nh
 ## Kiến thức cần nhớ: Bốn bức tường của Học máy Cổ điển và cách Học sâu vượt qua
 
 1. **Nút thắt Thiết kế Đặc trưng (Feature Engineering Bottleneck)**:
-   Học máy truyền thống tách rời hai khâu *trích xuất đặc trưng* (con người làm) và *phân loại* (máy học). Học sâu hợp nhất cả hai vào cùng một mạng khả vi được tối ưu từ đầu đến cuối.
+   Học máy truyền thống tách rời hai khâu *trích xuất đặc trưng* (con người làm) và *phân loại* (học máy). Học sâu hợp nhất cả hai vào cùng một mạng khả vi được tối ưu từ đầu đến cuối.
 
 2. **Lời nguyền Chiều cao (Curse of Dimensionality)**:
    Trong không gian hàng trăm nghìn chiều của điểm ảnh, các phương pháp dựa trên khoảng cách trực tiếp (như k-NN hay RBF-SVM) thất bại vì mọi điểm đều cách đều nhau một cách kỳ lạ; mạng sâu giải quyết bằng cách chiếu dữ liệu xuống các đa tạp (*manifold*) chiều thấp giàu ngữ nghĩa.

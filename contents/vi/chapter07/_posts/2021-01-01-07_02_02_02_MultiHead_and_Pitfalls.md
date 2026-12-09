@@ -333,7 +333,7 @@ def plot_attention(weights_2d, x_labels=None, y_labels=None, title="Attention"):
 2. Thao tác tách và ghép head là bài toán sắp xếp chiều tensor nên cần kiểm thử cẩn thận.
 3. **Causal mask và padding mask** là bộ phận cấu thành của thuật toán trong mọi hệ thống thực tế.
 4. Chuỗi bài báo từ Bahdanau, Luong đến Vaswani đánh dấu bước chuyển từ thành phần bổ trợ cho RNN sang kiến trúc độc lập.
-5. Phần lớn lỗi khi attention không hội tụ xuất phát từ **sai trục softmax, sai mask hoặc thiếu chia tỉ lệ**, hơn là do bộ tối ưu.
+5. Phần lớn lỗi khi attention không hội tụ xuất phát từ **sai trục softmax, sai mask hoặc thiếu chia tỷ lệ**, hơn là do bộ tối ưu.
 
 Đến đây, bạn đã đi trọn mạch từ trực giác, toán học, mã nguồn cốt lõi đến multi-head attention. Chương 08 sẽ kết hợp các khối này cùng mạng feed-forward, kết nối phần dư và mã hóa vị trí để xây dựng kiến trúc Transformer hoàn chỉnh.
 

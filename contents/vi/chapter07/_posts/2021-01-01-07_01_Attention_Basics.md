@@ -43,7 +43,7 @@ Giả sử câu nguồn có 2 từ với trạng thái encoder vô hướng $$h_
 
 ## 1. Tổng quan khái niệm
 
-**Cơ chế chú ý** (*attention*) cho phép mô hình *tập trung động* vào những phần phù hợp nhất của đầu vào khi sinh từng phần đầu ra. Thay vì nén toàn bộ chuỗi qua một vectơ tóm tắt có kích thước cố định, attention thực hiện cơ chế **chọn lọc mềm** (*soft selection*): tại mỗi bước tính toán, mô hình gán trọng số cho các vị trí đầu vào rồi lấy tổ hợp có trọng số của các biểu diễn tương ứng.
+**Cơ chế chú ý** (*attention*) cho phép mô hình *tập trung động* vào những phần phù hợp nhất của đầu vào khi sinh từng phần đầu ra. Thay vì nén toàn bộ chuỗi qua một vector tóm tắt có kích thước cố định, attention thực hiện cơ chế **chọn lọc mềm** (*soft selection*): tại mỗi bước tính toán, mô hình gán trọng số cho các vị trí đầu vào rồi lấy tổ hợp có trọng số của các biểu diễn tương ứng.
 
 Ý tưởng này tuy gọn gàng nhưng đã giải quyết được hạn chế cấu trúc của các mô hình chuỗi thời kỳ đầu và trở thành nền tảng cho xử lý ngôn ngữ tự nhiên cũng như nhiều bài toán thị giác máy tính hiện đại.
 
@@ -53,7 +53,7 @@ Mô hình **encoder–decoder** (seq2seq) cổ điển trong dịch máy vận h
 
 1. **Encoder** (RNN) đọc lần lượt từng từ của câu nguồn.
 2. Encoder nén toàn bộ câu nguồn vào một trạng thái ẩn cuối cùng có kích thước cố định.
-3. **Decoder** (RNN) nhận vectơ duy nhất đó để sinh câu đích.
+3. **Decoder** (RNN) nhận vector duy nhất đó để sinh câu đích.
 
 Sơ đồ:
 
@@ -72,11 +72,11 @@ Sơ đồ:
 
 Cách thiết kế này bộc lộ hai điểm yếu rõ rệt:
 
-**Nút thắt thông tin.** Dù câu nguồn dài 5 từ hay 50 từ, toàn bộ thông tin đều bị ép vào một vectơ $$z$$ duy nhất. Với câu dài, nhiều chi tiết quan trọng dễ bị mờ nhạt hoặc thất thoát.
+**Nút thắt thông tin.** Dù câu nguồn dài 5 từ hay 50 từ, toàn bộ thông tin đều bị ép vào một vector $$z$$ duy nhất. Với câu dài, nhiều chi tiết quan trọng dễ bị mờ nhạt hoặc thất thoát.
 
-**Dùng chung một vectơ tóm tắt cho mọi từ đích.** Khi dịch một câu, ta không chỉ nhìn vào một bản tóm tắt cố định cho mọi từ: khi sinh *"chat"*, ta cần chú ý tới *"cat"*; khi sinh *"tapis"*, ta cần chú ý tới *"mat"*. Một vectơ $$z$$ cố định không hỗ trợ khả năng *căn chỉnh động* (*dynamic alignment*) này.
+**Dùng chung một vector tóm tắt cho mọi từ đích.** Khi dịch một câu, ta không chỉ nhìn vào một bản tóm tắt cố định cho mọi từ: khi sinh *"chat"*, ta cần chú ý tới *"cat"*; khi sinh *"tapis"*, ta cần chú ý tới *"mat"*. Một vector $$z$$ cố định không hỗ trợ khả năng *căn chỉnh động* (*dynamic alignment*) này.
 
-**Giải pháp của attention:** giữ lại *toàn bộ* các trạng thái encoder $$\mathbf{h}_1, \ldots, \mathbf{h}_T$$, và tại mỗi bước decoder $$t$$, tính riêng một vectơ ngữ cảnh:
+**Giải pháp của attention:** giữ lại *toàn bộ* các trạng thái encoder $$\mathbf{h}_1, \ldots, \mathbf{h}_T$$, và tại mỗi bước decoder $$t$$, tính riêng một vector ngữ cảnh:
 
 $$\mathbf{c}_t = \sum_{i=1}^{T} \alpha_{t,i}\,\mathbf{h}_i$$
 
@@ -112,7 +112,7 @@ Tại bước giải mã $$t$$:
 | $$\mathbf{h}_i$$ | Trạng thái ẩn của encoder tại vị trí nguồn $$i$$ |
 | $$e_{t,i}$$ | **Điểm căn chỉnh** (*alignment score*) chưa chuẩn hóa giữa bước decoder $$t$$ và vị trí nguồn $$i$$ |
 | $$\alpha_{t,i}$$ | **Trọng số attention** biểu thị mức độ chú ý vào vị trí nguồn $$i$$ |
-| $$\mathbf{c}_t$$ | **Vectơ ngữ cảnh** (*context vector*) tóm lược mềm câu nguồn cho bước $$t$$ |
+| $$\mathbf{c}_t$$ | **Vector ngữ cảnh** (*context vector*) tóm lược mềm câu nguồn cho bước $$t$$ |
 
 **Bước 1 — Tính điểm số.** Đánh giá mức độ phù hợp giữa trạng thái decoder và từng trạng thái encoder:
 
@@ -124,16 +124,16 @@ $$\alpha_{t,i} = \frac{\exp(e_{t,i})}{\sum_{j=1}^{T}\exp(e_{t,j})}$$
 
 Khi đó $$\alpha_{t,i} \ge 0$$ và $$\sum_i \alpha_{t,i} = 1$$, tạo thành một phân phối xác suất trên các vị trí nguồn.
 
-**Bước 3 — Tổng hợp vectơ ngữ cảnh.**
+**Bước 3 — Tổng hợp vector ngữ cảnh.**
 
 $$\mathbf{c}_t = \sum_{i=1}^{T} \alpha_{t,i}\,\mathbf{h}_i$$
 
-**Bước 4 — Dự đoán đầu ra.** Kết hợp vectơ ngữ cảnh với trạng thái decoder để dự đoán token tiếp theo:
+**Bước 4 — Dự đoán đầu ra.** Kết hợp vector ngữ cảnh với trạng thái decoder để dự đoán token tiếp theo:
 
 $$\tilde{\mathbf{s}}_t = \tanh\!\big(\mathbf{W}_c[\mathbf{c}_t;\mathbf{s}_t]\big), \qquad
 p(y_t \mid y_{<t}, x) = \mathrm{softmax}(\mathbf{W}_o\tilde{\mathbf{s}}_t)$$
 
-Tùy bài báo, cách ghép $$\mathbf{c}_t$$ và $$\mathbf{s}_t$$ có thể khác nhau đôi chút, nhưng nguyên tắc chung vẫn là **dự đoán dựa trên vectơ ngữ cảnh động $$\mathbf{c}_t$$ thay vì một nút thắt cố định**.
+Tùy bài báo, cách ghép $$\mathbf{c}_t$$ và $$\mathbf{s}_t$$ có thể khác nhau đôi chút, nhưng nguyên tắc chung vẫn là **dự đoán dựa trên vector ngữ cảnh động $$\mathbf{c}_t$$ thay vì một nút thắt cố định**.
 
 ### 2.2 Attention Bahdanau (attention cộng tính, 2015)
 
@@ -145,7 +145,7 @@ $$e_{t,i} = \mathbf{v}_a^\top \tanh\!\big(\mathbf{W}_a\mathbf{s}_t + \mathbf{U}_
 
 - $$\mathbf{W}_a$$ và $$\mathbf{U}_a$$ chiếu trạng thái decoder và encoder về cùng một không gian chung trước khi kết hợp.
 - Hàm $$\tanh$$ tạo tính phi tuyến để đo mức độ liên quan linh hoạt hơn phép nhân vô hướng thuần túy.
-- Vectơ $$\mathbf{v}_a$$ ánh xạ biểu diễn đó thành một điểm số vô hướng.
+- Vector $$\mathbf{v}_a$$ ánh xạ biểu diễn đó thành một điểm số vô hướng.
 
 Kiểu này được gọi là attention **cộng tính** (*additive*) do thành phần query và key được cộng với nhau bên trong hàm $$\tanh$$. Đây là dạng attention được ứng dụng rộng rãi đầu tiên trong dịch máy neuron (NMT), giúp cải thiện rõ rệt chất lượng dịch trên các câu dài.
 
@@ -165,7 +165,7 @@ $$e_{t,i} = \mathbf{s}_t^\top \mathbf{W}_a \mathbf{h}_i$$
 
 $$e_{t,i} = \mathbf{v}_a^\top \tanh\!\big(\mathbf{W}_a[\mathbf{s}_t;\mathbf{h}_i]\big)$$
 
-Tích vô hướng đo độ tương đồng hướng giữa hai vectơ: khi trạng thái decoder và trạng thái encoder cùng hướng, điểm số sẽ cao. Dạng song tuyến chèn thêm ma trận học được $$\mathbf{W}_a$$ để linh hoạt hơn khi $$\mathbf{s}_t$$ và $$\mathbf{h}_i$$ không nằm trong cùng không gian biểu diễn.
+Tích vô hướng đo độ tương đồng hướng giữa hai vector: khi trạng thái decoder và trạng thái encoder cùng hướng, điểm số sẽ cao. Dạng song tuyến chèn thêm ma trận học được $$\mathbf{W}_a$$ để linh hoạt hơn khi $$\mathbf{s}_t$$ và $$\mathbf{h}_i$$ không nằm trong cùng không gian biểu diễn.
 
 ### 2.4 Khuôn khổ Query–Key–Value (Q, K, V)
 
@@ -186,7 +186,7 @@ Trong các mô hình ngôn ngữ lớn (LLM), quy trình này thường được
 
 #### Ví dụ số minh họa: Câu 3 token → Q, K, V
 
-Xét một câu ví dụ gồm 3 từ ("tôi / yêu / bạn"), mỗi từ biểu diễn bằng vectơ embedding 2 chiều để dễ quan sát (trong thực tế thường dùng $$d_{\mathrm{model}}=512$$):
+Xét một câu ví dụ gồm 3 từ ("tôi / yêu / bạn"), mỗi từ biểu diễn bằng vector embedding 2 chiều để dễ quan sát (trong thực tế thường dùng $$d_{\mathrm{model}}=512$$):
 
 ![Embedding 3 từ]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_toy_sentence_embeddings.jpg)
 *Hình: Ma trận đầu vào $$\mathbf{X}$$ kích thước 3 token × $$d$$. (Minh họa từ video công thức Attention QKV)*
@@ -224,12 +224,12 @@ Với một chuỗi đơn (tạm bỏ chiều batch), kích thước các ma tr�
 *Hình: Ví dụ hàng "tôi" tính tích vô hướng với tất cả các key. (Minh họa từ video công thức Attention QKV)*
 
 ![Ma trận similarity chưa scale]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_unscaled_similarities.jpg)
-*Hình: Ma trận độ tương đồng chưa chia tỉ lệ $$\mathbf{Q}K^\top$$. (Minh họa từ video công thức Attention QKV)*
+*Hình: Ma trận độ tương đồng chưa chia tỷ lệ $$\mathbf{Q}K^\top$$. (Minh họa từ video công thức Attention QKV)*
 
-2. **Chia tỉ lệ (scaling)**: chia cho $$\sqrt{d_k}$$ (trong ví dụ này $$d_k=2$$ nên chia cho $$\sqrt{2}$$):
+2. **Chia tỷ lệ (scaling)**: chia cho $$\sqrt{d_k}$$ (trong ví dụ này $$d_k=2$$ nên chia cho $$\sqrt{2}$$):
 
 ![Chia √d_k]({{ site.baseurl }}/img/chapter_img/chapter07/qkv_scale_by_sqrt_dk.jpg)
-*Hình: Chuyển từ độ tương đồng chưa chia tỉ lệ sang đã chia tỉ lệ. (Minh họa từ video công thức Attention QKV)*
+*Hình: Chuyển từ độ tương đồng chưa chia tỷ lệ sang đã chia tỷ lệ. (Minh họa từ video công thức Attention QKV)*
 
 **Vì sao cần chia cho $$\sqrt{d_k}$$?**
 
@@ -260,10 +260,10 @@ $$\mathbf{Q} = \mathbf{X}\mathbf{W}^Q,\quad
 \mathbf{K} = \mathbf{X}\mathbf{W}^K,\quad
 \mathbf{V} = \mathbf{X}\mathbf{W}^V$$
 
-Mỗi token ban đầu là một vectơ nhúng, sau đó sinh ra bộ Q, K, V riêng:
+Mỗi token ban đầu là một vector nhúng, sau đó sinh ra bộ Q, K, V riêng:
 
 ![Token = cột số]({{ site.baseurl }}/img/chapter_img/chapter07/sa_tokens_as_vectors.jpg)
-*Hình: Biểu diễn câu dưới dạng các vectơ embedding. (Minh họa từ video Transformer / Self-Attention nhập môn)*
+*Hình: Biểu diễn câu dưới dạng các vector embedding. (Minh họa từ video Transformer / Self-Attention nhập môn)*
 
 ![Mỗi từ một cột Q/K/V]({{ site.baseurl }}/img/chapter_img/chapter07/sa_per_token_qkv_columns.jpg)
 *Hình: Self-attention tạo bộ Q, K, V riêng cho từng vị trí trong câu. (Minh họa từ video Transformer / Self-Attention nhập môn)*
@@ -321,13 +321,13 @@ Xét câu nguồn **I love deep learning** (4 token) và bước giải mã đan
 | deep | 1.5 | 0.19 |
 | learning | 2.8 | 0.69 |
 
-Vectơ ngữ cảnh thu được tập trung chủ yếu vào *"learning"* kèm một phần đóng góp từ *"deep"*. Khi chuyển sang sinh từ đích khác (như *"J'aime"* tương ứng *"I love"*), trọng số sẽ dịch chuyển sang hai từ *"I"* và *"love"*.
+Vector ngữ cảnh thu được tập trung chủ yếu vào *"learning"* kèm một phần đóng góp từ *"deep"*. Khi chuyển sang sinh từ đích khác (như *"J'aime"* tương ứng *"I love"*), trọng số sẽ dịch chuyển sang hai từ *"I"* và *"love"*.
 
 ### 3.2 Self-attention như cơ chế ngữ cảnh hóa
 
-Xét ba token với các vectơ value 2 chiều minh họa:
+Xét ba token với các vector value 2 chiều minh họa:
 
-| Token | Vectơ value |
+| Token | Vector value |
 |-------|-------------|
 | The | $$(1, 0)$$ |
 | cat | $$(0, 1)$$ |
@@ -482,7 +482,7 @@ Trong mã nguồn thực tế, nên ưu tiên `torch.nn.MultiheadAttention` ho�
 
 **RNN và LSTM.** Attention ban đầu được gắn lên trên bộ mã hóa RNN: RNN tạo các trạng thái tuần tự còn attention chọn lọc thông tin từ chúng. Sau này, Transformer thay thế hoàn toàn phần hồi quy bằng self-attention kết hợp mã hóa vị trí.
 
-**Nút thắt seq2seq.** Attention tháo gỡ trực tiếp giới hạn của vectơ ngữ cảnh kích thước cố định trong mô hình encoder–decoder (Chương 5–6).
+**Nút thắt seq2seq.** Attention tháo gỡ trực tiếp giới hạn của vector ngữ cảnh kích thước cố định trong mô hình encoder–decoder (Chương 5–6).
 
 **Softmax như cơ chế chọn lọc mềm.** Trọng số attention áp dụng cùng phép biến đổi softmax vốn quen thuộc trong bài toán phân loại, nhưng thực hiện trên các *vị trí* hoặc khe nhớ.
 
@@ -519,7 +519,7 @@ Trong mã nguồn thực tế, nên ưu tiên `torch.nn.MultiheadAttention` ho�
 $$e_{t,i}$$ là điểm thô chưa chuẩn hóa; chỉ sau softmax mới thu được trọng số $$\alpha_{t,i}$$ có tổng bằng 1. Không dùng trực tiếp điểm thô để tính trung bình trạng thái.
 
 **Quên chia $$\sqrt{d_k}$$.**  
-Khi $$d_k$$ lớn, thiếu hệ số chia tỉ lệ khiến phân phối softmax quá nhọn và làm huấn luyện mất ổn định.
+Khi $$d_k$$ lớn, thiếu hệ số chia tỷ lệ khiến phân phối softmax quá nhọn và làm huấn luyện mất ổn định.
 
 **Nhầm quy ước cực tính của mask.**  
 Cần kiểm tra rõ xem `1` (hoặc `True`) biểu thị vị trí "giữ lại" hay "bị che". Nhầm quy ước có thể âm thầm gây rò rỉ token tương lai hoặc loại bỏ nhầm token hợp lệ.
@@ -546,7 +546,7 @@ Nếu multi-head self-attention ban đầu khó hình dung, hãy nắm chắc cr
 1. **Attention thay thế nút thắt cố định bằng cơ chế truy xuất có trọng số động** trên toàn bộ các trạng thái đầu vào.
 2. Quy trình **tính điểm → chuẩn hóa softmax → tổng có trọng số các value** là khung chung cho Bahdanau, Luong và Transformer.
 3. Khuôn khổ **Q, K, V** thống nhất cả cross-attention lẫn self-attention.
-4. **Chia tỉ lệ cho $$\sqrt{d_k}$$** giúp softmax giữ gradient ổn định khi số chiều lớn.
+4. **Chia tỷ lệ cho $$\sqrt{d_k}$$** giúp softmax giữ gradient ổn định khi số chiều lớn.
 5. **Multi-head attention** cho phép học đồng thời nhiều mẫu quan hệ khác nhau.
 6. **Masking** (padding và causal) là thành phần bắt buộc của thuật toán chứ không phải chi tiết phụ.
 7. Attention là cầu nối trực tiếp từ RNN seq2seq sang **Transformer** ở chương tiếp theo.

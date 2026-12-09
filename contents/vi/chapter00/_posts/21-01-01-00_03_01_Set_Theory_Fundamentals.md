@@ -211,9 +211,9 @@ Các khái niệm của lý thuyết tập hợp được dùng trực tiếp tr
 **Miền khả thi** (*feasible region*) là tập hợp tất cả các điểm thỏa mãn toàn bộ ràng buộc của bài toán:
 $$S = \{x \in \mathbb{R}^n : g_i(x) \leq 0, i = 1, \ldots, m; h_j(x) = 0, j = 1, \ldots, p\}$$
 
-### 2. Tập mức
+### 2. Tập đồng mức
 
-Với hàm số $$f: \mathbb{R}^n \to \mathbb{R}$$, **tập mức** tại mức $$c$$ là:
+Với hàm số $$f: \mathbb{R}^n \to \mathbb{R}$$, **tập đồng mức** tại mức $$c$$ là:
 $$L_c = \{x \in \mathbb{R}^n : f(x) = c\}$$
 
 ### 3. Tính chất của tập ràng buộc
@@ -235,7 +235,7 @@ $$S = \{x \in \mathbb{R}^n : Ax \leq b, x \geq 0\} = \bigcap_{i=1}^{m} \{x : a_i
 
 Đây là giao của các nửa không gian, minh họa cách các phép toán tập hợp xuất hiện tự nhiên khi phát biểu bài toán tối ưu.
 
-Nắm vững lý thuyết tập hợp giúp đặt bài toán tối ưu hóa một cách chặt chẽ và phân tích tính chất của bài toán một cách có hệ thống.
+Nắm vững lý thuyết tập hợp giúp phát biểu chặt chẽ bài toán tối ưu hóa và phân tích tính chất của bài toán có hệ thống.
 
 ## Video tham khảo
 

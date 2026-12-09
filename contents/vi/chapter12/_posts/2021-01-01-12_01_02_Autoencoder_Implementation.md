@@ -24,7 +24,7 @@ Giả sử điểm ảnh thật là $$x = 0{,}9$$ và bộ giải mã dự đoá
 
 1. **Với hàm MSE:** $$\mathcal{L}_{\text{MSE}} = (0{,}9 - 0{,}2)^2 = 0{,}49$$, đạo hàm theo $$\hat{x}$$ là $$2(\hat{x} - x) = -1{,}4$$.
    Nếu đi qua hàm Sigmoid $$\hat{x} = \sigma(u)$$ có $$\sigma'(u) = \hat{x}(1 - \hat{x}) = 0{,}2 \times 0{,}8 = 0{,}16$$, thì gradient theo logit $$u$$ bị co lại chỉ còn: $$-1{,}4 \times 0{,}16 = -0{,}224$$.
-2. **Với hàm BCE:** $$\mathcal{L}_{\text{BCE}} = -[0{,}9\ln(0{,}2) + 0{,}1\ln(0{,}8)] \approx 1{,}471$$, nhưng điều kỳ diệu nằm ở đạo hàm theo logit $$u$$ (triệt tiêu nhân tử $$\hat{x}(1-\hat{x})$$):
+2. **Với hàm BCE:** $$\mathcal{L}_{\text{BCE}} = -[0{,}9\ln(0{,}2) + 0{,}1\ln(0{,}8)] \approx 1{,}471$$, nhưng điểm thuận lợi nằm ở đạo hàm theo logit $$u$$ (triệt tiêu nhân tử $$\hat{x}(1-\hat{x})$$):
    $$\frac{\partial \mathcal{L}_{\text{BCE}}}{\partial u} = \hat{x} - x = 0{,}2 - 0{,}9 = -0{,}700.$$
 3. **Bài học thực hành:** Gradient của BCE mạnh hơn gấp **3 lần** MSE ở vùng bão hòa Sigmoid, giúp Autoencoder hội tụ nhanh và sắc nét hơn rõ rệt trên dữ liệu ảnh chuẩn hóa về $$[0, 1]$$.
 

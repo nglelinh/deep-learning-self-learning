@@ -64,9 +64,9 @@ Với một tầng tuyến tính, so sánh việc cộng thêm $$\frac{\lambda}{
 
 Nếu một đơn vị bị loại bỏ với xác suất $$p=0.5$$ khi huấn luyện, cần xử lý thế nào lúc đánh giá để giá trị kỳ vọng trước kích hoạt khớp với lúc huấn luyện? Hậu quả sẽ ra sao nếu quên bước này?
 
-**Gợi ý:** So sánh giữa *inverted dropout* và cách chia tỉ lệ cổ điển.
+**Gợi ý:** So sánh giữa *inverted dropout* và cách chia tỷ lệ cổ điển.
 
-**Thảo luận:** Với *inverted dropout* (mặc định trong các framework hiện đại), các đơn vị được giữ lại sẽ nhân với $$1/(1-p)$$ ngay trong lúc huấn luyện, còn lúc đánh giá dùng nguyên toàn mạng. Với dropout cổ điển, lúc huấn luyện không chia tỉ lệ và khi đánh giá phải nhân trọng số với $$(1-p)$$. Nếu tắt ngẫu nhiên lúc huấn luyện mà bỏ qua bước cân chỉnh tỉ lệ, giá trị kích hoạt lúc suy luận sẽ lớn hơn có hệ thống so với lúc huấn luyện, làm suy giảm cả độ chính xác lẫn độ hiệu chuẩn xác suất. Bên cạnh cách diễn giải "ensemble $$2^n$$ mạng con", điểm vận hành thiết yếu nhất trong cài đặt chính là hệ số chia tỉ lệ này.
+**Thảo luận:** Với *inverted dropout* (mặc định trong các framework hiện đại), các đơn vị được giữ lại sẽ nhân với $$1/(1-p)$$ ngay trong lúc huấn luyện, còn lúc đánh giá dùng nguyên toàn mạng. Với dropout cổ điển, lúc huấn luyện không chia tỷ lệ và khi đánh giá phải nhân trọng số với $$(1-p)$$. Nếu tắt ngẫu nhiên lúc huấn luyện mà bỏ qua bước cân chỉnh tỷ lệ, giá trị kích hoạt lúc suy luận sẽ lớn hơn có hệ thống so với lúc huấn luyện, làm suy giảm cả độ chính xác lẫn độ hiệu chuẩn xác suất. Bên cạnh cách diễn giải "ensemble $$2^n$$ mạng con", điểm vận hành thiết yếu nhất trong cài đặt chính là hệ số chia tỷ lệ này.
 
 ### Q4. BatchNorm giữa hai chế độ train và test
 

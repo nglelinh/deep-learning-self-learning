@@ -54,7 +54,7 @@ flowchart TD
 
 ### RMSNorm
 
-LayerNorm chuẩn hóa bằng cách trừ trung bình rồi chia cho độ lệch chuẩn. **RMSNorm** ([Zhang & Sennrich, 2019](https://arxiv.org/abs/1910.07467)) bỏ bước trừ trung bình, chỉ chuẩn hóa theo căn bậc hai trung bình bình phương (RMS) kèm hệ số tỉ lệ học được $$\gamma$$ (thường không dùng *bias*):
+LayerNorm chuẩn hóa bằng cách trừ trung bình rồi chia cho độ lệch chuẩn. **RMSNorm** ([Zhang & Sennrich, 2019](https://arxiv.org/abs/1910.07467)) bỏ bước trừ trung bình, chỉ chuẩn hóa theo căn bậc hai trung bình bình phương (RMS) kèm hệ số tỷ lệ học được $$\gamma$$ (thường không dùng *bias*):
 
 $$\mathrm{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \varepsilon}} \odot \gamma.$$
 
@@ -70,7 +70,7 @@ với $$\mathrm{SiLU}(z) = z\,\sigma(z)$$ (còn gọi là Swish). Khối này g�
 
 ### RoPE: Mã hóa vị trí bằng phép quay tương đối
 
-Thay vì cộng vectơ vị trí sin–cos cố định vào *embedding* đầu vào, **RoPE** ([Su et al., 2021/2023](https://arxiv.org/abs/2104.09864)) *quay* từng cặp chiều của vectơ *query* và *key* trong mặt phẳng 2-D theo một góc tỉ lệ với vị trí $$t$$:
+Thay vì cộng vector vị trí sin–cos cố định vào *embedding* đầu vào, **RoPE** ([Su et al., 2021/2023](https://arxiv.org/abs/2104.09864)) *quay* từng cặp chiều của vector *query* và *key* trong mặt phẳng 2-D theo một góc tỷ lệ với vị trí $$t$$:
 
 $$\begin{pmatrix} q_{2i} \\ q_{2i+1} \end{pmatrix}
 \leftarrow
@@ -81,13 +81,13 @@ và áp dụng tương tự cho $$k$$ với các tần số cố định $$\thet
 
 ### GQA và MQA: Thu gọn KV-cache
 
-Trong *multi-head attention* (MHA) chuẩn, mỗi đầu *query* có riêng một cặp đầu *key/value*. **Multi-query attention** (MQA, [Shazeer, 2019](https://arxiv.org/abs/1911.02150)) dùng chung duy nhất một cặp *K, V* cho mọi đầu *query*. **Grouped-query attention** (GQA, [Ainslie et al., 2023](https://arxiv.org/abs/2305.13245)) nằm ở giữa: chia $$n_{\mathrm{q}}$$ đầu *query* thành các nhóm dùng chung $$n_{\mathrm{kv}} \ll n_{\mathrm{q}}$$ cặp đầu *key/value*. Công thức tính *attention* không đổi, nhưng kích thước **KV-cache** giảm đi theo tỉ lệ $$n_{\mathrm{kv}} / n_{\mathrm{q}}$$, mang lại lợi ích trực tiếp cho tốc độ phục vụ (**26-04**).
+Trong *multi-head attention* (MHA) chuẩn, mỗi đầu *query* có riêng một cặp đầu *key/value*. **Multi-query attention** (MQA, [Shazeer, 2019](https://arxiv.org/abs/1911.02150)) dùng chung duy nhất một cặp *K, V* cho mọi đầu *query*. **Grouped-query attention** (GQA, [Ainslie et al., 2023](https://arxiv.org/abs/2305.13245)) nằm ở giữa: chia $$n_{\mathrm{q}}$$ đầu *query* thành các nhóm dùng chung $$n_{\mathrm{kv}} \ll n_{\mathrm{q}}$$ cặp đầu *key/value*. Công thức tính *attention* không đổi, nhưng kích thước **KV-cache** giảm đi theo tỷ lệ $$n_{\mathrm{kv}} / n_{\mathrm{q}}$$, mang lại lợi ích trực tiếp cho tốc độ phục vụ (**26-04**).
 
 ## 2. Cơ chế của FlashAttention
 
 Về mặt toán học, *attention* vẫn là $$\mathrm{softmax}(QK^\top / \sqrt{d})\,V$$. Tuy nhiên, cài đặt thông thường phải tạo và ghi toàn bộ ma trận điểm $$L \times L$$ xuống bộ nhớ chính của GPU (HBM), gây nghẽn băng thông. [Dao et al., 2022](https://arxiv.org/abs/2205.14135) (**FlashAttention**) khắc phục điều này bằng cách **chia khối** (*tiling*) các ma trận $$Q, K, V$$ sao cho vừa vặn bộ nhớ đệm nhanh SRAM trên chip, đồng thời gộp bước softmax với phép nhân $$V$$.
 
-Vì softmax đòi hỏi tổng hàm mũ trên cả hàng, FlashAttention dùng kỹ thuật **softmax trực tuyến** (đã trình bày ở **26-01**): duy trì giá trị cực đại tạm thời $$m$$ và tổng chuẩn hóa $$s$$ của $$e^{z-m}$$ khi duyệt qua từng khối, rồi điều chỉnh lại tỉ lệ tổng có trọng số của $$V$$ mỗi khi $$m$$ thay đổi. Kết quả đầu ra chính xác tương đương về mặt đại số, nhưng lượng đọc/ghi HBM giảm mạnh. Các phiên bản FlashAttention-2 và FlashAttention-3 tiếp tục tối ưu mức độ song song và khai thác phần cứng mới ([Dao, 2023](https://arxiv.org/abs/2307.08691); [Shah et al., 2024](https://arxiv.org/abs/2407.08608); xem thêm **07-99**).
+Vì softmax đòi hỏi tổng hàm mũ trên cả hàng, FlashAttention dùng kỹ thuật **softmax trực tuyến** (đã trình bày ở **26-01**): duy trì giá trị cực đại tạm thời $$m$$ và tổng chuẩn hóa $$s$$ của $$e^{z-m}$$ khi duyệt qua từng khối, rồi điều chỉnh lại tỷ lệ tổng có trọng số của $$V$$ mỗi khi $$m$$ thay đổi. Kết quả đầu ra chính xác tương đương về mặt đại số, nhưng lượng đọc/ghi HBM giảm mạnh. Các phiên bản FlashAttention-2 và FlashAttention-3 tiếp tục tối ưu mức độ song song và khai thác phần cứng mới ([Dao, 2023](https://arxiv.org/abs/2307.08691); [Shah et al., 2024](https://arxiv.org/abs/2407.08608); xem thêm **07-99**).
 
 ## 3. Hạch toán tham số, FLOPs và bộ nhớ
 
@@ -111,7 +111,7 @@ Với kiến trúc nhiều đầu, $$d_{\mathrm{q}} = n_{\mathrm{q}} d_{\mathrm{
 
 ### Ước lượng bộ nhớ giá trị kích hoạt khi huấn luyện
 
-Các giá trị kích hoạt từ lượt lan truyền xuôi cần lưu lại cho lan truyền ngược tỉ lệ với:
+Các giá trị kích hoạt từ lượt lan truyền xuôi cần lưu lại cho lan truyền ngược tỷ lệ với:
 
 $$n_{\mathrm{layers}} \times B \times L \times d$$
 
@@ -149,7 +149,7 @@ flowchart LR
 
 ## 4. Định luật mở rộng tối ưu theo tính toán (kiểu Chinchilla)
 
-[Kaplan et al., 2020](https://arxiv.org/abs/2001.08361) chỉ ra rằng trên một dải quy mô rộng, hàm mất mát tiền huấn luyện giảm theo quy luật lũy thừa theo kích thước mô hình, lượng dữ liệu và ngân sách tính toán; trong thiết lập ban đầu của họ, tăng số tham số nhanh hơn số token tỏ ra có lợi hơn. Sau đó, [Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556) (*Training Compute-Optimal Large Language Models*, bài báo **Chinchilla**) thiết kế lại thí nghiệm đồng mức tính toán (*isoFLOP*) và rút ra kết luận khác: **với một ngân sách FLOP huấn luyện cố định, cần tăng số tham số và số token theo tỉ lệ cân đối với nhau**, vì nhiều mô hình lớn trước đó thực chất bị thiếu dữ liệu huấn luyện.
+[Kaplan et al., 2020](https://arxiv.org/abs/2001.08361) chỉ ra rằng trên một dải quy mô rộng, hàm mất mát tiền huấn luyện giảm theo quy luật lũy thừa theo kích thước mô hình, lượng dữ liệu và ngân sách tính toán; trong thiết lập ban đầu của họ, tăng số tham số nhanh hơn số token tỏ ra có lợi hơn. Sau đó, [Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556) (*Training Compute-Optimal Large Language Models*, bài báo **Chinchilla**) thiết kế lại thí nghiệm đồng mức tính toán (*isoFLOP*) và rút ra kết luận khác: **với một ngân sách FLOP huấn luyện cố định, cần tăng số tham số và số token theo tỷ lệ cân đối với nhau**, vì nhiều mô hình lớn trước đó thực chất bị thiếu dữ liệu huấn luyện.
 
 Các điểm cốt lõi cần ghi nhớ:
 
@@ -162,7 +162,7 @@ Các điểm cốt lõi cần ghi nhớ:
 
 | Tiêu chí | RNN / LSTM (Ch. 05–06) | Decoder Transformer (Ch. 08, bài này) |
 | --- | --- | --- |
-| Trạng thái | Một vectơ ẩn $$h_t$$ cập nhật từ $$h_{t-1}$$ | Toàn bộ tiền tố được trộn trực tiếp qua *attention* |
+| Trạng thái | Một vector ẩn $$h_t$$ cập nhật từ $$h_{t-1}$$ | Toàn bộ tiền tố được trộn trực tiếp qua *attention* |
 | Song song theo thời gian $$t$$ | Tuần tự: bước $$t$$ phụ thuộc bước $$t-1$$ | Huấn luyện song song trên mọi vị trí trong cửa sổ |
 | Độ dài đường truyền thông tin | $$O(L)$$ bước giữa hai token xa nhau | $$O(1)$$ bước trực tiếp qua *attention* trong cửa sổ |
 | Chi phí mỗi bước giải mã | Cập nhật trạng thái $$O(1)$$ | Tính *attention* trên KV-cache tốn $$O(L)$$ |

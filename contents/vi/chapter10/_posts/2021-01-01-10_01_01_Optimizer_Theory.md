@@ -132,7 +132,7 @@ Cơ chế hiệu chỉnh độ lệch có vai trò rất cụ thể ở giai đo
 
 ### AdamW: Weight Decay tách rời
 
-Một điểm tinh tế ở Adam chuẩn là cách xử lý chính quy hóa L2 (weight decay). Thông thường, weight decay được thêm trực tiếp vào gradient:
+Một chi tiết quan trọng ở Adam chuẩn là cách xử lý chính quy hóa L2 (weight decay). Thông thường, weight decay được thêm trực tiếp vào gradient:
 
 $$\nabla \mathcal{L}_{\text{reg}} = \nabla \mathcal{L} + \lambda \theta$$
 

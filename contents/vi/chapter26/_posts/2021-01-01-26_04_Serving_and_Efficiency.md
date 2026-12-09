@@ -40,7 +40,7 @@ Phần toán học nền tảng về nén mô hình nằm ở **Chương 23**, c
 
 Quá trình sinh tự hồi quy gồm hai pha có đặc tính tính toán khác nhau:
 
-**Pha Prefill:** Toàn bộ prompt đầu vào (gồm *system prompt*, lịch sử hội thoại, câu hỏi người dùng và văn bản truy hồi) được xử lý song song. Mô hình tính *attention* trên toàn bộ prompt một lần và lưu kết quả vào **KV-cache**: với mỗi tầng và mỗi token đầu vào, các vectơ *key* và *value* được giữ lại trong bộ nhớ.
+**Pha Prefill:** Toàn bộ prompt đầu vào (gồm *system prompt*, lịch sử hội thoại, câu hỏi người dùng và văn bản truy hồi) được xử lý song song. Mô hình tính *attention* trên toàn bộ prompt một lần và lưu kết quả vào **KV-cache**: với mỗi tầng và mỗi token đầu vào, các vector *key* và *value* được giữ lại trong bộ nhớ.
 
 **Pha Decode:** Mô hình sinh từng token mới một cách tuần tự. Nếu không có *cache*, mỗi bước $$t$$ sẽ phải tính lại *attention* từ đầu cho toàn bộ tiền tố (độ phức tạp khoảng $$O(t^2)$$). Nhờ KV-cache, mỗi bước chỉ cần nối thêm một cặp $$k, v$$ mới và tính *attention* với tiền tố đã lưu (chi phí *attention* khoảng $$O(t)$$ mỗi token mới, cộng thêm tầng MLP).
 
@@ -71,7 +71,7 @@ Ngoài ra, phần *prefill* của *system prompt* dùng chung giữa nhiều ng�
 
 ## 3. Chiến lược lấy mẫu: Nhiệt độ, top-$$k$$ và top-$$p$$
 
-Quá trình giải mã không nhất thiết luôn chọn token có xác suất cao nhất ($$\arg\max$$). Từ vectơ logit $$z$$, phân bố điều chỉnh theo nhiệt độ $$T$$ là:
+Quá trình giải mã không nhất thiết luôn chọn token có xác suất cao nhất ($$\arg\max$$). Từ vector logit $$z$$, phân bố điều chỉnh theo nhiệt độ $$T$$ là:
 
 $$p_i^{(T)} = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}.$$
 

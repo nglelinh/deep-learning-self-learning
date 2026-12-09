@@ -9,7 +9,7 @@ categories:
 - chapter20
 ---
 
-Điều kỳ diệu của **Q-Learning** (Chris Watkins, 1989) là tác tử không cần ai đưa cho bản đồ xác suất của môi trường, cũng không cần chờ tới cuối ván mới rút kinh nghiệm — chỉ sau *một bước đi duy nhất* từ trạng thái $$s$$ sang $$s'$$, nó đã có thể tự hiệu chỉnh niềm tin của mình bằng sai số thời gian TD (*Temporal Difference Error*). Bài học nền tảng này dẫn bạn qua phương trình Bellman, sự khác biệt tinh tế giữa on-policy (SARSA) và off-policy (Q-Learning), cùng vòng lặp cài đặt bảng Q hoàn chỉnh.
+Điểm nổi bật của **Q-Learning** (Chris Watkins, 1989) là tác tử không cần ai đưa cho bản đồ xác suất của môi trường, cũng không cần chờ tới cuối ván mới rút kinh nghiệm — chỉ sau *một bước đi duy nhất* từ trạng thái $$s$$ sang $$s'$$, nó đã có thể tự hiệu chỉnh niềm tin của mình bằng sai số thời gian TD (*Temporal Difference Error*). Bài học nền tảng này dẫn bạn qua phương trình Bellman, sự khác biệt tinh tế giữa on-policy (SARSA) và off-policy (Q-Learning), cùng vòng lặp cài đặt bảng Q hoàn chỉnh.
 
 ## Kiến thức cần nhớ: Khung toán học cốt lõi của MDP và Q-Learning
 

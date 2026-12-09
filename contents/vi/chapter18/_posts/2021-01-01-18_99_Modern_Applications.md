@@ -37,7 +37,7 @@ RRF tự động đưa đoạn A (tốt cả từ khóa lẫn ngữ nghĩa) lên
 
 # Tùy chọn: NLP sau nhúng từ tĩnh — LLM, RAG và Tokenizer
 
-> Bài này là **tùy chọn**, **không** thay thế phần hình học của Word2Vec hay GloVe. Bài trước đã giới thiệu vectơ theo ngữ cảnh của BERT; bài này cập nhật **hệ sinh thái ứng dụng** được dùng rộng rãi trong các sản phẩm NLP giai đoạn 2022–2026.
+> Bài này là **tùy chọn**, **không** thay thế phần hình học của Word2Vec hay GloVe. Bài trước đã giới thiệu vector theo ngữ cảnh của BERT; bài này cập nhật **hệ sinh thái ứng dụng** được dùng rộng rãi trong các sản phẩm NLP giai đoạn 2022–2026.
 
 Nhúng từ tĩnh vẫn là mô hình dẫn nhập trực quan cho nguyên lý “gần nhau là tương tự”. Tuy nhiên, hầu hết hệ thống NLP mới không dừng ở đó mà sử dụng **mô hình ngôn ngữ chỉ-decoder** kết hợp với truy xuất thông tin, gọi công cụ hoặc trích xuất dữ liệu có cấu trúc.
 
@@ -79,10 +79,10 @@ Cách chia từ vựng dưới từ (*subword*) ảnh hưởng trực tiếp đ�
 
 ## 5. Bài này bổ sung gì cho ghi chú cốt lõi
 
-Trước hết cần nắm vững số học vectơ của Word2Vec và sự khác biệt giữa nhúng tĩnh với nhúng theo ngữ cảnh. Bài này chỉ bổ sung bối cảnh ứng dụng gồm **RAG, bộ sinh tinh chỉnh theo chỉ dẫn và tokenizer hiện đại**, không thay đổi phần suy diễn skip-gram cốt lõi.
+Trước hết cần nắm vững số học vector của Word2Vec và sự khác biệt giữa nhúng tĩnh với nhúng theo ngữ cảnh. Bài này chỉ bổ sung bối cảnh ứng dụng gồm **RAG, bộ sinh tinh chỉnh theo chỉ dẫn và tokenizer hiện đại**, không thay đổi phần suy diễn skip-gram cốt lõi.
 
 ## Video tham khảo
 
 - **Xem trước** [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) — 3Blue1Brown, tiếng Anh. Tổng quan ngắn gọn về cách các mô hình ngôn ngữ lớn sinh câu trả lời, vượt ra ngoài nhúng từ tĩnh.
-- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Giải thích cơ chế biểu diễn theo ngữ cảnh bên trong Transformer thay cho một vectơ cố định cho mỗi từ.
+- [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, tiếng Anh. Giải thích cơ chế biểu diễn theo ngữ cảnh bên trong Transformer thay cho một vector cố định cho mỗi từ.
 - [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy, tiếng Anh. Trình bày cách ứng dụng và vận hành các mô hình ngôn ngữ lớn trong thực tế.

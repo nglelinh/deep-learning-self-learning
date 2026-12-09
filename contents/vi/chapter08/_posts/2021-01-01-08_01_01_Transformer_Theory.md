@@ -84,7 +84,7 @@ Chương 07 đã trình bày chi tiết toán học của attention; bài này g
 ## 2. Nền tảng toán học
 ### 2.1 Biểu diễn đầu vào
 
-Với chuỗi chỉ số token $$t_1,\ldots,t_L$$, ma trận nhúng $$E$$ ánh xạ từng token thành vectơ, sau đó cộng với vectơ mã hóa vị trí $$\mathbf{p}_i$$:
+Với chuỗi chỉ số token $$t_1,\ldots,t_L$$, ma trận nhúng $$E$$ ánh xạ từng token thành vector, sau đó cộng với vector mã hóa vị trí $$\mathbf{p}_i$$:
 
 $$\mathbf{x}_i^{(0)} = E_{t_i} + \mathbf{p}_i \in \mathbb{R}^{d_{\mathrm{model}}}$$
 
@@ -121,7 +121,7 @@ $$
 
 Kích thước trung gian thường mở rộng theo tỷ lệ $$d_{\mathrm{model}} \to d_{\mathrm{ff}} \to d_{\mathrm{model}}$$ với $$d_{\mathrm{ff}} \approx 4\,d_{\mathrm{model}}$$. Hàm kích hoạt $$\sigma$$ là ReLU trong bài báo gốc, còn các mô hình mới hơn thường dùng GELU hoặc SwiGLU.
 
-**Vai trò của FFN:** Multi-head attention chủ yếu thực hiện phép trộn tuyến tính có trọng số động giữa các vectơ value. Nếu thiếu lớp MLP phi tuyến trên từng vị trí, năng lực biến đổi đặc trưng trên từng token sẽ bị hạn chế. Có thể tóm tắt ngắn gọn: attention đảm nhiệm *trộn thông tin*, còn FFN đảm nhiệm *tính toán phi tuyến*.
+**Vai trò của FFN:** Multi-head attention chủ yếu thực hiện phép trộn tuyến tính có trọng số động giữa các vector value. Nếu thiếu lớp MLP phi tuyến trên từng vị trí, năng lực biến đổi đặc trưng trên từng token sẽ bị hạn chế. Có thể tóm tắt ngắn gọn: attention đảm nhiệm *trộn thông tin*, còn FFN đảm nhiệm *tính toán phi tuyến*.
 
 ### 2.4 Kết nối phần dư và chuẩn hóa lớp (*LayerNorm*)
 
@@ -182,7 +182,7 @@ PE_{(pos,2i+1)} &= \cos\!\big(pos / 10000^{2i/d_{\mathrm{model}}}\big)
 $$
 
 ![Công thức PE + ma trận token]({{ site.baseurl }}/img/chapter_img/chapter08/pe_formula_and_token_matrix.jpg)
-*Hình: Mỗi token tương ứng một vectơ kích thước $$d_{\mathrm{model}}$$; PE dùng hàm sin/cos theo vị trí $$pos$$ và chỉ số tần số $$i$$. (Minh họa từ video Position Encoding)*
+*Hình: Mỗi token tương ứng một vector kích thước $$d_{\mathrm{model}}$$; PE dùng hàm sin/cos theo vị trí $$pos$$ và chỉ số tần số $$i$$. (Minh họa từ video Position Encoding)*
 
 ![pos = chỉ số từ trong câu]({{ site.baseurl }}/img/chapter_img/chapter08/pe_pos_index_sentence.jpg)
 *Hình: Chỉ số vị trí $$pos = 0,1,2,\ldots$$ đánh số theo thứ tự token trong câu. (Minh họa từ video Position Encoding)*
@@ -193,7 +193,7 @@ $$
 *Hình: $$i=0$$ tương ứng chiều 0 (sin) và 1 (cos); …; $$i=255$$ tương ứng chiều 510 và 511. (Minh họa từ video Position Encoding)*
 
 ![Chiều chẵn sin / lẻ cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_even_odd_dims.jpg)
-*Hình: Gán hàm sin vào các chiều chẵn và hàm cos vào các chiều lẻ của vectơ PE. (Minh họa từ video Position Encoding)*
+*Hình: Gán hàm sin vào các chiều chẵn và hàm cos vào các chiều lẻ của vector PE. (Minh họa từ video Position Encoding)*
 
 ![Sin và cos]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sin_cos_formula_plot.jpg)
 *Hình: Cặp sóng sin/cos cùng tần số làm cơ sở cho mã hóa vị trí. (Minh họa từ video Position Encoding)*
@@ -201,15 +201,15 @@ $$
 ![Nhiều tần số theo i]({{ site.baseurl }}/img/chapter_img/chapter08/pe_multiple_frequencies_i.jpg)
 *Hình: Mỗi chỉ số $$i$$ ứng với một tần số khác nhau: $$i$$ nhỏ ứng với sóng dao động nhanh (tần số cao), $$i$$ lớn ứng với sóng dao động chậm (tần số thấp). (Minh họa từ video Position Encoding)*
 
-**Tạo vectơ PE tại một vị trí:** Cố định $$pos$$, với mỗi chỉ số $$i$$ ta lấy giá trị sin và cos tương ứng rồi ghép thành vectơ dài $$d_{\mathrm{model}}$$.
+**Tạo vector PE tại một vị trí:** Cố định $$pos$$, với mỗi chỉ số $$i$$ ta lấy giá trị sin và cos tương ứng rồi ghép thành vector dài $$d_{\mathrm{model}}$$.
 
 ![Lấy PE tại pos=0]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sample_values_pos0.jpg)
-*Hình: Cột giá trị tại $$pos=0$$ tạo thành vectơ PE cho token đầu tiên. (Minh họa từ video Position Encoding)*
+*Hình: Cột giá trị tại $$pos=0$$ tạo thành vector PE cho token đầu tiên. (Minh họa từ video Position Encoding)*
 
 ![Lấy PE tại pos=3]({{ site.baseurl }}/img/chapter_img/chapter08/pe_sample_values_pos3.jpg)
-*Hình: Tại $$pos=3$$, các sóng đã lệch pha nên tạo ra vectơ PE khác biệt. (Minh họa từ video Position Encoding)*
+*Hình: Tại $$pos=3$$, các sóng đã lệch pha nên tạo ra vector PE khác biệt. (Minh họa từ video Position Encoding)*
 
-**Cộng vào token embedding:** Vì có cùng số chiều, vectơ PE được cộng trực tiếp theo từng phần tử vào token embedding:
+**Cộng vào token embedding:** Vì có cùng số chiều, vector PE được cộng trực tiếp theo từng phần tử vào token embedding:
 
 $$
 \mathbf{x}_{pos} = \mathrm{TokenEmb}(w_{pos}) + \mathrm{PE}_{pos}

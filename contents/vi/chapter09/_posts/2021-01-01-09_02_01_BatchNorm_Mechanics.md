@@ -40,7 +40,7 @@ Nếu lúc khởi tạo ban đầu $$\gamma = 1, \beta = 0$$, đầu ra chính l
 
 ## Chuẩn hóa Batch là gì?
 
-**Chuẩn hóa Batch** (*Batch Normalization* — BatchNorm hay BN), do Ioffe và Szegedy giới thiệu năm 2015, chuẩn hóa đầu vào của từng tầng theo mỗi mini-batch về trung bình 0 và phương sai 1, sau đó áp dụng phép biến đổi tỉ lệ và tịnh tiến có tham số học được. Đây là một trong những kỹ thuật ổn định huấn luyện được sử dụng rộng rãi nhất trong học sâu.
+**Chuẩn hóa Batch** (*Batch Normalization* — BatchNorm hay BN), do Ioffe và Szegedy giới thiệu năm 2015, chuẩn hóa đầu vào của từng tầng theo mỗi mini-batch về trung bình 0 và phương sai 1, sau đó áp dụng phép biến đổi tỷ lệ và tịnh tiến có tham số học được. Đây là một trong những kỹ thuật ổn định huấn luyện được sử dụng rộng rãi nhất trong học sâu.
 
 ### Vấn đề đặt ra: Dịch chuyển hiệp biến nội (*Internal Covariate Shift*)
 

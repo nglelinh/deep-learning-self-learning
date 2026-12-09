@@ -56,29 +56,29 @@ Do giao diện được thiết kế để tương tác toàn màn hình (di chu
 
 GPT-2 là Transformer **chỉ có decoder**: mô hình dự đoán token tiếp theo dựa trên toàn bộ các token đứng bên trái. Kiến trúc này gọn hơn sơ đồ encoder–decoder trong *"Attention Is All You Need"* (vốn có thêm self-attention phía encoder và cross-attention giữa hai phía), nhưng vẫn giữ nguyên các khối cơ bản:
 
-1. **Embedding** — ánh xạ token thành vectơ và cộng thêm tín hiệu vị trí.
+1. **Embedding** — ánh xạ token thành vector và cộng thêm tín hiệu vị trí.
 2. **Các khối Transformer** — mỗi khối gồm **self-attention** đa đầu (trao đổi thông tin giữa các vị trí) tiếp nối bởi **MLP** (biến đổi cục bộ từng vị trí), đi kèm kết nối phần dư (*residual*).
 3. **Xác suất đầu ra** — lớp tuyến tính kết hợp softmax chuyển trạng thái ẩn cuối thành phân phối xác suất trên toàn bộ từ vựng để lấy mẫu token kế tiếp.
 
 GPT-2 (small) sử dụng bộ từ vựng 50.257 token và chiều embedding 768. Cả 12 khối đều có cùng cấu trúc; giao diện thường mở chi tiết **Block 1** và chú thích 11 khối còn lại phía sau. Mô hình trong trình duyệt được chuyển đổi từ nanoGPT của Andrej Karpathy và chạy qua ONNX Runtime, giúp các giá trị cập nhật tức thì khi bạn đổi prompt hoặc điều chỉnh tham số lấy mẫu.
 
 ![Hình teaser có chú thích của toàn bộ giao diện]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_teaser.jpg)
-*Hình tổng quan giao diện chính thức (đã điều chỉnh kích thước cho trang khóa học): (A) nhập prompt và sinh token kế tiếp; (B) điều chỉnh nhiệt độ và chế độ lấy mẫu; (C) mở rộng chi tiết phép tính attention (tích vô hướng, chia tỉ lệ kèm mask nhân quả, softmax). Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
+*Hình tổng quan giao diện chính thức (đã điều chỉnh kích thước cho trang khóa học): (A) nhập prompt và sinh token kế tiếp; (B) điều chỉnh nhiệt độ và chế độ lấy mẫu; (C) mở rộng chi tiết phép tính attention (tích vô hướng, chia tỷ lệ kèm mask nhân quả, softmax). Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 ## 2. Ý nghĩa từng phần trên giao diện
 
 ### Embedding, tách token và mã hóa vị trí
 
-Khi mở cột **Embedding**, prompt trước tiên được tách thành các token con (*subword*): những từ phổ biến như `Data` hay `visualization` giữ nguyên một token, trong khi `empowers` được tách thành `em` và `powers`. Mỗi token ứng với một chỉ số nguyên và một vectơ **token embedding** 768 chiều đã học.
+Khi mở cột **Embedding**, prompt trước tiên được tách thành các token con (*subword*): những từ phổ biến như `Data` hay `visualization` giữ nguyên một token, trong khi `empowers` được tách thành `em` và `powers`. Mỗi token ứng với một chỉ số nguyên và một vector **token embedding** 768 chiều đã học.
 
 ![Embedding: token, token embedding và mã hóa vị trí]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_embedding.png)
-*Bốn bước embedding cho prompt "Data visualization empowers users to": (1) tách token, (2) tra cứu token embedding theo id, (3) mã hóa vị trí, (4) cộng hai vectơ. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
+*Bốn bước embedding cho prompt "Data visualization empowers users to": (1) tách token, (2) tra cứu token embedding theo id, (3) mã hóa vị trí, (4) cộng hai vector. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
-**Mã hóa vị trí được cộng trực tiếp thay vì ghép nối.** Khác với bảng sin–cos cố định của Transformer gốc, GPT-2 học một ma trận embedding vị trí trong lúc huấn luyện rồi cộng vào token embedding. Nguyên tắc cốt lõi vẫn không đổi: vì self-attention thuần không tự nhận biết thứ tự, mỗi vectơ đầu vào sau phép cộng cần mang đồng thời thông tin nội dung và vị trí của token.
+**Mã hóa vị trí được cộng trực tiếp thay vì ghép nối.** Khác với bảng sin–cos cố định của Transformer gốc, GPT-2 học một ma trận embedding vị trí trong lúc huấn luyện rồi cộng vào token embedding. Nguyên tắc cốt lõi vẫn không đổi: vì self-attention thuần không tự nhận biết thứ tự, mỗi vector đầu vào sau phép cộng cần mang đồng thời thông tin nội dung và vị trí của token.
 
 ### Query, Key, Value và multi-head self-attention
 
-Từ các vectơ embedding đó, mô hình tính **query (Q)**, **key (K)** và **value (V)**. Ở GPT-2 (small), thao tác này gom thành một phép nhân ma trận duy nhất: đầu vào kích thước $$(6, 768)$$ nhân với ma trận trọng số $$(768, 2304)$$ cộng độ lệch, cho ra tensor $$(6, 2304)$$. Con số 2304 bằng $$3 \times 768$$ (tương ứng Q, K, V ghép lại), sau đó được tách thành **12 đầu attention**.
+Từ các vector embedding đó, mô hình tính **query (Q)**, **key (K)** và **value (V)**. Ở GPT-2 (small), thao tác này gom thành một phép nhân ma trận duy nhất: đầu vào kích thước $$(6, 768)$$ nhân với ma trận trọng số $$(768, 2304)$$ cộng độ lệch, cho ra tensor $$(6, 2304)$$. Con số 2304 bằng $$3 \times 768$$ (tương ứng Q, K, V ghép lại), sau đó được tách thành **12 đầu attention**.
 
 ![Tính Q, K và V từ embedding]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_qkv.png)
 *Nhân embedding với ma trận trọng số QKV gộp (cộng độ lệch) để thu đồng thời Q, K và V. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
@@ -86,12 +86,12 @@ Từ các vectơ embedding đó, mô hình tính **query (Q)**, **key (K)** và 
 Có thể hình dung theo ẩn dụ tìm kiếm mà chính công cụ sử dụng: **query** là từ khóa bạn nhập, **key** là tiêu đề các trang để đối chiếu, còn **value** là nội dung trang bạn đọc sau khi khớp. Attention thực hiện phép tra cứu mềm: mỗi token xác định các token đứng trước có liên quan nhất rồi lấy tổ hợp có trọng số của các value tương ứng.
 
 ![Scaled dot-product attention với mask nhân quả]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_attention.png)
-*Một đầu attention: tích vô hướng Q–K, chia tỉ lệ kèm mask nhân quả, rồi softmax (kèm dropout khi huấn luyện). Dạng tam giác dưới thể hiện ràng buộc của decoder: không được nhìn thấy token tương lai. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
+*Một đầu attention: tích vô hướng Q–K, chia tỷ lệ kèm mask nhân quả, rồi softmax (kèm dropout khi huấn luyện). Dạng tam giác dưới thể hiện ràng buộc của decoder: không được nhìn thấy token tương lai. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 Đi từ trái sang phải qua ba ma trận:
 
 1. **Tích vô hướng** $$QK^{\top}$$ đo độ tương đồng thô giữa mọi cặp query và key.
-2. **Chia tỉ lệ và áp mask** chia cho $$\sqrt{d_k}$$ (hệ số $$1/\sqrt{d_k}$$ ở Chương 07) và áp **mặt nạ nhân quả** gán $$-\infty$$ cho các vị trí tương lai.
+2. **Chia tỷ lệ và áp mask** chia cho $$\sqrt{d_k}$$ (hệ số $$1/\sqrt{d_k}$$ ở Chương 07) và áp **mặt nạ nhân quả** gán $$-\infty$$ cho các vị trí tương lai.
 3. **Softmax** chuẩn hóa từng hàng thành phân phối xác suất trên các vị trí hợp lệ, sau đó nhân với $$V$$ để ra đầu ra của đầu attention.
 
 Bạn có thể chuyển đổi giữa 12 đầu và di chuột lên từng token để quan sát mức chú ý của nó. Các đầu thường chuyên biệt hóa theo vai trò khác nhau (như cú pháp cục bộ hoặc liên kết ngữ nghĩa xa). Cuối cùng, đầu ra của 12 đầu được nối lại và chiếu qua lớp tuyến tính trước khi cộng vào luồng phần dư.
@@ -119,7 +119,7 @@ Hai bộ lọc phổ biến giúp giới hạn tập ứng viên trước khi l�
 - **Top-p** (*nucleus sampling*): giữ tập token nhỏ nhất có tổng xác suất tích lũy đạt ngưỡng $$p$$.
 
 ![Temperature, lấy mẫu top-k và xác suất token kế tiếp]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_softmax.png)
-*Với temperature 0.8 và top-k = 5, logit được chia tỉ lệ, các token ngoài top 5 bị loại rồi áp softmax cho phân phối token kế tiếp. Với prompt “…users to”, từ "visualize" dẫn đầu với 54,67%. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
+*Với temperature 0.8 và top-k = 5, logit được chia tỷ lệ, các token ngoài top 5 bị loại rồi áp softmax cho phân phối token kế tiếp. Với prompt “…users to”, từ "visualize" dẫn đầu với 54,67%. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
 Trong hình minh họa, temperature 0.8 chuyển logit $$-135.91$$ thành $$-169.89$$ ($$-135.91 / 0.8$$). Sau lọc top-k, các từ `quickly`, `explore` và `find` bị loại khỏi danh sách ứng viên. Vì bước cuối là lấy mẫu xác suất chứ không luôn lấy $$\arg\max$$, từ *"create"* vẫn có khoảng 21% cơ hội được chọn.
 
@@ -128,7 +128,7 @@ Trong hình minh họa, temperature 0.8 chuyển logit $$-135.91$$ thành $$-169
 Hãy mở [demo trực tiếp](https://poloclub.github.io/transformer-explainer/) và thực hiện lần lượt các bước sau với prompt mặc định *"Data visualization empowers users to"*:
 
 1. **Quan sát tách token:** Mở cột Embedding. Từ nào giữ nguyên một token, từ nào bị tách nhỏ? Lý do bộ từ vựng *subword* hoạt động như vậy là gì?
-2. **Kiểm tra phép cộng vị trí:** Xác nhận mỗi vectơ đầu vào là tổng của token embedding và vectơ vị trí (0, 1, 2, …). Điều gì sẽ sai nếu bỏ bước này? (Đối chiếu với phần *ablation* trong bài **08-01-02-02**.)
+2. **Kiểm tra phép cộng vị trí:** Xác nhận mỗi vector đầu vào là tổng của token embedding và vector vị trí (0, 1, 2, …). Điều gì sẽ sai nếu bỏ bước này? (Đối chiếu với phần *ablation* trong bài **08-01-02-02**.)
 3. **So sánh các đầu attention:** Mở một đầu ở Block 1, di chuột lên token cuối và ghi lại các token trước có trọng số cao nhất, rồi đổi sang một đầu khác để so sánh mức độ tương đồng.
 4. **Kiểm tra mặt nạ nhân quả:** Trong ma trận *"Scaling · Mask"*, xác định vùng bị che. Giải thích vì sao mô hình chỉ-decoder vẫn phải che các vị trí tương lai ngay cả khi toàn bộ prompt đã được nhập sẵn.
 5. **Thử nghiệm temperature:** Giữ nguyên prompt, lần lượt đặt temperature gần 0.1 rồi gần 1.5 và nhận xét sự thay đổi của biểu đồ xác suất.
@@ -157,7 +157,7 @@ Hãy mở [demo trực tiếp](https://poloclub.github.io/transformer-explainer/
 
 1. Transformer sinh văn bản hoạt động theo quy trình dự đoán token kế tiếp: embedding → các khối attention + MLP xếp chồng → softmax trên từ vựng.
 2. Trọng số attention là độ tương đồng đã chuẩn hóa và áp mặt nạ, quyết định trực tiếp cách mỗi token tổng hợp ngữ cảnh.
-3. Temperature, top-k và top-p không thay đổi trọng số mô hình mà chỉ biến đổi phân phối xác suất lấy mẫu từ cùng một vectơ logit.
+3. Temperature, top-k và top-p không thay đổi trọng số mô hình mà chỉ biến đổi phân phối xác suất lấy mẫu từ cùng một vector logit.
 4. GPT-2 small đủ gọn để chạy trực tiếp trong trình duyệt và đủ rõ để minh họa cụ thể từng phép toán của Chương 08.
 
 ## Ghi nguồn và giấy phép
