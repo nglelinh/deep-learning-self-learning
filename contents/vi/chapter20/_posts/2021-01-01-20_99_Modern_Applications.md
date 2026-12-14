@@ -36,7 +36,7 @@ Một hệ thống gợi ý tin tức có 2 bài viết ứng viên sau tổng c
 
 MDP $$(S,A,P,R,\gamma)$$ vẫn là khung mô hình nền tảng. Một ứng dụng đáng chú ý là **căn chỉnh mô hình hội thoại** (*chat alignment*), trong đó “môi trường” chính là con người (hoặc mô hình phần thưởng) đánh giá toàn bộ câu trả lời sinh ra.
 
-## 1. RLHF dưới cách nhìn MDP
+## 1. RLHF theo cách nhìn MDP
 
 [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155) (InstructGPT) mô hình hóa mỗi prompt là trạng thái ban đầu, mỗi token sinh ra là một hành động, và điểm số từ mô hình phần thưởng đã học $$r_\phi$$ đóng vai trò hàm phần thưởng $$R$$. Sau đó, PPO (xem Chương 21) tối đa hóa mục tiêu:
 

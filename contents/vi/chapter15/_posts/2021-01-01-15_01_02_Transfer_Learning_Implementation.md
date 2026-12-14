@@ -324,7 +324,7 @@ Học chuyển giao cũng liên hệ với **meta-learning** ("học cách học
 
 Trong xử lý ngôn ngữ tự nhiên (NLP), học chuyển giao đã phát triển qua nhiều giai đoạn: từ chuyển giao embedding từ tĩnh (Word2Vec, GloVe), sang biểu diễn ngữ cảnh (ELMo), đến tiền huấn luyện toàn bộ kiến trúc Transformer bằng masked language modeling rồi tinh chỉnh cho từng tác vụ (BERT), và tiếp đến là các mô hình ngôn ngữ lớn dòng GPT cho phép thích nghi vài mẫu (*few-shot*) qua ngữ cảnh prompt mà không cần cập nhật trọng số.
 
-Từ cách nhìn **curriculum learning**, học chuyển giao tương tự lộ trình học theo từng bước: học đặc trưng tổng quát trên tập lớn trước rồi mới chuyên biệt hóa sang bài toán đích. Điều này gợi ý chiến lược chuyển giao nhiều giai đoạn — ví dụ tiền huấn luyện trên ảnh tự nhiên (ImageNet), huấn luyện trung gian trên tập ảnh y khoa tổng quát, rồi mới tinh chỉnh trên bài toán chẩn đoán cụ thể.
+Theo cách nhìn **curriculum learning**, học chuyển giao tương tự lộ trình học theo từng bước: học đặc trưng tổng quát trên tập lớn trước rồi mới chuyên biệt hóa sang bài toán đích. Điều này gợi ý chiến lược chuyển giao nhiều giai đoạn — ví dụ tiền huấn luyện trên ảnh tự nhiên (ImageNet), huấn luyện trung gian trên tập ảnh y khoa tổng quát, rồi mới tinh chỉnh trên bài toán chẩn đoán cụ thể.
 
 Cuối cùng, học chuyển giao giải quyết trực tiếp bài toán **hiệu quả mẫu (*sample efficiency*)**: chi phí học các đặc trưng nền tảng được phân bổ trên nhiều tác vụ về sau, giúp ứng dụng học sâu khả thi ở những lĩnh vực chi phí gán nhãn cao hoặc khó thu thập dữ liệu quy mô lớn.
 

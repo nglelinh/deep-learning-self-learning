@@ -32,7 +32,7 @@ Giả sử khung dự đoán $$A$$ phủ 60 điểm ảnh và khung chuẩn (*gr
 1. Lực lượng tập hợp hợp: $$\lvert A \cup B \rvert = \lvert A \rvert + \lvert B \rvert - \lvert A \cap B \rvert = 60 + 50 - 30 = 80$$ điểm ảnh.
 2. Chỉ số **IoU**: $$\text{IoU}(A, B) = \frac{\lvert A \cap B \rvert}{\lvert A \cup B \rvert} = \frac{30}{80} = 0.375$$.
 
-**Phần B — So sánh hàm kích hoạt ReLU và Sigmoid dưới cách nhìn ánh xạ:**
+**Phần B — So sánh hàm kích hoạt ReLU và Sigmoid theo cách nhìn ánh xạ:**
 - **ReLU** $$f(x) = \max(0, x)$$ từ $$\mathbb{R} \to \mathbb{R}$$: **không đơn ánh** vì $$f(-2) = f(-5) = 0$$ (mất thông tin phần âm), và **không toàn ánh** lên $$\mathbb{R}$$ vì không bao giờ tạo ra số âm.
 - **Sigmoid** $$\sigma(x) = \frac{1}{1+e^{-x}}$$ từ $$\mathbb{R} \to (0, 1)$$: đồng biến chặt nên **đơn ánh**, và mọi giá trị $$p \in (0, 1)$$ đều có nghịch ảnh $$x = \ln\frac{p}{1-p}$$ nên **toàn ánh** $$\implies$$ **song ánh** giữa $$\mathbb{R}$$ và $$(0, 1)$$, cho phép quy đổi 1-1 giữa logit và xác suất!
 

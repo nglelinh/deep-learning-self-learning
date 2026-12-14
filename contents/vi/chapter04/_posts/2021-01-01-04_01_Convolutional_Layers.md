@@ -34,7 +34,7 @@ Cho ảnh đầu vào kích thước $$H = 32, W = 32, C_{\text{in}} = 3$$ đi q
 3. **Bước 3 — Ước lượng số phép nhân-cộng (MACs)**:
    Tại mỗi vị trí trong $$16 \times 16 = 256$$ điểm đầu ra, mỗi bộ lọc thực hiện $$27$$ phép nhân-cộng $$\Rightarrow 256 \times 16 \times 27 = 110{,}592$$ phép tính MACs.
 
-Phần này trình bày chi tiết về các tầng tích chập (*convolutional layers*) — thành phần phần chính của CNN — theo bốn mục chính:
+Phần này trình bày chi tiết về các tầng tích chập (*convolutional layers*) — thành phần chính của CNN — theo bốn mục chính:
 
 1. **Toán học Tích chập và Kích thước** — khái niệm nền tảng, tích chập đa kênh, công thức tính kích thước đầu ra và số lượng tham số
 2. **Trực giác Tích chập và Ví dụ** — phát hiện cạnh, hệ thống đặc trưng phân cấp và sự mở rộng của trường tiếp nhận (*receptive field*)

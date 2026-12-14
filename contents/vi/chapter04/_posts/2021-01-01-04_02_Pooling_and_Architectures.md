@@ -35,7 +35,7 @@ Giả sử trước bộ phân loại 1.000 lớp (ImageNet), bản đồ đặc
 
 Chiến lược GAP cắt giảm hơn **200 lần** số tham số ở phần đầu ra, đồng thời giúp mạng chấp nhận ảnh đầu vào với nhiều độ phân giải khác nhau.
 
-Phần này hoàn thiện các thành phần phần chính của CNN: **tầng gộp** (*pooling*) dùng để giảm kích thước không gian và **các kiến trúc kinh điển** minh họa cách kết hợp tầng tích chập cùng tầng gộp trong thực tế.
+Phần này hoàn thiện các thành phần chính của CNN: **tầng gộp** (*pooling*) dùng để giảm kích thước không gian và **các kiến trúc kinh điển** minh họa cách kết hợp tầng tích chập cùng tầng gộp trong thực tế.
 
 1. **Tầng Gộp** — max pooling, average pooling, global average pooling, nền tảng toán học và cài đặt
 2. **Kiến trúc CNN Kinh điển** — LeNet, AlexNet, VGG, ResNet, các bài báo nền tảng và tổng kết

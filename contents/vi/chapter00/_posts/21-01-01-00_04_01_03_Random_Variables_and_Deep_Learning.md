@@ -22,7 +22,7 @@ Máy tính không thể cộng trừ chữ "Mèo" hay "Mưa", nhưng ngay khi ta
 3. **Phương sai ($$\text{Var}(X)$$) và Luật nhân hệ số**:
    $$\text{Var}(aX) = a^2 \text{Var}(X)$$, và với các biến độc lập, $$\text{Var}\!\left(\sum_{i=1}^n X_i\right) = \sum_{i=1}^n \text{Var}(X_i)$$. Công thức này dẫn thẳng tới công thức khởi tạo trọng số **Xavier** ($$\text{Var}(w) = 1/n_{\text{in}}$$) để tín hiệu không phình to khi đi qua lớp rộng.
 
-4. **Hàm mất mát dưới cách nhìn Kỳ vọng (Expected Risk)**:
+4. **Hàm mất mát theo cách nhìn Kỳ vọng (Expected Risk)**:
    Mục tiêu lý tưởng của Deep Learning là cực tiểu hóa rủi ro kỳ vọng $$\mathbb{E}_{(x,y)\sim P_{\text{data}}}[\ell(f_\theta(x), y)]$$, và tập huấn luyện chỉ là trung bình thực nghiệm xấp xỉ kỳ vọng đó.
 
 ### Giải thích: Tính tay phương sai qua một nơ-ron tuyến tính để hiểu khởi tạo Xavier
@@ -114,7 +114,7 @@ Sử dụng phân phối xác suất để mô hình hóa sự bất định c�
 4. **Biến ngẫu nhiên:** liên kết giữa không gian mẫu trừu tượng và các đại lượng số cụ thể.
 5. **Liên hệ với tối ưu hóa:** nhiều bài toán tối ưu hóa phát sinh trực tiếp từ mô hình xác suất.
 
-Nắm vững các khái niệm nền tảng này giúp bạn tiếp cận thuận lợi những chủ đề nâng cao hơn như suy luận Bayes, ước lượng hợp lý cực đại và tối ưu hóa ngẫu nhiên — các thành phần phần chính của học máy và khoa học dữ liệu hiện đại.
+Nắm vững các khái niệm nền tảng này giúp bạn tiếp cận thuận lợi những chủ đề nâng cao hơn như suy luận Bayes, ước lượng hợp lý cực đại và tối ưu hóa ngẫu nhiên — các thành phần chính của học máy và khoa học dữ liệu hiện đại.
 
 <script>
 class MLEDemo {

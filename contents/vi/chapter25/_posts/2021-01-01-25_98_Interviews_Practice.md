@@ -48,7 +48,7 @@ Một mô hình y khoa trả về $$p(\text{bệnh}=1\mid\mathbf{x})=0.51$$. Hã
 
 **Thảo luận.** Với *aleatoric*, bản thân ảnh đầu vào vốn mơ hồ (ví dụ bị mờ do chuyển động hoặc hai dấu hiệu bệnh chồng lấn nhau), nên việc thu thập thêm dữ liệu cùng loại không đẩy xác suất về 0 hay 1. Với *epistemic*, mẫu đến từ máy quét hoặc bệnh viện mới mà mô hình chưa từng thấy nên bộ trọng số chưa đủ thông tin; bổ sung dữ liệu có nhãn trong miền mới sẽ làm phân bố hậu nghiệm tập trung hơn. Khi chạy nhiều lượt suy luận bằng *MC dropout* hoặc *deep ensemble*, các dự đoán sẽ ít biến động trong trường hợp *aleatoric* nhưng phân tán mạnh trong trường hợp *epistemic*.
 
-### Q2. Chính quy hóa L2 dưới cách nhìn tiên nghiệm Gauss
+### Q2. Chính quy hóa L2 theo cách nhìn tiên nghiệm Gauss
 
 Hãy chứng minh rằng việc cực đại hóa hậu nghiệm $$p(\mathbf{w}\mid\mathcal{D}) \propto p(\mathcal{D}\mid\mathbf{w})\,p(\mathbf{w})$$ với phân bố tiên nghiệm $$p(\mathbf{w})=\mathcal{N}(\mathbf{0},\lambda^{-1}I)$$ và mô hình quan sát Gauss (sai khác hằng số) tương đương với cực tiểu hóa MSE cộng số hạng phạt $$\frac{\lambda}{2}\|\mathbf{w}\|_2^2$$.
 
@@ -58,7 +58,7 @@ Hãy chứng minh rằng việc cực đại hóa hậu nghiệm $$p(\mathbf{w}\
 
 ### Q3. Vì sao mạng ước lượng điểm thường quá tự tin?
 
-Một mạng dùng hàm softmax được huấn luyện bằng cross-entropy trên tập dữ liệu sạch nhưng lại gán xác suất $$0.99$$ cho một lớp sai trên đầu vào ngoài phân bố (OOD). Dưới cách nhìn Bayes, quy trình huấn luyện đã bỏ qua yếu tố nào?
+Một mạng dùng hàm softmax được huấn luyện bằng cross-entropy trên tập dữ liệu sạch nhưng lại gán xác suất $$0.99$$ cho một lớp sai trên đầu vào ngoài phân bố (OOD). Theo cách nhìn Bayes, quy trình huấn luyện đã bỏ qua yếu tố nào?
 
 **Gợi ý.** Huấn luyện chuẩn chỉ tìm một bộ trọng số $$\mathbf{w}_{\mathrm{MAP}}$$ (hoặc một điểm nghiệm SGD) rồi dùng $$p(y\mid\mathbf{x},\mathbf{w}_{\mathrm{MAP}})$$ thay cho $$p(y\mid\mathbf{x},\mathcal{D})$$.
 

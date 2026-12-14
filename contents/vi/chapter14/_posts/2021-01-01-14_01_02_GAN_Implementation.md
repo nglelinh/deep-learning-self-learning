@@ -314,7 +314,7 @@ GAN cũng có liên hệ gần với bài toán mẫu đối kháng (*adversaria
 
 Ngoài nhiệm vụ sinh mẫu, GAN còn hỗ trợ học bán giám sát (*semi-supervised learning*). Khi mở rộng bộ phân biệt để vừa phân biệt thật/giả vừa phân loại nhãn trên phần dữ liệu có nhãn, mô hình có thể khai thác thêm tập dữ liệu lớn không nhãn nhằm cải thiện hiệu năng phân loại trong bối cảnh thiếu nhãn.
 
-Từ cách nhìn học tăng cường (RL), bộ sinh không nhận nhãn đầu ra trực tiếp mà học qua tín hiệu đánh giá từ bộ phân biệt — tương tự tác nhân học từ phần thưởng (*reward*) trong các phương pháp policy gradient. Mối liên hệ này tạo tiền đề cho nhiều hướng kết hợp giữa huấn luyện đối kháng và học tăng cường.
+Theo cách nhìn học tăng cường (RL), bộ sinh không nhận nhãn đầu ra trực tiếp mà học qua tín hiệu đánh giá từ bộ phân biệt — tương tự tác nhân học từ phần thưởng (*reward*) trong các phương pháp policy gradient. Mối liên hệ này tạo tiền đề cho nhiều hướng kết hợp giữa huấn luyện đối kháng và học tăng cường.
 
 ## 6. Các bài báo nền tảng
 

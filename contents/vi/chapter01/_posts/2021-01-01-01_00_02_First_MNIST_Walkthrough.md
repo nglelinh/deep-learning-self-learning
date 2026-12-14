@@ -9,7 +9,7 @@ categories:
 - chapter01
 ---
 
-Mọi ngôn ngữ lập trình đều có bài mở đầu `"Hello, World!"`, và trong thế giới Deep Learning, **"Hello, World!" chính là nhận diện chữ số viết tay MNIST**. Bộ dữ liệu gồm 70{,}000 ảnh chữ số từ 0 đến 9 do Yann LeCun và cộng sự tập hợp từ cuối thập niên 1990 đủ nhỏ để chạy trong vài giây trên máy tính cá nhân, nhưng lại chứa đầy đủ mọi thành phần phần chính của một hệ thống Học sâu thực thụ: chuẩn hóa tensor, thiết kế kiến trúc nhiều tầng, tính Cross-Entropy và chạy vòng lặp tối ưu. Bài thực hành này dẫn bạn đi từng dòng code để thực sự "chạm tay" vào mạng nơ-ron đầu tiên.
+Mọi ngôn ngữ lập trình đều có bài mở đầu `"Hello, World!"`, và trong thế giới Deep Learning, **"Hello, World!" chính là nhận diện chữ số viết tay MNIST**. Bộ dữ liệu gồm 70{,}000 ảnh chữ số từ 0 đến 9 do Yann LeCun và cộng sự tập hợp từ cuối thập niên 1990 đủ nhỏ để chạy trong vài giây trên máy tính cá nhân, nhưng lại chứa đầy đủ mọi thành phần chính của một hệ thống Học sâu thực thụ: chuẩn hóa tensor, thiết kế kiến trúc nhiều tầng, tính Cross-Entropy và chạy vòng lặp tối ưu. Bài thực hành này dẫn bạn đi từng dòng code để thực sự "chạm tay" vào mạng nơ-ron đầu tiên.
 
 ## Kiến thức cần nhớ: Bốn thành phần trong một Pipeline Huấn luyện PyTorch chuẩn
 

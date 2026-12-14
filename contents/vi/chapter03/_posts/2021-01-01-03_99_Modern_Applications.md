@@ -39,7 +39,7 @@ Giả sử bạn huấn luyện một mạng có $$L = 100$$ tầng giống nhau
    - **Tổng VRAM đỉnh**: chỉ khoảng **$$2{,}000\text{ MB}\; (2\text{ GB})$$**—**tiết kiệm gấp 5 lần bộ nhớ VRAM!**
    - **Chi phí phải trả**: mỗi tầng được forward thêm 1 lần nữa (tổng thời gian 1 bước tăng khoảng 25–33%, đổi lại bạn chạy vừa mô hình lớn gấp 5 lần trên cùng một GPU!).
 
-# Tùy chọn: Lan truyền ngược dưới cách nhìn trình biên dịch
+# Tùy chọn: Lan truyền ngược theo cách nhìn trình biên dịch
 
 > Bài này là **tùy chọn** và **không** thay thế lý thuyết về hàm mất mát, gradient descent hay lan truyền ngược. Mục đích của bài là kết nối các thuật toán nền tảng đó với trình biên dịch và nhân tính toán (*kernel*) dùng trong thực tế huấn luyện từ sau năm 2022.
 
