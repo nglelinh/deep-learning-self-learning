@@ -19,7 +19,7 @@ Khi Vision Transformer (ViT) xuất hiện năm 2020, từng có dự đoán r�
 2. **Kiến trúc lai (Hybrid CNN–Transformer)**:
    Kết hợp tầng tích chập ở các giai đoạn đầu (khai thác thiên kiến cục bộ và hạ độ phân giải nhanh) với tầng Self-Attention ở giai đoạn sâu (mô hình hóa ngữ cảnh toàn cục), như trong CoAtNet hay FasterViT.
 3. **Vai trò chính trong Mô hình Nền tảng và Phát hiện Vật thể**:
-   Dù SAM hay DINOv2 dùng encoder ViT, các bộ phát hiện thời gian thực (họ YOLO v8–v11) và decoder phân đoạn ảnh y khoa (U-Net hiện đại) vẫn xây dựng cơ sở trên tích chập.
+   Dù SAM hay DINOv2 dùng encoder ViT, các bộ phát hiện thời gian thực (họ YOLO v8–v11) và decoder phân đoạn ảnh y khoa (U-Net hiện đại) vẫn dựa trên tích chập.
 4. **Đánh đổi Độ phức tạp: $$O(N)$$ của CNN vs. $$O(N^2)$$ của Attention**:
    Với ảnh độ phân giải cực cao (ảnh vệ tinh, ảnh giải phẫu bệnh học), chi phí bậc hai theo số patch của Self-Attention tăng vọt, khiến CNN tuyến tính theo số pixel vẫn giữ ưu thế áp đảo về độ trễ và năng lượng.
 

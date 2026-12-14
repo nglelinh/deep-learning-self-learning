@@ -9,7 +9,7 @@ categories:
 lang: vi
 ---
 
-Một trong những khoảnh khắc "vỡ òa" lớn nhất khi học Deep Learning là nhận ra rằng những hàm mất mát tưởng như được nghĩ ra một cách tùy hứng—MSE cho hồi quy, Binary Cross-Entropy cho phân loại nhị phân, Categorical Cross-Entropy cho đa lớp—thực chất đều là **cùng một nguyên lý duy nhất** đội những chiếc mặt nạ khác nhau: **Ước lượng Hợp lý Cực đại (Maximum Likelihood Estimation — MLE)**. Bài học này mở khóa chiếc liên kết vĩ đại giữa thống kê và tối ưu hóa, giúp bạn hiểu sâu *tại sao* ta lại huấn luyện mạng nơ-ron bằng chính các hàm mất mát đó.
+Một trong những khoảnh khắc "vỡ òa" lớn nhất khi học Deep Learning là nhận ra rằng những hàm mất mát tưởng như được nghĩ ra một cách tùy hứng—MSE cho hồi quy, Binary Cross-Entropy cho phân loại nhị phân, Categorical Cross-Entropy cho đa lớp—thực chất đều là **cùng một nguyên lý duy nhất** đội những chiếc mặt nạ khác nhau: **Ước lượng Hợp lý Cực đại (Maximum Likelihood Estimation — MLE)**. Bài học này mở khóa mối liên kết vĩ đại giữa thống kê và tối ưu hóa, giúp bạn hiểu sâu *tại sao* ta lại huấn luyện mạng nơ-ron bằng chính các hàm mất mát đó.
 
 ## Kiến thức cần nhớ: Bốn phần chính của Hàm Hợp lý và MLE
 

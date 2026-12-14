@@ -12,7 +12,7 @@ lesson_type: optional
 
 Một câu hỏi rất thực tế mà nhiều kỹ sư trẻ đặt ra trong giai đoạn 2022–2026 là: *"Khi đã có PyTorch, JAX, FlashAttention và các mô hình nền tảng hàng trăm tỷ tham số chạy sẵn qua API, liệu tôi còn cần học giải tích đa biến, giá trị riêng hay xác suất làm gì nữa?"* Thực tế tại các phòng thí nghiệm AI hàng đầu cho thấy điều hoàn toàn ngược lại: chính ở biên giới hiện đại—từ tinh chỉnh mô hình hạng thấp (LoRA), mạng nơ-ron tích hợp vật lý (PINN), cho tới mô hình sinh Diffusion và căn chỉnh RLHF—toán học nền tảng lại là thứ phân biệt người chỉ biết gọi thư viện với kỹ sư có thể chẩn đoán, tối ưu và sáng tạo kiến trúc mới.
 
-## Kiến thức cần nhớ: Bốn chuyển từ Toán nền tảng Chương 00 đến Deep Learning 2022–2026
+## Kiến thức cần nhớ: Bốn bước chuyển từ Toán nền tảng Chương 00 đến Deep Learning 2022–2026
 
 1. **Đại số tuyến tính hạng thấp $$\to$$ Tinh chỉnh hiệu quả tham số (LoRA / QLoRA)**:
    Thay vì cập nhật toàn bộ ma trận trọng số $$\mathbf{W} \in \mathbb{R}^{d \times d}$$ của LLM, LoRA phân rã độ lệch $$\Delta \mathbf{W} = \mathbf{B}\mathbf{A}$$ với hạng $$r \ll d$$, cắt giảm tới >99% số tham số huấn luyện mà vẫn giữ nguyên hiệu năng.

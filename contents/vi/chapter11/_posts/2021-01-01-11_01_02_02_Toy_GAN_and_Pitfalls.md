@@ -233,7 +233,7 @@ Bài hướng dẫn này xây dựng khung học dựa trên năng lượng (*en
 
 **["NADE: The Neural Autoregressive Distribution Estimator" (2011)](http://proceedings.mlr.press/v15/larochelle11a.html)**  
 *Tác giả*: Hugo Larochelle, Iain Murray  
-Bài báo giới thiệu NADE, một mô hình tự hồi quy sử dụng mạng nơ-ron chia sẻ trọng số để tính chính xác và hiệu quả tích phân rã $$p(\mathbf{x}) = \prod_i p(x_i|\mathbf{x}_{<i})$$. Nhờ chia sẻ tham số thay vì huấn luyện mạng riêng cho từng phân phối điều kiện, NADE vừa giảm chi phí tính toán vừa hạn chế quá khớp, đồng thời đạt kết quả cạnh tranh với máy Boltzmann hạn chế (RBM). NADE xây dựng cơ sở trực tiếp cho các kiến trúc tự hồi quy về sau như PixelRNN/PixelCNN cho ảnh và WaveNet cho âm thanh.
+Bài báo giới thiệu NADE, một mô hình tự hồi quy sử dụng mạng nơ-ron chia sẻ trọng số để tính chính xác và hiệu quả tích phân rã $$p(\mathbf{x}) = \prod_i p(x_i|\mathbf{x}_{<i})$$. Nhờ chia sẻ tham số thay vì huấn luyện mạng riêng cho từng phân phối điều kiện, NADE vừa giảm chi phí tính toán vừa hạn chế quá khớp, đồng thời đạt kết quả cạnh tranh với máy Boltzmann hạn chế (RBM). NADE mở đường trực tiếp cho các kiến trúc tự hồi quy về sau như PixelRNN/PixelCNN cho ảnh và WaveNet cho âm thanh.
 
 **["Auto-Encoding Variational Bayes" (2014)](https://arxiv.org/abs/1312.6114)**  
 *Tác giả*: Diederik P. Kingma, Max Welling  

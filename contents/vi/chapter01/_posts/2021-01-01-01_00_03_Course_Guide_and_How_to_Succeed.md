@@ -182,7 +182,7 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 ## Lộ trình phía trước
 
 Học sâu là lĩnh vực thay đổi nhanh chóng. Khóa học hướng tới việc trang bị:
-- **Cơ sở** về mạng nơ-ron.
+- **Kiến thức cơ bản** về mạng nơ-ron.
 - **Kỹ năng thực hành** xây dựng và huấn luyện mô hình.
 - **Hiểu biết hệ thống** về các kiến trúc hiện đại.
 - **Sự chuẩn bị cần thiết** cho nghiên cứu và ứng dụng nâng cao.

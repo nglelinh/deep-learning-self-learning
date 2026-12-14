@@ -336,7 +336,7 @@ Faster R-CNN thay thế *selective search* bằng Mạng đề xuất vùng (RPN
 
 **["You Only Look Once: Unified, Real-Time Object Detection" (2016)](https://arxiv.org/abs/1506.02640)**  
 *Tác giả*: Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi  
-YOLO đặt bài toán phát hiện đối tượng thành bài toán hồi quy trực tiếp từ pixel ảnh sang tọa độ hộp bao và xác suất lớp trong một lượt lan truyền xuôi duy nhất, đạt tốc độ thời gian thực (45 FPS). Bằng cách chia ảnh thành lưới và để mỗi ô dự đoán trực tiếp, YOLO loại bỏ hoàn toàn giai đoạn đề xuất vùng. Tuy độ chính xác ban đầu thấp hơn Faster R-CNN (nhất là với đối tượng nhỏ), tốc độ của YOLO mở ra khả năng ứng dụng trong xe tự lái và robot, làm cơ sở cho dòng bộ phát hiện một giai đoạn.
+YOLO đặt bài toán phát hiện đối tượng thành bài toán hồi quy trực tiếp từ pixel ảnh sang tọa độ hộp bao và xác suất lớp trong một lượt lan truyền xuôi duy nhất, đạt tốc độ thời gian thực (45 FPS). Bằng cách chia ảnh thành lưới và để mỗi ô dự đoán trực tiếp, YOLO loại bỏ hoàn toàn giai đoạn đề xuất vùng. Tuy độ chính xác ban đầu thấp hơn Faster R-CNN (nhất là với đối tượng nhỏ), tốc độ của YOLO mở ra khả năng ứng dụng trong xe tự lái và robot, mở đường cho dòng bộ phát hiện một giai đoạn.
 
 **["Feature Pyramid Networks for Object Detection" (2017)](https://arxiv.org/abs/1612.03144)**  
 *Tác giả*: Tsung-Yi Lin, Piotr Dollár, Ross Girshick, Kaiming He, Bharath Hariharan, Serge Belongie  

@@ -18,7 +18,7 @@ Năm 2014, Dzmitry Bahdanau, Kyunghyun Cho và Yoshua Bengio công bố bài bá
 2. **Bahdanau Attention (Additive / Concat Attention, 2015)**:
    Tính điểm khớp bằng một mạng MLP 1 tầng ẩn: $$e_{ti} = v_a^T \tanh(W_a s_{t-1} + U_a h_i)$$, kết hợp trạng thái giải mã trước đó $$s_{t-1}$$ với từng trạng thái mã hóa $$h_i$$.
 3. **Luong Attention (Multiplicative / Dot-Product Attention, 2015)**:
-   Thay MLP cộng tính bằng phép nhân trực tiếp $$e_{ti} = s_t^T W_a h_i$$ (hoặc $$s_t^T h_i$$), tận dụng phép nhân ma trận siêu nhanh trên GPU và xây dựng cơ sở trực tiếp cho Transformer.
+   Thay MLP cộng tính bằng phép nhân trực tiếp $$e_{ti} = s_t^T W_a h_i$$ (hoặc $$s_t^T h_i$$), tận dụng phép nhân ma trận siêu nhanh trên GPU và mở đường trực tiếp cho Transformer.
 4. **Tính diễn giải qua bản đồ gióng hàng (Alignment Heatmap)**:
    Hàng $$t$$ của ma trận $$\alpha$$ cho biết khi sinh từ đích thứ $$t$$, mô hình đang "nhìn" vào những từ nguồn nào — thậm chí xử lý mượt mà hiện tượng đảo trật tự từ giữa tiếng Anh (*"white house"*) và tiếng Việt (*"nhà trắng"*).
 

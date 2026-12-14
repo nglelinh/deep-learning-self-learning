@@ -252,7 +252,7 @@ RNN hai chiều (Bidirectional RNN) mở rộng mô hình gốc bằng cách x�
 
 **["Finding Structure in Time" (1990)](https://doi.org/10.1207/s15516709cog1402_1)**  
 *Tác giả*: Jeffrey L. Elman  
-Bài báo này giới thiệu Simple Recurrent Network (SRN), còn gọi là mạng Elman, và chứng minh kết nối hồi quy có thể học các mẫu theo thời gian. Elman cho thấy RNN có thể dự đoán từ tiếp theo trong các câu đơn giản và tự khám phá cấu trúc ngữ pháp mà không cần luật định nghĩa sẵn. Trạng thái ẩn tự hình thành biểu diễn nội bộ cho các từ loại (danh từ, động từ) và quan hệ tuần tự chỉ từ nhiệm vụ dự đoán. Công trình này làm cơ sở cho việc ứng dụng RNN trong mô hình hóa chuỗi, đồng thời cho thấy không gian trạng thái ẩn của mạng neuron có thể tự tổ chức thành những biểu diễn có thể diễn giải được.
+Bài báo này giới thiệu Simple Recurrent Network (SRN), còn gọi là mạng Elman, và chứng minh kết nối hồi quy có thể học các mẫu theo thời gian. Elman cho thấy RNN có thể dự đoán từ tiếp theo trong các câu đơn giản và tự khám phá cấu trúc ngữ pháp mà không cần luật định nghĩa sẵn. Trạng thái ẩn tự hình thành biểu diễn nội bộ cho các từ loại (danh từ, động từ) và quan hệ tuần tự chỉ từ nhiệm vụ dự đoán. Công trình này mở đường cho việc ứng dụng RNN trong mô hình hóa chuỗi, đồng thời cho thấy không gian trạng thái ẩn của mạng neuron có thể tự tổ chức thành những biểu diễn có thể diễn giải được.
 
 **["Learning to Forget: Continual Prediction with LSTM" (2000)](https://doi.org/10.1162/089976600300015015)**  
 *Tác giả*: Felix A. Gers, Jürgen Schmidhuber, Fred Cummins  

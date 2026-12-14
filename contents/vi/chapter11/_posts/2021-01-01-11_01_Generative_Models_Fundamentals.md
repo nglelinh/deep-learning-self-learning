@@ -16,7 +16,7 @@ Trước khi bước vào từng kiến trúc chuyên sâu như Autoencoder, VAE
 - **Bản chất học mật độ dữ liệu:** Mọi mô hình sinh đều hướng tới việc xấp xỉ $$p_{\text{data}}(\mathbf{x})$$, khác biệt nằm ở việc chúng xấp xỉ *trực tiếp hàm mật độ* hay *trực tiếp bộ lấy mẫu*.
 - **Tam giác đánh đổi của mô hình sinh:** Ba thuộc tính khó đồng thời đạt tối ưu tuyệt đối — chất lượng mẫu cao, độ phủ phân phối (đa dạng) rộng, và tốc độ lấy mẫu nhanh.
 - **Kết nối lý thuyết sang mã nguồn:** Liên kết bài **11-01-01 (Lý thuyết)** về MLE/KL/ELBO với bài **11-01-02 (Cài đặt)** để kiểm chứng trực tiếp sự đánh đổi trên dữ liệu thật.
-- **Bước đệm tới mô hình hiện đại:** Xây dựng cơ sở để đọc hiểu cách khuếch tán (Diffusion) và Flow Matching dung hòa các đánh đổi của thế hệ cổ điển.
+- **Bước đệm tới mô hình hiện đại:** Chuẩn bị để đọc hiểu cách khuếch tán (Diffusion) và Flow Matching dung hòa các đánh đổi của thế hệ cổ điển.
 
 ### Giải thích: Đối chiếu tốc độ sinh và khả năng tính xác suất trên một ảnh $$32 \times 32 \times 3$$
 
