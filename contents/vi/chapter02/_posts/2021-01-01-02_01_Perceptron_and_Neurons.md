@@ -11,7 +11,7 @@ categories:
 
 Từng có thời điểm năm 1969, cuốn sách *Perceptrons* của Marvin Minsky và Seymour Papert đã chứng minh rằng một Perceptron đơn lẻ hoàn toàn bất lực trước một cổng logic cực kỳ đơn giản: **phép XOR**—gây ra "mùa đông AI" đầu tiên kéo dài hơn một thập kỷ. Vì sao một phép tính nhỏ bé như XOR lại đánh bại được Perceptron? Câu trả lời nằm ngay trong hình học của phương trình $$\mathbf{w}^\top \mathbf{x} + b = 0$$: một nơ-ron đơn chỉ biết kẻ **một đường thẳng duy nhất**. Bài học này phân tích sâu cấu tạo toán học, trực giác siêu phẳng và giới hạn tuyến tính của Perceptron để thấy rõ vì sao ta buộc phải xây dựng mạng nhiều tầng.
 
-## Kiến thức cần nhớ: Bốn mảnh ghép phần chính của Perceptron và Nơ-ron Nhân tạo
+## Kiến thức cần nhớ: Bốn mảnh ghép chính của Perceptron và Nơ-ron Nhân tạo
 
 1. **Tổng có trọng số và Độ lệch (Weighted Sum & Bias)**:
    Vector trọng số $$\mathbf{w}$$ quyết định **hướng** (vector pháp tuyến) và độ nhạy của ranh giới quyết định; còn bias $$b$$ dịch chuyển siêu phẳng ra khỏi gốc tọa độ để khớp dữ liệu tự do hơn.

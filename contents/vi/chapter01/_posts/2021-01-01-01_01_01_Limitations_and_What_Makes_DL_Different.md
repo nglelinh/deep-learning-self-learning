@@ -38,7 +38,7 @@ Con số khủng khiếp này chứng minh một sự thật sâu sắc: **Học
 
 ## Lợi thế của học sâu
 
-Học sâu trở thành hướng tiếp cận chủ đạo trong nhiều bài toán trí tuệ nhân tạo vì nó giải quyết được những hạn chế phần chính của học máy truyền thống.
+Học sâu trở thành hướng tiếp cận chủ đạo trong nhiều bài toán trí tuệ nhân tạo vì nó giải quyết được những hạn chế chính của học máy truyền thống.
 
 ## Hạn chế của học máy truyền thống
 

@@ -39,7 +39,7 @@ Xét một bản đồ đặc trưng kích thước $$56 \times 56$$ (tổng c�
 
 > Bài này là **tùy chọn** và **không** trình bày lại toán tích chập, tầng gộp hay lịch sử LeNet–ResNet. Nội dung tập trung cập nhật những kiến trúc và cách triển khai phổ biến trong thị giác máy tính từ sau năm 2022.
 
-Phép tính phần chính của tích chập $$(\mathbf{x} * \mathbf{k})_{i} = \sum_{u} x_{i+u}\,k_{u}$$ không thay đổi. Điều thay đổi nằm ở **thiết kế kiến trúc tổng thể** (như ConvNeXt) và **cách sử dụng** (dùng các mạng xương sống tích chập hoặc lai, thường được đóng băng trọng số, trong các mô hình nền tảng thị giác).
+Phép tính chính của tích chập $$(\mathbf{x} * \mathbf{k})_{i} = \sum_{u} x_{i+u}\,k_{u}$$ không thay đổi. Điều thay đổi nằm ở **thiết kế kiến trúc tổng thể** (như ConvNeXt) và **cách sử dụng** (dùng các mạng xương sống tích chập hoặc lai, thường được đóng băng trọng số, trong các mô hình nền tảng thị giác).
 
 ## 1. ConvNeXt: Hiện đại hóa ConvNet bằng Quy trình Huấn luyện Transformer
 

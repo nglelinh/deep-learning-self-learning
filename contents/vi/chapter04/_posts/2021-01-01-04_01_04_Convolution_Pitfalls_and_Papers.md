@@ -74,7 +74,7 @@ Với nhân gốc $$k = 3$$ và hệ số giãn $$d$$, kích thước cửa sổ
 - Tạo đường dẫn trực tiếp cho tín hiệu và gradient đi qua nhiều tầng.
 - Cho phép huấn luyện hiệu quả các mạng rất sâu (trên 100 tầng).
 - Biểu thức đầu ra: $$\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$$.
-- Đóng góp phần chính của kiến trúc ResNet (2015).
+- Đóng góp chính của kiến trúc ResNet (2015).
 
 ### Tích chập Tách theo Chiều sâu (*Depthwise Separable Convolutions*)
 - Tách phép tích chập chuẩn thành hai bước: *depthwise* và *pointwise*.

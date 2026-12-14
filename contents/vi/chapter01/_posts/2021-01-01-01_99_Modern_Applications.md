@@ -83,7 +83,7 @@ Các thế hệ [LLaMA](https://arxiv.org/abs/2302.13971), [Llama 2](https://arx
 
 ## 5. Vai trò của bài này đối với phần chính
 
-Các bài *Học sâu là gì* và *Bước đầu với MNIST* vẫn là nền tảng định nghĩa lĩnh vực. Bài tùy chọn này chỉ cập nhật *điểm khởi đầu thực tế* vào năm 2026 — gồm trọng số tiền huấn luyện, kho mô hình và cách phân bổ ngân sách theo quy luật mở rộng — chứ không thay đổi khái niệm phần chính của mạng nơ-ron.
+Các bài *Học sâu là gì* và *Bước đầu với MNIST* vẫn là nền tảng định nghĩa lĩnh vực. Bài tùy chọn này chỉ cập nhật *điểm khởi đầu thực tế* vào năm 2026 — gồm trọng số tiền huấn luyện, kho mô hình và cách phân bổ ngân sách theo quy luật mở rộng — chứ không thay đổi khái niệm chính của mạng nơ-ron.
 
 ## Video tham khảo
 

@@ -33,7 +33,7 @@ Giả sử mạng nơ-ron của bạn có $$P = 1{,}000{,}000$$ tham số và 1 
 
 Chính sự chênh lệch tốc độ hàng trăm nghìn lần này biến việc huấn luyện mạng hàng trăm tỷ tham số từ điều bất khả thi thành hiện thực hàng ngày.
 
-Phần này trình bày thuật toán lan truyền ngược (*backpropagation*) — cơ chế tính gradient phần chính của học sâu:
+Phần này trình bày thuật toán lan truyền ngược (*backpropagation*) — cơ chế tính gradient chính của học sâu:
 
 1. **Lý thuyết và ví dụ tính toán** — khái niệm, nền tảng toán học và ví dụ số từng bước
 2. **Triển khai** — cài đặt từ đầu bằng NumPy và bằng PyTorch, các bài báo nền tảng, lỗi thường gặp và điểm chính

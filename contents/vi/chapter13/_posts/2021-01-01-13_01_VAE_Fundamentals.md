@@ -11,7 +11,7 @@ categories:
 
 Nếu Autoencoder là chiếc máy ảnh kỹ thuật số chỉ biết nén và giải nén lại đúng bức ảnh bạn chụp, thì Variational Autoencoder giống như một nhà điêu khắc nắm được toàn bộ giải phẫu học: chỉ cần một tọa độ ngẫu nhiên từ phân phối chuẩn, nó có thể tạc nên một tác phẩm mới chưa từng tồn tại. Mục tổng quan này kết nối trực giác xác suất, nền tảng lý thuyết ELBO và bài cài đặt PyTorch thành một mạch học thống nhất.
 
-## Kiến thức cần nhớ: Bốn mảnh ghép phần chính của bài học VAE
+## Kiến thức cần nhớ: Bốn mảnh ghép chính của bài học VAE
 
 - **Sự khác biệt cấu trúc với Autoencoder:** Chuyển từ mã ẩn xác định $$\mathbf{z} = f(\mathbf{x})$$ sang tham số phân phối $$(\boldsymbol{\mu}(\mathbf{x}), \log\boldsymbol{\sigma}^2(\mathbf{x}))$$.
 - **Cân bằng sinh mẫu và tái tạo:** Nắm vững vai trò của hai số hạng trong ELBO và cách tham số $$\beta$$ điều chỉnh sự đánh đổi giữa độ nét tái tạo và độ mượt không gian ẩn.

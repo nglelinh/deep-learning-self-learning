@@ -45,7 +45,7 @@ Chuẩn bị phỏng vấn Deep Learning mà chỉ học tủ danh sách câu h�
 
 ## Giới thiệu cuốn sách
 
-**Deep Learning Interviews** (ấn bản thứ hai) của **Shlomo Kashani** và **Amir Ivry** là tuyển tập các bài toán phỏng vấn và thi cử có lời giải chi tiết, bao phủ nhiều chủ đề phần chính của trí tuệ nhân tạo. Sách phù hợp cho học viên cao học và ứng viên cần trình bày rõ ràng dưới áp lực thời gian, đồng thời có thể dùng như danh mục kiểm tra kiến thức nền tảng cho nghiên cứu.
+**Deep Learning Interviews** (ấn bản thứ hai) của **Shlomo Kashani** và **Amir Ivry** là tuyển tập các bài toán phỏng vấn và thi cử có lời giải chi tiết, bao phủ nhiều chủ đề chính của trí tuệ nhân tạo. Sách phù hợp cho học viên cao học và ứng viên cần trình bày rõ ràng dưới áp lực thời gian, đồng thời có thể dùng như danh mục kiểm tra kiến thức nền tảng cho nghiên cứu.
 
 Khóa học này **không** sao chép lại nội dung sách. Bạn hãy truy cập trực tiếp các nguồn chính thức:
 

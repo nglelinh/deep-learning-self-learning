@@ -258,7 +258,7 @@ for s in [1, 1000, 4000, 10000]:
 3. Các dòng mô hình tiêu biểu như BERT, GPT và ViT đều kế thừa cùng một lõi kiến trúc.
 4. Phần lớn sự cố trong thực tế xuất phát từ **mặt nạ, mã hóa vị trí, độ chính xác số học và chi phí $$O(L^2)$$**.
 
-Bạn đã hoàn thành mạch kiến thức phần chính của Chương 08 từ giới thiệu, lý thuyết, cài đặt đến thử nghiệm và gỡ lỗi. Để quan sát trực tiếp một mô hình GPT-2 đã tiền huấn luyện mà không cần tự huấn luyện, hãy tiếp tục với bài **08-02 Transformer Explainer**.
+Bạn đã hoàn thành mạch kiến thức chính của Chương 08 từ giới thiệu, lý thuyết, cài đặt đến thử nghiệm và gỡ lỗi. Để quan sát trực tiếp một mô hình GPT-2 đã tiền huấn luyện mà không cần tự huấn luyện, hãy tiếp tục với bài **08-02 Transformer Explainer**.
 
 ## Video tham khảo
 

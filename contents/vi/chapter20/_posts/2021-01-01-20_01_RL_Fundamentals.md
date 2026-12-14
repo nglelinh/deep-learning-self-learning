@@ -11,7 +11,7 @@ categories:
 
 Điểm nổi bật của **Q-Learning** (Chris Watkins, 1989) là tác tử không cần ai đưa cho bản đồ xác suất của môi trường, cũng không cần chờ tới cuối ván mới rút kinh nghiệm — chỉ sau *một bước đi duy nhất* từ trạng thái $$s$$ sang $$s'$$, nó đã có thể tự hiệu chỉnh niềm tin của mình bằng sai số thời gian TD (*Temporal Difference Error*). Bài học nền tảng này dẫn bạn qua phương trình Bellman, sự khác biệt tinh tế giữa on-policy (SARSA) và off-policy (Q-Learning), cùng vòng lặp cài đặt bảng Q hoàn chỉnh.
 
-## Kiến thức cần nhớ: Khung toán học phần chính của MDP và Q-Learning
+## Kiến thức cần nhớ: Khung toán học chính của MDP và Q-Learning
 
 - **Phương trình kỳ vọng và tối ưu Bellman:** Thiết lập điều kiện điểm bất động cho $$V^*(s) = \max_a Q^*(s, a)$$ và $$Q^*(s, a) = R(s,a) + \gamma \sum_{s'} P(s'\mid s,a)\max_{a'} Q^*(s', a')$$.
 - **Bootstrapping và sai số TD ($$\delta_t$$):** Thay vì dùng tổng phần thưởng thật đến hết tập (Monte Carlo — phương sai cao), dùng ngay ước lượng $$r + \gamma \max_{a'} Q(s', a')$$ làm mục tiêu cập nhật tại mỗi bước.

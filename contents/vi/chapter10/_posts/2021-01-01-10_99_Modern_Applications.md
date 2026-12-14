@@ -88,7 +88,7 @@ Nhóm tác giả báo cáo giúp giảm đáng kể số bước huấn luyện 
 
 ## 6. Phần bổ sung so với nội dung chính
 
-Bạn nên nắm vững Adam và phần so sánh trên hàm Rosenbrock trước. Bài này chỉ bổ sung các phương pháp **sau AdamW** xuất hiện trong nghiên cứu và thử nghiệm giai đoạn 2023–2026, không thay thế phần cài đặt bộ tối ưu phần chính của chương.
+Bạn nên nắm vững Adam và phần so sánh trên hàm Rosenbrock trước. Bài này chỉ bổ sung các phương pháp **sau AdamW** xuất hiện trong nghiên cứu và thử nghiệm giai đoạn 2023–2026, không thay thế phần cài đặt bộ tối ưu chính của chương.
 
 ## Video tham khảo
 

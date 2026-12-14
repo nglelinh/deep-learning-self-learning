@@ -167,7 +167,7 @@ print("4. Weight updates (learning from mistakes)")
 
 ### Phân tích đoạn mã
 
-Ví dụ đơn giản này minh họa đầy đủ các nguyên lý phần chính của học sâu:
+Ví dụ đơn giản này minh họa đầy đủ các nguyên lý chính của học sâu:
 
 **1. Thiết kế kiến trúc:** Ba tầng liên tiếp biến đổi đầu vào 784 chiều thành đầu ra 10 chiều thông qua các tầng biểu diễn trung gian.
 
@@ -223,7 +223,7 @@ Hiệu quả của học sâu hiện đại bắt nguồn từ sự kết hợp 
 
 - **Đổi mới kiến trúc:** Các kiến trúc như CNN, ResNet hay Transformer đưa vào thiên kiến quy nạp (*inductive bias*) phù hợp với cấu trúc bài toán, giúp mô hình học hiệu quả hơn.
 - **Quy mô dữ liệu:** Tập dữ liệu lớn, đa dạng và có chất lượng cao cung cấp thông tin cần thiết để mạng học được biểu diễn bền vững và khái quát tốt.
-- **Năng lực tính toán:** Phần cứng như GPU và TPU song song hóa các phép toán ma trận phần chính của mạng nơ-ron, rút ngắn thời gian huấn luyện từ nhiều tháng xuống còn vài giờ.
+- **Năng lực tính toán:** Phần cứng như GPU và TPU song song hóa các phép toán ma trận chính của mạng nơ-ron, rút ngắn thời gian huấn luyện từ nhiều tháng xuống còn vài giờ.
 
 Những tiến bộ của học sâu trong thực tế là kết quả đồng thời của cả ba yếu tố: kiến trúc tốt hơn (như Transformer), dữ liệu lớn hơn (văn bản và ảnh quy mô web) và năng lực tính toán mạnh hơn (cụm GPU, TPU). Không một yếu tố đơn lẻ nào có thể giải thích trọn vẹn sự phát triển của lĩnh vực.
 
@@ -249,7 +249,7 @@ Kết quả vượt trội của AlexNet tại cuộc thi ImageNet 2012 (tỷ l�
 
 **["Attention Is All You Need" (2017)](https://arxiv.org/abs/1706.03762)**  
 *Tác giả:* Ashish Vaswani và cộng sự (Google)  
-Bài báo giới thiệu kiến trúc Transformer — nền tảng của xử lý ngôn ngữ tự nhiên hiện đại và ngày càng mở rộng sang nhiều lĩnh vực khác. Bằng cách thay thế cơ chế hồi quy bằng cơ chế chú ý (*attention*), Transformer cho phép song song hóa cao trong huấn luyện và nắm bắt tốt các phụ thuộc tầm xa, trở thành kiến trúc phần chính của BERT, GPT và phần lớn mô hình ngôn ngữ lớn ngày nay.
+Bài báo giới thiệu kiến trúc Transformer — nền tảng của xử lý ngôn ngữ tự nhiên hiện đại và ngày càng mở rộng sang nhiều lĩnh vực khác. Bằng cách thay thế cơ chế hồi quy bằng cơ chế chú ý (*attention*), Transformer cho phép song song hóa cao trong huấn luyện và nắm bắt tốt các phụ thuộc tầm xa, trở thành kiến trúc chính của BERT, GPT và phần lớn mô hình ngôn ngữ lớn ngày nay.
 
 **["Deep Residual Learning for Image Recognition" (2016)](https://arxiv.org/abs/1512.03385)**  
 *Tác giả:* Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun  

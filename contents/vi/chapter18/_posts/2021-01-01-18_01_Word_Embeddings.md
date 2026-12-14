@@ -359,7 +359,7 @@ Mức độ phù hợp thường được tính bằng tích vô hướng hoặc
 Trong **mô hình hai tháp (*two-tower*)**, một tháp mã hóa người dùng và một tháp mã hóa nội dung/sản phẩm. Mô hình được huấn luyện sao cho các cặp `(user, item)` đã tương tác nằm gần nhau trong không gian nhúng, còn các cặp âm nằm xa nhau. Ưu điểm lớn khi triển khai quy mô lớn là có thể tính sẵn toàn bộ *item embedding*; khi phục vụ trực tuyến (*serving*), hệ thống chỉ cần mã hóa người dùng rồi tìm láng giềng gần nhất xấp xỉ (ANN) trên hàng tỷ mục.
 
 ![Two-tower: khớp hai vector 128-d]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
-*Hình: So khớp hai vector nhúng cùng số chiều (user và item) — cơ chế phần chính của truy xuất two-tower. (Minh họa từ video giải thích recommendation system)*
+*Hình: So khớp hai vector nhúng cùng số chiều (user và item) — cơ chế chính của truy xuất two-tower. (Minh họa từ video giải thích recommendation system)*
 
 So với Word2Vec, thay vì ngữ cảnh từ xung quanh, tín hiệu huấn luyện ở đây là **hành vi tương tác** (nhấp chuột, xem hết video, mua hàng). Giả thuyết phân bố trở thành: người dùng hoặc sản phẩm xuất hiện trong các ngữ cảnh tương tác tương tự sẽ có vector nhúng gần nhau.
 
