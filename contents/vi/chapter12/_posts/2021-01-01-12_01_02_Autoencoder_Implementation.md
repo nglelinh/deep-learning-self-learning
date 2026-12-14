@@ -30,7 +30,7 @@ Giả sử điểm ảnh thật là $$x = 0{,}9$$ và bộ giải mã dự đoá
 
 Phần cài đặt autoencoder gồm hai bài:
 
-1. **Cài đặt Chính** — xây dựng, huấn luyện và đánh giá tái tạo autoencoder chuẩn và khử nhiễu trên MNIST.
+1. **Cài đặt Cơ bản** — xây dựng, huấn luyện và đánh giá tái tạo autoencoder chuẩn và khử nhiễu trên MNIST.
 2. **Không gian Ẩn, Bài báo và Bẫy thường gặp** — nội suy mã ẩn, trực quan hóa không gian ẩn 2D, autoencoder tích chập, khái niệm liên quan và điểm chính.
 
 ## Video tham khảo

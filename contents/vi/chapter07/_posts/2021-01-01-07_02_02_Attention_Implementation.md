@@ -39,7 +39,7 @@ Phần toán học xác định rõ attention tính những đại lượng nào
 
 ## Các bài trong mục này
 
-1. **Cài đặt chính**  
+1. **Cài đặt cơ bản**  
    Cài đặt attention Bahdanau và scaled self-attention từ đầu, chạy ví dụ minh họa kiểu dịch máy và đối chiếu phiên bản NumPy với PyTorch.
 
 2. **Multi-Head, Papers và Cạm bẫy**  
@@ -56,7 +56,7 @@ Phần toán học xác định rõ attention tính những đại lượng nào
 | Padding mask khi huấn luyện theo batch | Tránh phân bổ trọng số vào các token `PAD` |
 | Reshape multi-head: `(B,L,H,d)` ↔ `(B,H,L,d)` | Hoán vị sai chiều làm trộn lẫn đặc trưng dù chương trình vẫn chạy không báo lỗi |
 
-Hãy bắt đầu từ bài **Cài đặt chính**, sau đó tiếp tục sang phần multi-head và các cạm bẫy thường gặp.
+Hãy bắt đầu từ bài **Cài đặt cơ bản**, sau đó tiếp tục sang phần multi-head và các cạm bẫy thường gặp.
 
 ## Video tham khảo
 

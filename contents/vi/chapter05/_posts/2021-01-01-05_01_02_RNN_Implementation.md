@@ -35,7 +35,7 @@ Lưu ý chi tiết thực tế: công thức tổng quát của `nn.RNN` trong P
 
 Phần cài đặt RNN gồm hai nội dung chính:
 
-1. **Triển khai Chính** — cài đặt RNN từ đầu bằng NumPy, dự đoán chuỗi và đối chiếu với PyTorch.
+1. **Triển khai Cơ bản** — cài đặt RNN từ đầu bằng NumPy, dự đoán chuỗi và đối chiếu với PyTorch.
 2. **Mô hình ngôn ngữ cấp ký tự, Papers và Bẫy thường gặp** — xây dựng mô hình ngôn ngữ, các khái niệm liên quan, bài báo nền tảng và lưu ý thực hành.
 
 ## Video tham khảo

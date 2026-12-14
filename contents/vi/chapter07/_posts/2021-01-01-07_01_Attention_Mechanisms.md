@@ -50,7 +50,7 @@ Phần này mở rộng sâu hơn so với bài cơ sở (07-01). Sau khi đã h
 |--------|-----|------------------|
 | 1 | **07-02-01 Toán học Attention** | Nắm chắc và tự viết lại được toàn bộ các công thức chính |
 | 2 | **07-02-02 Cài đặt** (tổng quan) | Đối chiếu từ công thức toán sang cấu trúc các module mã nguồn |
-| 3 | **07-02-02-01 Cài đặt chính** | Chạy và kiểm chứng được mã nguồn Bahdanau và self-attention |
+| 3 | **07-02-02-01 Cài đặt cơ bản** | Chạy và kiểm chứng được mã nguồn Bahdanau và self-attention |
 | 4 | **07-02-02-02 Multi-Head, Papers, Cạm bẫy** | Nắm vững multi-head, causal mask, tài liệu nền tảng và quy trình gỡ lỗi |
 
 Nếu một biểu thức trong bài **07-02-01** còn trừu tượng, bạn có thể xem trước đoạn mã minh họa tương ứng ở **07-02-02-01** rồi quay lại đối chiếu.

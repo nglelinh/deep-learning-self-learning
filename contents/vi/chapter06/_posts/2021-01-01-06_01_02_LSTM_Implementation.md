@@ -34,7 +34,7 @@ Giả sử bạn khai báo `lstm = nn.LSTM(input_size=64, hidden_size=128, num_l
 
 Phần cài đặt LSTM gồm hai nội dung chính:
 
-1. **Triển khai Chính** — xây dựng và huấn luyện LSTM bằng NumPy và PyTorch trên bài toán bộ nhớ tầm xa.
+1. **Triển khai Cơ bản** — xây dựng và huấn luyện LSTM bằng NumPy và PyTorch trên bài toán bộ nhớ tầm xa.
 2. **Phân tích Cổng, GRU và Bẫy thường gặp** — phân tích hoạt động của các cổng, so sánh LSTM với GRU, các bài báo nền tảng và lưu ý thực hành.
 
 ## Video tham khảo

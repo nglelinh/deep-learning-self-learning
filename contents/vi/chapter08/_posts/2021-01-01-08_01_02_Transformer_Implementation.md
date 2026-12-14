@@ -39,7 +39,7 @@ Phần lý thuyết mô tả các phép biến đổi toán học, còn phần c
 
 ## Các bài học trong mục này
 
-1. **Cài đặt chính**  
+1. **Cài đặt cơ bản**  
    Cài đặt từ đầu bằng PyTorch các khối scaled dot-product attention, multi-head attention, mã hóa vị trí, FFN và khối encoder.
 
 2. **Demo, bài báo và bẫy thường gặp**  
@@ -68,7 +68,7 @@ Token ids
 | Thống nhất `batch_first` | Mọi module dùng chung quy ước `(B, L, d)` hoặc `(L, B, d)` |
 | Chế độ `train` / `eval` | Đảm bảo gọi `model.eval()` khi suy luận để tắt dropout |
 
-Hãy bắt đầu với bài **Cài đặt chính**.
+Hãy bắt đầu với bài **Cài đặt cơ bản**.
 
 ## Video tham khảo
 

@@ -33,7 +33,7 @@ Chính sự khác biệt ở mẫu số $$\sqrt{\hat{v}_t}$$ này giải thích 
 
 Nội dung phần cài đặt bộ tối ưu gồm hai phần:
 
-1. **Cài đặt Chính** — cài đặt từ đầu các bộ tối ưu từ Momentum đến AdamW.
+1. **Cài đặt Cơ bản** — cài đặt từ đầu các bộ tối ưu từ Momentum đến AdamW.
 2. **So sánh, Bài báo và Cạm bẫy** — minh họa quỹ đạo 2D, so sánh trên bài toán phân loại, tổng hợp bài báo nền tảng và các lưu ý thực hành.
 
 ## Video tham khảo

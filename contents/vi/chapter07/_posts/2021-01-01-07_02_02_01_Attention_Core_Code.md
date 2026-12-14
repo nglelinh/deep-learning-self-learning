@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 07-02-02-01 Cài đặt Attention Chính
+title: 07-02-02-01 Cài đặt Attention Cơ bản
 chapter: '07'
 order: 6
 owner: Deep Learning Course
@@ -37,7 +37,7 @@ Giả sử một hàng điểm chú ý trước softmax là $$\mathbf{s} = [100{
 
 Không hề có tràn số FP16, tổng xác suất bằng đúng `1.0000`, và vị trí `<PAD>` nhận trọng số `0.0000` tuyệt đối!
 
-# Cài đặt Attention Chính
+# Cài đặt Attention Cơ bản
 
 Bài này chuyển các phương trình attention thành mã nguồn chạy được. Ta sẽ cài đặt attention cộng tính (Bahdanau) cho mô hình encoder–decoder và scaled self-attention bằng cả NumPy lẫn PyTorch, chú trọng vào kích thước tensor và độ ổn định số học.
 

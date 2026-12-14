@@ -50,10 +50,10 @@ Một sự thật hay gây bất ngờ: **hai phần ba** số tham số của m
 |------|--------|---------|
 | 1 | **08-01-01 Lý thuyết** | Tự viết lại được phương trình của một tầng Transformer hoàn chỉnh |
 | 2 | **08-01-02 Tổng quan cài đặt** | Nắm rõ sơ đồ module và danh mục kiểm tra |
-| 3 | **08-01-02-01 Mã chính** | Cài đặt và kiểm chứng các khối PyTorch chạy được |
+| 3 | **08-01-02-01 Mã cơ bản** | Cài đặt và kiểm chứng các khối PyTorch chạy được |
 | 4 | **08-01-02-02 Demo & bẫy** | Huấn luyện thành công bài toán nhỏ và nắm quy trình gỡ lỗi |
 
-Nếu phần phương trình ban đầu còn trừu tượng, bạn có thể mở lớp tương ứng trong bài **Mã chính**, chạy thử trên dữ liệu ngẫu nhiên rồi quay lại đối chiếu với lý thuyết.
+Nếu phần phương trình ban đầu còn trừu tượng, bạn có thể mở lớp tương ứng trong bài **Mã cơ bản**, chạy thử trên dữ liệu ngẫu nhiên rồi quay lại đối chiếu với lý thuyết.
 
 Hãy bắt đầu với bài **Lý thuyết Transformer**.
 
