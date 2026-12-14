@@ -13,10 +13,10 @@ How does an agent learn the optimal route through a maze without ever seeing a m
 
 ## Key ideas: Bellman Equations, TD Learning, and Q-Learning
 
-- **Pillar 1 — Bellman Expectation vs. Bellman Optimality**: Distinguishes evaluating a fixed policy ($$V^\pi$$) from solving for the optimal policy ($$V^*, Q^*$$) via the $$\max_a$$ operator.
-- **Pillar 2 — Temporal-Difference (TD) Bootstrapping**: Updates value estimates after *every single step* using the TD error $$\delta_t = r + \gamma \max_{a'} Q(s', a') - Q(s, a)$$ rather than waiting for episode termination (Monte Carlo).
-- **Pillar 3 — On-Policy (SARSA) vs. Off-Policy (Q-Learning)**: Contrasts learning the value of the exploratory policy actually executed (SARSA, safer near cliffs) against learning the greedy optimal policy from exploratory trajectories (Q-Learning).
-- **Pillar 4 — Exploration Scheduling ($$\epsilon$$-Greedy)**: Guarantees infinite visitation of all state–action pairs early in training while annealing $$\epsilon \to 0$$ so the deployed policy exploits what it learned.
+- **Part 1 — Bellman Expectation vs. Bellman Optimality**: Distinguishes evaluating a fixed policy ($$V^\pi$$) from solving for the optimal policy ($$V^*, Q^*$$) via the $$\max_a$$ operator.
+- **Part 2 — Temporal-Difference (TD) Bootstrapping**: Updates value estimates after *every single step* using the TD error $$\delta_t = r + \gamma \max_{a'} Q(s', a') - Q(s, a)$$ rather than waiting for episode termination (Monte Carlo).
+- **Part 3 — On-Policy (SARSA) vs. Off-Policy (Q-Learning)**: Contrasts learning the value of the exploratory policy actually executed (SARSA, safer near cliffs) against learning the greedy optimal policy from exploratory trajectories (Q-Learning).
+- **Part 4 — Exploration Scheduling ($$\epsilon$$-Greedy)**: Guarantees infinite visitation of all state–action pairs early in training while annealing $$\epsilon \to 0$$ so the deployed policy exploits what it learned.
 
 ### Worked example: One Exact Q-Learning Update Step
 
@@ -210,7 +210,7 @@ DQN showed deep learning + RL could learn to play Atari games from pixels, launc
 
 ## Common Pitfalls and Tricks
 
-Exploration-exploitation tradeoff is crucial. Pure exploitation (always best known action) never discovers better alternatives. Pure exploration (random actions) doesn't use learned knowledge. ε-greedy, softmax policies, or UCB-based methods balance both.
+Exploration-exploitation tradeoff is important. Pure exploitation (always best known action) never discovers better alternatives. Pure exploration (random actions) doesn't use learned knowledge. ε-greedy, softmax policies, or UCB-based methods balance both.
 
 ## Key Takeaways
 

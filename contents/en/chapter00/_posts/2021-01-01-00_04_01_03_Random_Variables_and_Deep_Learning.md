@@ -107,7 +107,7 @@ Use probability distributions to model uncertainty in objective functions and gu
 1. **Foundation**: Probability axioms provide the mathematical foundation for reasoning about uncertainty
 2. **Conditional Probability**: Essential for updating beliefs with new information
 3. **Independence**: Simplifies calculations and modeling assumptions
-4. **Random Variables**: Bridge between abstract probability and concrete applications
+4. **Random Variables**: Link between abstract probability and concrete applications
 5. **Deep Learning Connection**: Many deep-learning problems arise from probabilistic modeling
 
 Understanding these basics prepares you for more advanced topics like Bayesian inference, maximum likelihood estimation, and stochastic deep-learning that are central to modern machine learning and data science.

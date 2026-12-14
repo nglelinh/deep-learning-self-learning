@@ -18,8 +18,8 @@ Khi Vision Transformer (ViT) xuất hiện năm 2020, từng có dự đoán r�
    Áp dụng nhân depthwise lớn $$7 \times 7$$, khối cổ chai đảo ngược (inverted bottleneck), LayerNorm thay cho BatchNorm, GELU thay cho ReLU và công thức huấn luyện AdamW + Mixup + Stochastic Depth.
 2. **Kiến trúc lai (Hybrid CNN–Transformer)**:
    Kết hợp tầng tích chập ở các giai đoạn đầu (khai thác thiên kiến cục bộ và hạ độ phân giải nhanh) với tầng Self-Attention ở giai đoạn sâu (mô hình hóa ngữ cảnh toàn cục), như trong CoAtNet hay FasterViT.
-3. **Vai trò cốt lõi trong Mô hình Nền tảng và Phát hiện Vật thể**:
-   Dù SAM hay DINOv2 dùng encoder ViT, các bộ phát hiện thời gian thực (họ YOLO v8–v11) và decoder phân đoạn ảnh y khoa (U-Net hiện đại) vẫn đặt nền móng trên tích chập.
+3. **Vai trò chính trong Mô hình Nền tảng và Phát hiện Vật thể**:
+   Dù SAM hay DINOv2 dùng encoder ViT, các bộ phát hiện thời gian thực (họ YOLO v8–v11) và decoder phân đoạn ảnh y khoa (U-Net hiện đại) vẫn xây dựng cơ sở trên tích chập.
 4. **Đánh đổi Độ phức tạp: $$O(N)$$ của CNN vs. $$O(N^2)$$ của Attention**:
    Với ảnh độ phân giải cực cao (ảnh vệ tinh, ảnh giải phẫu bệnh học), chi phí bậc hai theo số patch của Self-Attention tăng vọt, khiến CNN tuyến tính theo số pixel vẫn giữ ưu thế áp đảo về độ trễ và năng lượng.
 
@@ -33,13 +33,13 @@ Xét một bản đồ đặc trưng kích thước $$56 \times 56$$ (tổng c�
 2. **Depthwise Convolution $$7 \times 7$$ trong ConvNeXt** (mỗi vị trí chỉ nhân với $$7 \times 7 = 49$$ láng giềng trên từng kênh):
    $$N \times k^2 \times C = 3{,}136 \times 49 \times 96 \approx \mathbf{14{,}75 \text{ triệu MACs}}$$
 
-Ở độ phân giải $$56 \times 56$$, phép lọc không gian của ConvNeXt rẻ hơn Self-Attention toàn cục tới **128 lần** — đó là lý do cốt lõi khiến CNN hiện đại vẫn là lựa chọn hàng đầu cho suy luận độ trễ thấp trên điện thoại, camera và NPU biên.
+Ở độ phân giải $$56 \times 56$$, phép lọc không gian của ConvNeXt rẻ hơn Self-Attention toàn cục tới **128 lần** — đó là lý do chính khiến CNN hiện đại vẫn là lựa chọn hàng đầu cho suy luận độ trễ thấp trên điện thoại, camera và NPU biên.
 
 # Tùy chọn: ConvNet sau ConvNeXt và Mô hình Nền tảng Thị giác
 
 > Bài này là **tùy chọn** và **không** trình bày lại toán tích chập, tầng gộp hay lịch sử LeNet–ResNet. Nội dung tập trung cập nhật những kiến trúc và cách triển khai phổ biến trong thị giác máy tính từ sau năm 2022.
 
-Phép tính cốt lõi của tích chập $$(\mathbf{x} * \mathbf{k})_{i} = \sum_{u} x_{i+u}\,k_{u}$$ không thay đổi. Điều thay đổi nằm ở **thiết kế kiến trúc tổng thể** (như ConvNeXt) và **cách sử dụng** (dùng các mạng xương sống tích chập hoặc lai, thường được đóng băng trọng số, trong các mô hình nền tảng thị giác).
+Phép tính phần chính của tích chập $$(\mathbf{x} * \mathbf{k})_{i} = \sum_{u} x_{i+u}\,k_{u}$$ không thay đổi. Điều thay đổi nằm ở **thiết kế kiến trúc tổng thể** (như ConvNeXt) và **cách sử dụng** (dùng các mạng xương sống tích chập hoặc lai, thường được đóng băng trọng số, trong các mô hình nền tảng thị giác).
 
 ## 1. ConvNeXt: Hiện đại hóa ConvNet bằng Quy trình Huấn luyện Transformer
 
@@ -72,9 +72,9 @@ Các bài toán dự đoán dày đặc ở độ phân giải cao, yêu cầu �
 - [DINOv2 (Oquab et al., 2023)](https://arxiv.org/abs/2304.07193) — đặc trưng thị giác tự giám sát quy mô lớn.
 - [Segment Anything (Kirillov et al., 2023)](https://arxiv.org/abs/2304.02643) — mô hình nền tảng cho bài toán phân đoạn theo gợi ý.
 
-## 5. Mối liên hệ với các Bài học Cốt lõi
+## 5. Mối liên hệ với các Bài học Chính
 
-Các bài tập tính kích thước và phép tính tích chập ở phần cốt lõi vẫn giữ nguyên giá trị. Bài này chỉ bổ sung góc nhìn thực tiễn về các kiến trúc thay thế VGG/ResNet sau năm 2022 — gồm ConvNet hiện đại và mô hình nền tảng thị giác — chứ không thay đổi định nghĩa của phép lọc tích chập.
+Các bài tập tính kích thước và phép tính tích chập ở phần chính vẫn giữ nguyên giá trị. Bài này chỉ bổ sung cách nhìn thực tiễn về các kiến trúc thay thế VGG/ResNet sau năm 2022 — gồm ConvNet hiện đại và mô hình nền tảng thị giác — chứ không thay đổi định nghĩa của phép lọc tích chập.
 
 ## Video tham khảo
 

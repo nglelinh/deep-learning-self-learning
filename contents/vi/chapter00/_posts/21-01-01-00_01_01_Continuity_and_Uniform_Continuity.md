@@ -56,7 +56,7 @@ thì
 
 $$\lvert f(x) - f(c) \rvert < \varepsilon.$$
 
-Về mặt trực quan, với bất kỳ sai số cho phép $$\varepsilon$$ nào ở đầu ra $$f(x)$$, ta luôn tìm được một lân cận đủ nhỏ quanh $$c$$ (bán kính $$\delta$$) sao cho mọi điểm $$x$$ trong lân cận đó đều có giá trị $$f(x)$$ sai khác $$f(c)$$ nhỏ hơn $$\varepsilon$$. Điểm mấu chốt ở đây là $$\delta$$ nhìn chung phụ thuộc vào cả $$\varepsilon$$ lẫn điểm cụ thể $$c$$.
+Về mặt trực quan, với bất kỳ sai số cho phép $$\varepsilon$$ nào ở đầu ra $$f(x)$$, ta luôn tìm được một lân cận đủ nhỏ quanh $$c$$ (bán kính $$\delta$$) sao cho mọi điểm $$x$$ trong lân cận đó đều có giá trị $$f(x)$$ sai khác $$f(c)$$ nhỏ hơn $$\varepsilon$$. Điểm chính ở đây là $$\delta$$ nhìn chung phụ thuộc vào cả $$\varepsilon$$ lẫn điểm cụ thể $$c$$.
 
 Một hàm số được gọi là **liên tục trên tập hợp** $$A$$ nếu nó liên tục tại mọi điểm $$c \in A$$.
 
@@ -72,7 +72,7 @@ thì
 
 $$\lvert f(x) - f(y) \rvert < \varepsilon.$$
 
-**Điểm khác biệt cốt lõi** so với tính liên tục từng điểm nằm ở thứ tự các lượng từ: với tính liên tục **đều**, giá trị $$\delta$$ chỉ phụ thuộc vào $$\varepsilon$$ và áp dụng đồng thời cho mọi cặp điểm $$x, y$$ trên toàn miền xác định.
+**Điểm khác biệt chính** so với tính liên tục từng điểm nằm ở thứ tự các lượng từ: với tính liên tục **đều**, giá trị $$\delta$$ chỉ phụ thuộc vào $$\varepsilon$$ và áp dụng đồng thời cho mọi cặp điểm $$x, y$$ trên toàn miền xác định.
 
 ### Định nghĩa tính liên tục Lipschitz
 

@@ -11,7 +11,7 @@ categories:
 
 Trong dữ liệu thực tế, các đặc trưng hiếm khi "mạnh ai nấy chạy": chiều cao thường đi đôi với cân nặng, độ sáng của hai điểm ảnh cạnh nhau gần như giống hệt nhau, và các chiều của vector embedding ngôn ngữ tương tác chặt chẽ với nhau. Để mô tả trọn vẹn thế giới đa chiều ấy, ta cần **phân phối chuẩn đa biến** (*Multivariate Normal*) với **ma trận hiệp phương sai** $$\boldsymbol{\Sigma}$$—chìa khóa toán học đứng sau cả phép làm trắng dữ liệu (*PCA Whitening*), khoảng cách Mahalanobis, lẫn thủ thuật tái tham số hóa (*reparameterization trick*) của Variational Autoencoder (VAE).
 
-## Kiến thức cần nhớ: Bốn trụ cột của Phân phối Đa biến trong Học sâu
+## Kiến thức cần nhớ: Bốn phần chính của Phân phối Đa biến trong Học sâu
 
 1. **Vector kỳ vọng ($$\boldsymbol{\mu}$$) và Ma trận Hiệp phương sai ($$\boldsymbol{\Sigma}$$)**:
    Đường chéo chính của $$\boldsymbol{\Sigma}$$ chứa phương sai từng chiều; các phần tử ngoài đường chéo $$\Sigma_{ij} = \text{Cov}(X_i, X_j)$$ đo mức độ hai đặc trưng biến thiên cùng chiều hay ngược chiều.

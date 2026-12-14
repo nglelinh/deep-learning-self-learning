@@ -9,9 +9,9 @@ categories:
 - chapter06
 ---
 
-Khi bạn chuyển từ sơ đồ LSTM sang code chạy thực tế, một quyết định tưởng nhỏ — như khởi tạo bias cổng quên `bias_f = 1.0` hay chọn đúng tuple `(h_n, c_n)` trả về từ `nn.LSTM` — có thể quyết định mô hình hội tụ sau 20 epoch hay đứng im không học được gì. Mục này nối thẳng phương trình toán học vào cài đặt thực chiến và kiểm thử trên các tác vụ bộ nhớ dài hạn.
+Khi bạn chuyển từ sơ đồ LSTM sang code chạy thực tế, một quyết định tưởng nhỏ — như khởi tạo bias cổng quên `bias_f = 1.0` hay chọn tuple `(h_n, c_n)` trả về từ `nn.LSTM` — có thể quyết định mô hình hội tụ sau 20 epoch hay đứng im không học được gì. Mục này nối thẳng phương trình toán học vào cài đặt thực chiến và kiểm thử trên các tác vụ bộ nhớ dài hạn.
 
-## Kiến thức cần nhớ: Ba trụ cột triển khai LSTM/GRU hiệu quả
+## Kiến thức cần nhớ: Ba phần chính triển khai LSTM/GRU hiệu quả
 
 1. **Thiết kế bài kiểm tra bộ nhớ dài hạn (Adding / Memorization Problem)**:
    Muốn chứng minh LSTM thực sự hơn RNN, ta cần bài toán chuẩn mà thông tin quan trọng nằm ở đầu chuỗi, ở giữa là hàng chục bước nhiễu, và đầu ra chỉ yêu cầu ở bước cuối (như dự đoán tổng `first + last`).
@@ -34,7 +34,7 @@ Giả sử bạn khai báo `lstm = nn.LSTM(input_size=64, hidden_size=128, num_l
 
 Phần cài đặt LSTM gồm hai nội dung chính:
 
-1. **Triển khai Cốt lõi** — xây dựng và huấn luyện LSTM bằng NumPy và PyTorch trên bài toán bộ nhớ tầm xa.
+1. **Triển khai Chính** — xây dựng và huấn luyện LSTM bằng NumPy và PyTorch trên bài toán bộ nhớ tầm xa.
 2. **Phân tích Cổng, GRU và Bẫy thường gặp** — phân tích hoạt động của các cổng, so sánh LSTM với GRU, các bài báo nền tảng và lưu ý thực hành.
 
 ## Video tham khảo

@@ -11,7 +11,7 @@ categories:
 
 Nếu Self-Attention là "phòng họp" nơi các từ trao đổi thông tin với nhau, thì câu hỏi đặt ra là: *tại sao sau mỗi phòng họp, Transformer lại phải cho từng từ đi vào một "phòng làm việc riêng" gọi là FFN, rồi lại phải chuẩn hóa bằng LayerNorm và cộng đường tắt Residual?* Bài học lý thuyết này giải mã chính xác từng mắt xích toán học giữ cho cả cỗ máy Transformer 100 tầng vẫn huấn luyện mượt mà.
 
-## Kiến thức cần nhớ: Bốn trụ cột lý thuyết của Transformer
+## Kiến thức cần nhớ: Bốn phần chính lý thuyết của Transformer
 
 1. **Mã hóa vị trí lượng giác (Sinusoidal Positional Encoding)**:
    Dùng cặp $$\sin(\text{pos}/10000^{2i/d})$$ và $$\cos(\text{pos}/10000^{2i/d})$$ ở nhiều tần số khác nhau — nhờ công thức cộng góc lượng giác, vị trí $$\text{pos} + k$$ luôn là một phép **biến đổi tuyến tính** (ma trận xoay 2D) của vị trí $$\text{pos}$$, giúp mô hình dễ dàng học khoảng cách tương đối!
@@ -236,7 +236,7 @@ Self-attention đầy đủ tốn $$O(L^2 d)$$ phép tính và $$O(L^2)$$ bộ n
 
 ### 2.9 Mục tiêu huấn luyện
 
-Trong bài toán dịch máy gốc, encoder đọc chuỗi nguồn còn decoder dự đoán từng token đích bằng hàm mất mát cross-entropy theo cơ chế *teacher forcing*. Các mô hình chỉ-encoder hiện đại dùng mục tiêu mô hình ngôn ngữ có che (Masked LM), còn mô hình chỉ-decoder dùng dự đoán token kế tiếp (Causal LM). Kiến trúc cốt lõi giữ nguyên; sự thay đổi nằm ở mẫu mặt nạ và mục tiêu huấn luyện.
+Trong bài toán dịch máy gốc, encoder đọc chuỗi nguồn còn decoder dự đoán từng token đích bằng hàm mất mát cross-entropy theo cơ chế *teacher forcing*. Các mô hình chỉ-encoder hiện đại dùng mục tiêu mô hình ngôn ngữ có che (Masked LM), còn mô hình chỉ-decoder dùng dự đoán token kế tiếp (Causal LM). Kiến trúc chính giữ nguyên; sự thay đổi nằm ở mẫu mặt nạ và mục tiêu huấn luyện.
 
 ---
 

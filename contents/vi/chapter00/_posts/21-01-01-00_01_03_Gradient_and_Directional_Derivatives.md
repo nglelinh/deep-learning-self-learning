@@ -11,7 +11,7 @@ categories:
 
 Giữa màn sương dày đặc trên sườn núi, bạn không thấy đỉnh núi cũng chẳng thấy thung lũng, nhưng đôi chân bạn cảm nhận được mặt đất đang dốc về hướng nào. Nếu muốn xuống núi nhanh nhất có thể trong bước tiếp theo, bạn nên bước theo hướng nào? Câu hỏi hình học đơn giản ấy dẫn thẳng tới **vector gradient** và **đạo hàm theo hướng**—hai khái niệm định nghĩa nên chiếc la bàn vạn năng của toàn bộ ngành Học sâu hiện đại.
 
-## Kiến thức cần nhớ: Bốn góc nhìn cốt lõi về Gradient và Đạo hàm theo hướng
+## Kiến thức cần nhớ: Bốn cách nhìn chính về Gradient và Đạo hàm theo hướng
 
 1. **Vector Gradient ($$\nabla f$$)**:
    Gom mọi đạo hàm riêng thành một vector duy nhất sống trong không gian tham số, đóng vai trò mũi tên chỉ chính xác hướng tăng dốc nhất của hàm số.

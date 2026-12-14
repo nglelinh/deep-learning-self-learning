@@ -14,7 +14,7 @@ Trong thế giới không nhãn, mối nguy lớn nhất luôn rình rập mọi
 ## Kiến thức cần nhớ: Cơ chế toán học ngăn sụp đổ biểu diễn trong SSL
 
 - **Hàm mất mát InfoNCE (NT-Xent) và nhiệt độ $$\tau$$:** Xây dựng bài toán phân loại $$(2N-1)$$ lớp bằng độ tương đồng cosin chia nhiệt độ $$\tau$$, tạo đồng thời lực hút (cặp dương) và lực đẩy (cặp âm) chống sụp đổ.
-- **Liên hệ với thông tin tương hỗ (Mutual Information):** Chứng minh cực tiểu hóa InfoNCE tương đương cực đại hóa cận dưới của thông tin tương hỗ $$I(\mathbf{v}_1; \mathbf{v}_2)$$ giữa hai góc nhìn.
+- **Liên hệ với thông tin tương hỗ (Mutual Information):** Chứng minh cực tiểu hóa InfoNCE tương đương cực đại hóa cận dưới của thông tin tương hỗ $$I(\mathbf{v}_1; \mathbf{v}_2)$$ giữa hai cách nhìn.
 - **Dự đoán phần bị che (BERT / MAE):** Khai thác sự dư thừa ngữ cảnh trong chuỗi văn bản hoặc mảng ảnh; phần mất mát chỉ tính trên các vị trí bị che giúp mô hình học cấu trúc toàn cục.
 - **Phá đối xứng không cần cặp âm (BYOL / SimSiam / DINO):** Dùng mạng đích cập nhật trượt (EMA), đầu dự đoán (predictor), `stop-gradient` và căn giữa (centering) để học biểu diễn giàu thông tin mà không cần batch size khổng lồ.
 
@@ -39,7 +39,7 @@ Chọn tham số nhiệt độ $$\tau = 0{,}2$$.
 
 ## 1. Tổng quan khái niệm
 
-Học tự giám sát (*self-supervised learning*) là một hướng tiếp cận khác trong việc khai thác dữ liệu chưa gán nhãn: tín hiệu giám sát được tạo tự động từ chính dữ liệu thay vì dựa vào nhãn thủ công tốn kém do con người thực hiện. Ý tưởng cốt lõi là bản thân dữ liệu đã chứa cấu trúc và mối quan hệ nội tại có thể dùng làm tín hiệu học: ảnh có cấu trúc không gian cho phép dự đoán một phần từ các phần còn lại; văn bản có cấu trúc tuần tự cho phép dự đoán từ bị che dựa trên ngữ cảnh; video có tính liên tục theo thời gian giúp dự đoán thứ tự các khung hình. Bằng cách xây dựng các tác vụ dự đoán khai thác những cấu trúc này, ta có thể huấn luyện mạng nơ-ron trên các tập dữ liệu chưa gán nhãn quy mô lớn và thu được biểu diễn chuyển giao hiệu quả sang các tác vụ có giám sát ở giai đoạn sau (*downstream tasks*).
+Học tự giám sát (*self-supervised learning*) là một hướng tiếp cận khác trong việc khai thác dữ liệu chưa gán nhãn: tín hiệu giám sát được tạo tự động từ chính dữ liệu thay vì dựa vào nhãn thủ công tốn kém do con người thực hiện. Ý chính là bản thân dữ liệu đã chứa cấu trúc và mối quan hệ nội tại có thể dùng làm tín hiệu học: ảnh có cấu trúc không gian cho phép dự đoán một phần từ các phần còn lại; văn bản có cấu trúc tuần tự cho phép dự đoán từ bị che dựa trên ngữ cảnh; video có tính liên tục theo thời gian giúp dự đoán thứ tự các khung hình. Bằng cách xây dựng các tác vụ dự đoán khai thác những cấu trúc này, ta có thể huấn luyện mạng nơ-ron trên các tập dữ liệu chưa gán nhãn quy mô lớn và thu được biểu diễn chuyển giao hiệu quả sang các tác vụ có giám sát ở giai đoạn sau (*downstream tasks*).
 
 Sự khác biệt giữa học tự giám sát và học không giám sát (*unsupervised learning*) tuy tinh tế nhưng quan trọng. Học không giám sát truyền thống (như phân cụm hay PCA) tìm kiếm cấu trúc trong dữ liệu mà không dùng cấu trúc đó cho bài toán dự đoán. Học tự giám sát xây dựng các tác vụ dự đoán có giám sát với nhãn được sinh tự động từ cấu trúc dữ liệu, biến dữ liệu chưa gán nhãn thành bài toán học có giám sát thông qua việc thiết kế tác vụ phù hợp. Mô hình ngôn ngữ che dấu (*masked language modeling*, MLM) trong BERT — dự đoán từ bị che dựa trên ngữ cảnh — thực chất là học có giám sát, trong đó nhãn (các từ gốc) đến từ chính văn bản chứ không phải từ người gán nhãn.
 
@@ -67,7 +67,7 @@ trong đó $$\mathcal{M}$$ là tập các vị trí bị che. Mô hình phải k
 
 ## 3. Ví dụ và trực giác
 
-Xét bài toán học biểu diễn hình ảnh từ tập ảnh chưa gán nhãn. Từ một bức ảnh con mèo, ta tạo hai phiên bản tăng cường: một phiên bản cắt ngẫu nhiên kết hợp biến đổi màu sắc, phiên bản kia cắt ở vùng khác và xoay nhẹ. Đây là một cặp dương — hai góc nhìn khác nhau của cùng một đối tượng, nên cần có biểu diễn gần nhau.
+Xét bài toán học biểu diễn hình ảnh từ tập ảnh chưa gán nhãn. Từ một bức ảnh con mèo, ta tạo hai phiên bản tăng cường: một phiên bản cắt ngẫu nhiên kết hợp biến đổi màu sắc, phiên bản kia cắt ở vùng khác và xoay nhẹ. Đây là một cặp dương — hai cách nhìn khác nhau của cùng một đối tượng, nên cần có biểu diễn gần nhau.
 
 Các ảnh chó, xe cộ và cây cối đóng vai trò mẫu âm. Học đối chiếu kéo biểu diễn của hai phiên bản ảnh mèo lại gần nhau trong không gian đặc trưng, đồng thời đẩy chúng ra xa biểu diễn của chó, xe và cây. Sau khi huấn luyện trên hàng triệu ảnh, các biểu diễn sẽ gom cụm theo nội dung ngữ nghĩa: các ảnh mèo nằm gần nhau, các ảnh chó nằm gần nhau; ngoài ra, mèo và chó nằm gần nhau hơn (cùng là động vật) so với xe cộ.
 

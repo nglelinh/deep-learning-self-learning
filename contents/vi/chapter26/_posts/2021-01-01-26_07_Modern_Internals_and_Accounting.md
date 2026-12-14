@@ -151,7 +151,7 @@ flowchart LR
 
 [Kaplan et al., 2020](https://arxiv.org/abs/2001.08361) chỉ ra rằng trên một dải quy mô rộng, hàm mất mát tiền huấn luyện giảm theo quy luật lũy thừa theo kích thước mô hình, lượng dữ liệu và ngân sách tính toán; trong thiết lập ban đầu của họ, tăng số tham số nhanh hơn số token tỏ ra có lợi hơn. Sau đó, [Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556) (*Training Compute-Optimal Large Language Models*, bài báo **Chinchilla**) thiết kế lại thí nghiệm đồng mức tính toán (*isoFLOP*) và rút ra kết luận khác: **với một ngân sách FLOP huấn luyện cố định, cần tăng số tham số và số token theo tỷ lệ cân đối với nhau**, vì nhiều mô hình lớn trước đó thực chất bị thiếu dữ liệu huấn luyện.
 
-Các điểm cốt lõi cần ghi nhớ:
+Các điểm chính cần ghi nhớ:
 
 - Ngân sách huấn luyện $$C \approx 6 N T$$ phải được phân bổ hợp lý giữa kích thước mô hình $$N$$ và lượng dữ liệu $$T$$.
 - “Tối ưu tính toán” (*compute-optimal*) nghĩa là chọn cặp $$(N, T)$$ trên cùng đường đồng mức FLOP để đạt *hàm mất mát thấp nhất*, không phải để có mô hình nhiều tham số nhất.

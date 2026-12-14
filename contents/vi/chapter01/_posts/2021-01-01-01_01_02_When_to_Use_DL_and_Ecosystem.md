@@ -91,7 +91,7 @@ Xét một bước nhân ma trận đơn giản trong một lớp tuyến tính 
 ### Tiếng nói: trợ lý ảo
 
 - Độ chính xác nhận dạng tiếng nói tiệm cận con người trong nhiều điều kiện.
-- Là thành phần cốt lõi trong Siri, Alexa và Google Assistant.
+- Là thành phần chính trong Siri, Alexa và Google Assistant.
 - Hỗ trợ nhiều giọng đọc và ngôn ngữ khác nhau.
 
 ### Hệ thống gợi ý: luồng video ngắn (kiểu TikTok)
@@ -232,7 +232,7 @@ Một dự án học sâu điển hình trải qua 7 bước lặp lại:
 - **Phù hợp cho:** xây dựng trực giác và hiểu khái niệm một cách trực quan.
 
 ### 4. **MIT Deep Learning Book**
-- Cách tiếp cận học thuật chặt chẽ, nhấn mạnh vào chứng minh, suy diễn toán học và góc nhìn nghiên cứu.
+- Cách tiếp cận học thuật chặt chẽ, nhấn mạnh vào chứng minh, suy diễn toán học và cách nhìn nghiên cứu.
 - **Phù hợp cho:** đào sâu lý thuyết và chuẩn bị cho công việc nghiên cứu.
 
 ### 5. **Deep Learning Interviews** — Shlomo Kashani và Amir Ivry

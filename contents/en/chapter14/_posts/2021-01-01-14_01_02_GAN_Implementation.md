@@ -13,10 +13,10 @@ Coding a Deep Convolutional GAN (DCGAN) teaches you more about gradient hygiene 
 
 ## Key ideas: Engineering DCGANs in PyTorch
 
-- **Pillar 1 — DCGAN Architectural Stabilizers**: Replaces pooling with strided convolutions (`D`) and transposed convolutions (`G`), applies `BatchNorm2d` (except `D`'s input and `G`'s output), and uses `LeakyReLU(0.2)` in `D` to keep negative gradients alive.
-- **Pillar 2 — Detaching & Alternating Optimizer Steps**: Separates discriminator updates (`fake.detach()`) from generator updates (`D(fake)` with `G` gradients active and `D` weights frozen/unstepped), preventing accidental graph corruption.
-- **Pillar 3 — Non-Saturating Loss & Label Smoothing**: Trains `G` with `BCEWithLogitsLoss(D(fake), ones)` and optionally smooths real labels to $0.9$ to keep `D` from becoming overconfident and starving `G` of gradients.
-- **Pillar 4 — Reduced Momentum ($$\beta_1 = 0.5$$) & Monitoring**: Lowers Adam's first-moment decay from $0.9$ to $0.5$ so optimizers adapt rapidly to a non-stationary opponent, while tracking `D(real)` and `D(fake)` probabilities every epoch.
+- **Part 1 — DCGAN Architectural Stabilizers**: Replaces pooling with strided convolutions (`D`) and transposed convolutions (`G`), applies `BatchNorm2d` (except `D`'s input and `G`'s output), and uses `LeakyReLU(0.2)` in `D` to keep negative gradients alive.
+- **Part 2 — Detaching & Alternating Optimizer Steps**: Separates discriminator updates (`fake.detach()`) from generator updates (`D(fake)` with `G` gradients active and `D` weights frozen/unstepped), preventing accidental graph corruption.
+- **Part 3 — Non-Saturating Loss & Label Smoothing**: Trains `G` with `BCEWithLogitsLoss(D(fake), ones)` and optionally smooths real labels to $0.9$ to keep `D` from becoming overconfident and starving `G` of gradients.
+- **Part 4 — Reduced Momentum ($$\beta_1 = 0.5$$) & Monitoring**: Lowers Adam's first-moment decay from $0.9$ to $0.5$ so optimizers adapt rapidly to a non-stationary opponent, while tracking `D(real)` and `D(fake)` probabilities every epoch.
 
 ### Worked example: Tracing One Discriminator & Generator Update Step on Logits
 
@@ -350,7 +350,7 @@ Using batch normalization in the discriminator can cause problems when batch siz
 
 Evaluating GAN quality is challenging because we can't compute likelihood. Inception Score measures both quality (samples should be confidently classified) and diversity (should cover all classes) using a pre-trained classifier, but has limitations (doesn't detect memorization, biased toward ImageNet classes). Fréchet Inception Distance (FID) compares statistics of real and generated samples in feature space, providing a better metric but still imperfect. For practical work, visual inspection remains important—generate many samples and manually check quality and diversity. Quantitative metrics complement but don't replace human evaluation.
 
-A powerful technique for stable training is spectral normalization, which constrains discriminator's Lipschitz constant by normalizing weight matrices by their spectral norm (largest singular value). This prevents the discriminator from having arbitrarily large gradients, stabilizing training dynamics. The technique adds minimal computational cost (computing spectral norm via power iteration) while dramatically improving stability. Modern GANs often use spectral normalization in the discriminator as standard practice, showing how theoretical understanding of training dynamics (Lipschitz constraint improves stability) translates to practical techniques.
+A useful technique for stable training is spectral normalization, which constrains discriminator's Lipschitz constant by normalizing weight matrices by their spectral norm (largest singular value). This prevents the discriminator from having arbitrarily large gradients, stabilizing training dynamics. The technique adds minimal computational cost (computing spectral norm via power iteration) while dramatically improving stability. Modern GANs often use spectral normalization in the discriminator as standard practice, showing how theoretical understanding of training dynamics (Lipschitz constraint improves stability) translates to practical techniques.
 
 ## Key Takeaways
 

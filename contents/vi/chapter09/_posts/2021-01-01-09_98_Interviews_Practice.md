@@ -36,7 +36,7 @@ Chỉ bằng 2 dòng tính tay như vậy trong buổi phỏng vấn, bạn đã
 
 # Tùy chọn: Luyện phỏng vấn — Quá khớp và chính quy hóa
 
-> Bài này mang tính **tùy chọn** và **không** thay thế các bài lý thuyết về dropout, BatchNorm hay các kỹ thuật chính quy hóa khác. Sau khi học xong phần cốt lõi, hãy dùng các câu hỏi dưới đây để tự kiểm tra, đồng thời tham khảo thêm bộ câu hỏi có lời giải trong *Deep Learning Interviews* (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)).
+> Bài này mang tính **tùy chọn** và **không** thay thế các bài lý thuyết về dropout, BatchNorm hay các kỹ thuật chính quy hóa khác. Sau khi học xong phần chính, hãy dùng các câu hỏi dưới đây để tự kiểm tra, đồng thời tham khảo thêm bộ câu hỏi có lời giải trong *Deep Learning Interviews* (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)).
 
 **Chủ đề tương ứng trong sách (đọc trong bản PDF):** quá khớp và tổng quát hóa, đánh giá kiểm định (validation) và các kỹ thuật kiểm soát dung lượng mô hình.
 

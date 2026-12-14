@@ -11,7 +11,7 @@ categories:
 
 Làm sao một mạng chỉ gồm các phép cộng, nhân và cắt bỏ số âm (ReLU) lại có thể vẽ ra ranh giới uốn lượn mềm mại bao quanh một đám mây dữ liệu hình xoắn ốc, hay nhận ra hàng nghìn giống loài khác nhau? Bí mật nằm ở **hình học gấp không gian** (*space folding*) của mạng nhiều tầng (MLP): mỗi tầng ẩn ReLU thực chất đang gấp tờ giấy không gian đầu vào lại một lần, khiến những điểm từng nằm đan xen nhau bỗng tách hẳn sang hai phía của một đường thẳng! Bài học này xây dựng lý thuyết kiến trúc mạng nơ-ron, giải quyết triệt để bài toán XOR và lý giải hình học đằng sau từng lớp ẩn.
 
-## Kiến thức cần nhớ: Bốn trụ cột Lý thuyết Kiến trúc Mạng Nơ-ron
+## Kiến thức cần nhớ: Bốn phần chính Lý thuyết Kiến trúc Mạng Nơ-ron
 
 1. **Phân rã Bài toán bằng Lớp ẩn (Hidden Representation)**:
    Thay vì cố phân tách dữ liệu ngay ở không gian gốc, lớp ẩn tạo ra hệ tọa độ mới $$\mathbf{h} = \phi(\mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)})$$ nơi bài toán phi tuyến (như XOR) biến thành khả tách tuyến tính.

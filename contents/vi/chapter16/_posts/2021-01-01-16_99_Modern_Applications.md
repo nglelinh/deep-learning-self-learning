@@ -69,9 +69,9 @@ MLM và cơ chế ghép cặp ảnh–văn bản kiểu CLIP vẫn là nền t�
 - [SigLIP (Zhai et al., 2023)](https://arxiv.org/abs/2303.15343).
 - [I-JEPA (Assran et al., 2023)](https://arxiv.org/abs/2301.08243).
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Phần suy diễn NT-Xent và công thức MLM của BERT trong các bài cốt lõi vẫn giữ nguyên giá trị. Bài này bổ sung các **mô hình tiền huấn luyện giai đoạn 2023–2025** (DINOv2, SigLIP, JEPA) thường được tải về sử dụng trực tiếp thay vì huấn luyện SimCLR từ đầu.
+Phần suy diễn NT-Xent và công thức MLM của BERT trong các bài chính vẫn giữ nguyên giá trị. Bài này bổ sung các **mô hình tiền huấn luyện giai đoạn 2023–2025** (DINOv2, SigLIP, JEPA) thường được tải về sử dụng trực tiếp thay vì huấn luyện SimCLR từ đầu.
 
 ## Video tham khảo
 

@@ -1,0 +1,30 @@
+---
+description: Viết lời văn giản dị, tránh từ sáo kiểu AI trong bài giảng
+alwaysApply: true
+---
+
+# Lời văn giản dị (không dùng từ sáo kiểu AI)
+
+Viết như giảng bài bình thường: câu ngắn, nói thẳng nội dung. Không dùng từ ngữ hoa mỹ, "đao to búa lớn".
+
+Không dùng các từ/cụm sau (thay bằng từ thường, hoặc bỏ hẳn nếu chỉ là câu đệm):
+
+| Tránh | Dùng thay |
+|---|---|
+| trụ cột | phần chính, ý chính |
+| viên gạch (cơ bản/nền tảng) | thành phần cơ bản |
+| góc nhìn, lăng kính | cách nhìn, cách hiểu |
+| cốt lõi | chính, cơ bản |
+| chọn đúng | chọn, chọn hợp lý |
+| then chốt, mấu chốt | quan trọng, điểm chính |
+| nền móng, đặt nền móng, nền tảng vững chắc | cơ sở, làm cơ sở cho |
+| xương sống, trái tim của, linh hồn của | phần chính của |
+| bức tranh toàn cảnh | tổng quan |
+| mở ra cánh cửa | mở đường, dẫn tới |
+| cầu nối (nghĩa bóng) | liên kết, liên hệ |
+| hãy cùng khám phá, hành trình, kỳ diệu, đột phá, cách mạng hoá, siêu năng lực, vô cùng mạnh mẽ, nâng tầm, trực giác sâu sắc | nói thẳng nội dung |
+
+English editions: avoid pillar, cornerstone, building block (figurative), delve, crucial, pivotal, key insight, powerful (fluff), journey, tapestry, seamless, harness, unlock, "plays a crucial role", "it's worth noting", "in essence", "lens", "bridge between". Use plain words (part, basis, important, main idea, use, link).
+
+Thuật ngữ kỹ thuật thật thì giữ (ví dụ "backbone" trong mạng nơ-ron, "bridge" trong ROS/blockchain, "robust" trong thống kê/tối ưu, "khoá bí mật" trong mật mã).
+

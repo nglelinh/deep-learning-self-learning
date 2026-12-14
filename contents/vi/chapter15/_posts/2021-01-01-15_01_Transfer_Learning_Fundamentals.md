@@ -9,7 +9,7 @@ categories:
 - chapter15
 ---
 
-Trong thực tế công nghiệp, hơn 90% dự án học sâu thành công không bắt đầu bằng việc phát minh một kiến trúc mạng mới, mà bắt đầu bằng việc chọn đúng một mô hình nền (foundation/pretrained model) và biết cách tinh chỉnh nó thật khéo. Mục tổng quan nền tảng này hệ thống hóa ma trận quyết định kinh điển của Học Chuyển giao trước khi đi sâu vào lý thuyết (**15-01-01**) và mã nguồn PyTorch (**15-01-02**).
+Trong thực tế công nghiệp, hơn 90% dự án học sâu thành công không bắt đầu bằng việc phát minh một kiến trúc mạng mới, mà bắt đầu bằng việc chọn một mô hình nền (foundation/pretrained model) và biết cách tinh chỉnh nó thật khéo. Mục tổng quan nền tảng này hệ thống hóa ma trận quyết định kinh điển của Học Chuyển giao trước khi đi sâu vào lý thuyết (**15-01-01**) và mã nguồn PyTorch (**15-01-02**).
 
 ## Kiến thức cần nhớ: Ma trận quyết định 4 tình huống trong Học Chuyển giao
 
@@ -31,7 +31,7 @@ Xét mô hình xương sống 4 giai đoạn (`stage1` → `stage4` + `head`) v�
 
 Nội dung nền tảng về học chuyển giao gồm hai phần:
 
-1. **Lý thuyết** — khái niệm cốt lõi, các chiến lược chuyển giao, lý thuyết thích ứng miền và ví dụ minh họa.
+1. **Lý thuyết** — khái niệm chính, các chiến lược chuyển giao, lý thuyết thích ứng miền và ví dụ minh họa.
 2. **Cài đặt** — so sánh trích xuất đặc trưng và tinh chỉnh trong PyTorch, bài báo nền tảng và các cạm bẫy thường gặp.
 
 ## Video tham khảo

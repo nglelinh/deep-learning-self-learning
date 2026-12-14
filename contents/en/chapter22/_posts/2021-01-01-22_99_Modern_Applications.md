@@ -14,10 +14,10 @@ Standard message-passing GNNs are nearsighted: a 2-layer GCN can only see 2 hops
 
 ## Key ideas: Modern Geometric & Graph Deep Learning (2022–2026)
 
-- **Pillar 1 — Graph Transformers & Structural Encodings**: Allows every node to attend globally to every other node while injecting graph topology via Laplacian eigenvectors, random-walk landing probabilities, or shortest-path attention biases (Graphormer, GraphGPS).
-- **Pillar 2 — 3D Equivariance & AlphaFold 3**: Combines Pairformer relational attention with diffusion directly over 3D atomic coordinates, respecting $$\text{SE}(3)$$ rotations and translations without brittle handcrafted torsion angles.
-- **Pillar 3 — Industrial Heterogeneous Graphs**: Scales GNNs to billion-edge user–item–creator recommendation graphs (PinSage, PyG) using temporal neighbor sampling and multi-relation message passing.
-- **Pillar 4 — Hybrid Local + Global Layers**: Pairs a local MPNN (inductive bias for immediate bonds/edges) with global self-attention (long-range communication) in parallel within every block.
+- **Part 1 — Graph Transformers & Structural Encodings**: Allows every node to attend globally to every other node while injecting graph topology via Laplacian eigenvectors, random-walk landing probabilities, or shortest-path attention biases (Graphormer, GraphGPS).
+- **Part 2 — 3D Equivariance & AlphaFold 3**: Combines Pairformer relational attention with diffusion directly over 3D atomic coordinates, respecting $$\text{SE}(3)$$ rotations and translations without brittle handcrafted torsion angles.
+- **Part 3 — Industrial Heterogeneous Graphs**: Scales GNNs to billion-edge user–item–creator recommendation graphs (PinSage, PyG) using temporal neighbor sampling and multi-relation message passing.
+- **Part 4 — Hybrid Local + Global Layers**: Pairs a local MPNN (inductive bias for immediate bonds/edges) with global self-attention (long-range communication) in parallel within every block.
 
 ### Worked example: Computing Shortest-Path Attention Bias in a Graph Transformer
 

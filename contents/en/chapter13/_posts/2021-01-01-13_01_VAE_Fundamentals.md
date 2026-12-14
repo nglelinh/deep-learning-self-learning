@@ -13,10 +13,10 @@ Variational Autoencoders sit at the intersection of Bayesian statistics and deep
 
 ## Key ideas: Roadmap to VAE Mastery
 
-- **Pillar 1 — Probabilistic Encoder–Decoder Duality**: Views the encoder $$q_\phi(z \mid x)$$ as an inference network and the decoder $$p_\theta(x \mid z)$$ as a generative likelihood model.
-- **Pillar 2 — The ELBO Objective**: Unifies reconstruction fidelity and latent regularization into a single lower bound on $$\log p_\theta(x)$$.
-- **Pillar 3 — Differentiable Sampling**: Uses the reparameterization trick so standard backpropagation trains stochastic latent layers end-to-end.
-- **Pillar 4 — Diagnostics & Practical Tuning**: Connects theoretical failure modes (posterior collapse, blurry MSE reconstructions) directly to code-level remedies (KL annealing, balanced reductions).
+- **Part 1 — Probabilistic Encoder–Decoder Duality**: Views the encoder $$q_\phi(z \mid x)$$ as an inference network and the decoder $$p_\theta(x \mid z)$$ as a generative likelihood model.
+- **Part 2 — The ELBO Objective**: Unifies reconstruction fidelity and latent regularization into a single lower bound on $$\log p_\theta(x)$$.
+- **Part 3 — Differentiable Sampling**: Uses the reparameterization trick so standard backpropagation trains stochastic latent layers end-to-end.
+- **Part 4 — Diagnostics & Practical Tuning**: Connects theoretical failure modes (posterior collapse, blurry MSE reconstructions) directly to code-level remedies (KL annealing, balanced reductions).
 
 ### Worked example: Mapping Uniform Grid Coordinates to a 2D Gaussian Prior via Inverse CDF
 

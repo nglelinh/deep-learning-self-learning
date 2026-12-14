@@ -11,16 +11,16 @@ lang: vi
 
 Thế giới thực không bao giờ sạch sẽ như sách giáo khoa: cảm biến camera luôn có nhiễu hạt, chữ viết tay của hai người cho cùng số "7" có thể hoàn toàn khác nhau, và cùng một câu hỏi có thể có nhiều câu trả lời đúng. Nếu chỉ dùng hàm tất định cứng nhắc, AI sẽ gãy vụn trước sự bất định ấy. **Xác suất và Thống kê** là ngôn ngữ giúp mạng nơ-ron không chỉ đưa ra dự đoán, mà còn biết mức độ tự tin của mình—đồng thời biến bài toán huấn luyện thành bài toán tìm phân phối xác suất khớp nhất với dữ liệu quan sát được.
 
-## Kiến thức cần nhớ: Bốn trụ cột Xác suất & Thống kê trong Học sâu
+## Kiến thức cần nhớ: Bốn phần chính Xác suất & Thống kê trong Học sâu
 
 1. **Không gian mẫu, Tiên đề và Định lý Bayes**:
-   Đặt nền móng logic chặt chẽ cho việc cập nhật niềm tin (*posterior*) khi có thêm dữ liệu quan sát mới (*likelihood*) kết hợp với tri thức ban đầu (*prior*).
+   Xây dựng cơ sở logic chặt chẽ cho việc cập nhật niềm tin (*posterior*) khi có thêm dữ liệu quan sát mới (*likelihood*) kết hợp với tri thức ban đầu (*prior*).
 
 2. **Biến ngẫu nhiên và Các phân phối kinh điển**:
    Bernoulli/Categorical mô hình hóa bài toán phân loại; phân phối Chuẩn (Gaussian) mô hình hóa nhiễu hồi quy và khởi tạo trọng số (Xavier/He); phân phối đa biến mô tả tương quan giữa các đặc trưng.
 
 3. **Ước lượng Hợp lý Cực đại (MLE) và MAP**:
-   Cầu nối trực tiếp giữa xác suất và tối ưu hóa: tối đa hóa log-likelihood của dữ liệu cho ra ngay hàm mất mát MSE (với nhiễu Gaussian) và Cross-Entropy (với phân phối Categorical); thêm prior Gaussian cho ra ngay $$L_2$$ Regularization!
+   Liên kết trực tiếp giữa xác suất và tối ưu hóa: tối đa hóa log-likelihood của dữ liệu cho ra ngay hàm mất mát MSE (với nhiễu Gaussian) và Cross-Entropy (với phân phối Categorical); thêm prior Gaussian cho ra ngay $$L_2$$ Regularization!
 
 4. **Kỳ vọng, Phương sai và Luật số lớn**:
    Giải thích vì sao Mini-Batch Stochastic Gradient Descent (SGD) chỉ dùng 32 hoặc 64 mẫu mỗi bước vẫn cho ước lượng không chệch của gradient toàn tập dữ liệu hàng triệu mẫu.
@@ -59,7 +59,7 @@ Nhiều bài toán tối ưu hóa bắt nguồn trực tiếp từ mô hình hó
 2. **Các phân phối xác suất thông dụng:** phân phối chuẩn, phân phối mũ và các phân phối quan trọng khác.
 3. **Kỳ vọng và phương sai:** cách tính và tối ưu hóa các đại lượng đặc trưng của biến ngẫu nhiên.
 4. **Định lý Bayes:** nền tảng cho suy luận và tối ưu hóa Bayes.
-5. **Ước lượng thống kê:** cầu nối giữa mô hình xác suất và bài toán tối ưu hóa.
+5. **Ước lượng thống kê:** liên kết giữa mô hình xác suất và bài toán tối ưu hóa.
 
 ### Liên hệ với tối ưu hóa lồi
 

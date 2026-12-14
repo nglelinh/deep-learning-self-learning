@@ -9,9 +9,9 @@ categories:
 - chapter08
 ---
 
-Nhiều người mới học cảm thấy sơ đồ kiến trúc Transformer trong bài báo gốc năm 2017 trông như một mê cung đầy mũi tên rẽ nhánh. Nhưng khi tách nó thành hai góc nhìn — **lý thuyết từng khối con** (tại sao cần FFN mở rộng $$4\times$$, tại sao Pre-LN ổn định hơn Post-LN) và **cài đặt mã nguồn gọn sạch** — bạn sẽ nhận ra Transformer thực chất là một trong những kiến trúc tối giản và đối xứng nhất lịch sử học sâu.
+Nhiều người mới học cảm thấy sơ đồ kiến trúc Transformer trong bài báo gốc năm 2017 trông như một mê cung đầy mũi tên rẽ nhánh. Nhưng khi tách nó thành hai cách nhìn — **lý thuyết từng khối con** (tại sao cần FFN mở rộng $$4\times$$, tại sao Pre-LN ổn định hơn Post-LN) và **cài đặt mã nguồn gọn sạch** — bạn sẽ nhận ra Transformer thực chất là một trong những kiến trúc tối giản và đối xứng nhất lịch sử học sâu.
 
-## Kiến thức cần nhớ: Ba trụ cột học phần Kiến trúc Transformer
+## Kiến thức cần nhớ: Ba phần chính học phần Kiến trúc Transformer
 
 1. **Giải phẫu toán học từng khối con**:
    Token Embedding (nhân $$\sqrt{d_{\text{model}}}$$), Positional Encoding, Multi-Head Attention, Position-wise FFN ($$\text{Linear} \to \text{Activation} \to \text{Linear}$$), Residual Connection và LayerNorm.
@@ -50,10 +50,10 @@ Một sự thật hay gây bất ngờ: **hai phần ba** số tham số của m
 |------|--------|---------|
 | 1 | **08-01-01 Lý thuyết** | Tự viết lại được phương trình của một tầng Transformer hoàn chỉnh |
 | 2 | **08-01-02 Tổng quan cài đặt** | Nắm rõ sơ đồ module và danh mục kiểm tra |
-| 3 | **08-01-02-01 Mã cốt lõi** | Cài đặt và kiểm chứng các khối PyTorch chạy được |
+| 3 | **08-01-02-01 Mã chính** | Cài đặt và kiểm chứng các khối PyTorch chạy được |
 | 4 | **08-01-02-02 Demo & bẫy** | Huấn luyện thành công bài toán nhỏ và nắm quy trình gỡ lỗi |
 
-Nếu phần phương trình ban đầu còn trừu tượng, bạn có thể mở lớp tương ứng trong bài **Mã cốt lõi**, chạy thử trên dữ liệu ngẫu nhiên rồi quay lại đối chiếu với lý thuyết.
+Nếu phần phương trình ban đầu còn trừu tượng, bạn có thể mở lớp tương ứng trong bài **Mã chính**, chạy thử trên dữ liệu ngẫu nhiên rồi quay lại đối chiếu với lý thuyết.
 
 Hãy bắt đầu với bài **Lý thuyết Transformer**.
 

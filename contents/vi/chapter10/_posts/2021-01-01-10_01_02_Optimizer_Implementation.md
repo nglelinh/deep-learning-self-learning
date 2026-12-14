@@ -11,7 +11,7 @@ categories:
 
 Đằng sau dòng lệnh quen thuộc `optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)` chỉ là một vòng lặp rất ngắn cập nhật từng tensor tham số dựa trên `.grad` và từ điển trạng thái `state`. Khi tự viết lại các bộ tối ưu từ đầu và quan sát chúng chạy đua trên cùng một bề mặt hàm mất mát 2D, bạn sẽ phát triển được "cảm giác trực quan" để chẩn đoán ngay lập tức khi quá trình huấn luyện bị dao động hoặc đứng im.
 
-## Kiến thức cần nhớ: Ba trụ cột khi triển khai và đối chiếu Bộ tối ưu
+## Kiến thức cần nhớ: Ba phần chính khi triển khai và đối chiếu Bộ tối ưu
 
 1. **Thiết kế giao diện chuẩn hóa (`step()` và `zero_grad()`)**:
    Mỗi bộ tối ưu lưu từ điển trạng thái (vận tốc `v`, bình phương trượt `s`, bộ đếm bước `t`) gắn liền với từng tensor tham số, và tuyệt đối phải xóa gradient cũ trước mỗi bước backward (trừ khi cố ý dùng gradient accumulation).
@@ -33,7 +33,7 @@ Chính sự khác biệt ở mẫu số $$\sqrt{\hat{v}_t}$$ này giải thích 
 
 Nội dung phần cài đặt bộ tối ưu gồm hai phần:
 
-1. **Cài đặt Cốt lõi** — cài đặt từ đầu các bộ tối ưu từ Momentum đến AdamW.
+1. **Cài đặt Chính** — cài đặt từ đầu các bộ tối ưu từ Momentum đến AdamW.
 2. **So sánh, Bài báo và Cạm bẫy** — minh họa quỹ đạo 2D, so sánh trên bài toán phân loại, tổng hợp bài báo nền tảng và các lưu ý thực hành.
 
 ## Video tham khảo

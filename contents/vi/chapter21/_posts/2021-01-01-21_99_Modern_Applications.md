@@ -32,7 +32,7 @@ Giả sử cho cùng một bài toán, mô hình sinh ra nhóm $$G = 4$$ lời g
 
 # Tùy chọn: RL sâu sau DQN/PPO — RLHF, DPO và GRPO
 
-> Bài này là **tùy chọn**, **không** thay thế lý thuyết về DQN, bộ đệm phát lại hay PPO trong bài cốt lõi. Nội dung cập nhật hệ thống **căn chỉnh mô hình ngôn ngữ** giai đoạn 2022–2026 — lĩnh vực đưa học tăng cường sâu vào ứng dụng rộng rãi ngoài phạm vi trò chơi.
+> Bài này là **tùy chọn**, **không** thay thế lý thuyết về DQN, bộ đệm phát lại hay PPO trong bài chính. Nội dung cập nhật hệ thống **căn chỉnh mô hình ngôn ngữ** giai đoạn 2022–2026 — lĩnh vực đưa học tăng cường sâu vào ứng dụng rộng rãi ngoài phạm vi trò chơi.
 
 PPO vẫn tối đa hóa hàm mục tiêu thay thế có cắt ngưỡng. Trong bài toán căn chỉnh mô hình ngôn ngữ, quy trình ban đầu bổ sung **mô hình phần thưởng**, sau đó nhanh chóng xuất hiện các phương pháp **loại bỏ vòng lặp RL tường minh**.
 
@@ -77,9 +77,9 @@ Phương pháp này không cần vòng lặp lấy mẫu trực tuyến khi hu�
 - [DeepSeekMath — GRPO (Shao et al., 2024)](https://arxiv.org/abs/2402.03300).
 - [DreamerV3 (Hafner et al., 2023)](https://arxiv.org/abs/2301.04104).
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Trước hết cần nắm vững cơ chế DQN và PPO trong bài cốt lõi. Bài này bổ sung các kỹ thuật **tối ưu theo sở thích cho mô hình ngôn ngữ** (RLHF, DPO, GRPO), không thay đổi các phương trình Bellman nền tảng. Phần tổng hợp lộ trình căn chỉnh LLM (SFT → mô hình phần thưởng / PPO → DPO) nằm ở bài **26-03**.
+Trước hết cần nắm vững cơ chế DQN và PPO trong bài chính. Bài này bổ sung các kỹ thuật **tối ưu theo sở thích cho mô hình ngôn ngữ** (RLHF, DPO, GRPO), không thay đổi các phương trình Bellman nền tảng. Phần tổng hợp lộ trình căn chỉnh LLM (SFT → mô hình phần thưởng / PPO → DPO) nằm ở bài **26-03**.
 
 ## Video tham khảo
 

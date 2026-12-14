@@ -13,10 +13,10 @@ Over-parameterized neural networks are remarkably redundant: studies on the Lott
 
 ## Key ideas: Mathematical Mechanics of Model Compression
 
-- **Pillar 1 — Affine & Symmetric Quantization Arithmetic**: Maps floating-point ranges $$[\alpha, \beta]$$ to $$b$$-bit integers via scale $$s = \frac{\beta - \alpha}{2^b - 1}$$ and zero-point $$z$$, with Quantization-Aware Training (QAT) using Straight-Through Estimators (STE) to differentiate through `round()`.
-- **Pillar 2 — Temperature-Scaled Knowledge Distillation**: Softens teacher and student logits via $$p_i^{(T)} = \operatorname{softmax}(z_i / T)$$ and scales KL loss by $$T^2$$ so gradient magnitudes stay invariant to $$T$$.
-- **Pillar 3 — Structured vs. Unstructured Pruning**: Balances fine-grained weight-magnitude pruning against structured filter/neuron removal that immediately shrinks dense GEMM matrix dimensions.
-- **Pillar 4 — Depthwise Separable Convolutions**: Factors a $$K \times K \times C_{\text{in}} \times C_{\text{out}}$$ convolution into a $$K \times K$$ spatial pass plus a $$1 \times 1$$ pointwise mix, cutting MACs by roughly $$K^2 \approx 8\times$$–$$9\times$$.
+- **Part 1 — Affine & Symmetric Quantization Arithmetic**: Maps floating-point ranges $$[\alpha, \beta]$$ to $$b$$-bit integers via scale $$s = \frac{\beta - \alpha}{2^b - 1}$$ and zero-point $$z$$, with Quantization-Aware Training (QAT) using Straight-Through Estimators (STE) to differentiate through `round()`.
+- **Part 2 — Temperature-Scaled Knowledge Distillation**: Softens teacher and student logits via $$p_i^{(T)} = \operatorname{softmax}(z_i / T)$$ and scales KL loss by $$T^2$$ so gradient magnitudes stay invariant to $$T$$.
+- **Part 3 — Structured vs. Unstructured Pruning**: Balances fine-grained weight-magnitude pruning against structured filter/neuron removal that immediately shrinks dense GEMM matrix dimensions.
+- **Part 4 — Depthwise Separable Convolutions**: Factors a $$K \times K \times C_{\text{in}} \times C_{\text{out}}$$ convolution into a $$K \times K$$ spatial pass plus a $$1 \times 1$$ pointwise mix, cutting MACs by roughly $$K^2 \approx 8\times$$–$$9\times$$.
 
 ### Worked example: Symmetric INT8 Quantization & Depthwise-Separable FLOP Ratio
 
@@ -37,7 +37,7 @@ Over-parameterized neural networks are remarkably redundant: studies on the Lott
 
 ## 1. Concept Overview
 
-As deep learning models have grown to billions of parameters, deploying them on resource-constrained devices (mobile phones, embedded systems, edge devices) or serving them at scale (millions of queries) has become challenging. Model compression techniques reduce model size, memory footprint, and computational requirements while maintaining accuracy, enabling deployment in scenarios where full models are impractical. These techniques—pruning, quantization, knowledge distillation, and efficient architectures—represent crucial engineering innovations making deep learning accessible beyond cloud servers with powerful GPUs.
+As deep learning models have grown to billions of parameters, deploying them on resource-constrained devices (mobile phones, embedded systems, edge devices) or serving them at scale (millions of queries) has become challenging. Model compression techniques reduce model size, memory footprint, and computational requirements while maintaining accuracy, enabling deployment in scenarios where full models are impractical. These techniques—pruning, quantization, knowledge distillation, and efficient architectures—represent important engineering innovations making deep learning accessible beyond cloud servers with powerful GPUs.
 
 Pruning removes unnecessary parameters or connections, exploiting the observation that many neural network weights contribute minimally to outputs. Studies show networks remain effective after removing 50-90% of weights, suggesting significant redundancy. Structured pruning removes entire filters or layers, providing hardware-friendly speedups. Unstructured pruning removes individual weights, achieving higher compression but requiring specialized hardware for acceleration.
 

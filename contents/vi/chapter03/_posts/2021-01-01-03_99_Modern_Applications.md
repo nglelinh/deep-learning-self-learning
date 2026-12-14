@@ -10,9 +10,9 @@ categories:
 lesson_type: optional
 ---
 
-Ở mức toán học, công thức lan truyền ngược của một mô hình Llama-405B năm 2026 hoàn toàn giống hệt quy tắc dây chuyền năm 1986. Thế nhưng nếu chạy theo kiểu ngây thơ từng dòng Python, mô hình ấy sẽ hết sạch bộ nhớ VRAM ngay ở lớp thứ 5 và tốn hàng tháng trời chờ GPU truyền dữ liệu qua lại bộ nhớ! Cuộc cách mạng thực sự của huấn luyện Deep Learning hiện đại (2022–2026) nằm ở **góc nhìn trình biên dịch và hệ thống**: `torch.compile`, JAX `jit`, **Kernel Fusion**, **Gradient Checkpointing** và **FlashAttention**—biến cùng một quy tắc dây chuyền thành mã máy siêu tốc, tiết kiệm bộ nhớ gấp nhiều lần.
+Ở mức toán học, công thức lan truyền ngược của một mô hình Llama-405B năm 2026 hoàn toàn giống hệt quy tắc dây chuyền năm 1986. Thế nhưng nếu chạy theo kiểu ngây thơ từng dòng Python, mô hình ấy sẽ hết sạch bộ nhớ VRAM ngay ở lớp thứ 5 và tốn hàng tháng trời chờ GPU truyền dữ liệu qua lại bộ nhớ! Cuộc cách mạng thực sự của huấn luyện Deep Learning hiện đại (2022–2026) nằm ở **cách nhìn trình biên dịch và hệ thống**: `torch.compile`, JAX `jit`, **Kernel Fusion**, **Gradient Checkpointing** và **FlashAttention**—biến cùng một quy tắc dây chuyền thành mã máy siêu tốc, tiết kiệm bộ nhớ gấp nhiều lần.
 
-## Kiến thức cần nhớ: Bốn kỹ thuật Trình biên dịch & Hệ thống nâng tầm Backpropagation
+## Kiến thức cần nhớ: Bốn kỹ thuật Trình biên dịch & Hệ thống cải thiện Backpropagation
 
 1. **Biên dịch Đồ thị & Hợp nhất Nhân tính toán (`torch.compile`, JAX `jit`, Kernel Fusion)**:
    Thay vì đọc/ghi tensor trung gian ra bộ nhớ toàn cục (HBM) nhiều lần cho từng phép toán nhỏ (cộng, nhân, kích hoạt), trình biên dịch gộp chúng thành **một GPU kernel duy nhất** chạy ngay trên bộ nhớ đệm siêu nhanh SRAM.
@@ -39,7 +39,7 @@ Giả sử bạn huấn luyện một mạng có $$L = 100$$ tầng giống nhau
    - **Tổng VRAM đỉnh**: chỉ khoảng **$$2{,}000\text{ MB}\; (2\text{ GB})$$**—**tiết kiệm gấp 5 lần bộ nhớ VRAM!**
    - **Chi phí phải trả**: mỗi tầng được forward thêm 1 lần nữa (tổng thời gian 1 bước tăng khoảng 25–33%, đổi lại bạn chạy vừa mô hình lớn gấp 5 lần trên cùng một GPU!).
 
-# Tùy chọn: Lan truyền ngược dưới góc nhìn trình biên dịch
+# Tùy chọn: Lan truyền ngược dưới cách nhìn trình biên dịch
 
 > Bài này là **tùy chọn** và **không** thay thế lý thuyết về hàm mất mát, gradient descent hay lan truyền ngược. Mục đích của bài là kết nối các thuật toán nền tảng đó với trình biên dịch và nhân tính toán (*kernel*) dùng trong thực tế huấn luyện từ sau năm 2022.
 
@@ -85,9 +85,9 @@ trong đó $$\widehat{\nabla \mathcal{L}}$$ được tính bằng BF16 hoặc FP
 - [FlashAttention (Dao et al., 2022)](https://arxiv.org/abs/2205.14135) — tính chính xác gradient attention với lượt ngược chia khối tiết kiệm băng thông bộ nhớ.
 - [Online softmax (Milakov & Gimelshein, 2018)](https://arxiv.org/abs/1805.02867) — thuật toán softmax trực tuyến dùng bên trong các kernel này và vẫn là nền tảng số học phổ biến giai đoạn 2024–2026.
 
-## 5. Mối liên hệ với các bài học cốt lõi
+## 5. Mối liên hệ với các bài học chính
 
-Nên hoàn thành phần lý thuyết lan truyền ngược và cài đặt bằng NumPy trước. Bài này chỉ bổ sung lớp hạ tầng kỹ thuật mà ngành công nghiệp đặt xung quanh thuật toán cốt lõi — trình biên dịch, AMP và kernel lượt ngược hợp nhất — chứ không thay đổi bản chất toán học của quá trình học.
+Nên hoàn thành phần lý thuyết lan truyền ngược và cài đặt bằng NumPy trước. Bài này chỉ bổ sung lớp hạ tầng kỹ thuật mà ngành công nghiệp đặt xung quanh thuật toán chính — trình biên dịch, AMP và kernel lượt ngược hợp nhất — chứ không thay đổi bản chất toán học của quá trình học.
 
 ## Video tham khảo
 

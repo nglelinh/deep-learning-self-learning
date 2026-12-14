@@ -12,7 +12,7 @@ lesson_type: optional
 
 Trong các buổi phỏng vấn vị trí Machine Learning / Deep Learning Engineer tại những công ty công nghệ hàng đầu, người phỏng vấn hiếm khi hỏi bạn thuộc lòng cú pháp PyTorch. Thay vào đó, họ đặt ra những câu hỏi toán học sắc lẹm chỉ dài hai dòng—như *"Hãy phân tách Cross-Entropy thành Entropy và KL-Divergence"* hay *"Điều gì xảy ra với Thông tin Tương hỗ của một bộ phân loại hoàn hảo?"*—để kiểm tra xem bạn có thực sự hiểu bản chất đằng sau dòng code mình viết hay không. Bài luyện phỏng vấn này rèn cho bạn tư duy trả lời gọn, chặt chẽ và chạm đúng gốc rễ lý thuyết thông tin cùng giải tích.
 
-## Kiến thức cần nhớ: Ba trụ cột Lý thuyết Thông tin & Giải tích hay gặp nhất khi Phỏng vấn
+## Kiến thức cần nhớ: Ba phần chính Lý thuyết Thông tin & Giải tích hay gặp nhất khi Phỏng vấn
 
 1. **Entropy ($$H(P)$$), Cross-Entropy ($$H(P, Q)$$) và KL-Divergence ($$D_{\text{KL}}(P \| Q)$$)**:
    Ba đại lượng gắn kết bằng đẳng thức vàng $$H(P, Q) = H(P) + D_{\text{KL}}(P \| Q)$$. Vì $$H(P)$$ cố định theo dữ liệu thật, tối thiểu hóa Cross-Entropy tương đương kéo phân phối dự đoán $$Q$$ sát phân phối thật $$P$$ theo khoảng cách KL.
@@ -37,7 +37,7 @@ Giả sử phân phối nhãn thật của một bài toán là $$P = (0.8, 0.2)
 
 # Tùy chọn: Luyện phỏng vấn — Lý thuyết thông tin và giải tích
 
-> Bài này là phần **tùy chọn**, **không** thay thế các bài học cốt lõi về giải tích, đại số tuyến tính và xác suất. Sau khi hoàn thành những bài đó, bạn có thể luyện tập với các câu hỏi dưới đây, rồi tham khảo thêm *Deep Learning Interviews* (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) để xem thêm ngân hàng câu hỏi đã có lời giải cùng chủ đề.
+> Bài này là phần **tùy chọn**, **không** thay thế các bài học chính về giải tích, đại số tuyến tính và xác suất. Sau khi hoàn thành những bài đó, bạn có thể luyện tập với các câu hỏi dưới đây, rồi tham khảo thêm *Deep Learning Interviews* (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) để xem thêm ngân hàng câu hỏi đã có lời giải cùng chủ đề.
 
 **Chủ đề tương ứng trong sách (đọc trực tiếp trong bản PDF):** lý thuyết thông tin — entropy, phân kỳ KL, thông tin tương hỗ — cùng giải tích và trực giác về vi phân tự động (*automatic differentiation*).
 

@@ -13,10 +13,10 @@ When you build a PyTorch autoencoder for MNIST from scratch, the subtle bugs are
 
 ## Key ideas: Engineering Autoencoders in PyTorch
 
-- **Pillar 1 — Symmetric Encoder–Decoder Tensor Flow**: Maps flattened $$28 \times 28 = 784$$-dimensional images down through bottleneck layers ($$784 \to 256 \to 64 \to d_z$$) and symmetrically back to $784$, balancing parameter count and compression ratio.
-- **Pillar 2 — Output Activation & Loss Pairing**: Matches `Sigmoid` outputs in $[0, 1]$ with `BCELoss` or `MSELoss`, versus `Tanh` outputs in $[-1, 1]$ with `MSELoss`, preventing saturation and range clipping.
-- **Pillar 3 — Denoising Corruption Pipeline**: Injects Gaussian or masking noise on-the-fly (`x_noisy = torch.clamp(x + noise, 0, 1)`) while computing loss strictly against the *clean* target `x`.
-- **Pillar 4 — Optimization & Reconstruction Monitoring**: Tracks per-pixel MSE and visual side-by-side reconstructions across epochs to verify that the bottleneck captures global shape rather than mean-gray averages.
+- **Part 1 — Symmetric Encoder–Decoder Tensor Flow**: Maps flattened $$28 \times 28 = 784$$-dimensional images down through bottleneck layers ($$784 \to 256 \to 64 \to d_z$$) and symmetrically back to $784$, balancing parameter count and compression ratio.
+- **Part 2 — Output Activation & Loss Pairing**: Matches `Sigmoid` outputs in $[0, 1]$ with `BCELoss` or `MSELoss`, versus `Tanh` outputs in $[-1, 1]$ with `MSELoss`, preventing saturation and range clipping.
+- **Part 3 — Denoising Corruption Pipeline**: Injects Gaussian or masking noise on-the-fly (`x_noisy = torch.clamp(x + noise, 0, 1)`) while computing loss strictly against the *clean* target `x`.
+- **Part 4 — Optimization & Reconstruction Monitoring**: Tracks per-pixel MSE and visual side-by-side reconstructions across epochs to verify that the bottleneck captures global shape rather than mean-gray averages.
 
 ### Worked example: Parameter Count and Compression Ratio of an MNIST MLP Autoencoder
 

@@ -14,10 +14,10 @@ You might think classical autoencoders were retired once diffusion models and LL
 
 ## Key ideas: Modern Autoencoders (2022–2026)
 
-- **Pillar 1 — Latent Diffusion Codecs**: Compresses high-resolution RGB images (e.g., $$512 \times 512 \times 3$$) by a spatial factor of $$8\times$$ into compact $$64 \times 64 \times 4$$ latents, cutting quadratic self-attention cost by over $$4{,}000\times$$.
-- **Pillar 2 — Vector Quantization & Residual VQ (RVQ)**: Snaps continuous encoder vectors to nearest codebook entries $$e_k$$, turning images and audio into discrete token streams compatible with autoregressive Transformers.
-- **Pillar 3 — Masked Autoencoders (MAE)**: Drops $$75\%$$ of image patches at the encoder input and reconstructs missing pixels with a lightweight decoder, scaling self-supervised vision pretraining to billion-parameter ViTs.
-- **Pillar 4 — Perceptual & Adversarial Reconstruction Losses**: Replaces pure pixel MSE (which causes blur) with LPIPS perceptual losses plus PatchGAN discriminators so compressed reconstructions stay razor-sharp.
+- **Part 1 — Latent Diffusion Codecs**: Compresses high-resolution RGB images (e.g., $$512 \times 512 \times 3$$) by a spatial factor of $$8\times$$ into compact $$64 \times 64 \times 4$$ latents, cutting quadratic self-attention cost by over $$4{,}000\times$$.
+- **Part 2 — Vector Quantization & Residual VQ (RVQ)**: Snaps continuous encoder vectors to nearest codebook entries $$e_k$$, turning images and audio into discrete token streams compatible with autoregressive Transformers.
+- **Part 3 — Masked Autoencoders (MAE)**: Drops $$75\%$$ of image patches at the encoder input and reconstructs missing pixels with a lightweight decoder, scaling self-supervised vision pretraining to billion-parameter ViTs.
+- **Part 4 — Perceptual & Adversarial Reconstruction Losses**: Replaces pure pixel MSE (which causes blur) with LPIPS perceptual losses plus PatchGAN discriminators so compressed reconstructions stay razor-sharp.
 
 ### Worked example: Compute Savings of Latent Compression & Residual Vector Quantization Bitrate
 

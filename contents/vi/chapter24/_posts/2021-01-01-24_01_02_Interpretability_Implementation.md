@@ -331,7 +331,7 @@ Diễn giải cũng là công cụ hỗ trợ kiểm toán tính công bằng v�
 
 **["Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps" (2014)](https://arxiv.org/abs/1312.6034)**  
 *Tác giả*: Karen Simonyan, Andrea Vedaldi, Andrew Zisserman  
-Giới thiệu bản đồ *saliency* dựa trên gradient cho CNN, đặt nền móng cho nhóm kỹ thuật trực quan hóa tầm quan trọng của từng pixel.
+Giới thiệu bản đồ *saliency* dựa trên gradient cho CNN, làm cơ sở cho nhóm kỹ thuật trực quan hóa tầm quan trọng của từng pixel.
 
 **["Visualizing and Understanding Convolutional Networks" (2014)](https://arxiv.org/abs/1311.2901)**  
 *Tác giả*: Matthew Zeiler, Rob Fergus  

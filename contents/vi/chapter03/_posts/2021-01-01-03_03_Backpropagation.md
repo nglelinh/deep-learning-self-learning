@@ -11,7 +11,7 @@ categories:
 
 Nếu phải chọn ra một thuật toán duy nhất làm nên cả đế chế Trí tuệ Nhân tạo hiện đại, đó chắc chắn là **Lan truyền Ngược (*Backpropagation*)**—được phổ biến rộng rãi bởi Rumelhart, Hinton và Williams năm 1986. Trước khi có Backpropagation hiệu quả, việc tính đạo hàm cho một mạng 1 triệu tham số bằng sai phân hữu hạn đòi hỏi chạy lan truyền xuôi tới **1 triệu lần** cho mỗi bước cập nhật! Backpropagation rút gọn chi phí khổng lồ đó xuống chỉ còn **đúng 1 lượt đi ngược**. Mục tổng quan này phác họa trực giác trước khi bạn tự tay giải toán và tự code một động cơ Backprop hoàn chỉnh.
 
-## Kiến thức cần nhớ: Ba trụ cột của Thuật toán Lan truyền Ngược
+## Kiến thức cần nhớ: Ba phần chính của Thuật toán Lan truyền Ngược
 
 1. **Đồ thị Tính toán và Quy tắc Dây chuyền (Computational Graph & Chain Rule)**:
    Mọi mạng nơ-ron phức tạp đều phân rã được thành đồ thị các phép toán sơ cấp (cộng, nhân, mũ, ReLU). Mỗi nút chỉ cần biết đạo hàm cục bộ của riêng mình rồi nhân với tín hiệu lỗi truyền từ phía sau về.
@@ -33,10 +33,10 @@ Giả sử mạng nơ-ron của bạn có $$P = 1{,}000{,}000$$ tham số và 1 
 
 Chính sự chênh lệch tốc độ hàng trăm nghìn lần này biến việc huấn luyện mạng hàng trăm tỷ tham số từ điều bất khả thi thành hiện thực hàng ngày.
 
-Phần này trình bày thuật toán lan truyền ngược (*backpropagation*) — cơ chế tính gradient cốt lõi của học sâu:
+Phần này trình bày thuật toán lan truyền ngược (*backpropagation*) — cơ chế tính gradient phần chính của học sâu:
 
 1. **Lý thuyết và ví dụ tính toán** — khái niệm, nền tảng toán học và ví dụ số từng bước
-2. **Triển khai** — cài đặt từ đầu bằng NumPy và bằng PyTorch, các bài báo nền tảng, lỗi thường gặp và điểm then chốt
+2. **Triển khai** — cài đặt từ đầu bằng NumPy và bằng PyTorch, các bài báo nền tảng, lỗi thường gặp và điểm chính
 
 ## Video tham khảo
 

@@ -14,10 +14,10 @@ Naive round-to-nearest 4-bit quantization wrecks a 70B LLM because a tiny handfu
 
 ## Key ideas: Modern LLM Efficiency Stack (2022–2026)
 
-- **Pillar 1 — Outlier-Aware Weight Quantization (GPTQ & AWQ)**: Compensates quantization rounding error across remaining weights using inverse Hessian updates (GPTQ) or rescales the ~1% salient weight channels protected by large input activations (AWQ).
-- **Pillar 2 — Consumer Edge Formats (GGUF / K-Quants)**: Packs group-wise quantized blocks (e.g., `Q4_K_M`, 32-weight super-blocks with FP16 scales) into a single memory-mapped file for fast CPU/Apple-Silicon inference (`llama.cpp`).
-- **Pillar 3 — Lossless Speculative Decoding**: Uses a tiny draft model to propose $$K$$ tokens rapidly, then verifies all $$K$$ in a *single* parallel forward pass of the large target model via rejection sampling—preserving the **exact** target distribution.
-- **Pillar 4 — Sparse Mixture-of-Experts (MoE)**: Decouples total knowledge capacity (e.g., 8×7B or 671B total params) from per-token compute (routing each token to only top-2 experts).
+- **Part 1 — Outlier-Aware Weight Quantization (GPTQ & AWQ)**: Compensates quantization rounding error across remaining weights using inverse Hessian updates (GPTQ) or rescales the ~1% salient weight channels protected by large input activations (AWQ).
+- **Part 2 — Consumer Edge Formats (GGUF / K-Quants)**: Packs group-wise quantized blocks (e.g., `Q4_K_M`, 32-weight super-blocks with FP16 scales) into a single memory-mapped file for fast CPU/Apple-Silicon inference (`llama.cpp`).
+- **Part 3 — Lossless Speculative Decoding**: Uses a tiny draft model to propose $$K$$ tokens rapidly, then verifies all $$K$$ in a *single* parallel forward pass of the large target model via rejection sampling—preserving the **exact** target distribution.
+- **Part 4 — Sparse Mixture-of-Experts (MoE)**: Decouples total knowledge capacity (e.g., 8×7B or 671B total params) from per-token compute (routing each token to only top-2 experts).
 
 ### Worked example: Effective Bits-Per-Weight (BPW) of Group-Wise INT4 & Speculative Speedup
 

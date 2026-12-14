@@ -13,10 +13,10 @@ Before writing a single line of PyTorch for an autoregressive model, picture dra
 
 ## Key ideas: Implementing Autoregressive Density Models
 
-- **Pillar 1 — Probability Chain Rule Factorization**: Decomposes any joint density into exact conditionals $$p_\theta(x_1, \dots, x_d) = \prod_{i=1}^d p_\theta(x_i \mid x_{<i})$$, guaranteeing a normalized density with zero partition-function approximation.
-- **Pillar 2 — Mixture Density Parameterization**: Models each conditional $$p_\theta(x_i \mid x_{<i})$$ as a weighted mixture of logistics or Gaussians so a single input $$x_1$$ can map to multiple valid $$x_2$$ modes (e.g., top and bottom of a circle).
-- **Pillar 3 — Log-Sum-Exp Numerical Stability**: Evaluates $$\log \sum_{k=1}^K \pi_k p_k(x)$$ in log-space via `torch.logsumexp` so tiny probabilities never underflow to zero during backpropagation.
-- **Pillar 4 — Teacher Forcing vs. Sequential Ancestral Sampling**: Explains why training evaluates all conditionals in parallel using ground-truth prefixes, whereas generation must step sequentially from $$x_1$$ to $$x_d$$.
+- **Part 1 — Probability Chain Rule Factorization**: Decomposes any joint density into exact conditionals $$p_\theta(x_1, \dots, x_d) = \prod_{i=1}^d p_\theta(x_i \mid x_{<i})$$, guaranteeing a normalized density with zero partition-function approximation.
+- **Part 2 — Mixture Density Parameterization**: Models each conditional $$p_\theta(x_i \mid x_{<i})$$ as a weighted mixture of logistics or Gaussians so a single input $$x_1$$ can map to multiple valid $$x_2$$ modes (e.g., top and bottom of a circle).
+- **Part 3 — Log-Sum-Exp Numerical Stability**: Evaluates $$\log \sum_{k=1}^K \pi_k p_k(x)$$ in log-space via `torch.logsumexp` so tiny probabilities never underflow to zero during backpropagation.
+- **Part 4 — Teacher Forcing vs. Sequential Ancestral Sampling**: Explains why training evaluates all conditionals in parallel using ground-truth prefixes, whereas generation must step sequentially from $$x_1$$ to $$x_d$$.
 
 ### Worked example: Evaluating a 2-Component Conditional Mixture Density
 

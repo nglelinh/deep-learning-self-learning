@@ -9,7 +9,7 @@ categories:
 - chapter01
 ---
 
-Suốt nửa thế kỷ đầu của Trí tuệ Nhân tạo, các nhà khoa học tin rằng cách tốt nhất để máy tính thông minh là chép toàn bộ tri thức nhân loại vào cơ sở dữ liệu luật logic. Kết quả là máy có thể đánh thắng nhà vô địch cờ vua thế giới nhưng lại bó tay trước một việc đứa trẻ 3 tuổi làm trong chớp mắt: phân biệt con mèo với con chó trong ánh sáng mờ. **Học sâu** (*Deep Learning*) lật ngược hoàn toàn cách tiếp cận đó bằng cách cho phép mạng nơ-ron nhiều tầng tự học cấu trúc phân cấp của thế giới trực tiếp từ dữ liệu thô. Bài học này giải phẫu định nghĩa, bốn đặc trưng cốt lõi và sức mạnh biểu diễn của Học sâu.
+Suốt nửa thế kỷ đầu của Trí tuệ Nhân tạo, các nhà khoa học tin rằng cách tốt nhất để máy tính thông minh là chép toàn bộ tri thức nhân loại vào cơ sở dữ liệu luật logic. Kết quả là máy có thể đánh thắng nhà vô địch cờ vua thế giới nhưng lại bó tay trước một việc đứa trẻ 3 tuổi làm trong chớp mắt: phân biệt con mèo với con chó trong ánh sáng mờ. **Học sâu** (*Deep Learning*) lật ngược hoàn toàn cách tiếp cận đó bằng cách cho phép mạng nơ-ron nhiều tầng tự học cấu trúc phân cấp của thế giới trực tiếp từ dữ liệu thô. Bài học này giải phẫu định nghĩa, bốn đặc trưng chính và sức mạnh biểu diễn của Học sâu.
 
 ## Kiến thức cần nhớ: Bốn đặc tính định hình bản sắc của Học sâu
 
@@ -52,7 +52,7 @@ Học sâu khắc phục nút thắt này thông qua **học biểu diễn** (*r
 
 Việc tự động hóa quá trình học đặc trưng mang lại nhiều hệ quả quan trọng. Học sâu có thể xử lý những bài toán mà con người khó thiết kế đặc trưng thủ công hiệu quả. Cùng một nhóm kiến trúc cơ bản — với các điều chỉnh phù hợp — có thể áp dụng cho nhiều tác vụ khác nhau như nhận diện khuôn mặt, dịch máy, sinh ảnh, chơi trò chơi hay dự đoán cấu trúc protein. Khi bổ sung thêm dữ liệu và năng lực tính toán, hiệu năng của mô hình tiếp tục cải thiện thay vì sớm bão hòa như nhiều hệ thống cổ điển phụ thuộc vào đặc trưng thủ công.
 
-### Các đặc trưng then chốt của học sâu
+### Các đặc trưng quan trọng của học sâu
 
 **1. Học đặc trưng phân cấp:** Mạng sâu học đặc trưng theo nhiều tầng trừu tượng. Các tầng thấp nắm bắt những mẫu đơn giản (cạnh, màu sắc, âm vị cơ bản), còn các tầng cao kết hợp chúng thành khái niệm phức tạp hơn (đối tượng, khuôn mặt, ngữ nghĩa). Cấu trúc phân cấp này tương đồng với cách thị giác và nhận thức sinh học xử lý thông tin — xây dựng hiểu biết từng lớp từ đơn giản đến phức tạp.
 
@@ -105,7 +105,7 @@ $$\|f_\theta(\mathbf{x}) - g(\mathbf{x})\| < \epsilon \quad \text{for all } \mat
 Kết quả này cho thấy mạng nơ-ron là **bộ xấp xỉ hàm phổ quát** (*universal function approximators*).
 
 ![Kết luận: universal function approximator]({{ site.baseurl }}/img/chapter_img/chapter01/nn_conclusion_universal_approx.jpg)
-*Hình: Kết luận cốt lõi — mạng nơ-ron là bộ xấp xỉ hàm phổ quát. (Minh họa từ video về bản chất mạng nơ-ron)*
+*Hình: Kết luận chính — mạng nơ-ron là bộ xấp xỉ hàm phổ quát. (Minh họa từ video về bản chất mạng nơ-ron)*
 
 Tuy nhiên, định lý này có những giới hạn quan trọng. Thứ nhất, nó chỉ khẳng định sự tồn tại của tham số $$\theta$$ chứ không đảm bảo thuật toán *gradient descent* sẽ tìm được tham số đó. Thứ hai, số lượng nơ-ron cần thiết ở tầng ẩn có thể tăng theo hàm mũ, điều không khả thi trong thực tế. Thứ ba, định lý xét mạng nông nên chưa giải thích được vì sao mạng sâu thường hiệu quả hơn khi áp dụng vào bài toán thực tiễn.
 
@@ -142,7 +142,7 @@ trong đó $$\eta$$ là tốc độ học (*learning rate*). Khả năng tính g
 
 ### Vì sao học sâu hoạt động hiệu quả: cân bằng bias–variance
 
-Thành công của học sâu có thể được nhìn qua lăng kính cân bằng độ chệch–phương sai (*bias–variance tradeoff*) cổ điển. Độ chệch cao (*underfitting*) xảy ra khi mô hình quá đơn giản để nắm bắt cấu trúc dữ liệu, còn phương sai cao (*overfitting*) xảy ra khi mô hình khớp cả nhiễu thay vì quy luật thực. Mạng sâu có dung lượng biểu diễn rất lớn (độ chệch thấp), nhưng khi được chính quy hóa phù hợp lại có khả năng chống quá khớp tốt và giữ phương sai thấp ngay cả khi số tham số lên tới hàng triệu — thường lớn hơn nhiều so với số mẫu huấn luyện.
+Thành công của học sâu có thể được nhìn theo cách nhìn cân bằng độ chệch–phương sai (*bias–variance tradeoff*) cổ điển. Độ chệch cao (*underfitting*) xảy ra khi mô hình quá đơn giản để nắm bắt cấu trúc dữ liệu, còn phương sai cao (*overfitting*) xảy ra khi mô hình khớp cả nhiễu thay vì quy luật thực. Mạng sâu có dung lượng biểu diễn rất lớn (độ chệch thấp), nhưng khi được chính quy hóa phù hợp lại có khả năng chống quá khớp tốt và giữ phương sai thấp ngay cả khi số tham số lên tới hàng triệu — thường lớn hơn nhiều so với số mẫu huấn luyện.
 
 Hiện tượng này thoạt nhìn mâu thuẫn với lý thuyết học thống kê cổ điển, vốn khuyến nghị mô hình nên đơn giản hơn dữ liệu. Các nghiên cứu lý thuyết gần đây về hiện tượng "giảm kép" (*double descent*) và "chính quy hóa ngầm" (*implicit regularization*) cho thấy các mạng thừa tham số (*overparameterized*) khi huấn luyện bằng *gradient descent* có xu hướng ưu tiên những hàm đơn giản hơn, tạo ra một cơ chế chính quy hóa tự động mà khung lý thuyết cổ điển chưa mô tả đầy đủ.
 
@@ -182,7 +182,7 @@ Ban đầu, các trọng số được khởi tạo ngẫu nhiên. Khi đưa và
    - Tầng đầu ra xác định cần tăng mức kích hoạt của nơ-ron ứng với lớp "3" và giảm mức kích hoạt của nơ-ron ứng với lớp "7".
    - Các tầng ẩn tính toán mức độ đóng góp của từng kích hoạt vào sai số để xác định hướng điều chỉnh trọng số tương ứng.
 4. **Cập nhật trọng số:** Điều chỉnh nhẹ toàn bộ trọng số nhằm giảm sai số cho mẫu này.
-5. **Lặp lại:** Sau khi xử lý hàng nghìn ảnh chữ số "3" với nhiều nét viết khác nhau, mạng dần rút ra các đặc trưng cốt lõi giúp nhận diện chữ số "3".
+5. **Lặp lại:** Sau khi xử lý hàng nghìn ảnh chữ số "3" với nhiều nét viết khác nhau, mạng dần rút ra các đặc trưng chính giúp nhận diện chữ số "3".
 
 Điểm đáng chú ý là quy trình tương đối đơn giản này — lan truyền xuôi, tính sai số, lan truyền ngược và cập nhật trọng số — khi lặp lại đủ nhiều lần trên dữ liệu sẽ tự hình thành các đặc trưng phân cấp cần thiết cho bài toán nhận dạng.
 

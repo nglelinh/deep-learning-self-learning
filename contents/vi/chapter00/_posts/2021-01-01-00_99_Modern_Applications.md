@@ -12,7 +12,7 @@ lesson_type: optional
 
 Một câu hỏi rất thực tế mà nhiều kỹ sư trẻ đặt ra trong giai đoạn 2022–2026 là: *"Khi đã có PyTorch, JAX, FlashAttention và các mô hình nền tảng hàng trăm tỷ tham số chạy sẵn qua API, liệu tôi còn cần học giải tích đa biến, giá trị riêng hay xác suất làm gì nữa?"* Thực tế tại các phòng thí nghiệm AI hàng đầu cho thấy điều hoàn toàn ngược lại: chính ở biên giới hiện đại—từ tinh chỉnh mô hình hạng thấp (LoRA), mạng nơ-ron tích hợp vật lý (PINN), cho tới mô hình sinh Diffusion và căn chỉnh RLHF—toán học nền tảng lại là thứ phân biệt người chỉ biết gọi thư viện với kỹ sư có thể chẩn đoán, tối ưu và sáng tạo kiến trúc mới.
 
-## Kiến thức cần nhớ: Bốn cầu nối từ Toán nền tảng Chương 00 đến Deep Learning 2022–2026
+## Kiến thức cần nhớ: Bốn chuyển từ Toán nền tảng Chương 00 đến Deep Learning 2022–2026
 
 1. **Đại số tuyến tính hạng thấp $$\to$$ Tinh chỉnh hiệu quả tham số (LoRA / QLoRA)**:
    Thay vì cập nhật toàn bộ ma trận trọng số $$\mathbf{W} \in \mathbb{R}^{d \times d}$$ của LLM, LoRA phân rã độ lệch $$\Delta \mathbf{W} = \mathbf{B}\mathbf{A}$$ với hạng $$r \ll d$$, cắt giảm tới >99% số tham số huấn luyện mà vẫn giữ nguyên hiệu năng.
@@ -44,7 +44,7 @@ Chỉ từ một ý tưởng đại số tuyến tính cổ điển (phân rã h
 
 # Tùy chọn: Giải tích, đại số tuyến tính và xác suất trong hệ sinh thái 2022–2026
 
-> Bài này là phần **tùy chọn**, **không** thay thế các bài học cốt lõi về giải tích, đại số tuyến tính hay xác suất. Mục đích của bài là minh họa các khái niệm toán học đó đang được dùng như thế nào trong phần mềm khoa học và hệ thống thực tế hiện nay.
+> Bài này là phần **tùy chọn**, **không** thay thế các bài học chính về giải tích, đại số tuyến tính hay xác suất. Mục đích của bài là minh họa các khái niệm toán học đó đang được dùng như thế nào trong phần mềm khoa học và hệ thống thực tế hiện nay.
 
 Ý tưởng xuyên suốt của chương là gradient, ma trận và phân phối xác suất tạo thành ngôn ngữ chung của quá trình học máy. Trong giai đoạn 2022–2026, ngôn ngữ này được thực thi trực tiếp ở cấp trình biên dịch: đồ thị toán học được biên dịch thành kernel GPU, còn mã tính toán khoa học dùng chung cơ chế vi phân tự động (*autodiff*) với học sâu.
 
@@ -90,9 +90,9 @@ vận dụng cùng ngôn ngữ kỳ vọng và hàm hợp lý trong các bài x�
 - [PyTorch 2 (Ansel et al., 2024)](https://arxiv.org/abs/2404.14294) — trình biên dịch cho đồ thị autograd.
 - JAX — nền tảng nghiên cứu phổ biến cho vi phân tự động và xử lý song song theo lô (*SIMD batching*).
 
-## 5. Vai trò của bài này đối với phần cốt lõi
+## 5. Vai trò của bài này đối với phần chính
 
-Bạn vẫn cần dùng các bài giải tích và đại số tuyến tính cốt lõi để tự tay tính $$\nabla f$$ và phân tích ma trận. Bài tùy chọn này chỉ bổ sung bức tranh về cách các đối tượng toán học đó vận hành trong trình biên dịch và học máy khoa học, không thay thế phần lý thuyết nền tảng.
+Bạn vẫn cần dùng các bài giải tích và đại số tuyến tính chính để tự tay tính $$\nabla f$$ và phân tích ma trận. Bài tùy chọn này chỉ bổ sung bức tranh về cách các đối tượng toán học đó vận hành trong trình biên dịch và học máy khoa học, không thay thế phần lý thuyết nền tảng.
 
 ## Video tham khảo
 

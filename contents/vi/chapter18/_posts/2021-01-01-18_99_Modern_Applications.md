@@ -10,9 +10,9 @@ categories:
 lesson_type: optional
 ---
 
-Nếu ở năm 2015 kỹ sư NLP chủ yếu tải vector Word2Vec/GloVe về để đưa vào LSTM phân loại cảm xúc, thì ngày nay nhúng từ tĩnh đã nhường sân khấu cho **Mô hình Ngôn ngữ Lớn (LLM)** và **nhúng ngữ nghĩa cấp đoạn văn (Dense Embeddings)** làm trái tim của hệ thống **RAG (Retrieval-Augmented Generation)**. Bài cập nhật này giải thích mạch chuyển tiếp liền lạc từ một vector cho mỗi từ sang hệ thống vừa truy hồi tri thức vừa sinh câu trả lời có căn cứ.
+Nếu ở năm 2015 kỹ sư NLP chủ yếu tải vector Word2Vec/GloVe về để đưa vào LSTM phân loại cảm xúc, thì ngày nay nhúng từ tĩnh đã nhường sân khấu cho **Mô hình Ngôn ngữ Lớn (LLM)** và **nhúng ngữ nghĩa cấp đoạn văn (Dense Embeddings)** làm phần chính của hệ thống **RAG (Retrieval-Augmented Generation)**. Bài cập nhật này giải thích mạch chuyển tiếp liền lạc từ một vector cho mỗi từ sang hệ thống vừa truy hồi tri thức vừa sinh câu trả lời có căn cứ.
 
-## Kiến thức cần nhớ: Bốn trụ cột của NLP hiện đại (2022–2026)
+## Kiến thức cần nhớ: Bốn phần chính của NLP hiện đại (2022–2026)
 
 - **Subword Tokenization (BPE / Unigram) và nhúng theo ngữ cảnh:** Biến văn bản thành chuỗi token con rồi đi qua nhiều tầng Self-Attention để cùng một từ mang vector khác nhau hoàn toàn theo ngữ cảnh.
 - **Truy hồi dày (Dense Retrieval) và RAG:** Nhúng cả câu hỏi lẫn các đoạn tài liệu thành vector chuẩn hóa, tìm top-$$k$$ đoạn gần nhất bằng tích vô hướng (hoặc kết hợp BM25), rồi nạp vào cửa sổ ngữ cảnh của LLM để giảm ảo giác.
@@ -68,7 +68,7 @@ Cách chia từ vựng dưới từ (*subword*) ảnh hưởng trực tiếp đ�
 ## 3. Phần mềm phổ biến
 
 - huggingface/transformers và datasets.
-- langchain và llama_index — khung tích hợp RAG (thuật toán cốt lõi vẫn là nhúng–truy hồi–sinh).
+- langchain và llama_index — khung tích hợp RAG (thuật toán chính vẫn là nhúng–truy hồi–sinh).
 - Sentence-Transformers và E5 — các mô hình nhúng phục vụ truy hồi.
 
 ## 4. Trích dẫn (2022–2026)
@@ -77,9 +77,9 @@ Cách chia từ vựng dưới từ (*subword*) ảnh hưởng trực tiếp đ�
 - [RAG (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401) — kiến trúc được triển khai lại trong hầu hết hệ thống giai đoạn 2023–2026.
 - [Llama 2 (Touvron et al., 2023)](https://arxiv.org/abs/2307.09288) — mô hình ngôn ngữ mở tinh chỉnh theo chỉ dẫn dùng làm bộ sinh.
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Trước hết cần nắm vững số học vector của Word2Vec và sự khác biệt giữa nhúng tĩnh với nhúng theo ngữ cảnh. Bài này chỉ bổ sung bối cảnh ứng dụng gồm **RAG, bộ sinh tinh chỉnh theo chỉ dẫn và tokenizer hiện đại**, không thay đổi phần suy diễn skip-gram cốt lõi.
+Trước hết cần nắm vững số học vector của Word2Vec và sự khác biệt giữa nhúng tĩnh với nhúng theo ngữ cảnh. Bài này chỉ bổ sung bối cảnh ứng dụng gồm **RAG, bộ sinh tinh chỉnh theo chỉ dẫn và tokenizer hiện đại**, không thay đổi phần suy diễn skip-gram chính.
 
 ## Video tham khảo
 

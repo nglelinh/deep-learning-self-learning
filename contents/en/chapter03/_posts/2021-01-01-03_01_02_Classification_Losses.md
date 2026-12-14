@@ -314,7 +314,7 @@ Task Type?
 - **Classification losses**: Cross-entropy (probabilistic, standard choice)
 - **Binary classification**: Binary cross-entropy with sigmoid
 - **Multi-class classification**: Categorical cross-entropy with softmax
-- **Numerical stability** is crucial when implementing loss functions
+- **Numerical stability** is important when implementing loss functions
 - **Choice of loss** should match the task and data characteristics
 
 In the next lesson, we'll learn about gradient descent, the algorithm that uses these loss functions to update network parameters.

@@ -105,7 +105,7 @@ $$\nabla^2 f(\mathbf{x}) = \mathbf{H} = \begin{pmatrix}
 \frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_n^2}
 \end{pmatrix}$$
 
-The Hessian provides information about the curvature of the function and is crucial for:
+The Hessian provides information about the curvature of the function and is important for:
 - Determining the nature of critical points (minimum, maximum, or saddle point)
 - Second-order deep-learning methods like Newton's method
 

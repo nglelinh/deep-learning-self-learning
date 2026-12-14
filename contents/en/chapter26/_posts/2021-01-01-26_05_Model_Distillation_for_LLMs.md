@@ -13,10 +13,10 @@ Classical knowledge distillation matches a student's full probability vector to 
 
 ## Key ideas: Knowledge Distillation for Large Language Models
 
-- **Pillar 1 — Temperature-Scaled Logit KD & Dark Knowledge**: Softens teacher probabilities $$p_T = \operatorname{softmax}(z_T / \tau)$$ so non-target tokens transmit rich semantic similarity signals, scaled by $$\tau^2$$ to preserve gradient norms.
-- **Pillar 2 — Forward KL vs. Reverse KL for Generation**: Contrasts mode-covering forward KL $$D_{\text{KL}}(p_T \| p_S)$$ (which can cause small students to smear mass across low-probability phrases) with mode-seeking reverse KL $$D_{\text{KL}}(p_S \| p_T)$$ (sharp, fluent generations).
-- **Pillar 3 — Three Modern LLM Distillation Families**: Organizes synthetic-response SFT (black-box, cheapest, works across mismatched tokenizers), sparse top-$$k$$ logit KD (white-box, same tokenizer), and intermediate hidden-state matching.
-- **Pillar 4 — Governance & Terms-of-Service Hygiene**: Distinguishes legitimate in-house distillation (from your own or permissively licensed open-weight teachers) from unauthorized harvesting of proprietary APIs.
+- **Part 1 — Temperature-Scaled Logit KD & Dark Knowledge**: Softens teacher probabilities $$p_T = \operatorname{softmax}(z_T / \tau)$$ so non-target tokens transmit rich semantic similarity signals, scaled by $$\tau^2$$ to preserve gradient norms.
+- **Part 2 — Forward KL vs. Reverse KL for Generation**: Contrasts mode-covering forward KL $$D_{\text{KL}}(p_T \| p_S)$$ (which can cause small students to smear mass across low-probability phrases) with mode-seeking reverse KL $$D_{\text{KL}}(p_S \| p_T)$$ (sharp, fluent generations).
+- **Part 3 — Three Modern LLM Distillation Families**: Organizes synthetic-response SFT (black-box, cheapest, works across mismatched tokenizers), sparse top-$$k$$ logit KD (white-box, same tokenizer), and intermediate hidden-state matching.
+- **Part 4 — Governance & Terms-of-Service Hygiene**: Distinguishes legitimate in-house distillation (from your own or permissively licensed open-weight teachers) from unauthorized harvesting of proprietary APIs.
 
 ### Worked example: Why $$\tau^2$$ Scaling Is Mandatory in Temperature-Scaled KD
 

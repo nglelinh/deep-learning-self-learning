@@ -13,10 +13,10 @@ Long before transformers dominated representation learning, autoencoders proved 
 
 ## Key ideas: Unifying Autoencoder Theory and Practice
 
-- **Pillar 1 — Information Bottleneck Principle**: Forces an encoder $$f_\phi: \mathbb{R}^d \to \mathbb{R}^k$$ ($$k \ll d$$) to discard redundant variation and retain only the coordinates needed for reconstruction.
-- **Pillar 2 — Regularized Families**: Organizes vanilla, denoising, sparse, and contractive autoencoders as different constraints preventing trivial identity copying.
-- **Pillar 3 — Representation Geometry**: Connects bottleneck width and architectural inductive bias (MLP vs. CNN) to cluster separation and interpolation quality.
-- **Pillar 4 — Bridge to Probabilistic Generation**: Highlights where deterministic autoencoders stop (unstructured latent holes) and where variational autoencoders begin.
+- **Part 1 — Information Bottleneck Principle**: Forces an encoder $$f_\phi: \mathbb{R}^d \to \mathbb{R}^k$$ ($$k \ll d$$) to discard redundant variation and retain only the coordinates needed for reconstruction.
+- **Part 2 — Regularized Families**: Organizes vanilla, denoising, sparse, and contractive autoencoders as different constraints preventing trivial identity copying.
+- **Part 3 — Representation Geometry**: Connects bottleneck width and architectural inductive bias (MLP vs. CNN) to cluster separation and interpolation quality.
+- **Part 4 — Bridge to Probabilistic Generation**: Highlights where deterministic autoencoders stop (unstructured latent holes) and where variational autoencoders begin.
 
 ### Worked example: Choosing Bottleneck Dimension via Explained Variance
 

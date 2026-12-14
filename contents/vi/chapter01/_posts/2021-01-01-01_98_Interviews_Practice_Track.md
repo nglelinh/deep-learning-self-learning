@@ -12,7 +12,7 @@ lesson_type: optional
 
 Chuẩn bị phỏng vấn Deep Learning mà chỉ học tủ danh sách câu hỏi rời rạc rất dễ rơi vào cảnh "gặp câu hỏi biến tấu một chút là đứng hình". Lý do đơn giản là mọi câu hỏi phỏng vấn sắc bén đều bắt nguồn từ một hệ thống kiến thức liên thông: từ xác suất và giải tích (Chương 00), qua kiến trúc mạng và lan truyền ngược (Chương 02–03), đến tối ưu hóa, CNN, Transformer và thiết kế hệ thống ML. Bài học này thiết kế lộ trình đối chiếu từng chương của khóa học với các chủ đề trọng tâm của sách *Deep Learning Interviews*, giúp bạn tích lũy năng lực phỏng vấn song hành với tiến độ học hàng ngày.
 
-## Kiến thức cần nhớ: Bốn nhóm câu hỏi cốt lõi trong Phỏng vấn Deep Learning
+## Kiến thức cần nhớ: Bốn nhóm câu hỏi chính trong Phỏng vấn Deep Learning
 
 1. **Nền tảng Toán & Thống kê (Ch 00–03)**:
    Tự tay đạo hàm Softmax + Cross-Entropy, giải thích liên hệ MLE–MSE–Cross-Entropy, phân biệt L1/L2 Regularization, và phân tích nguyên nhân gradient biến mất/bùng nổ.
@@ -45,7 +45,7 @@ Chuẩn bị phỏng vấn Deep Learning mà chỉ học tủ danh sách câu h�
 
 ## Giới thiệu cuốn sách
 
-**Deep Learning Interviews** (ấn bản thứ hai) của **Shlomo Kashani** và **Amir Ivry** là tuyển tập các bài toán phỏng vấn và thi cử có lời giải chi tiết, bao phủ nhiều chủ đề cốt lõi của trí tuệ nhân tạo. Sách phù hợp cho học viên cao học và ứng viên cần trình bày rõ ràng dưới áp lực thời gian, đồng thời có thể dùng như danh mục kiểm tra kiến thức nền tảng cho nghiên cứu.
+**Deep Learning Interviews** (ấn bản thứ hai) của **Shlomo Kashani** và **Amir Ivry** là tuyển tập các bài toán phỏng vấn và thi cử có lời giải chi tiết, bao phủ nhiều chủ đề phần chính của trí tuệ nhân tạo. Sách phù hợp cho học viên cao học và ứng viên cần trình bày rõ ràng dưới áp lực thời gian, đồng thời có thể dùng như danh mục kiểm tra kiến thức nền tảng cho nghiên cứu.
 
 Khóa học này **không** sao chép lại nội dung sách. Bạn hãy truy cập trực tiếp các nguồn chính thức:
 

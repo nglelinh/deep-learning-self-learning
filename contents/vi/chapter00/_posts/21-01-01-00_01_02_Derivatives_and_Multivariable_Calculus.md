@@ -11,7 +11,7 @@ categories:
 
 Khi huấn luyện một mạng nơ-ron nhỏ nhất cũng có hàng nghìn trọng số cùng lúc tác động lên hàm mất mát, ta không còn đứng trên một đường cong 2D nữa mà đang đứng giữa một địa hình núi non nghìn chiều. Làm thế nào để biết việc tăng trọng số $$w_{17}$$ thêm $$0.001$$ sẽ làm giảm sai số hay đẩy nó tăng vọt, trong khi mọi trọng số khác vẫn đang đồng thời thay đổi? Câu trả lời nằm ở **đạo hàm riêng**, **quy tắc dây chuyền đa biến** và **ma trận Jacobian**—những viên gạch trực tiếp kiến tạo nên thuật toán lan truyền ngược.
 
-## Kiến thức cần nhớ: Bốn khái niệm trụ cột của Giải tích Đa biến
+## Kiến thức cần nhớ: Bốn khái niệm phần chính của Giải tích Đa biến
 
 1. **Đạo hàm riêng (Partial Derivatives)**:
    Đóng băng tất cả các biến khác và chỉ đo độ nhạy của hàm theo duy nhất một tọa độ $$x_i$$, tương ứng với độ dốc khi cắt mặt cong bằng một mặt phẳng song song trục tọa độ.
@@ -38,7 +38,7 @@ Xét một hàm hợp mô phỏng mạng hai nhánh hội tụ: $$z = u^2 + 3uv$
    $$\frac{dz}{dt} = \frac{\partial z}{\partial u}\frac{du}{dt} + \frac{\partial z}{\partial v}\frac{dv}{dt} = 10 \times 2 + 6 \times 1 = 26.$$
 4. **Kiểm tra chéo bằng cách thế trực tiếp**: $$z(t) = (2t)^2 + 3(2t)(t+1) = 4t^2 + 6t^2 + 6t = 10t^2 + 6t \implies z'(t) = 20t + 6 \implies z'(1) = 26$$. Khớp hoàn toàn! Đây chính là lý do trong đồ thị tính toán, mỗi khi một biến rẽ nhánh, gradient chảy ngược về nó phải được **cộng dồn**.
 
-Bài học này trình bày khái niệm đạo hàm và các công cụ giải tích đa biến cốt lõi làm nền tảng cho lý thuyết và thuật toán tối ưu hóa.
+Bài học này trình bày khái niệm đạo hàm và các công cụ giải tích đa biến chính làm nền tảng cho lý thuyết và thuật toán tối ưu hóa.
 
 ---
 

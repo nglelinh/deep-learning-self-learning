@@ -35,7 +35,7 @@ Let us compute the exact receptive field size $$r_\ell$$ and effective stride (j
    Notice that stride $$2$$ in Layer 2 does **not** enlarge $$r_2$$ immediately—it doubles the jump $$j_2$$ for every subsequent layer!
 4. **After Layer 3 ($$k_3 = 3, s_3 = 1$$)**:
    $$r_3 = r_2 + (k_3 - 1) j_2 = 5 + (3 - 1)(2) = 9, \quad j_3 = j_2 \cdot s_3 = 2 \cdot 1 = 2.$$
-5. **Key Insight**: A single activation after Layer 3 integrates a $$9 \times 9$$ input patch—nearly matching a giant $$9 \times 9$$ kernel ($$81$$ weights per channel) while using only $$3 \times 9 = 27$$ spatial weights per channel and inserting two non-linearities along the way.
+5. **Main idea**: A single activation after Layer 3 integrates a $$9 \times 9$$ input patch—nearly matching a giant $$9 \times 9$$ kernel ($$81$$ weights per channel) while using only $$3 \times 9 = 27$$ spatial weights per channel and inserting two non-linearities along the way.
 
 ## 3. Example / Intuition
 

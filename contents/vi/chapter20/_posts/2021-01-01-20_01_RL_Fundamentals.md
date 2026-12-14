@@ -11,12 +11,12 @@ categories:
 
 Điểm nổi bật của **Q-Learning** (Chris Watkins, 1989) là tác tử không cần ai đưa cho bản đồ xác suất của môi trường, cũng không cần chờ tới cuối ván mới rút kinh nghiệm — chỉ sau *một bước đi duy nhất* từ trạng thái $$s$$ sang $$s'$$, nó đã có thể tự hiệu chỉnh niềm tin của mình bằng sai số thời gian TD (*Temporal Difference Error*). Bài học nền tảng này dẫn bạn qua phương trình Bellman, sự khác biệt tinh tế giữa on-policy (SARSA) và off-policy (Q-Learning), cùng vòng lặp cài đặt bảng Q hoàn chỉnh.
 
-## Kiến thức cần nhớ: Khung toán học cốt lõi của MDP và Q-Learning
+## Kiến thức cần nhớ: Khung toán học phần chính của MDP và Q-Learning
 
 - **Phương trình kỳ vọng và tối ưu Bellman:** Thiết lập điều kiện điểm bất động cho $$V^*(s) = \max_a Q^*(s, a)$$ và $$Q^*(s, a) = R(s,a) + \gamma \sum_{s'} P(s'\mid s,a)\max_{a'} Q^*(s', a')$$.
 - **Bootstrapping và sai số TD ($$\delta_t$$):** Thay vì dùng tổng phần thưởng thật đến hết tập (Monte Carlo — phương sai cao), dùng ngay ước lượng $$r + \gamma \max_{a'} Q(s', a')$$ làm mục tiêu cập nhật tại mỗi bước.
 - **Off-Policy (Q-Learning) vs. On-Policy (SARSA):** Q-Learning luôn cập nhật theo hành động tham lam $$\max_{a'} Q(s', a')$$ bất kể đang khám phá $$\epsilon$$-greedy (tìm đường tối ưu sát mép vực), còn SARSA cập nhật theo đúng hành động thực tế $$a'$$ (an toàn hơn khi có nhiễu khám phá).
-- **Giới hạn của học tăng cường dạng bảng (Tabular RL):** Giải thích vì sao bảng $$\vert \mathcal{S}\vert  \times \vert \mathcal{A}\vert $$ sụp đổ khi trạng thái là ảnh pixel liên tục — cầu nối sang Học Tăng cường Sâu (Chương 21).
+- **Giới hạn của học tăng cường dạng bảng (Tabular RL):** Giải thích vì sao bảng $$\vert \mathcal{S}\vert  \times \vert \mathcal{A}\vert $$ sụp đổ khi trạng thái là ảnh pixel liên tục — chuyển sang Học Tăng cường Sâu (Chương 21).
 
 ### Giải thích: Tính tay một bước cập nhật Q-Learning trên bảng Q nhỏ
 
@@ -202,7 +202,7 @@ RL cũng liên quan đến học có giám sát qua học bắt chước (*imita
 
 **["Reinforcement Learning: An Introduction" (2018)](http://incompleteideas.net/book/the-book-2nd.html)**  
 *Tác giả*: Richard Sutton, Andrew Barto  
-Giáo trình chuẩn mực về học tăng cường, trình bày hệ thống nền tảng toán học và các thuật toán cốt lõi.
+Giáo trình chuẩn mực về học tăng cường, trình bày hệ thống nền tảng toán học và các thuật toán chính.
 
 **["Playing Atari with Deep Reinforcement Learning" (2013)](https://arxiv.org/abs/1312.5602)**  
 *Tác giả*: Volodymyr Mnih et al.  

@@ -69,9 +69,9 @@ Diễn giải cơ chế ngày càng được dùng làm đầu vào cho **quản
 - [Scaling Monosemanticity (Templeton et al., 2024)](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html).
 - [A Mathematical Framework for Transformer Circuits (Elhage et al.)](https://transformer-circuits.pub/2021/framework/index.html).
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Trước hết cần thực hành thành thạo LIME, SHAP và bản đồ *saliency* trong các bài cốt lõi. Bài này bổ sung nhóm **công cụ diễn giải cơ chế cho LLM** (SAE và phân tích mạch) xuất hiện sau hệ thống phương pháp XAI cổ điển.
+Trước hết cần thực hành thành thạo LIME, SHAP và bản đồ *saliency* trong các bài chính. Bài này bổ sung nhóm **công cụ diễn giải cơ chế cho LLM** (SAE và phân tích mạch) xuất hiện sau hệ thống phương pháp XAI cổ điển.
 
 ## Video tham khảo
 

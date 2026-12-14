@@ -14,10 +14,10 @@ If SimCLR proved self-supervised vision was possible, the 2023–2026 wave—DIN
 
 ## Key ideas: Frontier Self-Supervised Learning (2022–2026)
 
-- **Pillar 1 — Self-Distillation Without Negatives (DINOv2)**: Trains a student ViT to match an exponential-moving-average (EMA) teacher across global and local crops plus masked patches (iBOT), yielding emergent object-part segmentation with zero labels.
-- **Pillar 2 — Pairwise Sigmoid Contrastive Alignment (SigLIP)**: Replaces CLIP's global batch softmax with independent pairwise binary sigmoid losses, decoupling performance from massive synchronized batch sizes across GPUs.
-- **Pillar 3 — Joint-Embedding Predictive Architectures (I-JEPA / V-JEPA)**: Predicts masked target *embeddings* rather than raw pixels, avoiding wasted capacity on unpredictable fine-grained noise like waving leaves.
-- **Pillar 4 — Frozen Universal Backbones**: Uses curated, deduplicated self-supervised pretraining so a single frozen backbone powers depth estimation, robotics, and multimodal LLMs simultaneously.
+- **Part 1 — Self-Distillation Without Negatives (DINOv2)**: Trains a student ViT to match an exponential-moving-average (EMA) teacher across global and local crops plus masked patches (iBOT), yielding emergent object-part segmentation with zero labels.
+- **Part 2 — Pairwise Sigmoid Contrastive Alignment (SigLIP)**: Replaces CLIP's global batch softmax with independent pairwise binary sigmoid losses, decoupling performance from massive synchronized batch sizes across GPUs.
+- **Part 3 — Joint-Embedding Predictive Architectures (I-JEPA / V-JEPA)**: Predicts masked target *embeddings* rather than raw pixels, avoiding wasted capacity on unpredictable fine-grained noise like waving leaves.
+- **Part 4 — Frozen Universal Backbones**: Uses curated, deduplicated self-supervised pretraining so a single frozen backbone powers depth estimation, robotics, and multimodal LLMs simultaneously.
 
 ### Worked example: CLIP Softmax vs. SigLIP Pairwise Sigmoid Loss on a $$2 \times 2$$ Image-Text Batch
 

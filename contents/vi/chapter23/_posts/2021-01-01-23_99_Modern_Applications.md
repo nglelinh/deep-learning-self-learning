@@ -29,11 +29,11 @@ Giả sử mô hình lớn (target) mất $$T_L = 40\text{ ms}$$ cho một lư�
    $$\frac{56\text{ ms}}{4{,}0\text{ token}} = 14\text{ ms/token}.$$
 3. **Hệ số tăng tốc so với giải mã thường ($$40\text{ ms/token}$$):**
    $$\frac{40}{14} \approx 2{,}86\times\text{ nhanh hơn!}$$
-   Điểm mấu chốt: nhờ quy tắc chấp nhận–từ chối chuẩn xác (rejection sampling), phân phối xác suất đầu ra **khớp toán học 100%** với việc chạy nguyên mô hình lớn!
+   Điểm chính: nhờ quy tắc chấp nhận–từ chối chuẩn xác (rejection sampling), phân phối xác suất đầu ra **khớp toán học 100%** với việc chạy nguyên mô hình lớn!
 
 # Tùy chọn: LLM hiệu quả — GPTQ, AWQ, GGUF và Speculative Decoding
 
-> Bài này là **tùy chọn**, **không** thay thế lý thuyết về cắt tỉa, lượng tử hóa, chưng cất hay kiến trúc MobileNet/EfficientNet trong bài cốt lõi (vốn vẫn quan trọng với CNN và thị giác biên). Nội dung cập nhật hệ thống **tối ưu phục vụ LLM** giai đoạn 2022–2026.
+> Bài này là **tùy chọn**, **không** thay thế lý thuyết về cắt tỉa, lượng tử hóa, chưng cất hay kiến trúc MobileNet/EfficientNet trong bài chính (vốn vẫn quan trọng với CNN và thị giác biên). Nội dung cập nhật hệ thống **tối ưu phục vụ LLM** giai đoạn 2022–2026.
 
 Công thức lượng tử hóa INT8 cơ bản
 
@@ -75,9 +75,9 @@ Như đã giới thiệu ở bài tùy chọn Chương 15, QLoRA giữ mô hình
 - [Speculative Decoding (Leviathan et al., 2023)](https://arxiv.org/abs/2211.17192).
 - [Mixtral of Experts (Jiang et al., 2024)](https://arxiv.org/abs/2401.04088).
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Phần lý thuyết cắt tỉa, chưng cất và MobileNet trong bài cốt lõi vẫn là nền tảng chung. Bài này bổ sung **PTQ chuyên biệt cho LLM, GGUF, speculative decoding và MoE** — những công cụ cần thiết khi đối tượng triển khai là các mô hình Transformer cỡ 7B–70B tham số.
+Phần lý thuyết cắt tỉa, chưng cất và MobileNet trong bài chính vẫn là nền tảng chung. Bài này bổ sung **PTQ chuyên biệt cho LLM, GGUF, speculative decoding và MoE** — những công cụ cần thiết khi đối tượng triển khai là các mô hình Transformer cỡ 7B–70B tham số.
 
 ## Video tham khảo
 

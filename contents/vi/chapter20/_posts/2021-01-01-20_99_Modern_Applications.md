@@ -36,13 +36,13 @@ Một hệ thống gợi ý tin tức có 2 bài viết ứng viên sau tổng c
 
 MDP $$(S,A,P,R,\gamma)$$ vẫn là khung mô hình nền tảng. Một ứng dụng đáng chú ý là **căn chỉnh mô hình hội thoại** (*chat alignment*), trong đó “môi trường” chính là con người (hoặc mô hình phần thưởng) đánh giá toàn bộ câu trả lời sinh ra.
 
-## 1. RLHF dưới góc nhìn MDP
+## 1. RLHF dưới cách nhìn MDP
 
 [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155) (InstructGPT) mô hình hóa mỗi prompt là trạng thái ban đầu, mỗi token sinh ra là một hành động, và điểm số từ mô hình phần thưởng đã học $$r_\phi$$ đóng vai trò hàm phần thưởng $$R$$. Sau đó, PPO (xem Chương 21) tối đa hóa mục tiêu:
 
 $$J(\theta) = \mathbb{E}_{\pi_\theta}[r_\phi] - \beta\, D_{\mathrm{KL}}(\pi_\theta \,\|\, \pi_{\mathrm{ref}}).$$
 
-Số hạng phạt KL giữ cho chính sách mới không lệch quá xa chính sách tham chiếu ban đầu, tương tự nguyên lý bảo thủ trong RL. Chi tiết về PPO và DPO sẽ được trình bày ở bài tùy chọn Chương 21; điểm cốt lõi ở đây là hệ thuật ngữ của Chương 20 được sử dụng trực tiếp trong thực tế công nghiệp.
+Số hạng phạt KL giữ cho chính sách mới không lệch quá xa chính sách tham chiếu ban đầu, tương tự nguyên lý bảo thủ trong RL. Chi tiết về PPO và DPO sẽ được trình bày ở bài tùy chọn Chương 21; điểm chính ở đây là hệ thuật ngữ của Chương 20 được sử dụng trực tiếp trong thực tế công nghiệp.
 
 ## 2. Ứng dụng cụ thể
 
@@ -70,7 +70,7 @@ Trong robot và hệ thống quảng cáo, môi trường mô phỏng (*simulato
 - [Gymnasium](https://gymnasium.farama.org/) — giao diện MDP chuẩn được duy trì và dùng phổ biến trong các khóa học giai đoạn 2023–2026.
 - [Offline RL survey (Levine et al., 2020)](https://arxiv.org/abs/2005.01643) — tài liệu tổng quan cho các bài toán học tăng cường từ dữ liệu log.
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
 Trước hết cần nắm vững trạng thái, tổng phần thưởng chiết khấu và hệ phương trình Bellman. Bài này chỉ minh họa **các bài toán MDP đã được triển khai rộng rãi** (bandit, RL ngoại tuyến trên log và RLHF), không thay đổi định nghĩa của hàm giá trị.
 

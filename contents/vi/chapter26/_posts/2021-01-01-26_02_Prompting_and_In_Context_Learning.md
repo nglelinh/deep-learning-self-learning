@@ -11,7 +11,7 @@ categories:
 
 Một trong những phát hiện làm ngỡ ngàng chính các tác giả GPT-3 vào năm 2020 là **Học trong Ngữ cảnh (In-Context Learning — ICL)**: không hề chạy một bước lan truyền ngược hay cập nhật bất kỳ trọng số nào, chỉ cần bạn đặt 3 ví dụ minh họa ngay trong phần mở đầu câu lệnh, mô hình bỗng "hiểu luật chơi" và giải đúng mẫu thứ 4! Bài học này giải mã bản chất thực sự của Prompting, sự khác biệt giữa mô hình nền (base model) với mô hình đã qua SFT, và cách viết prompt như một kỹ sư hệ thống.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Prompting và Học trong Ngữ cảnh (ICL)
+## Kiến thức cần nhớ: Bốn phần chính của Prompting và Học trong Ngữ cảnh (ICL)
 
 - **Prompt là điều kiện hóa xác suất trên chuỗi đầu vào:** Về mặt toán học, mọi kỹ thuật viết prompt đều là nghệ thuật chọn tiền tố $$x_{1:k}$$ sao cho phân phối có điều kiện $$P_\theta(x_{k+1:T} \mid x_{1:k})$$ tập trung vào vùng lời giải mong muốn.
 - **Zero-shot, Few-shot và In-Context Learning:** Cung cấp cặp (đầu vào → đầu ra) trong ngữ cảnh giúp các đầu chú ý (như Induction Heads) tự căn chỉnh định dạng, phân phối nhãn và phong cách mà không đổi trọng số.

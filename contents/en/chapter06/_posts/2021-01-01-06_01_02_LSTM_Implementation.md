@@ -9,7 +9,7 @@ categories:
 - chapter06
 ---
 
-Coding gated recurrence cleanly requires moving seamlessly from low-level cell arithmetic to high-level diagnostic analysis. This implementation hub links the two halves of practical LSTM/GRU engineering: building and training the core LSTM cell from scratch (and in `nn.LSTM`), followed by inspecting live gate activations, benchmarking LSTM against GRU, and avoiding recurrent dropout and padding pitfalls.
+Coding gated recurrence cleanly requires moving smoothly from low-level cell arithmetic to high-level diagnostic analysis. This implementation hub links the two halves of practical LSTM/GRU engineering: building and training the core LSTM cell from scratch (and in `nn.LSTM`), followed by inspecting live gate activations, benchmarking LSTM against GRU, and avoiding recurrent dropout and padding pitfalls.
 
 ## Key ideas: Practical Engineering Checklist for LSTM/GRU
 

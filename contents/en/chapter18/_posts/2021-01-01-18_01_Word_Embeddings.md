@@ -13,10 +13,10 @@ When Mikolov et al. published Word2Vec in 2013, the machine learning world was m
 
 ## Key ideas: Mathematical Foundations of Word Embeddings
 
-- **Pillar 1 — Skip-Gram & Negative Sampling (SGNS)**: Replaces an expensive $$O(\vert V\vert )$$ vocabulary softmax with $$k + 1$$ binary logistic classifications (1 true context word vs. $$k$$ noise words drawn from $$P_n(w) \propto f(w)^{3/4}$$).
-- **Pillar 2 — Implicit Matrix Factorization & PMI**: Proves (Levy & Goldberg, 2014) that optimal SGNS dot products satisfy $$u_w^\top v_c = \text{PMI}(w, c) - \log k$$, unifying neural Word2Vec with classical count-based distributional semantics.
-- **Pillar 3 — GloVe (Global Vectors)**: Explicitly regresses $$w_i^\top \tilde{w}_j + b_i + \tilde{b}_j \approx \log X_{ij}$$ with a bounded weighting function $$f(X_{ij})$$ so global co-occurrence ratios map directly to vector differences.
-- **Pillar 4 — Dual Embedding Matrices & Polysemy Limits**: Explains why Skip-gram keeps separate target (`in`) and context (`out`) embedding tables, and why static embeddings still cannot separate homonyms like *"bat"* (animal vs. baseball).
+- **Part 1 — Skip-Gram & Negative Sampling (SGNS)**: Replaces an expensive $$O(\vert V\vert )$$ vocabulary softmax with $$k + 1$$ binary logistic classifications (1 true context word vs. $$k$$ noise words drawn from $$P_n(w) \propto f(w)^{3/4}$$).
+- **Part 2 — Implicit Matrix Factorization & PMI**: Proves (Levy & Goldberg, 2014) that optimal SGNS dot products satisfy $$u_w^\top v_c = \text{PMI}(w, c) - \log k$$, unifying neural Word2Vec with classical count-based distributional semantics.
+- **Part 3 — GloVe (Global Vectors)**: Explicitly regresses $$w_i^\top \tilde{w}_j + b_i + \tilde{b}_j \approx \log X_{ij}$$ with a bounded weighting function $$f(X_{ij})$$ so global co-occurrence ratios map directly to vector differences.
+- **Part 4 — Dual Embedding Matrices & Polysemy Limits**: Explains why Skip-gram keeps separate target (`in`) and context (`out`) embedding tables, and why static embeddings still cannot separate homonyms like *"bat"* (animal vs. baseball).
 
 ### Worked example: One Skip-Gram Negative Sampling Loss & Gradient Step
 
@@ -78,7 +78,7 @@ The training objective for learning embeddings is elegantly formulated through t
 
 Models like Word2Vec and GloVe learn embeddings by predicting context words from target words or vice versa, or by factorizing co-occurrence statistics. The resulting vectors encode lexical semantics, syntactic patterns, and even some world knowledge, all discovered purely from word co-occurrence patterns in text without any labeled data.
 
-The impact of word embeddings on NLP cannot be overstated. They provided the foundation for the deep learning revolution in language processing, enabling neural networks to leverage vast unlabeled text for learning representations that then transfer to downstream tasks. Pre-trained embeddings like Word2Vec and GloVe became standard components in virtually all NLP systems from 2013-2018. While modern contextual embeddings from BERT and GPT have largely superseded static word embeddings for many tasks, understanding static embeddings remains crucial for appreciating how representation learning in NLP evolved and for applications where their simplicity and efficiency remain advantages.
+The impact of word embeddings on NLP cannot be overstated. They provided the foundation for the deep learning revolution in language processing, enabling neural networks to leverage vast unlabeled text for learning representations that then transfer to downstream tasks. Pre-trained embeddings like Word2Vec and GloVe became standard components in virtually all NLP systems from 2013-2018. While modern contextual embeddings from BERT and GPT have largely superseded static word embeddings for many tasks, understanding static embeddings remains important for appreciating how representation learning in NLP evolved and for applications where their simplicity and efficiency remain advantages.
 
 ## 2. Mathematical Foundation
 

@@ -13,10 +13,10 @@ Implementing a Faster R-CNN training loop in PyTorch feels completely different 
 
 ## Key ideas: Engineering Object Detectors in PyTorch
 
-- **Pillar 1 — Custom Collate & Ragged Target Dictionaries**: Uses `collate_fn = lambda batch: tuple(zip(*batch))` because standard `DataLoader` stacking crashes when image 1 has 2 boxes and image 2 has 7 boxes.
-- **Pillar 2 — Head Replacement & Background Class Indexing**: Reserves class index `0` strictly for `__background__`, setting `num_classes = K + 1` when swapping `FastRCNNPredictor` on a pretrained backbone.
-- **Pillar 3 — Dual-Mode Forward Contract**: Understands that `model(images, targets)` returns `{'loss_classifier', 'loss_box_reg', 'loss_objectness', 'loss_rpn_box_reg'}` in training mode, while `model(images)` returns `boxes, labels, scores` in eval mode.
-- **Pillar 4 — Confidence Thresholding & NMS Post-Processing**: Filters raw proposals by score threshold and `torchvision.ops.nms` before computing COCO-style mAP or visualizing boxes.
+- **Part 1 — Custom Collate & Ragged Target Dictionaries**: Uses `collate_fn = lambda batch: tuple(zip(*batch))` because standard `DataLoader` stacking crashes when image 1 has 2 boxes and image 2 has 7 boxes.
+- **Part 2 — Head Replacement & Background Class Indexing**: Reserves class index `0` strictly for `__background__`, setting `num_classes = K + 1` when swapping `FastRCNNPredictor` on a pretrained backbone.
+- **Part 3 — Dual-Mode Forward Contract**: Understands that `model(images, targets)` returns `{'loss_classifier', 'loss_box_reg', 'loss_objectness', 'loss_rpn_box_reg'}` in training mode, while `model(images)` returns `boxes, labels, scores` in eval mode.
+- **Part 4 — Confidence Thresholding & NMS Post-Processing**: Filters raw proposals by score threshold and `torchvision.ops.nms` before computing COCO-style mAP or visualizing boxes.
 
 ### Worked example: Walking Through Greedy NMS on 3 Overlapping Detections
 

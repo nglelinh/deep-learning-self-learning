@@ -229,15 +229,15 @@ Sự phát triển của các chỉ số đánh giá cũng phản ánh mức đ�
 
 **["A tutorial on Energy-Based Learning" (2006)](http://yann.lecun.com/exdb/publis/pdf/lecun-06.pdf)**  
 *Tác giả*: Yann LeCun  
-Bài hướng dẫn này xây dựng khung học dựa trên năng lượng (*energy-based learning*), nền tảng lý thuyết của nhiều hướng mô hình hóa sinh. Ý tưởng trung tâm là học một hàm năng lượng gán giá trị thấp cho các cấu hình dữ liệu hợp lệ và giá trị cao cho các cấu hình bất hợp lý. Khung này bao quát máy Boltzmann, *contrastive divergence* và kết nối mô hình hóa sinh với vật lý thống kê. Dù các mô hình hiện đại thường dùng lan truyền ngược kết hợp tái tham số hóa hoặc huấn luyện đối kháng, góc nhìn năng lượng vẫn rất hữu ích để hiểu cơ chế hoạt động chung của các thuật toán sinh.
+Bài hướng dẫn này xây dựng khung học dựa trên năng lượng (*energy-based learning*), nền tảng lý thuyết của nhiều hướng mô hình hóa sinh. Ý tưởng trung tâm là học một hàm năng lượng gán giá trị thấp cho các cấu hình dữ liệu hợp lệ và giá trị cao cho các cấu hình bất hợp lý. Khung này bao quát máy Boltzmann, *contrastive divergence* và kết nối mô hình hóa sinh với vật lý thống kê. Dù các mô hình hiện đại thường dùng lan truyền ngược kết hợp tái tham số hóa hoặc huấn luyện đối kháng, cách nhìn năng lượng vẫn rất hữu ích để hiểu cơ chế hoạt động chung của các thuật toán sinh.
 
 **["NADE: The Neural Autoregressive Distribution Estimator" (2011)](http://proceedings.mlr.press/v15/larochelle11a.html)**  
 *Tác giả*: Hugo Larochelle, Iain Murray  
-Bài báo giới thiệu NADE, một mô hình tự hồi quy sử dụng mạng nơ-ron chia sẻ trọng số để tính chính xác và hiệu quả tích phân rã $$p(\mathbf{x}) = \prod_i p(x_i|\mathbf{x}_{<i})$$. Nhờ chia sẻ tham số thay vì huấn luyện mạng riêng cho từng phân phối điều kiện, NADE vừa giảm chi phí tính toán vừa hạn chế quá khớp, đồng thời đạt kết quả cạnh tranh với máy Boltzmann hạn chế (RBM). NADE đặt nền móng trực tiếp cho các kiến trúc tự hồi quy về sau như PixelRNN/PixelCNN cho ảnh và WaveNet cho âm thanh.
+Bài báo giới thiệu NADE, một mô hình tự hồi quy sử dụng mạng nơ-ron chia sẻ trọng số để tính chính xác và hiệu quả tích phân rã $$p(\mathbf{x}) = \prod_i p(x_i|\mathbf{x}_{<i})$$. Nhờ chia sẻ tham số thay vì huấn luyện mạng riêng cho từng phân phối điều kiện, NADE vừa giảm chi phí tính toán vừa hạn chế quá khớp, đồng thời đạt kết quả cạnh tranh với máy Boltzmann hạn chế (RBM). NADE xây dựng cơ sở trực tiếp cho các kiến trúc tự hồi quy về sau như PixelRNN/PixelCNN cho ảnh và WaveNet cho âm thanh.
 
 **["Auto-Encoding Variational Bayes" (2014)](https://arxiv.org/abs/1312.6114)**  
 *Tác giả*: Diederik P. Kingma, Max Welling  
-Bài báo giới thiệu Variational Autoencoder (VAE), kết hợp suy diễn biến phân với mạng nơ-ron sâu cho mô hình biến ẩn. Đóng góp cốt lõi là thủ thuật tái tham số hóa (*reparameterization trick*): thay vì lấy mẫu trực tiếp $$\mathbf{z} \sim q(\mathbf{z}|\mathbf{x})$$ (không khả vi theo tham số của $$q$$), biểu diễn $$\mathbf{z} = \mu + \sigma \odot \boldsymbol{\epsilon}$$ với $$\boldsymbol{\epsilon} \sim \mathcal{N}(0, I)$$. Cách viết này cho phép lan truyền ngược gradient qua phép lấy mẫu để tối ưu mục tiêu ELBO bằng hạ gradient, đưa VAE trở thành một trong những công cụ chuẩn của học sâu xác suất.
+Bài báo giới thiệu Variational Autoencoder (VAE), kết hợp suy diễn biến phân với mạng nơ-ron sâu cho mô hình biến ẩn. Đóng góp chính là thủ thuật tái tham số hóa (*reparameterization trick*): thay vì lấy mẫu trực tiếp $$\mathbf{z} \sim q(\mathbf{z}|\mathbf{x})$$ (không khả vi theo tham số của $$q$$), biểu diễn $$\mathbf{z} = \mu + \sigma \odot \boldsymbol{\epsilon}$$ với $$\boldsymbol{\epsilon} \sim \mathcal{N}(0, I)$$. Cách viết này cho phép lan truyền ngược gradient qua phép lấy mẫu để tối ưu mục tiêu ELBO bằng hạ gradient, đưa VAE trở thành một trong những công cụ chuẩn của học sâu xác suất.
 
 **["Generative Adversarial Networks" (2014)](https://arxiv.org/abs/1406.2661)**  
 *Tác giả*: Ian Goodfellow và cộng sự  
@@ -263,7 +263,7 @@ Nhiệt độ thấp ($$T < 1$$) làm phân phối tập trung hơn, mẫu sinh 
 
 Ngoài ra, kỹ thuật *rejection sampling* — sinh nhiều mẫu ứng viên, chấm điểm bằng bộ phân biệt hoặc bộ phân loại rồi chỉ giữ các mẫu đạt điểm cao — là cách hậu xử lý đơn giản để nâng chất lượng đầu ra trong các ứng dụng ưu tiên chất lượng hơn tốc độ sinh (như thiết kế đồ họa hay sinh cấu trúc phân tử).
 
-## Điểm then chốt
+## Điểm chính
 
 Mô hình sinh học cách nắm bắt và tái tạo phân phối xác suất của dữ liệu để tạo ra các mẫu mới hợp lệ. Ba hướng tiếp cận nền tảng — mô hình tự hồi quy (phân rã mật độ tuần tự tường minh), Variational Autoencoder (biến ẩn kết hợp suy diễn biến phân) và GAN (huấn luyện đối kháng mật độ ẩn) — tạo nên các điểm cân bằng khác nhau giữa khả năng tính hàm hợp lý, tốc độ lấy mẫu, độ ổn định khi huấn luyện và chất lượng mẫu. Ước lượng hợp lý cực đại cung cấp mục tiêu tối ưu có cơ sở lý thuyết chặt chẽ thông qua phân kỳ KL, còn mô hình biến ẩn mang lại không gian biểu diễn nén dễ thao tác và nội suy. Vì đánh giá mô hình sinh khó hơn bài toán phân loại, cần phối hợp nhiều thước đo (log-hợp lý khi có, Inception Score, FID, đánh giá trực quan và chỉ số chuyên ngành) thay vì dựa vào một con số duy nhất.
 

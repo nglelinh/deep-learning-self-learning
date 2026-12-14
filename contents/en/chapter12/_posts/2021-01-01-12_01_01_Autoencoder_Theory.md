@@ -13,10 +13,10 @@ At first glance, training a neural network to output its own input looks like th
 
 ## Key ideas: Mathematical Theory of Autoencoders
 
-- **Pillar 1 — Empirical Risk & Reconstruction Geometry**: Connects MSE loss to Gaussian log-likelihood and Binary Cross-Entropy to Bernoulli log-likelihood, showing how the choice of reconstruction loss encodes assumptions about pixel noise.
-- **Pillar 2 — Eckart–Young–Mirsky Theorem & Linear Autoencoders**: Proves why a linear autoencoder with bottleneck width $$k$$ recovers the top-$$k$$ singular subspace of the data matrix $$X$$.
-- **Pillar 3 — Sparse & Contractive Regularization**: Adds KL-divergence sparsity penalties $$D_{\text{KL}}(\rho \| \hat{\rho}_j)$$ on hidden activations or Frobenius-norm penalties $$\|J_f(x)\|_F^2$$ on the encoder Jacobian to make representations locally invariant to small perturbations.
-- **Pillar 4 — Denoising Score Connection**: Reveals that a Denoising Autoencoder trained with Gaussian corruption $$\tilde{x} = x + \sigma\epsilon$$ learns a vector field $$g(f(\tilde{x})) - \tilde{x} \propto \nabla_{\tilde{x}} \log p_\sigma(\tilde{x})$$, foreshadowing modern score-based diffusion models.
+- **Part 1 — Empirical Risk & Reconstruction Geometry**: Connects MSE loss to Gaussian log-likelihood and Binary Cross-Entropy to Bernoulli log-likelihood, showing how the choice of reconstruction loss encodes assumptions about pixel noise.
+- **Part 2 — Eckart–Young–Mirsky Theorem & Linear Autoencoders**: Proves why a linear autoencoder with bottleneck width $$k$$ recovers the top-$$k$$ singular subspace of the data matrix $$X$$.
+- **Part 3 — Sparse & Contractive Regularization**: Adds KL-divergence sparsity penalties $$D_{\text{KL}}(\rho \| \hat{\rho}_j)$$ on hidden activations or Frobenius-norm penalties $$\|J_f(x)\|_F^2$$ on the encoder Jacobian to make representations locally invariant to small perturbations.
+- **Part 4 — Denoising Score Connection**: Reveals that a Denoising Autoencoder trained with Gaussian corruption $$\tilde{x} = x + \sigma\epsilon$$ learns a vector field $$g(f(\tilde{x})) - \tilde{x} \propto \nabla_{\tilde{x}} \log p_\sigma(\tilde{x})$$, foreshadowing modern score-based diffusion models.
 
 ### Worked example: Computing Sparse KL Penalty and Contractive Jacobian Norm
 

@@ -49,7 +49,7 @@ $$W^{[1]} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}, \quad \mathbf{b}^{[1]}
 
 Neural network architecture is the blueprint that defines how individual neurons are organized, connected, and structured to solve complex problems. While a single neuron can only learn linear decision boundaries (as we saw with the perceptron), the true power of deep learning emerges when we compose many neurons into layers and stack these layers into deep architectures. This compositional structure is not merely a engineering convenience—it reflects a profound insight about how complex intelligence can emerge from simple computational units working in concert.
 
-Understanding architecture is crucial because the way we organize neurons fundamentally determines what a network can learn and how efficiently it learns. A poorly designed architecture might fail to learn even simple patterns, while a well-designed one can discover intricate relationships in data with remarkable efficiency. The architecture embodies our inductive biases—our assumptions about the problem structure—allowing the network to learn more effectively than treating all problems as completely general function approximation tasks.
+Understanding architecture is important because the way we organize neurons fundamentally determines what a network can learn and how efficiently it learns. A poorly designed architecture might fail to learn even simple patterns, while a well-designed one can discover intricate relationships in data with remarkable efficiency. The architecture embodies our inductive biases—our assumptions about the problem structure—allowing the network to learn more effectively than treating all problems as completely general function approximation tasks.
 
 ### The Layered Paradigm
 
@@ -66,7 +66,7 @@ This hierarchical processing mirrors both biological neural systems and the comp
 
 A critical insight from both theory and practice is that **depth** (number of layers) and **width** (neurons per layer) have fundamentally different effects on network capacity and learning. The Universal Approximation Theorem tells us that a single hidden layer with sufficiently many neurons can approximate any continuous function. Yet in practice, deep networks with relatively few neurons per layer dramatically outperform shallow wide networks on complex tasks.
 
-This isn't just about parameter efficiency, though deep networks often achieve the same representational power with exponentially fewer parameters than shallow ones. Deep networks learn hierarchical features naturally—you don't need to tell them to detect edges first, then shapes, then objects; this emerges automatically from the training process. They also exhibit better generalization: the intermediate representations learned by deep networks transfer across tasks, enabling powerful techniques like transfer learning and pre-training that shallow networks don't support nearly as well.
+This isn't just about parameter efficiency, though deep networks often achieve the same representational power with exponentially fewer parameters than shallow ones. Deep networks learn hierarchical features naturally—you don't need to tell them to detect edges first, then shapes, then objects; this emerges automatically from the training process. They also exhibit better generalization: the intermediate representations learned by deep networks transfer across tasks, enabling useful techniques like transfer learning and pre-training that shallow networks don't support nearly as well.
 
 Understanding the tradeoff between depth and width, and how architecture choices affect training dynamics, generalization, and computational efficiency, is essential for designing effective neural networks. This lesson provides the foundational understanding of how networks are structured, why these structures work, and how to make informed architectural decisions for your own applications.
 
@@ -91,7 +91,7 @@ $$f^{[l]}(\mathbf{a}^{[l-1]}) = \sigma^{[l]}(\mathbf{W}^{[l]} \mathbf{a}^{[l-1]}
 ![Hidden layer diagram]({{ site.baseurl }}/img/chapter_img/chapter02/nn_hidden_layer_diagram.jpg)
 *Figure: Input → hidden → output edges correspond to the matrices $$W$$. (Illustration from a video on the nature of neural nets)*
 
-Let's carefully unpack each component and understand why this seemingly simple formulation is so powerful.
+Let's carefully unpack each component and understand why this seemingly simple formulation is so useful.
 
 ### Layer-by-Layer Computation
 
@@ -115,7 +115,7 @@ The dimensions are:
 
 **Weight Matrix $$\mathbf{W}^{[l]}$$**: Each row $$\mathbf{w}_i^{[l]}$$ defines one neuron's linear combination of inputs. The matrix multiplication $$\mathbf{W}^{[l]} \mathbf{a}^{[l-1]}$$ computes all neurons' pre-activations in parallel. The weights are the learnable parameters that adapt during training to capture patterns in data.
 
-**Bias Vector $$\mathbf{b}^{[l]}$$**: Shifts the activation function left or right, allowing neurons to activate even when inputs are near zero. Without bias, a ReLU neuron with all-zero inputs would always output zero, limiting expressiveness. Bias is crucial for learning appropriate thresholds.
+**Bias Vector $$\mathbf{b}^{[l]}$$**: Shifts the activation function left or right, allowing neurons to activate even when inputs are near zero. Without bias, a ReLU neuron with all-zero inputs would always output zero, limiting expressiveness. Bias is important for learning appropriate thresholds.
 
 **Activation Function $$\sigma^{[l]}$$**: Introduces nonlinearity, enabling the network to learn non-linear decision boundaries. Without activation functions, stacking layers would be pointless—multiple linear transformations compose into a single linear transformation. Common choices include:
 - ReLU: $$\sigma(z) = \max(0, z)$$

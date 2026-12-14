@@ -11,7 +11,7 @@ categories:
 
 > *If you had to estimate the gradient of a 1-billion-parameter network by nudging each weight one by one with finite differences, a single gradient step would require a billion forward passes. Backpropagation computes every single one of those billion exact partial derivatives in just ONE backward pass—a billion-fold algorithmic miracle.*
 
-## Key ideas: Core Pillars of Backpropagation
+## Key ideas: Main parts of Backpropagation
 
 1. **Computational Graphs (DAG Decomposition)**: Breaks arbitrarily complex neural architectures into atomic differentiable primitives (`+`, `*`, `matmul`, `ReLU`, `exp`) with trivial local derivatives.
 2. **Reverse-Mode Automatic Differentiation**: Propagates upstream scalar-loss sensitivities $$\delta = \frac{\partial L}{\partial z}$$ backward from output to input, sharing every downstream sub-path instead of recomputing it.

@@ -37,7 +37,7 @@ Xét điểm thử $$\mathbf{p} = (0.7, 0.7)$$ trong $$\mathbb{R}^2$$. Hãy ki�
 
 Từ phép tính nhỏ này ta thấy ngay quan hệ bao hàm tôpô tổng quát trên $$\mathbb{R}^n$$: $$B_{L_1}(\mathbf{0}, 1) \subset B_{L_2}(\mathbf{0}, 1) \subset B_{L_\infty}(\mathbf{0}, 1)$$. Đó cũng là lý do cùng một ngân sách nhiễu $$\varepsilon$$, không gian tấn công theo chuẩn $$L_\infty$$ rộng lớn hơn rất nhiều so với $$L_2$$ và $$L_1$$.
 
-Bài học này trình bày các khái niệm tôpô (*topology*) cốt lõi trong giải tích thực — nền tảng để phân tích cấu trúc miền khả thi, tính liên tục và sự tồn tại nghiệm tối ưu.
+Bài học này trình bày các khái niệm tôpô (*topology*) chính trong giải tích thực — nền tảng để phân tích cấu trúc miền khả thi, tính liên tục và sự tồn tại nghiệm tối ưu.
 
 ---
 
@@ -263,7 +263,7 @@ $$\lim_{n \to \infty} f(\mathbf{x}_n) = f(\mathbf{c})$$
 
 **Mọi dãy bị chặn trong $$\mathbb{R}^n$$ đều trích ra được ít nhất một dãy con hội tụ.**
 
-Đây là công cụ then chốt trong các chứng minh hội tụ của thuật toán tối ưu.
+Đây là công cụ quan trọng trong các chứng minh hội tụ của thuật toán tối ưu.
 
 ### Định lý xấp xỉ Weierstrass
 

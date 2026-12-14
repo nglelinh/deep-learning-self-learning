@@ -12,7 +12,7 @@ lesson_type: optional
 
 Nhiều người nghĩ mạng truyền thẳng (MLP) học ở Chương 02 chỉ là món đồ chơi giáo khoa đã lỗi thời trước thời đại Transformer. Sự thật sẽ khiến bạn bất ngờ: trong các mô hình ngôn ngữ lớn hàng trăm tỷ tham số như GPT, Llama hay Gemma, **hơn 2/3 tổng số tham số của toàn bộ mô hình lại nằm chính trong các khối MLP** (thường gọi là khối FFN — Feed-Forward Network)! Tuy nhiên, khối MLP năm 2022–2026 đã tiến hóa mạnh mẽ so với MLP cổ điển với bộ ba vũ khí mới: **Pre-Norm + RMSNorm**, **cơ chế cổng nhân SwiGLU**, và kiến trúc thưa **Mixture-of-Experts (MoE)**.
 
-## Kiến thức cần nhớ: Bốn nâng cấp biến MLP cổ điển thành Trái tim của Transformer Hiện đại
+## Kiến thức cần nhớ: Bốn nâng cấp biến MLP cổ điển thành Phần chính của Transformer Hiện đại
 
 1. **Pre-Norm kết hợp RMSNorm (thay cho Post-Norm & BatchNorm)**:
    Đưa chuẩn hóa ra *trước* khối MLP và chỉ chia cho căn trung bình bình phương (RMS, bỏ bước trừ trung bình) giúp giảm chi phí tính toán và ổn định huấn luyện mạng hàng trăm tầng mà không cần bước warmup quá mong manh.
@@ -81,7 +81,7 @@ và đặt lớp chuẩn hóa này trước nhánh residual (*pre-norm*). Đây 
 - [RMSNorm (Zhang & Sennrich, 2019)](https://arxiv.org/abs/1910.07467) — lớp chuẩn hóa mặc định trong họ mô hình LLaMA.
 - [KAN (Liu et al., 2024)](https://arxiv.org/abs/2404.19756) — kích hoạt học được trên cạnh; một hướng nghiên cứu bổ sung chứ không thay thế MLP.
 
-## 5. Mối liên hệ với các bài học cốt lõi
+## 5. Mối liên hệ với các bài học chính
 
 Các bài về perceptron và hàm kích hoạt giúp bạn hiểu rõ $$z$$ và $$\sigma$$. Bài này chỉ bổ sung **cách đóng gói hiện đại** (SwiGLU, RMSNorm, residual) để bạn dễ đọc hiểu khi mở một checkpoint LLM hoặc tài liệu mô hình trên `timm`. Bài **26-07** sẽ đặt khối này vào toàn bộ kiến trúc decoder cùng RoPE, GQA và phần tính toán chi phí đi kèm.
 

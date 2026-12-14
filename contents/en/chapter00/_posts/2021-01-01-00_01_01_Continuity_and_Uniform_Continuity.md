@@ -55,7 +55,7 @@ then
 
 $$\lvert f(x) - f(c) \rvert < \varepsilon$$ 
 
-Intuitively, it means that for any desired level of precision $$\varepsilon$$ in the output $$f(x)$$, we can find a sufficiently small interval around $$c$$ (of width $$2\delta$$) such that all $$x$$ values within this interval map to $$f(x)$$ values within an $$\varepsilon$$-interval around $$f(c)$$. The crucial aspect here is that the choice of $$\delta$$ generally depends not only on $$\varepsilon$$ but also on the specific point $$c$$.
+Intuitively, it means that for any desired level of precision $$\varepsilon$$ in the output $$f(x)$$, we can find a sufficiently small interval around $$c$$ (of width $$2\delta$$) such that all $$x$$ values within this interval map to $$f(x)$$ values within an $$\varepsilon$$-interval around $$f(c)$$. The important aspect here is that the choice of $$\delta$$ generally depends not only on $$\varepsilon$$ but also on the specific point $$c$$.
 
 A function is **continuous on a set** $$A$$ if it is continuous at every point $$c \in A$$.
 

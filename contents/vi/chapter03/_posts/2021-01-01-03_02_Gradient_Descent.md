@@ -9,9 +9,9 @@ categories:
 - chapter03
 ---
 
-Đã có bản đồ sai số (hàm mất mát), bước tiếp theo là trả lời câu hỏi cốt lõi nhất của tối ưu hóa: *làm thế nào để điều chỉnh hàng triệu trọng số cùng lúc sao cho hàm mất mát tụt xuống đáy nhanh và ổn định nhất?* Câu trả lời mang tính biểu tượng của cả ngành Học sâu là **Gradient Descent**—thuật toán xuống dốc từng bước ngược hướng vector gradient. Mục tổng quan này phác họa bức tranh chung về quy tắc cập nhật, ba biến thể theo kích thước batch và những cạm bẫy hình học sẽ được mổ xẻ sâu ở hai bài kế tiếp.
+Đã có bản đồ sai số (hàm mất mát), bước tiếp theo là trả lời câu hỏi chính nhất của tối ưu hóa: *làm thế nào để điều chỉnh hàng triệu trọng số cùng lúc sao cho hàm mất mát tụt xuống đáy nhanh và ổn định nhất?* Câu trả lời mang tính biểu tượng của cả ngành Học sâu là **Gradient Descent**—thuật toán xuống dốc từng bước ngược hướng vector gradient. Mục tổng quan này phác họa bức tranh chung về quy tắc cập nhật, ba biến thể theo kích thước batch và những cạm bẫy hình học sẽ được mổ xẻ sâu ở hai bài kế tiếp.
 
-## Kiến thức cần nhớ: Ba trụ cột của Thuật toán Gradient Descent
+## Kiến thức cần nhớ: Ba phần chính của Thuật toán Gradient Descent
 
 1. **Quy tắc Cập nhật và Vai trò của Learning Rate ($$\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$$)**:
    $$\eta$$ quá nhỏ khiến huấn luyện rùa bò và dễ mắc kẹt; $$\eta$$ quá lớn khiến tham số bật qua lại hai bờ thung lũng và phân kỳ về vô cực.

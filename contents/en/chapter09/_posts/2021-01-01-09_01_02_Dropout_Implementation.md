@@ -333,7 +333,7 @@ class ScheduledDropout:
 
 Dropout remains one of the simplest yet most effective regularization techniques in deep learning!
 
-**Next**: Batch Normalization - another powerful technique that revolutionized training!
+**Next**: Batch Normalization - another useful technique that revolutionized training!
 
 ## Video tham khảo
 

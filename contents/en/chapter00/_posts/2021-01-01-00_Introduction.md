@@ -9,7 +9,7 @@ categories:
 - chapter00
 ---
 
-> *Imagine staring at a modern 70-billion-parameter language model generating fluent code and wondering whether deep learning is software engineering or applied mathematics. Underneath PyTorch's clean abstractions, every single forward pass, loss spike, and gradient update is governed by four classical pillars of mathematics working in concert—and the moment a model diverges at step 4,000, it is those four pillars that tell you why.*
+> *Imagine staring at a modern 70-billion-parameter language model generating fluent code and wondering whether deep learning is software engineering or applied mathematics. Underneath PyTorch's clean abstractions, every single forward pass, loss spike, and gradient update is governed by four classical main parts of mathematics working in concert—and the moment a model diverges at step 4,000, it is those four main parts that tell you why.*
 
 ## Key ideas: The Mathematical Architecture of Deep Learning
 
@@ -18,7 +18,7 @@ categories:
 3. **Real Analysis & Set Theory (The Guarantee of Stability)**: Supplies the topological and metric foundations—compactness, continuity, and Lipschitz bounds—that determine whether a loss minimum exists and whether an iterative optimizer can converge to it.
 4. **Probability & Information Theory (The Bridge to Uncertainty)**: Casts learning as density estimation and risk minimization, explaining why cross-entropy trains classifiers, why weight decay acts as a Gaussian prior, and how generative models sample new data.
 
-### Worked example: Watching All Four Pillars Fire in One Training Step
+### Worked example: Watching All Four Main parts Fire in One Training Step
 
 Suppose we train a tiny one-parameter linear model $$\hat{y} = w x$$ on a single noisy observation $$(x, y) = (2, 5)$$ under Gaussian noise, starting at $$w_0 = 1.0$$ with learning rate $$\eta = 0.1$$.
 
@@ -34,7 +34,7 @@ Suppose we train a tiny one-parameter linear model $$\hat{y} = w x$$ on a single
    $$w_1 = w_0 - \eta \frac{dL}{dw} = 1.0 - 0.1(-6.0) = 1.6$$
 5. **Verification of Descent**: Re-evaluate the loss at $$w_1 = 1.6$$:
    $$\hat{y}_1 = 1.6 \times 2 = 3.2, \quad L(1.6) = \frac{1}{2}(3.2 - 5.0)^2 = \frac{1}{2}(-1.8)^2 = 1.62 < 4.5$$
-   In five arithmetic lines, all four pillars of Chapter 00 cooperated to cut the loss by 64%.
+   In five arithmetic lines, all four main parts of Chapter 00 cooperated to cut the loss by 64%.
 
 Deep Learning is at the heart of data science. Whether you're training a neural network, minimizing errors in regression models, or efficiently allocating resources in recommendation systems, you're essentially solving problems that involve finding the "best" solution from a vast set of possibilities. But to do this effectively, you need to speak the language of mathematics. We'll revisit key ideas from linear algebra, set theory, and calculus, ensuring you're equipped to handle gradients, matrices, constraints, and uncertainties that arise in deep-learning tasks.
 

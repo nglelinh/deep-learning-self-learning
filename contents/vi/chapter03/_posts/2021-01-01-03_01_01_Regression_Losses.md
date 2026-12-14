@@ -11,7 +11,7 @@ categories:
 
 Tưởng tượng bạn xây mô hình dự báo giá căn hộ: 99 căn hộ bình thường có giá quanh 3 tỷ đồng, nhưng lọt vào tập dữ liệu đúng 1 căn biệt thự nhập nhầm giá 300 tỷ đồng. Nếu huấn luyện bằng **MSE**, chỉ duy nhất một điểm ngoại lai đó có thể kéo lệch toàn bộ mô hình vì sai số bị bình phương lên tới hàng chục nghìn lần! Ngược lại, **MAE** miễn nhiễm tốt với ngoại lai nhưng lại có độ dốc không đổi khiến tối ưu dễ rung lắc quanh đáy. Bài học này phân tích bộ ba **MSE, MAE và Huber Loss** để bạn biết chọn thước đo hồi quy tối ưu cho từng đặc thù nhiễu dữ liệu.
 
-## Kiến thức cần nhớ: Bốn góc nhìn cốt lõi về Hàm Mất mát Hồi quy
+## Kiến thức cần nhớ: Bốn cách nhìn chính về Hàm Mất mát Hồi quy
 
 1. **MSE (Mean Squared Error — $$L_2$$ Loss)**:
    Phạt theo bình phương sai số $$(y - \hat{y})^2$$, có đạo hàm tỷ lệ thuận với độ lớn sai số $$2(\hat{y} - y)$$ nên mượt quanh $$0$$ và tương ứng MLE của nhiễu Gaussian; nghiệm tối ưu hằng số là **trung bình (mean)**.

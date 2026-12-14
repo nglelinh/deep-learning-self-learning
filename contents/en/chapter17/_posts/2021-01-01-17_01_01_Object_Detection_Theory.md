@@ -13,10 +13,10 @@ Object detection asks a single network to answer two fundamentally different que
 
 ## Key ideas: Mathematical Core of Object Detection
 
-- **Pillar 1 — Intersection over Union (IoU & GIoU)**: Defines geometric overlap between predicted and ground-truth boxes to assign positive/negative training anchors and evaluate detection quality.
-- **Pillar 2 — Scale-Invariant Box Parameterization**: Regresses normalized center offsets $$(t_x, t_y)$$ and log-scale ratios $$(t_w, t_h)$$ relative to an anchor $$(x_a, y_a, w_a, h_a)$$ so small and large objects contribute balanced gradients.
-- **Pillar 3 — Multi-Task Loss & Class Imbalance**: Combines classification loss (Cross-Entropy or Focal Loss to suppress easy background anchors) with Smooth-L1 or IoU-based box regression loss.
-- **Pillar 4 — Non-Maximum Suppression (NMS) & mAP**: Removes redundant overlapping detections per class via greedy IoU thresholding and integrates precision–recall curves across IoU thresholds (AP@50, AP@[.50:.95]).
+- **Part 1 — Intersection over Union (IoU & GIoU)**: Defines geometric overlap between predicted and ground-truth boxes to assign positive/negative training anchors and evaluate detection quality.
+- **Part 2 — Scale-Invariant Box Parameterization**: Regresses normalized center offsets $$(t_x, t_y)$$ and log-scale ratios $$(t_w, t_h)$$ relative to an anchor $$(x_a, y_a, w_a, h_a)$$ so small and large objects contribute balanced gradients.
+- **Part 3 — Multi-Task Loss & Class Imbalance**: Combines classification loss (Cross-Entropy or Focal Loss to suppress easy background anchors) with Smooth-L1 or IoU-based box regression loss.
+- **Part 4 — Non-Maximum Suppression (NMS) & mAP**: Removes redundant overlapping detections per class via greedy IoU thresholding and integrates precision–recall curves across IoU thresholds (AP@50, AP@[.50:.95]).
 
 ### Worked example: Computing Exact Box IoU and Anchor Regression Targets
 

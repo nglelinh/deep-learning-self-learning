@@ -12,7 +12,7 @@ lesson_type: optional
 
 Hãy tưởng tượng bạn đưa một bức ảnh chiếc giày thể thao vào một mạng phân loại ảnh chỉ từng học 2 lớp là `chó` và `mèo`, rồi nhìn đầu ra Softmax báo: **99,7% là chó**! Tại sao mạng nơ-ron chuẩn lại "tự tin một cách mù quáng" trên dữ liệu ngoài phân phối (OOD), và làm thế nào để định lượng xem sự không chắc chắn đến từ nhiễu dữ liệu hay do mô hình thiếu kiến thức? Bài luyện phỏng vấn này giúp bạn làm chủ hoàn toàn chủ đề Học sâu Bayes và độ bất định.
 
-## Kiến thức cần nhớ: Bốn trụ cột phỏng vấn về Học sâu Bayes và Độ bất định
+## Kiến thức cần nhớ: Bốn phần chính phỏng vấn về Học sâu Bayes và Độ bất định
 
 - **Phân tách Aleatoric vs. Epistemic Uncertainty:** Aleatoric (nhiễu nội tại dữ liệu, không giảm được dù thu thêm dữ liệu cùng loại) vs. Epistemic (sự thiếu hiểu biết của mô hình ở vùng thưa dữ liệu, giảm được khi bổ sung dữ liệu).
 - **Tương đương giữa Chính quy hóa L2 và Ước lượng MAP với tiên nghiệm Gauss:** Chứng minh toán học $$\arg\max_w [\ln p(D\mid w) + \ln \mathcal{N}(w\mid 0, \sigma_w^2 I)]$$ chính xác là tối thiểu hóa NLL cộng phạt $$\frac{\lambda}{2}\|w\|_2^2$$.
@@ -48,17 +48,17 @@ Một mô hình y khoa trả về $$p(\text{bệnh}=1\mid\mathbf{x})=0.51$$. Hã
 
 **Thảo luận.** Với *aleatoric*, bản thân ảnh đầu vào vốn mơ hồ (ví dụ bị mờ do chuyển động hoặc hai dấu hiệu bệnh chồng lấn nhau), nên việc thu thập thêm dữ liệu cùng loại không đẩy xác suất về 0 hay 1. Với *epistemic*, mẫu đến từ máy quét hoặc bệnh viện mới mà mô hình chưa từng thấy nên bộ trọng số chưa đủ thông tin; bổ sung dữ liệu có nhãn trong miền mới sẽ làm phân bố hậu nghiệm tập trung hơn. Khi chạy nhiều lượt suy luận bằng *MC dropout* hoặc *deep ensemble*, các dự đoán sẽ ít biến động trong trường hợp *aleatoric* nhưng phân tán mạnh trong trường hợp *epistemic*.
 
-### Q2. Chính quy hóa L2 dưới góc nhìn tiên nghiệm Gauss
+### Q2. Chính quy hóa L2 dưới cách nhìn tiên nghiệm Gauss
 
 Hãy chứng minh rằng việc cực đại hóa hậu nghiệm $$p(\mathbf{w}\mid\mathcal{D}) \propto p(\mathcal{D}\mid\mathbf{w})\,p(\mathbf{w})$$ với phân bố tiên nghiệm $$p(\mathbf{w})=\mathcal{N}(\mathbf{0},\lambda^{-1}I)$$ và mô hình quan sát Gauss (sai khác hằng số) tương đương với cực tiểu hóa MSE cộng số hạng phạt $$\frac{\lambda}{2}\|\mathbf{w}\|_2^2$$.
 
 **Gợi ý.** Lấy $$-\log$$ hai vế của phân bố hậu nghiệm; phân bố tiên nghiệm Gauss sẽ cho ra một số hạng bậc hai theo $$\mathbf{w}$$.
 
-**Thảo luận.** Ta có $$-\log p(\mathbf{w}) = \frac{\lambda}{2}\|\mathbf{w}\|_2^2 + \mathrm{const}$$. Dưới giả định hợp lý (*likelihood*) Gauss, $$-\log p(\mathcal{D}\mid\mathbf{w})$$ chính là MSE (sai khác một hệ số tỷ lệ và hằng số). Do đó, ước lượng cực đại hậu nghiệm (MAP) với tiên nghiệm Gauss tương đương hoàn toàn với hồi quy có chính quy hóa L2. Đây là cầu nối trực tiếp từ Chương 00 và Chương 09 sang ngôn ngữ Bayes. Tuy nhiên, MAP chỉ trả về một ước lượng điểm nên tự nó **không** cung cấp khoảng tin cậy.
+**Thảo luận.** Ta có $$-\log p(\mathbf{w}) = \frac{\lambda}{2}\|\mathbf{w}\|_2^2 + \mathrm{const}$$. Dưới giả định hợp lý (*likelihood*) Gauss, $$-\log p(\mathcal{D}\mid\mathbf{w})$$ chính là MSE (sai khác một hệ số tỷ lệ và hằng số). Do đó, ước lượng cực đại hậu nghiệm (MAP) với tiên nghiệm Gauss tương đương hoàn toàn với hồi quy có chính quy hóa L2. Đây là liên kết trực tiếp từ Chương 00 và Chương 09 sang ngôn ngữ Bayes. Tuy nhiên, MAP chỉ trả về một ước lượng điểm nên tự nó **không** cung cấp khoảng tin cậy.
 
 ### Q3. Vì sao mạng ước lượng điểm thường quá tự tin?
 
-Một mạng dùng hàm softmax được huấn luyện bằng cross-entropy trên tập dữ liệu sạch nhưng lại gán xác suất $$0.99$$ cho một lớp sai trên đầu vào ngoài phân bố (OOD). Dưới góc nhìn Bayes, quy trình huấn luyện đã bỏ qua yếu tố nào?
+Một mạng dùng hàm softmax được huấn luyện bằng cross-entropy trên tập dữ liệu sạch nhưng lại gán xác suất $$0.99$$ cho một lớp sai trên đầu vào ngoài phân bố (OOD). Dưới cách nhìn Bayes, quy trình huấn luyện đã bỏ qua yếu tố nào?
 
 **Gợi ý.** Huấn luyện chuẩn chỉ tìm một bộ trọng số $$\mathbf{w}_{\mathrm{MAP}}$$ (hoặc một điểm nghiệm SGD) rồi dùng $$p(y\mid\mathbf{x},\mathbf{w}_{\mathrm{MAP}})$$ thay cho $$p(y\mid\mathbf{x},\mathcal{D})$$.
 
@@ -78,7 +78,7 @@ Khi cần đặt phân bố tiên nghiệm cho tham số *bias* trong một mô 
 
 **Gợi ý.** Phân bố Dirac tại 0 hàm ý bạn khẳng định chắc chắn hệ số chặn phải bằng đúng 0.
 
-**Thảo luận.** Tiên nghiệm Gauss rộng thể hiện giả định “chưa biết chính xác hệ số chặn nhưng giá trị của nó nằm trong khoảng hợp lý”, thay vì ép cứng biên quyết định đi qua một giá trị log-odds cố định khi đặc trưng bằng 0. Tuy nhiên, phương sai quá lớn trở nên bất lợi khi các đặc trưng đầu vào chưa được chuẩn hóa đơn vị, khiến mức độ ảnh hưởng của tiên nghiệm phụ thuộc tùy ý vào thang đo. Các chủ đề sâu hơn về tiên nghiệm yếu thông tin (*weakly informative prior*) và mô hình phân cấp được trình bày chi tiết trong sách tham khảo; bài học cốt lõi ở đây là ngay cả việc “dùng thiết lập mặc định” cũng ngầm tương ứng với một lựa chọn tiên nghiệm.
+**Thảo luận.** Tiên nghiệm Gauss rộng thể hiện giả định “chưa biết chính xác hệ số chặn nhưng giá trị của nó nằm trong khoảng hợp lý”, thay vì ép cứng biên quyết định đi qua một giá trị log-odds cố định khi đặc trưng bằng 0. Tuy nhiên, phương sai quá lớn trở nên bất lợi khi các đặc trưng đầu vào chưa được chuẩn hóa đơn vị, khiến mức độ ảnh hưởng của tiên nghiệm phụ thuộc tùy ý vào thang đo. Các chủ đề sâu hơn về tiên nghiệm yếu thông tin (*weakly informative prior*) và mô hình phân cấp được trình bày chi tiết trong sách tham khảo; bài học chính ở đây là ngay cả việc “dùng thiết lập mặc định” cũng ngầm tương ứng với một lựa chọn tiên nghiệm.
 
 ## Ghi công
 

@@ -9,9 +9,9 @@ categories:
 lang: vi
 ---
 
-Một trong những khoảnh khắc "vỡ òa" lớn nhất khi học Deep Learning là nhận ra rằng những hàm mất mát tưởng như được nghĩ ra một cách tùy hứng—MSE cho hồi quy, Binary Cross-Entropy cho phân loại nhị phân, Categorical Cross-Entropy cho đa lớp—thực chất đều là **cùng một nguyên lý duy nhất** đội những chiếc mặt nạ khác nhau: **Ước lượng Hợp lý Cực đại (Maximum Likelihood Estimation — MLE)**. Bài học này mở khóa chiếc cầu nối vĩ đại giữa thống kê và tối ưu hóa, giúp bạn hiểu sâu *tại sao* ta lại huấn luyện mạng nơ-ron bằng chính các hàm mất mát đó.
+Một trong những khoảnh khắc "vỡ òa" lớn nhất khi học Deep Learning là nhận ra rằng những hàm mất mát tưởng như được nghĩ ra một cách tùy hứng—MSE cho hồi quy, Binary Cross-Entropy cho phân loại nhị phân, Categorical Cross-Entropy cho đa lớp—thực chất đều là **cùng một nguyên lý duy nhất** đội những chiếc mặt nạ khác nhau: **Ước lượng Hợp lý Cực đại (Maximum Likelihood Estimation — MLE)**. Bài học này mở khóa chiếc liên kết vĩ đại giữa thống kê và tối ưu hóa, giúp bạn hiểu sâu *tại sao* ta lại huấn luyện mạng nơ-ron bằng chính các hàm mất mát đó.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Hàm Hợp lý và MLE
+## Kiến thức cần nhớ: Bốn phần chính của Hàm Hợp lý và MLE
 
 1. **Xác suất vs. Hàm Hợp lý (Probability vs. Likelihood)**:
    Xác suất cố định tham số $$\theta$$ và hỏi dữ liệu $$x$$ nào dễ xảy ra ($$P(x \mid \theta)$$); ngược lại, hàm hợp lý cố định dữ liệu $$x$$ đã quan sát và xoay tham số $$\theta$$ để xem mô hình nào giải thích dữ liệu tốt nhất ($$\mathcal{L}(\theta \mid x)$$).
@@ -542,7 +542,7 @@ $$\ell(\beta_0, \beta_1) = \sum_{i=1}^{n} \left[ y_i \log(p_i) + (1-y_i) \log(1-
 - Phương pháp này được ứng dụng rộng rãi trong thống kê, học máy và khoa học dữ liệu.
 
 <div style="background: #d4edda; padding: 15px; border-left: 4px solid #28a745; margin: 20px 0;">
-<strong>🎯 Điểm quan trọng:</strong> MLE là cầu nối trực tiếp giữa thống kê và tối ưu hóa, giúp ta hiểu cách ước lượng tham số mô hình thông qua các phương pháp tối ưu — đặc biệt là tối ưu hóa lồi.
+<strong>🎯 Điểm quan trọng:</strong> MLE là liên kết trực tiếp giữa thống kê và tối ưu hóa, giúp ta hiểu cách ước lượng tham số mô hình thông qua các phương pháp tối ưu — đặc biệt là tối ưu hóa lồi.
 </div>
 
 ## Video tham khảo

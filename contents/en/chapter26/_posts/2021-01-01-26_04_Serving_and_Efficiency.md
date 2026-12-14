@@ -13,10 +13,10 @@ You can pay $2 million once to train an LLM, and then pay $20 million every year
 
 ## Key ideas: Systems Engineering of LLM Serving
 
-- **Pillar 1 — Prefill vs. Decode Roofline Physics**: Computes arithmetic intensity (FLOPs / Byte) to explain why batch-size-1 decode leaves $$>95\%$$ of GPU Tensor Cores idle waiting on HBM memory bandwidth.
-- **Pillar 2 — Continuous Batching & PagedAttention**: Eliminates padding waste by inserting new requests at iteration boundaries and allocating KV cache in non-contiguous memory pages (like OS virtual memory) to boost throughput $$3\times$$–$$10\times$$.
-- **Pillar 3 — Sampling Controls (Temperature, Top-$$k$$, Top-$$p$$)**: Reshapes the output softmax distribution at decode time to trade deterministic precision against creative diversity.
-- **Pillar 4 — Optimization Hierarchy (Before Distilling)**: Prioritizes cheap, lossless or near-lossless serving wins (prefix caching, FP8/INT4 quantization, speculative decoding) before investing in full model distillation.
+- **Part 1 — Prefill vs. Decode Roofline Physics**: Computes arithmetic intensity (FLOPs / Byte) to explain why batch-size-1 decode leaves $$>95\%$$ of GPU Tensor Cores idle waiting on HBM memory bandwidth.
+- **Part 2 — Continuous Batching & PagedAttention**: Eliminates padding waste by inserting new requests at iteration boundaries and allocating KV cache in non-contiguous memory pages (like OS virtual memory) to boost throughput $$3\times$$–$$10\times$$.
+- **Part 3 — Sampling Controls (Temperature, Top-$$k$$, Top-$$p$$)**: Reshapes the output softmax distribution at decode time to trade deterministic precision against creative diversity.
+- **Part 4 — Optimization Hierarchy (Before Distilling)**: Prioritizes cheap, lossless or near-lossless serving wins (prefix caching, FP8/INT4 quantization, speculative decoding) before investing in full model distillation.
 
 ### Worked example: Applying Temperature, Top-$$k$$, and Nucleus (Top-$$p$$) Sampling
 

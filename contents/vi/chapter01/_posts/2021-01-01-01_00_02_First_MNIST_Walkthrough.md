@@ -9,7 +9,7 @@ categories:
 - chapter01
 ---
 
-Mọi ngôn ngữ lập trình đều có bài mở đầu `"Hello, World!"`, và trong thế giới Deep Learning, **"Hello, World!" chính là nhận diện chữ số viết tay MNIST**. Bộ dữ liệu gồm 70{,}000 ảnh chữ số từ 0 đến 9 do Yann LeCun và cộng sự tập hợp từ cuối thập niên 1990 đủ nhỏ để chạy trong vài giây trên máy tính cá nhân, nhưng lại chứa đầy đủ mọi thành phần cốt lõi của một hệ thống Học sâu thực thụ: chuẩn hóa tensor, thiết kế kiến trúc nhiều tầng, tính Cross-Entropy và chạy vòng lặp tối ưu. Bài thực hành này dẫn bạn đi từng dòng code để thực sự "chạm tay" vào mạng nơ-ron đầu tiên.
+Mọi ngôn ngữ lập trình đều có bài mở đầu `"Hello, World!"`, và trong thế giới Deep Learning, **"Hello, World!" chính là nhận diện chữ số viết tay MNIST**. Bộ dữ liệu gồm 70{,}000 ảnh chữ số từ 0 đến 9 do Yann LeCun và cộng sự tập hợp từ cuối thập niên 1990 đủ nhỏ để chạy trong vài giây trên máy tính cá nhân, nhưng lại chứa đầy đủ mọi thành phần phần chính của một hệ thống Học sâu thực thụ: chuẩn hóa tensor, thiết kế kiến trúc nhiều tầng, tính Cross-Entropy và chạy vòng lặp tối ưu. Bài thực hành này dẫn bạn đi từng dòng code để thực sự "chạm tay" vào mạng nơ-ron đầu tiên.
 
 ## Kiến thức cần nhớ: Bốn thành phần trong một Pipeline Huấn luyện PyTorch chuẩn
 
@@ -167,7 +167,7 @@ print("4. Weight updates (learning from mistakes)")
 
 ### Phân tích đoạn mã
 
-Ví dụ đơn giản này minh họa đầy đủ các nguyên lý cốt lõi của học sâu:
+Ví dụ đơn giản này minh họa đầy đủ các nguyên lý phần chính của học sâu:
 
 **1. Thiết kế kiến trúc:** Ba tầng liên tiếp biến đổi đầu vào 784 chiều thành đầu ra 10 chiều thông qua các tầng biểu diễn trung gian.
 
@@ -223,7 +223,7 @@ Hiệu quả của học sâu hiện đại bắt nguồn từ sự kết hợp 
 
 - **Đổi mới kiến trúc:** Các kiến trúc như CNN, ResNet hay Transformer đưa vào thiên kiến quy nạp (*inductive bias*) phù hợp với cấu trúc bài toán, giúp mô hình học hiệu quả hơn.
 - **Quy mô dữ liệu:** Tập dữ liệu lớn, đa dạng và có chất lượng cao cung cấp thông tin cần thiết để mạng học được biểu diễn bền vững và khái quát tốt.
-- **Năng lực tính toán:** Phần cứng như GPU và TPU song song hóa các phép toán ma trận cốt lõi của mạng nơ-ron, rút ngắn thời gian huấn luyện từ nhiều tháng xuống còn vài giờ.
+- **Năng lực tính toán:** Phần cứng như GPU và TPU song song hóa các phép toán ma trận phần chính của mạng nơ-ron, rút ngắn thời gian huấn luyện từ nhiều tháng xuống còn vài giờ.
 
 Những tiến bộ của học sâu trong thực tế là kết quả đồng thời của cả ba yếu tố: kiến trúc tốt hơn (như Transformer), dữ liệu lớn hơn (văn bản và ảnh quy mô web) và năng lực tính toán mạnh hơn (cụm GPU, TPU). Không một yếu tố đơn lẻ nào có thể giải thích trọn vẹn sự phát triển của lĩnh vực.
 
@@ -233,7 +233,7 @@ Những tiến bộ của học sâu trong thực tế là kết quả đồng t
 
 **["A Logical Calculus of Ideas Immanent in Nervous Activity" (1943)](https://link.springer.com/article/10.1007/BF02478259)**  
 *Tác giả:* Warren McCulloch và Walter Pitts  
-Bài báo đề xuất mô hình toán học đầu tiên của nơ-ron nhân tạo, chứng minh rằng mạng gồm các đơn vị ngưỡng đơn giản có thể biểu diễn mọi hàm logic. Dù đơn giản hóa rất nhiều so với nơ-ron sinh học, công trình này đã đặt nền móng lý thuyết cho tính toán nơ-ron và ảnh hưởng lâu dài tới cả khoa học thần kinh lẫn trí tuệ nhân tạo.
+Bài báo đề xuất mô hình toán học đầu tiên của nơ-ron nhân tạo, chứng minh rằng mạng gồm các đơn vị ngưỡng đơn giản có thể biểu diễn mọi hàm logic. Dù đơn giản hóa rất nhiều so với nơ-ron sinh học, công trình này đã xây dựng cơ sở lý thuyết cho tính toán nơ-ron và ảnh hưởng lâu dài tới cả khoa học thần kinh lẫn trí tuệ nhân tạo.
 
 **["Learning representations by back-propagating errors" (1986)](https://www.nature.com/articles/323533a0)**  
 *Tác giả:* David Rumelhart, Geoffrey Hinton, Ronald Williams  
@@ -241,7 +241,7 @@ Dù lan truyền ngược đã được phát hiện độc lập trước đó,
 
 **["Gradient-Based Learning Applied to Document Recognition" (1998)](http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf)**  
 *Tác giả:* Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner  
-Bài báo giới thiệu kiến trúc LeNet-5, cho thấy mạng nơ-ron tích chập có thể giải quyết hiệu quả các bài toán thực tế như đọc séc và nhận dạng chữ số. Công trình này xác lập các nguyên lý cốt lõi — kết nối cục bộ, chia sẻ trọng số và gộp (*pooling*) — vẫn giữ vai trò trung tâm trong thị giác máy tính hiện đại.
+Bài báo giới thiệu kiến trúc LeNet-5, cho thấy mạng nơ-ron tích chập có thể giải quyết hiệu quả các bài toán thực tế như đọc séc và nhận dạng chữ số. Công trình này xác lập các nguyên lý chính — kết nối cục bộ, chia sẻ trọng số và gộp (*pooling*) — vẫn giữ vai trò trung tâm trong thị giác máy tính hiện đại.
 
 **["ImageNet Classification with Deep Convolutional Neural Networks" (2012)](https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks)**  
 *Tác giả:* Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton  
@@ -249,7 +249,7 @@ Kết quả vượt trội của AlexNet tại cuộc thi ImageNet 2012 (tỷ l�
 
 **["Attention Is All You Need" (2017)](https://arxiv.org/abs/1706.03762)**  
 *Tác giả:* Ashish Vaswani và cộng sự (Google)  
-Bài báo giới thiệu kiến trúc Transformer — nền tảng của xử lý ngôn ngữ tự nhiên hiện đại và ngày càng mở rộng sang nhiều lĩnh vực khác. Bằng cách thay thế cơ chế hồi quy bằng cơ chế chú ý (*attention*), Transformer cho phép song song hóa cao trong huấn luyện và nắm bắt tốt các phụ thuộc tầm xa, trở thành kiến trúc cốt lõi của BERT, GPT và phần lớn mô hình ngôn ngữ lớn ngày nay.
+Bài báo giới thiệu kiến trúc Transformer — nền tảng của xử lý ngôn ngữ tự nhiên hiện đại và ngày càng mở rộng sang nhiều lĩnh vực khác. Bằng cách thay thế cơ chế hồi quy bằng cơ chế chú ý (*attention*), Transformer cho phép song song hóa cao trong huấn luyện và nắm bắt tốt các phụ thuộc tầm xa, trở thành kiến trúc phần chính của BERT, GPT và phần lớn mô hình ngôn ngữ lớn ngày nay.
 
 **["Deep Residual Learning for Image Recognition" (2016)](https://arxiv.org/abs/1512.03385)**  
 *Tác giả:* Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun  

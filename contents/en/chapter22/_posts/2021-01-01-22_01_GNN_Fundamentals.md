@@ -13,10 +13,10 @@ At first glance, the Graph Convolutional Network (GCN) update rule $$H^{(l+1)} =
 
 ## Key ideas: Mathematical Core of GCN, GraphSAGE, and GAT
 
-- **Pillar 1 — Symmetric Spectral Normalization ($$\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}$$)**: Derives Kipf & Welling's first-order Chebyshev approximation to spectral graph convolutions, preventing hub nodes from dominating gradient magnitudes.
-- **Pillar 2 — Inductive Neighborhood Sampling (GraphSAGE)**: Samples a fixed number of neighbors per layer and concatenates `self || agg(neighbors)`, enabling generalization to unseen nodes and billion-edge graphs.
-- **Pillar 3 — Anisotropic Attention (GAT)**: Replaces fixed degree weights with learned edge attention coefficients $$\alpha_{ij} = \operatorname{softmax}_j(\text{LeakyReLU}(a^\top[Wh_i \| Wh_j]))$$ so nodes focus on their most informative neighbors.
-- **Pillar 4 — Over-Smoothing, Over-Squashing, and Expressivity**: Explains why deep GNNs lose node distinctiveness (fixed point of Laplacian smoothing) and why 1-WL message passing cannot distinguish certain non-isomorphic graphs.
+- **Part 1 — Symmetric Spectral Normalization ($$\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}$$)**: Derives Kipf & Welling's first-order Chebyshev approximation to spectral graph convolutions, preventing hub nodes from dominating gradient magnitudes.
+- **Part 2 — Inductive Neighborhood Sampling (GraphSAGE)**: Samples a fixed number of neighbors per layer and concatenates `self || agg(neighbors)`, enabling generalization to unseen nodes and billion-edge graphs.
+- **Part 3 — Anisotropic Attention (GAT)**: Replaces fixed degree weights with learned edge attention coefficients $$\alpha_{ij} = \operatorname{softmax}_j(\text{LeakyReLU}(a^\top[Wh_i \| Wh_j]))$$ so nodes focus on their most informative neighbors.
+- **Part 4 — Over-Smoothing, Over-Squashing, and Expressivity**: Explains why deep GNNs lose node distinctiveness (fixed point of Laplacian smoothing) and why 1-WL message passing cannot distinguish certain non-isomorphic graphs.
 
 ### Worked example: Computing One Exact GCN Layer on a 3-Node Path
 

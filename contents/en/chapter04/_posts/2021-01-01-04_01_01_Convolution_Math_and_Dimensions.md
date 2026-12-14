@@ -53,7 +53,7 @@ Consider a 2-channel $$4 \times 4$$ input tensor $$X \in \mathbb{R}^{2 \times 4 
 - **Hierarchical learning**: Learns low-level → mid-level → high-level features automatically
 - **State-of-the-art**: Best performance on virtually all vision tasks
 
-**Key insight**: Images have spatial structure — nearby pixels are related. Convolutional layers exploit this structure through **local connectivity** and **parameter sharing**.
+**Main idea**: Images have spatial structure — nearby pixels are related. Convolutional layers exploit this structure through **local connectivity** and **parameter sharing**.
 
 **Analogy**: Think of convolution as sliding a magnifying glass (filter) across an image to find specific patterns (edges, textures, shapes). Each filter specializes in detecting one type of pattern, and you use the same magnifying glass everywhere on the image rather than having a different one for each location.
 
@@ -127,7 +127,7 @@ Notice that the flipped version detects edges in the **opposite direction**!
 
 #### Why Deep Learning Uses Cross-Correlation (and Calls it "Convolution")
 
-Here's the crucial insight: **In deep learning, we don't care about the flip because the kernel weights are learned**.
+Here's the important insight: **In deep learning, we don't care about the flip because the kernel weights are learned**.
 
 Consider this reasoning:
 

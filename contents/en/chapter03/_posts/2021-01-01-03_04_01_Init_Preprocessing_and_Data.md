@@ -41,7 +41,7 @@ This lesson covers practical techniques and best practices for training neural n
 
 ## Weight Initialization
 
-Proper initialization is crucial for successful training. Poor initialization can lead to vanishing/exploding gradients or slow convergence.
+Proper initialization is important for successful training. Poor initialization can lead to vanishing/exploding gradients or slow convergence.
 
 ### Bad Initialization Methods
 

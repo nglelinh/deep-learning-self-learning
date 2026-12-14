@@ -12,7 +12,7 @@ lesson_type: optional
 
 Chỉ vài năm trước, GAN vẫn là "vị vua không ngai" của thế giới sinh ảnh; thế nhưng ngày nay, từ Stable Diffusion 3, Flux đến các hệ thống tạo video siêu thực, sân khấu trung tâm đã thuộc về **Mô hình Khuếch tán (Diffusion)** và **Flow Matching**. Điều gì khiến ý tưởng "phá hủy ảnh bằng nhiễu rồi học cách khử nhiễu từng bước" lại đánh bại được cả cuộc đấu trí đối kháng lẫn chuỗi tự hồi quy? Bài cập nhật này giải mã bước chuyển mình quan trọng nhất của AI tạo sinh giai đoạn 2022–2026.
 
-## Kiến thức cần nhớ: Bốn trụ cột của AI tạo sinh hiện đại (2022–2026)
+## Kiến thức cần nhớ: Bốn phần chính của AI tạo sinh hiện đại (2022–2026)
 
 - **Quá trình khuếch tán thuận và ngược (DDPM / Score Matching):** Thêm nhiễu chuẩn hóa theo lịch trình $$\bar{\alpha}_t$$ rồi huấn luyện mạng dự đoán nhiễu $$\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$$ (tương đương học trường điểm số $$\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$$).
 - **Flow Matching và đường đi thẳng (Rectified Flow):** Thay quỹ đạo nhiễu cong phức tạp bằng phép nội suy tuyến tính $$\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\mathbf{x}_1$$ và học trường vận tốc $$\mathbf{v}_\theta(\mathbf{x}_t, t) \approx \mathbf{x}_1 - \mathbf{x}_0$$ giúp giảm mạnh số bước lấy mẫu.
@@ -36,7 +36,7 @@ Xét một giá trị điểm ảnh (đã chuẩn hóa) $$x_0 = 0{,}8$$ và mộ
 
 > Bài này mang tính **tùy chọn**, **không** thay thế phần nền tảng về hàm hợp lý, MLE và đánh giá mô hình của chương, cũng **không** thay thế các chương về VAE hay GAN. Nội dung ghi nhận sự chuyển dịch lớn giai đoạn 2022–2026: **mô hình khuếch tán dựa trên score** và **flow matching** đã trở thành lựa chọn mặc định cho sinh ảnh, sau đó mở rộng sang video và âm thanh.
 
-Nguyên lý cốt lõi vẫn giữ nguyên: một mô hình sinh biểu diễn phân phối $$p_\theta(\mathbf{x})$$ cho phép lấy mẫu và (lý tưởng nhất) đánh giá xác suất. Điểm thay đổi nằm ở *họ* mô hình $$p_\theta$$ được triển khai rộng rãi trong thực tế.
+Nguyên lý chính vẫn giữ nguyên: một mô hình sinh biểu diễn phân phối $$p_\theta(\mathbf{x})$$ cho phép lấy mẫu và (lý tưởng nhất) đánh giá xác suất. Điểm thay đổi nằm ở *họ* mô hình $$p_\theta$$ được triển khai rộng rãi trong thực tế.
 
 ## 1. Mô hình khuếch tán khử nhiễu (tổng quan)
 
@@ -74,7 +74,7 @@ Hướng tiếp cận theo phương trình vi phân thường (ODE) với quỹ 
 - [Flow Matching (Lipman et al., 2023)](https://arxiv.org/abs/2210.02747).
 - [SD3 (Esser et al., 2024)](https://arxiv.org/abs/2403.03206).
 
-## 6. Phần bổ sung so với nội dung cốt lõi
+## 6. Phần bổ sung so với nội dung chính
 
 Bạn nên học vững MLE, sự khác biệt giữa mật độ tường minh và mật độ ẩn, cũng như ví dụ GAN đơn giản trong chương này trước. Khuếch tán và flow matching là **bản cập nhật các họ mô hình hiện đại**, không thay thế các định nghĩa cơ bản đó; chi tiết về VAE và GAN vẫn nằm ở Chương 13 và 14.
 

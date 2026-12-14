@@ -9,7 +9,7 @@ categories:
 - chapter17
 ---
 
-Cài đặt một bộ phát hiện đối tượng thực thụ với `torchvision` khác hẳn bài toán phân loại ảnh ở một điểm cốt lõi: mỗi bức ảnh trong cùng một batch lại có **số lượng hộp bao khác nhau** (ảnh này có 1 vật thể, ảnh kia có 12 vật thể), nên bạn không thể xếp chồng nhãn thành một tensor hình chữ nhật thông thường! Bài thực hành này dẫn bạn qua trọn bộ kỹ thuật tinh chỉnh Faster R-CNN: thay `FastRCNNPredictor`, viết `collate_fn` chuẩn xác, xử lý định dạng `boxes`/`labels` và chạy suy luận kèm hậu xử lý ngưỡng tin cậy.
+Cài đặt một bộ phát hiện đối tượng thực thụ với `torchvision` khác hẳn bài toán phân loại ảnh ở một điểm chính: mỗi bức ảnh trong cùng một batch lại có **số lượng hộp bao khác nhau** (ảnh này có 1 vật thể, ảnh kia có 12 vật thể), nên bạn không thể xếp chồng nhãn thành một tensor hình chữ nhật thông thường! Bài thực hành này dẫn bạn qua trọn bộ kỹ thuật tinh chỉnh Faster R-CNN: thay `FastRCNNPredictor`, viết `collate_fn` chuẩn xác, xử lý định dạng `boxes`/`labels` và chạy suy luận kèm hậu xử lý ngưỡng tin cậy.
 
 ## Kiến thức cần nhớ: Kỹ thuật triển khai Faster R-CNN thực chiến trong PyTorch
 
@@ -336,7 +336,7 @@ Faster R-CNN thay thế *selective search* bằng Mạng đề xuất vùng (RPN
 
 **["You Only Look Once: Unified, Real-Time Object Detection" (2016)](https://arxiv.org/abs/1506.02640)**  
 *Tác giả*: Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi  
-YOLO đặt bài toán phát hiện đối tượng thành bài toán hồi quy trực tiếp từ pixel ảnh sang tọa độ hộp bao và xác suất lớp trong một lượt lan truyền xuôi duy nhất, đạt tốc độ thời gian thực (45 FPS). Bằng cách chia ảnh thành lưới và để mỗi ô dự đoán trực tiếp, YOLO loại bỏ hoàn toàn giai đoạn đề xuất vùng. Tuy độ chính xác ban đầu thấp hơn Faster R-CNN (nhất là với đối tượng nhỏ), tốc độ của YOLO mở ra khả năng ứng dụng trong xe tự lái và robot, đặt nền móng cho dòng bộ phát hiện một giai đoạn.
+YOLO đặt bài toán phát hiện đối tượng thành bài toán hồi quy trực tiếp từ pixel ảnh sang tọa độ hộp bao và xác suất lớp trong một lượt lan truyền xuôi duy nhất, đạt tốc độ thời gian thực (45 FPS). Bằng cách chia ảnh thành lưới và để mỗi ô dự đoán trực tiếp, YOLO loại bỏ hoàn toàn giai đoạn đề xuất vùng. Tuy độ chính xác ban đầu thấp hơn Faster R-CNN (nhất là với đối tượng nhỏ), tốc độ của YOLO mở ra khả năng ứng dụng trong xe tự lái và robot, làm cơ sở cho dòng bộ phát hiện một giai đoạn.
 
 **["Feature Pyramid Networks for Object Detection" (2017)](https://arxiv.org/abs/1612.03144)**  
 *Tác giả*: Tsung-Yi Lin, Piotr Dollár, Ross Girshick, Kaiming He, Bharath Hariharan, Serge Belongie  

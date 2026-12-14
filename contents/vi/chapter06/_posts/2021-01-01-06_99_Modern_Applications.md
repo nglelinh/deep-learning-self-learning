@@ -82,7 +82,7 @@ Một mẫu thiết kế phổ biến giai đoạn 2024–2026 là dùng Transfo
 - [Mamba (Gu & Dao, 2023)](https://arxiv.org/abs/2312.00752) — đại diện nổi bật của nhóm mô hình không gian trạng thái hồi quy tuyến tính (đã giới thiệu ở Chương 05), thường được đặt cạnh xLSTM khi đối chiếu các kiến trúc hồi quy hiện đại.
 - [Temporal Fusion Transformers (Lim et al., 2021)](https://arxiv.org/abs/1912.09363) — kiến trúc kết hợp bộ mã hóa LSTM và attention được ứng dụng rộng rãi giai đoạn 2022–2026.
 
-## 5. Vai trò bổ trợ cho nội dung cốt lõi
+## 5. Vai trò bổ trợ cho nội dung chính
 
 Bạn nên nắm vững phần suy diễn cổng quên, cổng vào và cổng ra ở bài lý thuyết trước. Bài đọc thêm này chỉ cập nhật thêm **xLSTM** và các bài toán công nghiệp còn sử dụng LSTM/GRU, không làm thay đổi hệ phương trình cơ bản của chương.
 

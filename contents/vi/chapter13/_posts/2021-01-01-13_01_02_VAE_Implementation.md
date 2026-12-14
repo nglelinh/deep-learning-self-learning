@@ -11,7 +11,7 @@ categories:
 
 Chỉ một sai sót nhỏ về tỷ lệ cộng giữa hàm mất mát tái tạo (tính tổng trên $$784$$ pixel) và phân kỳ KL (tính tổng trên $$20$$ chiều ẩn) cũng đủ khiến VAE của bạn hoặc sụp đổ thành cục mờ, hoặc đánh mất hoàn toàn khả năng sinh ảnh mới. Trong bài cài đặt này, ta xây dựng trọn vẹn VAE trên MNIST bằng PyTorch — từ nhánh song song `fc_mu` / `fc_logvar`, hàm `reparameterize`, hàm mất mát ELBO cho đến kỹ thuật KL annealing và vẽ lưới ảnh sinh trong không gian ẩn 2D.
 
-## Kiến thức cần nhớ: Các thành phần kỹ thuật cốt lõi khi lập trình VAE
+## Kiến thức cần nhớ: Các thành phần kỹ thuật chính khi lập trình VAE
 
 - **Dự đoán `logvar` thay vì `std`:** Xuất ra $$\log(\sigma^2) \in (-\infty, +\infty)$$ không bị ràng buộc dấu, rồi tính `std = torch.exp(0.5 * logvar)` giúp ổn định số học và tránh đạo hàm nổ.
 - **Cân bằng thang đo `reduction='sum'` trong hàm loss ELBO:** Cộng tổng BCE trên mọi pixel với tổng KL trên mọi chiều ẩn (rồi mới chia cho `batch_size`) — tránh bẫy dùng `reduction='mean'` làm suy yếu hệ số tái tạo đi $$784$$ lần.
@@ -342,7 +342,7 @@ print("nơi mỗi chiều nắm một nhân tố ngữ nghĩa (kích thước, x
 
 ## 5. Các khái niệm liên quan
 
-So sánh giữa VAE và autoencoder chuẩn làm rõ giá trị của khung xác suất. Cả hai đều dùng kiến trúc encoder–decoder và hàm mất mát tái tạo, nhưng VAE bổ sung ba điểm cốt lõi: (1) mã hóa thành phân phối xác suất thay vì điểm tất định, (2) thành phần chính quy hóa phân kỳ KL kéo không gian ẩn về gần phân phối tiên nghiệm, và (3) cơ chế lấy mẫu tường minh để sinh dữ liệu mới. Nhờ tối ưu cận dưới log-hợp lý, VAE mang lại nền tảng xác suất rõ ràng hơn so với autoencoder chỉ tối ưu sai số tái tạo.
+So sánh giữa VAE và autoencoder chuẩn làm rõ giá trị của khung xác suất. Cả hai đều dùng kiến trúc encoder–decoder và hàm mất mát tái tạo, nhưng VAE bổ sung ba điểm chính: (1) mã hóa thành phân phối xác suất thay vì điểm tất định, (2) thành phần chính quy hóa phân kỳ KL kéo không gian ẩn về gần phân phối tiên nghiệm, và (3) cơ chế lấy mẫu tường minh để sinh dữ liệu mới. Nhờ tối ưu cận dưới log-hợp lý, VAE mang lại nền tảng xác suất rõ ràng hơn so với autoencoder chỉ tối ưu sai số tái tạo.
 
 VAE gắn chặt với suy diễn biến phân trong thống kê Bayes. Khi có mô hình $$p(\mathbf{x}, \mathbf{z})$$ nhưng không tính trực tiếp được hậu nghiệm $$p(\mathbf{z}\vert \mathbf{x})$$, ta xấp xỉ nó bằng phân phối $$q(\mathbf{z}\vert \mathbf{x})$$ thuộc họ dễ tính toán (như phân phối chuẩn độc lập theo từng chiều) và tối đa hóa ELBO. VAE mở rộng phương pháp này lên dữ liệu nhiều chiều nhờ ba yếu tố: dùng mạng nơ-ron biểu diễn $$q$$ và $$p$$, áp dụng thủ thuật tái tham số hóa để tối ưu bằng gradient và huấn luyện ngẫu nhiên theo mini-batch.
 
@@ -396,7 +396,7 @@ Trong $$\beta$$-VAE, hệ số $$\beta$$ điều chỉnh trực tiếp sự cân
 
 Để giảm độ mờ của ảnh sinh ra, có thể thay phân phối đầu ra Gaussian/Bernoulli đơn giản bằng hỗn hợp logistic rời rạc hóa hoặc bộ giải mã tự hồi quy (dù tốc độ giải mã sẽ chậm hơn). Cuối cùng, khi lấy đặc trưng ẩn của VAE cho các tác vụ sau như phân loại hay phân cụm, dùng trực tiếp vector trung bình $$\boldsymbol{\mu}$$ thường ổn định hơn, trong khi lấy mẫu từ $$\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\sigma}^2)$$ phù hợp hơn khi cần phản ánh độ bất định.
 
-## Điểm then chốt
+## Điểm chính
 
 Variational Autoencoder kết hợp mạng nơ-ron với suy diễn biến phân để xây dựng mô hình sinh xác suất tối ưu cận dưới ELBO của log-hợp lý. Bộ mã hóa ánh xạ đầu vào sang tham số của phân phối chuẩn trong không gian ẩn, thủ thuật tái tham số hóa cho phép lan truyền ngược qua bước lấy mẫu, và bộ giải mã khôi phục dữ liệu từ mã ẩn. Thành phần phân kỳ KL giữ cho không gian ẩn liên tục, đầy đủ và bám sát phân phối tiên nghiệm để hỗ trợ lấy mẫu và nội suy mượt. So với GAN, VAE huấn luyện ổn định hơn và có khung xác suất rõ ràng, dù ảnh sinh ra thường kém sắc nét hơn nếu dùng hàm mất mát tái tạo đơn giản.
 

@@ -35,7 +35,7 @@ Giả sử ảnh có 2 đối tượng thật ($$y_1$$: `mèo`, $$y_2$$: `chó`)
 
 > Bài này là **tùy chọn**, **không** thay thế phần lý thuyết về bộ phát hiện một/hai giai đoạn hay các ghi chú về YOLO và Faster R-CNN. Nội dung bổ sung các mô hình được sử dụng rộng rãi trong thực tế giai đoạn 2023–2025: **SAM/SAM 2**, **RT-DETR**, **Grounding DINO** và các phiên bản YOLO mới.
 
-Các khái niệm cốt lõi của chương như IoU, NMS và cơ chế ghép cặp dự đoán vẫn là tiêu chuẩn quyết định một hộp bao có chính xác hay không:
+Các khái niệm phần chính của chương như IoU, NMS và cơ chế ghép cặp dự đoán vẫn là tiêu chuẩn quyết định một hộp bao có chính xác hay không:
 
 $$\mathrm{IoU}(A,B) = \frac{|A\cap B|}{|A\cup B|}.$$
 
@@ -72,9 +72,9 @@ Các phiên bản Ultralytics **YOLOv8 / YOLO11** vẫn giữ thiết kế tích
 - [Grounding DINO (Liu et al., 2023)](https://arxiv.org/abs/2303.05499).
 - [RT-DETR (Zhao et al., 2024)](https://arxiv.org/abs/2304.08069).
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Trước hết cần nắm vững cơ chế ghép cặp dự đoán và quy trình R-CNN/YOLO trong các bài cốt lõi. Bài này bổ sung các đầu phát hiện và phân đoạn **theo prompt hoặc từ vựng mở** được dùng phổ biến trong các hệ thống giai đoạn 2023–2026.
+Trước hết cần nắm vững cơ chế ghép cặp dự đoán và quy trình R-CNN/YOLO trong các bài chính. Bài này bổ sung các đầu phát hiện và phân đoạn **theo prompt hoặc từ vựng mở** được dùng phổ biến trong các hệ thống giai đoạn 2023–2026.
 
 ## Video tham khảo
 

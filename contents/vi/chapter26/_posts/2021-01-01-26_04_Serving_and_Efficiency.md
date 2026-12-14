@@ -11,7 +11,7 @@ categories:
 
 Tại sao khi bạn gửi một văn bản dài 2.000 từ cho LLM, nó chỉ mất chưa đầy 1 giây để "đọc" hết toàn bộ văn bản đó, nhưng sau đó lại phải mất tới 5 giây chỉ để "viết" ra 200 từ trả lời? Bí mật nằm ở hai pha vật lý hoàn toàn trái ngược nhau trên GPU: **Prefill** (nghẽn tính toán — compute-bound, chạy song song toàn bộ prompt) và **Decode** (nghẽn băng thông bộ nhớ — memory-bandwidth-bound, sinh từng token một). Bài học này mở khóa toàn bộ nghệ thuật phục vụ LLM tốc độ cao.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Phục vụ và Hiệu năng suy luận LLM
+## Kiến thức cần nhớ: Bốn phần chính của Phục vụ và Hiệu năng suy luận LLM
 
 - **Hai pha Prefill vs. Decode và hai thước đo TTFT / TPOT:** Tách biệt *Time-To-First-Token* (độ trễ pha Prefill) với *Time-Per-Output-Token* (tốc độ sinh từng token ở pha Decode) để chẩn đoán đúng nút cổ chai phần cứng.
 - **KV Cache, PagedAttention và Continuous Batching:** Tái sử dụng vector Key/Value của các token cũ tránh tính lại bậc hai, quản lý VRAM không phân mảnh theo trang (kiểu hệ điều hành), và chèn/nhả yêu cầu ở cấp độ từng token.

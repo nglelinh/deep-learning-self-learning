@@ -13,10 +13,10 @@ Most transfer-learning bugs in PyTorch are silent: your training loop runs clean
 
 ## Key ideas: Practical PyTorch Transfer Learning Pipeline
 
-- **Pillar 1 — Preprocessing & Normalization Parity**: Matches the exact input resolution, channel order, and per-channel `(mean, std)` used during pretraining so early convolutional filters see activations in their expected dynamic range.
-- **Pillar 2 — Selective Parameter Freezing (`requires_grad = False`)**: Filters frozen parameters out of the optimizer (`filter(lambda p: p.requires_grad, model.parameters())`) to save optimizer memory and prevent accidental weight drift.
-- **Pillar 3 — Two-Stage Linear-Probe-Then-Fine-Tune (LP-FT)**: Trains the randomly initialized head first while the backbone is frozen, then unfreezes upper blocks with discriminative learning rates (`1e-4` backbone, `1e-3` head) to prevent feature distortion.
-- **Pillar 4 — BatchNorm Mode Discipline**: Explains when to keep frozen backbone `BatchNorm` layers in `.eval()` mode during feature extraction versus letting running stats adapt under severe domain shift.
+- **Part 1 — Preprocessing & Normalization Parity**: Matches the exact input resolution, channel order, and per-channel `(mean, std)` used during pretraining so early convolutional filters see activations in their expected dynamic range.
+- **Part 2 — Selective Parameter Freezing (`requires_grad = False`)**: Filters frozen parameters out of the optimizer (`filter(lambda p: p.requires_grad, model.parameters())`) to save optimizer memory and prevent accidental weight drift.
+- **Part 3 — Two-Stage Linear-Probe-Then-Fine-Tune (LP-FT)**: Trains the randomly initialized head first while the backbone is frozen, then unfreezes upper blocks with discriminative learning rates (`1e-4` backbone, `1e-3` head) to prevent feature distortion.
+- **Part 4 — BatchNorm Mode Discipline**: Explains when to keep frozen backbone `BatchNorm` layers in `.eval()` mode during feature extraction versus letting running stats adapt under severe domain shift.
 
 ### Worked example: Computing Differential Learning-Rate Updates in LP-FT
 
@@ -352,7 +352,7 @@ This comprehensive survey paper organized and taxonomized transfer learning appr
 
 **["Rethinking ImageNet Pre-training" (2019)](https://arxiv.org/abs/1811.08883)**  
 *Authors*: Kaiming He, Ross Girshick, Piotr Dollár  
-This paper challenged the conventional wisdom that ImageNet pre-training is always beneficial, showing that for tasks with sufficient data (tens of thousands of images), training from scratch can match or exceed fine-tuning pre-trained models, given enough training time. The key insight was that pre-training's advantage is primarily in faster convergence and better performance with limited data, not in reaching fundamentally better solutions. With abundant task-specific data and proper regularization, random initialization can work well, though requiring much longer training. The paper refined understanding of when transfer helps most: in low-data regimes (hundreds to thousands of examples), pre-training provides massive advantages; in high-data regimes (hundreds of thousands+), advantages diminish. This nuanced view helps practitioners make informed decisions about whether to use pre-trained models or train from scratch based on data availability and computational budget.
+This paper challenged the conventional wisdom that ImageNet pre-training is always beneficial, showing that for tasks with sufficient data (tens of thousands of images), training from scratch can match or exceed fine-tuning pre-trained models, given enough training time. The main idea was that pre-training's advantage is primarily in faster convergence and better performance with limited data, not in reaching fundamentally better solutions. With abundant task-specific data and proper regularization, random initialization can work well, though requiring much longer training. The paper refined understanding of when transfer helps most: in low-data regimes (hundreds to thousands of examples), pre-training provides massive advantages; in high-data regimes (hundreds of thousands+), advantages diminish. This nuanced view helps practitioners make informed decisions about whether to use pre-trained models or train from scratch based on data availability and computational budget.
 
 ## Common Pitfalls and Tricks
 

@@ -72,7 +72,7 @@ VQ-VAE và VQGAN tiếp tục giữ vai trò nút thắt rời rạc trong các 
 - [EnCodec (Défossez et al., 2022)](https://arxiv.org/abs/2210.13438).
 - [DAC (Kumar et al., 2023)](https://arxiv.org/abs/2306.06546).
 
-## 5. Phần bổ sung so với nội dung cốt lõi
+## 5. Phần bổ sung so với nội dung chính
 
 Bạn nên hoàn thành phần cài đặt autoencoder bằng PyTorch và bài về các cạm bẫy không gian ẩn trước. Bài này chỉ minh họa **cách không gian ẩn đó được ứng dụng** trong các hệ thống giai đoạn 2022–2026 (khuếch tán, bộ nén âm thanh, MAE), không đưa thêm công thức tái tạo nền tảng mới.
 

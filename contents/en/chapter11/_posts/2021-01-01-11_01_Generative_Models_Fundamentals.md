@@ -11,12 +11,12 @@ categories:
 
 Every major breakthrough in modern AI—from GPT's next-token prediction to Stable Diffusion's image synthesis—grows from a single root: learning a probability distribution over complex objects. Before diving into specialized architectures like VAEs, GANs, or diffusion models, mastering the shared mathematical vocabulary of likelihood, latent variables, and distribution divergences gives you a compass that works across the entire generative landscape.
 
-## Key ideas: Core Pillars of Generative Fundamentals
+## Key ideas: Main parts of Generative Fundamentals
 
-- **Pillar 1 — Joint vs. Conditional Modeling**: Contrasts discriminative models $$p_\theta(y \mid x)$$ with generative models $$p_\theta(x)$$ or $$p_\theta(x, y)$$, clarifying why generative models enable sampling, anomaly detection, and imputation.
-- **Pillar 2 — The Likelihood–Sampling Trade-off**: Maps out why autoregressive models give exact likelihoods at slow sequential sampling cost, while implicit models sample fast without tractable densities.
-- **Pillar 3 — Latent-Space Geometry**: Introduces continuous and discrete latent codes $$z$$ as compressed semantic coordinates that explain observable high-dimensional variation.
-- **Pillar 4 — Experimental Verification**: Pairs theoretical definitions with toy PyTorch experiments so abstract concepts like mode dropping and KL asymmetry are anchored in concrete code.
+- **Part 1 — Joint vs. Conditional Modeling**: Contrasts discriminative models $$p_\theta(y \mid x)$$ with generative models $$p_\theta(x)$$ or $$p_\theta(x, y)$$, clarifying why generative models enable sampling, anomaly detection, and imputation.
+- **Part 2 — The Likelihood–Sampling Trade-off**: Maps out why autoregressive models give exact likelihoods at slow sequential sampling cost, while implicit models sample fast without tractable densities.
+- **Part 3 — Latent-Space Geometry**: Introduces continuous and discrete latent codes $$z$$ as compressed semantic coordinates that explain observable high-dimensional variation.
+- **Part 4 — Experimental Verification**: Pairs theoretical definitions with toy PyTorch experiments so abstract concepts like mode dropping and KL asymmetry are anchored in concrete code.
 
 ### Worked example: Computing Marginal Likelihood via Bayes' Rule on a Discrete Latent Model
 

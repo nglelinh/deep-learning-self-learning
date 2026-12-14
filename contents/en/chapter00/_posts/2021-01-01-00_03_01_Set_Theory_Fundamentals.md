@@ -117,7 +117,7 @@ $$A \setminus B = \{x : x \in A \text{ and } x \notin B\}$$
 
 ## Important Number Sets
 
-Understanding the hierarchy of number systems is crucial for deep-learning:
+Understanding the hierarchy of number systems is important for deep-learning:
 
 ### Natural Numbers
 $$\mathbb{N} = \{1, 2, 3, 4, \ldots\}$$
@@ -176,7 +176,7 @@ There's a perfect one-to-one correspondence between domain and codomain.
 
 ## Inequalities
 
-Understanding inequalities is crucial for deep-learning, as constraints are often expressed as inequalities.
+Understanding inequalities is important for deep-learning, as constraints are often expressed as inequalities.
 
 ### Basic Inequality Symbols
 

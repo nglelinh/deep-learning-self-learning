@@ -35,7 +35,7 @@ Giả sử một lượt suy luận mạng UNet/DiT trên ảnh $$1024 \times 10
 
 > Bài này mang tính **tùy chọn** và **không** thay thế phần hàm mất mát GAN, lý thuyết DCGAN/StyleGAN hay các lưu ý huấn luyện trong chương. Nội dung tổng hợp những vai trò mà GAN vẫn đảm nhiệm tốt sau khi mô hình khuếch tán trở thành bộ lấy mẫu mặc định.
 
-Công thức đối kháng cốt lõi:
+Công thức đối kháng chính:
 
 $$\min_G \max_D \mathbb{E}_{x}[\log D(x)] + \mathbb{E}_{z}[\log(1-D(G(z)))]$$
 
@@ -73,7 +73,7 @@ Nhiều bộ sinh một bước hoặc vài bước (như SD-Turbo, các phươn
 - [GigaGAN (Kang et al., 2023)](https://arxiv.org/abs/2303.05511).
 - [Adversarial Diffusion Distillation (Sauer et al., 2023)](https://arxiv.org/abs/2311.17042) — nền tảng của SD-Turbo.
 
-## 5. Phần bổ sung so với nội dung cốt lõi
+## 5. Phần bổ sung so với nội dung chính
 
 Bạn nên tự huấn luyện mô hình GAN cơ bản và nắm rõ hiện tượng sụp đổ mode trước. Bài này chỉ giải thích vì sao StyleGAN và huấn luyện đối kháng vẫn tiếp tục hiện diện trong thực tế sản xuất ngay cả khi các hệ thống sinh ảnh tổng quát đã chuyển sang khuếch tán.
 

@@ -70,7 +70,7 @@ Nhận diện từ khóa trên thiết bị biên (on-device keyword spotting), 
 
 - state-spaces/mamba — mã nguồn và kernel chính thức của Mamba.
 - BlinkDL/RWKV-LM — mã nguồn huấn luyện và suy luận cho RWKV.
-- PyTorch `nn.RNN` — API tiêu chuẩn cho các bài tập cốt lõi trong chương này.
+- PyTorch `nn.RNN` — API tiêu chuẩn cho các bài tập chính trong chương này.
 
 ## 4. Trích dẫn (2022–2026)
 
@@ -78,7 +78,7 @@ Nhận diện từ khóa trên thiết bị biên (on-device keyword spotting), 
 - [RWKV (Peng et al., 2023)](https://arxiv.org/abs/2305.13048).
 - [S4 (Gu et al., 2022)](https://arxiv.org/abs/2111.00396) — kiến trúc tiền thân của dòng SSM.
 
-## 5. Vai trò bổ trợ cho nội dung cốt lõi
+## 5. Vai trò bổ trợ cho nội dung chính
 
 Bạn nên hoàn thành phần cài đặt RNN gốc và bài về các bẫy thường gặp trước. Bài đọc thêm này chỉ nhằm đối chiếu **hồi quy tuyến tính hiện đại** với Transformer, không thay thế phần phân tích trải mạng (unfolding) và thuật toán BPTT.
 

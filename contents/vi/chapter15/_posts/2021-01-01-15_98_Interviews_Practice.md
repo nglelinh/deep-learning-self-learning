@@ -12,7 +12,7 @@ lesson_type: optional
 
 Trong các buổi phỏng vấn kỹ sư Machine Learning, câu hỏi về Transfer Learning hiếm khi dừng ở "hãy nêu định nghĩa fine-tuning" — người phỏng vấn muốn thấy bạn phản xạ thế nào khi dữ liệu bị lệch miền, khi chỉ có 200 mẫu gắn nhãn, hoặc khi cần quyết định giữa trích xuất đặc trưng đóng băng với tinh chỉnh toàn mạng. Bài luyện phỏng vấn này trang bị cho bạn khung trả lời chặt chẽ, có số liệu và lập luận kỹ thuật sắc bén.
 
-## Kiến thức cần nhớ: Bốn năng lực cốt lõi được kiểm tra khi phỏng vấn về Transfer Learning
+## Kiến thức cần nhớ: Bốn năng lực chính được kiểm tra khi phỏng vấn về Transfer Learning
 
 - **Đánh đổi Bias–Variance giữa Linear Probe và Fine-Tuning:** Biết cách lập luận định lượng về số tham số tự do, nguy cơ quá khớp và khả năng thích nghi biểu diễn.
 - **Chẩn đoán giới hạn của đặc trưng đóng băng:** Nhận diện rõ những bài toán miền xa (ảnh vệ tinh đa phổ, siêu âm y khoa, chữ viết cổ) hoặc tác vụ cần định vị tinh (segmentation) nơi tầng cuối ImageNet đã đánh mất thông tin vị trí.

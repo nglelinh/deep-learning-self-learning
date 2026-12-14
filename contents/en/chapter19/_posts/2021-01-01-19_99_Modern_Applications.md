@@ -14,10 +14,10 @@ Until 2022, building a production speech stack meant wiring together fragile aco
 
 ## Key ideas: Modern Speech & Audio Stacks (2022–2026)
 
-- **Pillar 1 — Weakly Supervised Multilingual ASR (Whisper)**: Pads/chunks audio into 30-second 80/128-bin log-Mel windows, downsamples $$2\times$$ via strided convs into 1500 encoder frames, and uses special task tokens (`<|transcribe|>`, `<|translate|>`, timestamps) for multitask decoding.
-- **Pillar 2 — Neural Audio Codecs & Discrete Speech Tokens**: Quantizes continuous speech into semantic + acoustic RVQ token streams (EnCodec, Mimi, DAC) so LLMs can read and speak audio end-to-end without an intermediate text bottleneck.
-- **Pillar 3 — Full-Duplex Speech & Low-Latency Streaming**: Handles simultaneous listening and speaking (interruptions, backchannels) by predicting overlapping user/assistant token streams at fixed frame rates (e.g., 12.5 Hz).
-- **Pillar 4 — Speaker Diarization & Meeting Pipelines**: Combines Voice Activity Detection (VAD), speaker embeddings (`pyannote`), and Whisper ASR to answer *"who spoke what and when?"*
+- **Part 1 — Weakly Supervised Multilingual ASR (Whisper)**: Pads/chunks audio into 30-second 80/128-bin log-Mel windows, downsamples $$2\times$$ via strided convs into 1500 encoder frames, and uses special task tokens (`<|transcribe|>`, `<|translate|>`, timestamps) for multitask decoding.
+- **Part 2 — Neural Audio Codecs & Discrete Speech Tokens**: Quantizes continuous speech into semantic + acoustic RVQ token streams (EnCodec, Mimi, DAC) so LLMs can read and speak audio end-to-end without an intermediate text bottleneck.
+- **Part 3 — Full-Duplex Speech & Low-Latency Streaming**: Handles simultaneous listening and speaking (interruptions, backchannels) by predicting overlapping user/assistant token streams at fixed frame rates (e.g., 12.5 Hz).
+- **Part 4 — Speaker Diarization & Meeting Pipelines**: Combines Voice Activity Detection (VAD), speaker embeddings (`pyannote`), and Whisper ASR to answer *"who spoke what and when?"*
 
 ### Worked example: Computing Whisper's Encoder Frame Budget and Real-Time Factor (RTF)
 

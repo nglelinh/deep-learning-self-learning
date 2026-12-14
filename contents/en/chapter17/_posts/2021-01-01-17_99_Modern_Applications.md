@@ -14,10 +14,10 @@ Between 2023 and 2026, computer vision broke free of fixed 80-class COCO label l
 
 ## Key ideas: Post-YOLO & Post-Mask-R-CNN Vision (2022–2026)
 
-- **Pillar 1 — Promptable Segmentation (SAM & SAM 2)**: Decouples heavy image encoding from a lightweight prompt decoder (points, boxes, masks, and video memory banks), enabling real-time interactive segmentation across unseen categories.
-- **Pillar 2 — NMS-Free End-to-End Detection (DETR & RT-DETR)**: Uses bipartite Hungarian matching between learned object queries and ground-truth boxes so the Transformer predicts unique objects directly without heuristic NMS.
-- **Pillar 3 — Open-Vocabulary Detection (Grounding DINO)**: Fuses text-encoder phrase embeddings with visual multi-scale features via cross-attention, turning fixed-class classification into phrase–region similarity matching.
-- **Pillar 4 — Production Edge Detectors (YOLOv8–v11 / YOLO-World)**: Continues to dominate latency-critical industrial inspection, drones, and edge cameras where TensorRT/ONNX throughput is paramount.
+- **Part 1 — Promptable Segmentation (SAM & SAM 2)**: Decouples heavy image encoding from a lightweight prompt decoder (points, boxes, masks, and video memory banks), enabling real-time interactive segmentation across unseen categories.
+- **Part 2 — NMS-Free End-to-End Detection (DETR & RT-DETR)**: Uses bipartite Hungarian matching between learned object queries and ground-truth boxes so the Transformer predicts unique objects directly without heuristic NMS.
+- **Part 3 — Open-Vocabulary Detection (Grounding DINO)**: Fuses text-encoder phrase embeddings with visual multi-scale features via cross-attention, turning fixed-class classification into phrase–region similarity matching.
+- **Part 4 — Production Edge Detectors (YOLOv8–v11 / YOLO-World)**: Continues to dominate latency-critical industrial inspection, drones, and edge cameras where TensorRT/ONNX throughput is paramount.
 
 ### Worked example: Bipartite Hungarian Matching Cost in DETR
 

@@ -13,10 +13,10 @@ Why does pretraining on dogs, cars, and coffee mugs help a model diagnose diabet
 
 ## Key ideas: Theoretical Foundations of Transfer & Domain Adaptation
 
-- **Pillar 1 — Ben-David Target Risk Bound**: Formalizes $$\epsilon_T(h) \le \epsilon_S(h) + \frac{1}{2}d_{\mathcal{H}\Delta\mathcal{H}}(\mathcal{D}_S, \mathcal{D}_T) + \lambda^*$$, clarifying when transfer succeeds versus when *negative transfer* hurts performance.
-- **Pillar 2 — Representation Transferability Across Depth**: Explains Yosinski et al.'s empirical finding that transferability decays smoothly with layer depth, and that co-adapted adjacent layers suffer fragile splits if frozen mid-block.
-- **Pillar 3 — Differential Learning Rates & Catastrophic Forgetting**: Uses smaller learning rates ($$\eta_{\text{backbone}} \ll \eta_{\text{head}}$$) so random gradients from an untrained classification head do not destroy delicate pretrained filters during epoch 1.
-- **Pillar 4 — Inductive vs. Transductive Adaptation**: Distinguishes labeled target fine-tuning from Unsupervised Domain Adaptation (UDA), where target labels are absent and feature alignment (MMD, DANN) bridges the gap.
+- **Part 1 — Ben-David Target Risk Bound**: Formalizes $$\epsilon_T(h) \le \epsilon_S(h) + \frac{1}{2}d_{\mathcal{H}\Delta\mathcal{H}}(\mathcal{D}_S, \mathcal{D}_T) + \lambda^*$$, clarifying when transfer succeeds versus when *negative transfer* hurts performance.
+- **Part 2 — Representation Transferability Across Depth**: Explains Yosinski et al.'s empirical finding that transferability decays smoothly with layer depth, and that co-adapted adjacent layers suffer fragile splits if frozen mid-block.
+- **Part 3 — Differential Learning Rates & Catastrophic Forgetting**: Uses smaller learning rates ($$\eta_{\text{backbone}} \ll \eta_{\text{head}}$$) so random gradients from an untrained classification head do not destroy delicate pretrained filters during epoch 1.
+- **Part 4 — Inductive vs. Transductive Adaptation**: Distinguishes labeled target fine-tuning from Unsupervised Domain Adaptation (UDA), where target labels are absent and feature alignment (MMD, DANN) bridges the gap.
 
 ### Worked example: Evaluating the Ben-David Domain Adaptation Bound
 
@@ -42,7 +42,7 @@ This feature reuse across tasks is what makes transfer learning possible. The ea
 
 The practical impact cannot be overstated. Before transfer learning became standard practice, training good image classifiers required hundreds of thousands of labeled images. With transfer learning from ImageNet pre-trained models, competitive results are possible with thousands or even hundreds of images. In natural language processing, the impact was even more dramatic. Pre-trained language models like BERT, trained on billions of words of text, can be fine-tuned for specific tasks (sentiment analysis, named entity recognition, question answering) with datasets of just thousands of labeled examples, achieving performance that would require millions of labels if training from scratch. This has enabled applications of deep learning in domains where large labeled datasets don't exist: medical diagnosis with limited patient data, rare language processing, specialized technical document understanding.
 
-Yet transfer learning is not magic, and understanding when it works versus when it fails is crucial for practitioners. Transfer learning assumes the source and target tasks share relevant structure—edges learned from ImageNet help with medical images because both involve natural images with edges, textures, and shapes. But ImageNet features might not transfer well to radar images (different data modality), satellite images (different scale and perspective), or abstract art (different statistical properties). The more similar the source and target distributions, the more effectively features transfer. This principle guides choice of pre-trained models: for medical imaging, networks pre-trained on chest X-rays transfer better than ImageNet, though ImageNet remains surprisingly effective due to the generality of low and mid-level visual features.
+Yet transfer learning is not magic, and understanding when it works versus when it fails is important for practitioners. Transfer learning assumes the source and target tasks share relevant structure—edges learned from ImageNet help with medical images because both involve natural images with edges, textures, and shapes. But ImageNet features might not transfer well to radar images (different data modality), satellite images (different scale and perspective), or abstract art (different statistical properties). The more similar the source and target distributions, the more effectively features transfer. This principle guides choice of pre-trained models: for medical imaging, networks pre-trained on chest X-rays transfer better than ImageNet, though ImageNet remains surprisingly effective due to the generality of low and mid-level visual features.
 
 ## 2. Mathematical Foundation
 
@@ -64,7 +64,7 @@ $$\theta_S^* = \arg\min_\theta \frac{1}{N_S}\sum_{i=1}^{N_S} \mathcal{L}(f_\thet
 **Stage 2 (Fine-tuning)**: Initialize with $$\theta_S^*$$, then train on target domain
 $$\theta_T^* = \arg\min_\theta \frac{1}{N_T}\sum_{j=1}^{N_T} \mathcal{L}(f_\theta(\mathbf{x}_j^T), y_j^T), \quad \text{starting from } \theta_0 = \theta_S^*$$
 
-The initialization $$\theta_0 = \theta_S^*$$ is crucial—it provides a starting point already close to a good solution for the target task (assuming domains are related), allowing fine-tuning to converge quickly with limited data.
+The initialization $$\theta_0 = \theta_S^*$$ is important—it provides a starting point already close to a good solution for the target task (assuming domains are related), allowing fine-tuning to converge quickly with limited data.
 
 We can decompose the model as $$f_\theta = h_{\theta_h} \circ g_{\theta_g}$$ where $$g_{\theta_g}$$ is the feature extractor (early/middle layers) and $$h_{\theta_h}$$ is the task-specific head (final layers). Transfer learning strategies differ in what they transfer and what they adapt:
 
@@ -119,7 +119,7 @@ This works because the frozen layers provide rich 2048-dimensional feature vecto
 - Replace final layer with 20-class head (random initialization)
 - Train entire network with small learning rate (0.0001 vs typical 0.1)
 
-The small learning rate is crucial. Pre-trained features are already good; we want to adapt them slightly, not destroy them. Early layers might barely change (edges are universal). Middle layers adapt more (bird-specific textures). Deep layers change most (our specific species features).
+The small learning rate is important. Pre-trained features are already good; we want to adapt them slightly, not destroy them. Early layers might barely change (edges are universal). Middle layers adapt more (bird-specific textures). Deep layers change most (our specific species features).
 
 **Concrete numerical example**: Suppose a pre-trained conv filter in layer 3 has weights detecting "curved structures" (useful for any object with curves). For bird species, we might want to detect "feather curves" specifically. Fine-tuning adjusts this filter's weights slightly:
 

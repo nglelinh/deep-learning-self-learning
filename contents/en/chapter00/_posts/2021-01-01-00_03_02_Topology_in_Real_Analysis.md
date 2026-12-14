@@ -16,7 +16,7 @@ categories:
 1. **Metric Spaces & Open Balls (Neighborhood Geometry)**: Defines the $$\varepsilon$$-ball $$B_\varepsilon(\mathbf{x}) = \{\mathbf{y} : d(\mathbf{x}, \mathbf{y}) < \varepsilon\}$$, which directly formalizes adversarial threat models ($$L_2$$ and $$L_\infty$$ perturbation balls) and local minima.
 2. **Open vs. Closed Sets & Boundary Points**: Distinguishes interior points (where small gradient steps stay feasible) from boundary points (where constraints like weight clipping or probability simplices activate).
 3. **Compactness (Heine–Borel Theorem)**: In $$\mathbb{R}^d$$, a set is compact if and only if it is closed and bounded—guaranteeing that every continuous loss achieves a global minimum and every bounded sequence has a convergent subsequence.
-4. **Connectedness & Path-Connectedness (Mode Connectivity)**: Explains whether two distinct neural network minima can be joined by a continuous low-loss curve, a cornerstone of modern loss-landscape research.
+4. **Connectedness & Path-Connectedness (Mode Connectivity)**: Explains whether two distinct neural network minima can be joined by a continuous low-loss curve, a basis of modern loss-landscape research.
 
 ### Worked example: Comparing $$L_2$$ vs. $$L_\infty$$ Open Balls in Adversarial Perturbations
 
@@ -31,7 +31,7 @@ Suppose an input image patch has two pixel intensities $$\mathbf{x} = (0.50, 0.5
 3. **Geometric Takeaway**:
    The $$L_\infty$$ ball is a square of side $$0.20$$ that encloses the $$L_2$$ circle of radius $$0.10$$; in $$d$$ dimensions, a corner of the $$L_\infty$$ ball has $$L_2$$ distance $$\varepsilon\sqrt{d}$$, explaining why tiny per-pixel $$L_\infty$$ attacks accumulate huge $$L_2$$ energy on high-resolution images.
 
-This lesson covers essential topological concepts from real analysis that are crucial for understanding the structure of feasible regions, continuity, and the existence of optimal solutions in deep-learning problems.
+This lesson covers essential topological concepts from real analysis that are important for understanding the structure of feasible regions, continuity, and the existence of optimal solutions in deep-learning problems.
 
 ---
 
@@ -255,7 +255,7 @@ This helps establish the existence of solutions to equations $$f(x) = 0$$.
 
 **Every bounded sequence in $$\mathbb{R}^n$$ has a convergent subsequence.**
 
-This is crucial for proving convergence of deep-learning algorithms.
+This is important for proving convergence of deep-learning algorithms.
 
 ### Weierstrass Approximation Theorem
 

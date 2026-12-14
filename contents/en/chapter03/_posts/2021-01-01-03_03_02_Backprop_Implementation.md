@@ -401,7 +401,7 @@ Finally, understanding that backpropagation is just an efficient implementation 
 
 Backpropagation is fundamentally an efficient application of the calculus chain rule to compute gradients in neural networks. Its efficiency—computing all gradients in time proportional to one forward pass—makes training deep networks tractable. The algorithm processes layers in reverse order, propagating errors backward and using cached forward pass values to compute parameter gradients. The beautiful simplicity of $$\boldsymbol{\delta}^{[L]} = \mathbf{a}^{[L]} - \mathbf{y}$$ for output layers with appropriate loss/activation pairs is not coincidence but careful design. Modern frameworks automate backpropagation through automatic differentiation, building computational graphs and applying reverse-mode differentiation. Understanding backpropagation deeply means understanding not just the mechanics but the why—why we cache values, why gradients vanish or explode, why certain design choices simplify gradients—and this understanding is essential for debugging training failures, designing novel architectures, and truly mastering deep learning rather than merely applying it.
 
-The journey from manually implementing backpropagation to using it seamlessly through PyTorch mirrors the journey from understanding to application, and both are necessary for expertise.
+The journey from manually implementing backpropagation to using it smoothly through PyTorch mirrors the journey from understanding to application, and both are necessary for expertise.
 
 ## Video tham khảo
 

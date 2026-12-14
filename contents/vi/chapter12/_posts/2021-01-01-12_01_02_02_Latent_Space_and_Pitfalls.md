@@ -30,7 +30,7 @@ Ta nội suy với $$\alpha \in \{0;\; 0{,}25;\; 0{,}50;\; 0{,}75;\; 1{,}0\}$$ t
 - $$\alpha = 1{,}00$$: $$(2{,}0,\; 3{,}0)$$ (ảnh `7` sắc nét)
 
 <div class="textbook-statement" markdown="1">
-**Điểm mấu chốt:** Nếu cụm ảnh `1` tập trung trong bán kính $$0{,}8$$ quanh $$(-2, 1)$$ và cụm `7` tập trung trong bán kính $$0{,}8$$ quanh $$(2, 3)$$, thì điểm giữa $$(0{,}0,\; 2{,}0)$$ nằm cách cả hai tâm cụm một khoảng $$\sqrt{2^2 + 1^2} = \sqrt{5} \approx 2{,}24 \gg 0{,}8$$ — rơi trọn vào **vùng trống chưa từng được bộ giải mã nhìn thấy lúc huấn luyện**. Đây chính là động lực trực tiếp để Chương 13 (VAE) dùng phân kỳ KL nén mọi mã ẩn về một phân phối chuẩn liên tục.
+**Điểm chính:** Nếu cụm ảnh `1` tập trung trong bán kính $$0{,}8$$ quanh $$(-2, 1)$$ và cụm `7` tập trung trong bán kính $$0{,}8$$ quanh $$(2, 3)$$, thì điểm giữa $$(0{,}0,\; 2{,}0)$$ nằm cách cả hai tâm cụm một khoảng $$\sqrt{2^2 + 1^2} = \sqrt{5} \approx 2{,}24 \gg 0{,}8$$ — rơi trọn vào **vùng trống chưa từng được bộ giải mã nhìn thấy lúc huấn luyện**. Đây chính là động lực trực tiếp để Chương 13 (VAE) dùng phân kỳ KL nén mọi mã ẩn về một phân phối chuẩn liên tục.
 </div>
 
 ```python
@@ -219,7 +219,7 @@ print("Cấu trúc conv cung cấp inductive bias cho dữ liệu không gian")
 
 Autoencoder có liên hệ trực tiếp với phân tích thành phần chính (PCA), một phương pháp giảm chiều tuyến tính kinh điển. Một autoencoder chỉ gồm các tầng tuyến tính tối ưu theo MSE sẽ học phép chiếu dữ liệu lên đúng không gian con sinh bởi $$k$$ thành phần chính đầu tiên như PCA. Nhờ bổ sung các hàm kích hoạt phi tuyến, autoencoder tổng quát hóa PCA để tìm đa tạp phi tuyến $$k$$ chiều phù hợp nhất với dữ liệu — rất cần thiết với dữ liệu ảnh nơi các phép biến đổi như xoay, co giãn hay biến dạng đều mang tính phi tuyến.
 
-Autoencoder cũng gắn chặt với học biểu diễn và học chuyển giao. Trước thời kỳ ImageNet, kỹ thuật tiền huấn luyện từng tầng bằng *stacked autoencoder* là phương pháp quan trọng để khởi tạo trọng số cho mạng sâu. Dù ReLU, batch normalization và kỹ thuật khởi tạo hiện đại đã giảm nhu cầu tiền huấn luyện kiểu cũ trong học giám sát, nguyên lý cốt lõi — tận dụng dữ liệu không nhãn để học đặc trưng nền tảng trước khi tinh chỉnh — vẫn là trụ cột của học tự giám sát ngày nay.
+Autoencoder cũng gắn chặt với học biểu diễn và học chuyển giao. Trước thời kỳ ImageNet, kỹ thuật tiền huấn luyện từng tầng bằng *stacked autoencoder* là phương pháp quan trọng để khởi tạo trọng số cho mạng sâu. Dù ReLU, batch normalization và kỹ thuật khởi tạo hiện đại đã giảm nhu cầu tiền huấn luyện kiểu cũ trong học giám sát, nguyên lý chính — tận dụng dữ liệu không nhãn để học đặc trưng nền tảng trước khi tinh chỉnh — vẫn là phần chính của học tự giám sát ngày nay.
 
 Từ góc độ lý thuyết thông tin, autoencoder gắn với nguyên lý nút thắt thông tin (*information bottleneck*): biểu diễn ẩn $$\mathbf{z}$$ cần bảo toàn lượng thông tin hữu ích về $$\mathbf{x}$$ cho nhiệm vụ tái tạo — tối đa hóa thông tin tương hỗ $$I(\mathbf{x}; \mathbf{z})$$ — đồng thời loại bỏ thông tin nhiễu $$I(\mathbf{z}; \text{noise})$$ hoặc giới hạn độ phức tạp $$H(\mathbf{z})$$ của mã ẩn. Variational Autoencoder diễn đạt ràng buộc này tường minh hơn thông qua thành phần phân kỳ KL trên phân phối ẩn.
 
@@ -263,7 +263,7 @@ Ngoài nút thắt chiều, việc bổ sung chính quy hóa tường minh giúp
 
 Khi tận dụng autoencoder làm bước tiền huấn luyện trong bài toán ít dữ liệu, cần quyết định rõ phần nào nên tinh chỉnh: với bài toán phân loại, thường chỉ giữ bộ mã hóa và gắn thêm tầng phân loại (tinh chỉnh tầng mới và có thể cả bộ mã hóa); với bài toán sinh, có thể cố định bộ mã hóa và tinh chỉnh bộ giải mã; còn khi thích ứng miền dữ liệu mới, tinh chỉnh cả hai thường hiệu quả hơn.
 
-## Điểm then chốt
+## Điểm chính
 
 Autoencoder học biểu diễn dữ liệu gọn bằng cách tái tạo đầu vào qua một nút thắt thông tin. Bộ mã hóa nén dữ liệu nhiều chiều thành mã ẩn, bộ giải mã khôi phục đầu vào từ mã ẩn đó, và cả hai được huấn luyện đồng thời bằng hàm mất mát tái tạo (MSE cho dữ liệu liên tục, binary cross-entropy cho dữ liệu nhị phân). Chiều nút thắt quyết định mức độ nén và chất lượng tái tạo, trong khi các biến thể như autoencoder khử nhiễu, autoencoder thưa và contractive autoencoder bổ sung ràng buộc giúp đặc trưng bền vững và có cấu trúc hơn. Không gian ẩn học được phục vụ hiệu quả cho giảm chiều, trực quan hóa, khử nhiễu và học đặc trưng không giám sát, đồng thời là bước đệm trực tiếp để hiểu Variational Autoencoder và các phương pháp học tự giám sát hiện đại.
 

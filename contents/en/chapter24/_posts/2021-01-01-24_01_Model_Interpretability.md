@@ -13,10 +13,10 @@ Opening the black box of a deep neural network requires both mathematical axioms
 
 ## Key ideas: Theory-to-Practice Interpretability Guide
 
-- **Pillar 1 — Gradient vs. Perturbation Methods**: Contrasts fast single-pass gradient methods (Saliency, Grad-CAM) with model-agnostic perturbation methods (LIME, KernelSHAP).
-- **Pillar 2 — Conservation Axioms**: Uses Completeness and Shapley Efficiency to separate principled attributions from noisy edge-detector visualizations.
-- **Pillar 3 — PyTorch Hook Engineering**: Extracts intermediate layer activations and gradients cleanly for visual and tabular diagnostics.
-- **Pillar 4 — Pitfall Awareness**: Recognizes confirmation bias, baseline sensitivity, and adversarial manipulation of explanations.
+- **Part 1 — Gradient vs. Perturbation Methods**: Contrasts fast single-pass gradient methods (Saliency, Grad-CAM) with model-agnostic perturbation methods (LIME, KernelSHAP).
+- **Part 2 — Conservation Axioms**: Uses Completeness and Shapley Efficiency to separate principled attributions from noisy edge-detector visualizations.
+- **Part 3 — PyTorch Hook Engineering**: Extracts intermediate layer activations and gradients cleanly for visual and tabular diagnostics.
+- **Part 4 — Pitfall Awareness**: Recognizes confirmation bias, baseline sensitivity, and adversarial manipulation of explanations.
 
 ### Worked example: Baseline Sensitivity in Integrated Gradients
 

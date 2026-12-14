@@ -14,10 +14,10 @@ Many observers declared GANs dead once Latent Diffusion took over text-to-image 
 
 ## Key ideas: GANs in the Post-Diffusion Era (2022–2026)
 
-- **Pillar 1 — StyleGAN3 & Disentangled Latent Inversion**: Achieves alias-free equivariant synthesis and projects real photographs into $$\mathcal{W}^+$$ latent space for instant semantic editing (age, lighting, gaze).
-- **Pillar 2 — Adversarial Diffusion Distillation (ADD / LADD)**: Combines a pretrained diffusion teacher with a PatchGAN/feature-space discriminator to collapse 50-step diffusion down to 1–4 real-time steps without losing sharpness.
-- **Pillar 3 — Perceptual Discriminators Inside Codecs**: Uses multi-scale PatchGAN and multi-period audio discriminators (HiFi-GAN, EnCodec) so VAE and audio-codec decoders reconstruct crisp edges and harmonics.
-- **Pillar 4 — Latency vs. Diversity Engineering Trade-offs**: Defines when to choose a GAN or adversarially distilled student (real-time video, on-device filters, super-resolution) over multi-step diffusion.
+- **Part 1 — StyleGAN3 & Disentangled Latent Inversion**: Achieves alias-free equivariant synthesis and projects real photographs into $$\mathcal{W}^+$$ latent space for instant semantic editing (age, lighting, gaze).
+- **Part 2 — Adversarial Diffusion Distillation (ADD / LADD)**: Combines a pretrained diffusion teacher with a PatchGAN/feature-space discriminator to collapse 50-step diffusion down to 1–4 real-time steps without losing sharpness.
+- **Part 3 — Perceptual Discriminators Inside Codecs**: Uses multi-scale PatchGAN and multi-period audio discriminators (HiFi-GAN, EnCodec) so VAE and audio-codec decoders reconstruct crisp edges and harmonics.
+- **Part 4 — Latency vs. Diversity Engineering Trade-offs**: Defines when to choose a GAN or adversarially distilled student (real-time video, on-device filters, super-resolution) over multi-step diffusion.
 
 ### Worked example: Inference Latency Speedup of Adversarial Diffusion Distillation
 

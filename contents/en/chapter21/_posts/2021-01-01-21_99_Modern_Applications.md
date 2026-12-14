@@ -14,10 +14,10 @@ Between 2022 and 2026, Deep RL moved from Atari games to the center of frontier 
 
 ## Key ideas: Post-DQN Deep RL for Alignment & Reasoning (2022–2026)
 
-- **Pillar 1 — RLHF with PPO & KL Regularization**: Maximizes $$\mathbb{E}[r_\phi(x, y)] - \beta\, D_{\text{KL}}(\pi_\theta \| \pi_{\text{ref}})$$ so the policy improves human preference scores without drifting into gibberish reward hacks.
-- **Pillar 2 — Direct Preference Optimization (DPO)**: Applies the closed-form optimal policy $$r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)$$ inside the Bradley–Terry preference model, turning RLHF into a pure supervised binary cross-entropy loss on $$(y_w, y_l)$$ pairs.
-- **Pillar 3 — Group Relative Policy Optimization (GRPO)**: Samples a group of $$G$$ completions $$\{y_1, \dots, y_G\}$$ for the same prompt, scores them with a verifier (unit tests / math grader), and normalizes group rewards into advantages $$\hat{A}_i = \frac{r_i - \bar{r}}{\text{std}(r)}$$—cutting memory by dropping the value critic.
-- **Pillar 4 — Learned World Models**: Trains latent dynamics models (DreamerV3, Genie) so agents can imagine rollouts inside a learned simulator before acting in the real world.
+- **Part 1 — RLHF with PPO & KL Regularization**: Maximizes $$\mathbb{E}[r_\phi(x, y)] - \beta\, D_{\text{KL}}(\pi_\theta \| \pi_{\text{ref}})$$ so the policy improves human preference scores without drifting into gibberish reward hacks.
+- **Part 2 — Direct Preference Optimization (DPO)**: Applies the closed-form optimal policy $$r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)$$ inside the Bradley–Terry preference model, turning RLHF into a pure supervised binary cross-entropy loss on $$(y_w, y_l)$$ pairs.
+- **Part 3 — Group Relative Policy Optimization (GRPO)**: Samples a group of $$G$$ completions $$\{y_1, \dots, y_G\}$$ for the same prompt, scores them with a verifier (unit tests / math grader), and normalizes group rewards into advantages $$\hat{A}_i = \frac{r_i - \bar{r}}{\text{std}(r)}$$—cutting memory by dropping the value critic.
+- **Part 4 — Learned World Models**: Trains latent dynamics models (DreamerV3, Genie) so agents can imagine rollouts inside a learned simulator before acting in the real world.
 
 ### Worked example: Computing DPO Loss & GRPO Group Advantages by Hand
 

@@ -41,7 +41,7 @@ $$\mathcal{L} = -\ln \sigma(\mathbf{u}_+^\top \mathbf{v}) - \sum_{k=1}^{2} \ln \
 
 ## 1. Tổng quan khái niệm
 
-Nhúng từ (*word embedding*) là một trong những kỹ thuật nền tảng của xử lý ngôn ngữ tự nhiên, thay đổi cách biểu diễn và xử lý văn bản trong các hệ thống học máy. Ý tưởng cốt lõi khá đơn giản: biểu diễn mỗi từ bằng một vector dày đặc các số thực (thường có 100–300 chiều) sao cho các từ gần nghĩa có vector gần nhau. Biểu diễn liên tục này thay thế các biểu diễn thưa trước đây như mã hóa *one-hot* (vector hàng nghìn chiều, toàn số 0 trừ một vị trí) bằng các vector gọn hơn, phản ánh quan hệ ngữ nghĩa thông qua cấu trúc hình học trong không gian vector.
+Nhúng từ (*word embedding*) là một trong những kỹ thuật nền tảng của xử lý ngôn ngữ tự nhiên, thay đổi cách biểu diễn và xử lý văn bản trong các hệ thống học máy. Ý chính khá đơn giản: biểu diễn mỗi từ bằng một vector dày đặc các số thực (thường có 100–300 chiều) sao cho các từ gần nghĩa có vector gần nhau. Biểu diễn liên tục này thay thế các biểu diễn thưa trước đây như mã hóa *one-hot* (vector hàng nghìn chiều, toàn số 0 trừ một vị trí) bằng các vector gọn hơn, phản ánh quan hệ ngữ nghĩa thông qua cấu trúc hình học trong không gian vector.
 
 Để thấy rõ vai trò của nhúng từ, cần xét hạn chế của biểu diễn rời rạc. Các phương pháp truyền thống coi từ là các ký hiệu độc lập — “king”, “queen” và “car” cách đều nhau và không chia sẻ cấu trúc nào. Với từ vựng 50.000 từ, mã hóa *one-hot* tạo ra các vector 50.000 chiều trực giao đôi một, không mang thông tin về độ tương tự. Điều này cản trở khả năng tổng quát hóa: nếu mô hình học được mẫu câu “king lives in palace”, nó vẫn phải học lại độc lập với “queen lives in palace” dù hai từ gần nghĩa.
 
@@ -76,7 +76,7 @@ Mục tiêu huấn luyện nhúng từ dựa trên *giả thuyết phân bố* (
 
 Các mô hình như Word2Vec và GloVe học nhúng từ bằng cách dự đoán từ ngữ cảnh từ từ đích (hoặc ngược lại), hoặc phân rã ma trận thống kê đồng xuất hiện. Các vector học được lưu giữ thông tin về ngữ nghĩa từ vựng, quy luật cú pháp và một phần tri thức thế giới chỉ từ thống kê đồng xuất hiện mà không cần nhãn thủ công.
 
-Nhúng từ đặt nền móng cho học sâu trong xử lý ngôn ngữ tự nhiên, cho phép mạng nơ-ron tận dụng kho văn bản chưa gán nhãn quy mô lớn để học biểu diễn và chuyển giao sang các tác vụ hạ nguồn. Trong giai đoạn 2013–2018, các bộ nhúng tiền huấn luyện như Word2Vec và GloVe là thành phần tiêu chuẩn trong hầu hết hệ thống NLP. Dù ngày nay nhúng theo ngữ cảnh từ BERT và GPT đã thay thế nhúng tĩnh ở nhiều tác vụ, việc nắm vững nhúng tĩnh vẫn cần thiết để hiểu sự phát triển của học biểu diễn trong NLP, cũng như phục vụ những ứng dụng ưu tiên tính đơn giản và hiệu quả tính toán.
+Nhúng từ làm cơ sở cho học sâu trong xử lý ngôn ngữ tự nhiên, cho phép mạng nơ-ron tận dụng kho văn bản chưa gán nhãn quy mô lớn để học biểu diễn và chuyển giao sang các tác vụ hạ nguồn. Trong giai đoạn 2013–2018, các bộ nhúng tiền huấn luyện như Word2Vec và GloVe là thành phần tiêu chuẩn trong hầu hết hệ thống NLP. Dù ngày nay nhúng theo ngữ cảnh từ BERT và GPT đã thay thế nhúng tĩnh ở nhiều tác vụ, việc nắm vững nhúng tĩnh vẫn cần thiết để hiểu sự phát triển của học biểu diễn trong NLP, cũng như phục vụ những ứng dụng ưu tiên tính đơn giản và hiệu quả tính toán.
 
 ## 2. Nền tảng toán học
 
@@ -359,7 +359,7 @@ Mức độ phù hợp thường được tính bằng tích vô hướng hoặc
 Trong **mô hình hai tháp (*two-tower*)**, một tháp mã hóa người dùng và một tháp mã hóa nội dung/sản phẩm. Mô hình được huấn luyện sao cho các cặp `(user, item)` đã tương tác nằm gần nhau trong không gian nhúng, còn các cặp âm nằm xa nhau. Ưu điểm lớn khi triển khai quy mô lớn là có thể tính sẵn toàn bộ *item embedding*; khi phục vụ trực tuyến (*serving*), hệ thống chỉ cần mã hóa người dùng rồi tìm láng giềng gần nhất xấp xỉ (ANN) trên hàng tỷ mục.
 
 ![Two-tower: khớp hai vector 128-d]({{ site.baseurl }}/img/chapter_img/chapter18/recsys_two_tower_matching.jpg)
-*Hình: So khớp hai vector nhúng cùng số chiều (user và item) — cơ chế cốt lõi của truy xuất two-tower. (Minh họa từ video giải thích recommendation system)*
+*Hình: So khớp hai vector nhúng cùng số chiều (user và item) — cơ chế phần chính của truy xuất two-tower. (Minh họa từ video giải thích recommendation system)*
 
 So với Word2Vec, thay vì ngữ cảnh từ xung quanh, tín hiệu huấn luyện ở đây là **hành vi tương tác** (nhấp chuột, xem hết video, mua hàng). Giả thuyết phân bố trở thành: người dùng hoặc sản phẩm xuất hiện trong các ngữ cảnh tương tác tương tự sẽ có vector nhúng gần nhau.
 

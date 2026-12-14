@@ -86,9 +86,9 @@ Nhóm tác giả báo cáo giúp giảm đáng kể số bước huấn luyện 
 - [Muon is Scalable for LLM Training (Liu et al., 2025)](https://arxiv.org/abs/2502.16982).
 - [The Road Less Scheduled (Defazio et al., 2024)](https://arxiv.org/abs/2405.15682).
 
-## 6. Phần bổ sung so với nội dung cốt lõi
+## 6. Phần bổ sung so với nội dung chính
 
-Bạn nên nắm vững Adam và phần so sánh trên hàm Rosenbrock trước. Bài này chỉ bổ sung các phương pháp **sau AdamW** xuất hiện trong nghiên cứu và thử nghiệm giai đoạn 2023–2026, không thay thế phần cài đặt bộ tối ưu cốt lõi của chương.
+Bạn nên nắm vững Adam và phần so sánh trên hàm Rosenbrock trước. Bài này chỉ bổ sung các phương pháp **sau AdamW** xuất hiện trong nghiên cứu và thử nghiệm giai đoạn 2023–2026, không thay thế phần cài đặt bộ tối ưu phần chính của chương.
 
 ## Video tham khảo
 

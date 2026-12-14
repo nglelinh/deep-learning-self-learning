@@ -12,7 +12,7 @@ lesson_type: optional
 
 In machine learning technical interviews, interviewers rarely ask you to recite PyTorch API signatures—they hand you a whiteboard marker and ask you to compute an output tensor shape, compare the parameter budget of two $$3 \times 3$$ layers against a $$5 \times 5$$ layer, or explain the precise distinction between translation *equivariance* and translation *invariance*. These rapid-fire derivations test whether you genuinely understand the geometry and optimization of CNNs under pressure.
 
-## Key ideas: Core Interview Competency Pillars for CNNs
+## Key ideas: Core Interview Competency Main parts for CNNs
 
 - **Exact Tensor & Parameter Arithmetic**: Fluency with $$H_{\text{out}} = \lfloor(H + 2p - d(k-1) - 1)/s\rfloor + 1$$, parameter counts $$C_{\text{out}}(C_{\text{in}} k_H k_W + 1)$$, and memory footprint calculations without reaching for a REPL.
 - **Inductive Bias Vocabulary (Equivariance vs. Invariance)**: Precisely distinguishing $$f(T(x)) = T(f(x))$$ (convolution is equivariant to translation) from $$f(T(x)) = f(x)$$ (global pooling/classification aims for invariance), and knowing how striding and zero-padding subtly break exact equivariance.

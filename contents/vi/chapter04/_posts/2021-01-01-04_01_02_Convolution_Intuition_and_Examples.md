@@ -11,7 +11,7 @@ categories:
 
 Làm thế nào một mạng chỉ toàn các bộ lọc bé xíu $$3 \times 3$$ — mỗi bộ lọc chỉ nhìn thấy 9 điểm ảnh — lại có thể nhận ra cả một chiếc ô tô hay một khuôn mặt người nằm trải dài hàng trăm pixel? Câu trả lời không nằm ở việc phóng to từng bộ lọc, mà nằm ở nghệ thuật **xếp chồng** để mở rộng tầm nhìn và lắp ghép đặc trưng theo từng tầng bậc.
 
-## Kiến thức cần nhớ: Ba trực giác cốt lõi để "đọc vị" một mạng CNN
+## Kiến thức cần nhớ: Ba trực giác chính để "đọc vị" một mạng CNN
 
 1. **Bộ lọc như một máy đo độ tương đồng mẫu (Template Matching)**:
    Phép tích vô hướng giữa cửa sổ ảnh và bộ lọc đạt cực đại khi vùng ảnh có hoa văn giống hệt bộ lọc (ví dụ Sobel dọc phản hồi cực đại tại ranh giới sáng–tối theo phương thẳng đứng).
@@ -109,7 +109,7 @@ Một đặc trưng quan trọng của CNN là khả năng tự động học h�
 - Cánh hoa, lá, thân (trong bài toán phân loại thực vật)
 
 **Các tầng cuối (Mức cao — Đối tượng hoàn chỉnh):**
-- Khuôn mặt hoàn chỉnh ở nhiều góc nhìn
+- Khuôn mặt hoàn chỉnh ở nhiều cách nhìn
 - Hình dáng trọn vẹn của phương tiện hoặc động vật
 
 **Hệ phân cấp này tự hình thành qua quá trình huấn luyện:** mạng tự phát hiện rằng việc tổ hợp cạnh thành góc, góc thành bộ phận và bộ phận thành đối tượng giúp giảm hàm mất mát hiệu quả nhất.

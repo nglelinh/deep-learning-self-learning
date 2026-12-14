@@ -14,10 +14,10 @@ In 2023–2026, interpretability leaped from highlighting input pixels to revers
 
 ## Key ideas: Mechanistic Interpretability & SAEs (2022–2026)
 
-- **Pillar 1 — Superposition & Polysemanticity**: Explains how an $$n$$-dimensional residual stream can pack $$m \gg n$$ nearly orthogonal sparse features using Johnson–Lindenstrauss geometry.
-- **Pillar 2 — Sparse Autoencoders (SAEs) on Residual Streams**: Trains an overcomplete encoder $$f = \operatorname{ReLU}(W_{\text{enc}} x + b_{\text{enc}})$$ with an $$L_1$$ or Top-$$k$$ sparsity penalty to decompose polysemantic activations into interpretable monosemantic features.
-- **Pillar 3 — Activation Patching & Circuit Discovery**: Performs causal interventions—swapping activations from a corrupted prompt into a clean prompt—to isolate exact attention-head circuits (e.g., Induction Heads, Indirect Object Identification).
-- **Pillar 4 — Feature Steering & Safety Evals**: Clamps or amplifies discovered SAE features at inference time to test honesty, refusal, and sycophancy behaviors causally.
+- **Part 1 — Superposition & Polysemanticity**: Explains how an $$n$$-dimensional residual stream can pack $$m \gg n$$ nearly orthogonal sparse features using Johnson–Lindenstrauss geometry.
+- **Part 2 — Sparse Autoencoders (SAEs) on Residual Streams**: Trains an overcomplete encoder $$f = \operatorname{ReLU}(W_{\text{enc}} x + b_{\text{enc}})$$ with an $$L_1$$ or Top-$$k$$ sparsity penalty to decompose polysemantic activations into interpretable monosemantic features.
+- **Part 3 — Activation Patching & Circuit Discovery**: Performs causal interventions—swapping activations from a corrupted prompt into a clean prompt—to isolate exact attention-head circuits (e.g., Induction Heads, Indirect Object Identification).
+- **Part 4 — Feature Steering & Safety Evals**: Clamps or amplifies discovered SAE features at inference time to test honesty, refusal, and sycophancy behaviors causally.
 
 ### Worked example: Superposition Geometry & Top-$$k$$ SAE Feature Decomposition
 

@@ -9,9 +9,9 @@ categories:
 - chapter23
 ---
 
-Một phát hiện gây chấn động từ bài báo *The Lottery Ticket Hypothesis* cho thấy bên trong một mạng nơ-ron dày đặc hàng triệu tham số thường ẩn giấu một "mạng con trúng số" chỉ chiếm **10–20% số trọng số** nhưng đạt độ chính xác ngang ngửa mạng đầy đủ! Bài học này đi sâu vào cơ sở toán học của ba trụ cột nén mô hình kinh điển: **Cắt tỉa (Pruning)**, **Lượng tử hóa đồng đều (Affine/Symmetric Quantization)** và **Chưng cất tri thức với nhiệt độ $$T$$**.
+Một phát hiện gây chấn động từ bài báo *The Lottery Ticket Hypothesis* cho thấy bên trong một mạng nơ-ron dày đặc hàng triệu tham số thường ẩn giấu một "mạng con trúng số" chỉ chiếm **10–20% số trọng số** nhưng đạt độ chính xác ngang ngửa mạng đầy đủ! Bài học này đi sâu vào cơ sở toán học của ba phần chính nén mô hình kinh điển: **Cắt tỉa (Pruning)**, **Lượng tử hóa đồng đều (Affine/Symmetric Quantization)** và **Chưng cất tri thức với nhiệt độ $$T$$**.
 
-## Kiến thức cần nhớ: Cơ sở toán học của ba kỹ thuật nén mô hình cốt lõi
+## Kiến thức cần nhớ: Cơ sở toán học của ba kỹ thuật nén mô hình chính
 
 - **Cắt tỉa theo độ lớn và cấu trúc (Magnitude & Structured Pruning):** Xếp hạng trọng số theo $$\vert w\vert $$ hoặc chuẩn $$L_1/L_2$$ của bộ lọc, cắt bỏ tỷ lệ $$p$$ rồi tinh chỉnh lại; hiểu sự đánh đổi giữa độ thưa và hiệu suất thực trên nhân CUDA.
 - **Lượng tử hóa tuyến tính (Symmetric & Asymmetric Quantization):** Ánh xạ số thực $$r \in [r_{\min}, r_{\max}]$$ sang số nguyên $$q = \text{clip}(\text{round}(r/s) + z,\; q_{\min}, q_{\max})$$ cùng quá trình giải lượng tử hóa $$\hat{r} = s(q - z)$$, phân biệt PTQ và QAT (dùng Straight-Through Estimator).

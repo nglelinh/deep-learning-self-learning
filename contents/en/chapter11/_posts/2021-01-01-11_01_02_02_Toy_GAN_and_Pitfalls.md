@@ -13,10 +13,10 @@ Run a toy GAN on a ring of eight Gaussians and you will witness one of the most 
 
 ## Key ideas: Implicit GANs, Mode Collapse, and Diagnostics
 
-- **Pillar 1 — Implicit Pushforward Distributions**: Defines $$p_G$$ not by a density formula, but by transforming noise $$z \sim \mathcal{N}(0, I)$$ through a deterministic map $$x = G_\theta(z)$$, making sampling $$O(1)$$ forward pass while sacrificing exact likelihood.
-- **Pillar 2 — Adversarial Minimax Dynamics**: Contrasts single-objective gradient descent (MLE) with two-player zero-sum optimization $$\min_G \max_D V(D, G)$$, where simultaneous gradient updates can orbit or collapse rather than converge.
-- **Pillar 3 — Mode Coverage vs. Sample Precision**: Distinguishes *precision* (are generated points near real data?) from *recall* (are all real modes represented?), exposing why visual sharpness alone hides catastrophic mode dropping.
-- **Pillar 4 — Empirical Failure Diagnostics**: Connects diagnostic scripts (counting covered modes, tracking discriminator saturation $$D(x) \to 1$$, comparing held-out NLL) to practical debugging in larger generative pipelines.
+- **Part 1 — Implicit Pushforward Distributions**: Defines $$p_G$$ not by a density formula, but by transforming noise $$z \sim \mathcal{N}(0, I)$$ through a deterministic map $$x = G_\theta(z)$$, making sampling $$O(1)$$ forward pass while sacrificing exact likelihood.
+- **Part 2 — Adversarial Minimax Dynamics**: Contrasts single-objective gradient descent (MLE) with two-player zero-sum optimization $$\min_G \max_D V(D, G)$$, where simultaneous gradient updates can orbit or collapse rather than converge.
+- **Part 3 — Mode Coverage vs. Sample Precision**: Distinguishes *precision* (are generated points near real data?) from *recall* (are all real modes represented?), exposing why visual sharpness alone hides catastrophic mode dropping.
+- **Part 4 — Empirical Failure Diagnostics**: Connects diagnostic scripts (counting covered modes, tracking discriminator saturation $$D(x) \to 1$$, comparing held-out NLL) to practical debugging in larger generative pipelines.
 
 ### Worked example: Quantifying Mode Collapse and Discriminator Saturation
 
@@ -265,7 +265,7 @@ $$p(x_i | \mathbf{x}_{<i}) = \text{softmax}(\mathbf{z}_i / T)$$
 
 Low temperature ($$T < 1$$) makes the distribution sharper—more confident, less diverse. High temperature ($$T > 1$$) makes it more uniform—more diverse but potentially less realistic. Temperature provides a post-training knob for trading off quality and diversity without retraining. Understanding this tradeoff helps generate samples appropriate for different applications.
 
-A powerful technique for improving sample quality is rejection sampling: generate multiple samples, score them with a discriminator or classifier, keep only high-scoring ones. This filters generated samples for quality at the cost of efficiency (must generate more samples than needed). For applications where quality matters more than generation speed (creating artwork, designing molecules), rejection sampling provides an easy win. Understanding that we can post-process generated samples—not just use whatever the model produces—expands the toolkit for practical applications.
+A useful technique for improving sample quality is rejection sampling: generate multiple samples, score them with a discriminator or classifier, keep only high-scoring ones. This filters generated samples for quality at the cost of efficiency (must generate more samples than needed). For applications where quality matters more than generation speed (creating artwork, designing molecules), rejection sampling provides an easy win. Understanding that we can post-process generated samples—not just use whatever the model produces—expands the toolkit for practical applications.
 
 ## Key Takeaways
 

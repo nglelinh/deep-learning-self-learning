@@ -436,7 +436,7 @@ Need to store activations for each layer (needed for backpropagation).
 - **Vectorization** allows efficient batch processing of multiple examples
 - The process is: $$\mathbf{Z}^{[l]} = \mathbf{W}^{[l]} \mathbf{A}^{[l-1]} + \mathbf{b}^{[l]}, \quad \mathbf{A}^{[l]} = g^{[l]}(\mathbf{Z}^{[l]})$$
 - **Caching** intermediate values is essential for efficient backpropagation
-- Proper handling of **dimensions** and **numerical stability** is crucial
+- Proper handling of **dimensions** and **numerical stability** is important
 - Forward propagation is **computationally efficient** ($$O(L \cdot n^2 \cdot m)$$)
 
 Now that we understand how networks make predictions, we need to learn how to train them. In the next chapter, we'll cover **backpropagation** and **gradient descent**, the algorithms that enable neural networks to learn from data.

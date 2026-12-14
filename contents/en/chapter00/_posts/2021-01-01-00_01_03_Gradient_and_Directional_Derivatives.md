@@ -142,7 +142,7 @@ This orthogonality property is fundamental because:
 
 ### Applications in Deep Learning
 
-Understanding gradients and directional derivatives is crucial for:
+Understanding gradients and directional derivatives is important for:
 
 1. **Gradient Descent**: Moving in the direction $$-\nabla f$$ to minimize $$f$$
 2. **Gradient Ascent**: Moving in the direction $$+\nabla f$$ to maximize $$f$$

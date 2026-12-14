@@ -37,7 +37,7 @@ Suppose a binary classifier assigns predicted probability $$\hat{p}(y=1\mid x)$$
 
 ## Probability and Statistics for Deep Learning
 
-Probability and statistics form a crucial foundation for understanding many deep-learning problems, especially in machine learning and data science. This section introduces the essential probabilistic concepts that frequently appear in convex deep-learning, from maximum likelihood estimation to Bayesian deep-learning.
+Probability and statistics form a important foundation for understanding many deep-learning problems, especially in machine learning and data science. This section introduces the essential probabilistic concepts that frequently appear in convex deep-learning, from maximum likelihood estimation to Bayesian deep-learning.
 
 ### Why Probability Matters in Deep Learning
 
@@ -52,7 +52,7 @@ Many deep-learning problems arise from statistical modeling:
 ### Key Topics Covered
 
 1. **Basic Probability Theory**: Sample spaces, events, and probability axioms
-2. **Common Probability Distributions**: Normal, exponential, and other distributions crucial for deep-learning
+2. **Common Probability Distributions**: Normal, exponential, and other distributions important for deep-learning
 3. **Expectation and Variance**: Computing and optimizing expected values
 4. **Bayes' Theorem**: Foundation for Bayesian deep-learning and inference
 5. **Statistical Estimation**: Connecting probability theory to deep-learning problems

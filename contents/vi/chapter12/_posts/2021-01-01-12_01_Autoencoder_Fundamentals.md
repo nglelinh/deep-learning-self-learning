@@ -14,7 +14,7 @@ Trong thế giới dữ liệu khổng lồ hôm nay, phần lớn ảnh, âm th
 ## Kiến thức cần nhớ: Khung tổng quan nền tảng Autoencoder
 
 - **Tư duy nén có cấu trúc:** Phân biệt nén dữ liệu tổng quát (như ZIP/JPEG) với nén học được theo miền dữ liệu (Autoencoder chỉ nén xuất sắc đúng loại dữ liệu nó đã thấy).
-- **Phổ các biến thể cốt lõi:** Nắm vững vai trò riêng của Undercomplete, Denoising, Sparse và Convolutional Autoencoder.
+- **Phổ các biến thể chính:** Nắm vững vai trò riêng của Undercomplete, Denoising, Sparse và Convolutional Autoencoder.
 - **Đánh giá biểu diễn không giám sát:** Đánh giá không chỉ qua sai số tái tạo mà còn qua khả năng tách cụm tuyến tính (linear probing) và phát hiện bất thường.
 - **Điểm dừng của Autoencoder xác định:** Nhận rõ ranh giới giữa *học biểu diễn* (Autoencoder làm rất tốt) và *sinh dữ liệu mới* (cần nâng cấp lên VAE ở Chương 13).
 

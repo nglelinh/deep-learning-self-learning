@@ -9,7 +9,7 @@ categories:
 - chapter04
 ---
 
-Viết ra một mạng CNN chạy được mà không báo lỗi chỉ mới đi được nửa chặng đường. Nửa chặng đường khó hơn nằm ở việc nhận diện những cạm bẫy âm thầm giết chết hiệu năng — như kích thước đặc trưng co về 0 ở tầng sâu, mất thông tin biên ảnh, hay chi phí tính toán phình to khi triển khai lên điện thoại — và biết chọn đúng biến thể tích chập (Depthwise Separable, Dilated) cho từng bài toán.
+Viết ra một mạng CNN chạy được mà không báo lỗi chỉ mới đi được nửa chặng đường. Nửa chặng đường khó hơn nằm ở việc nhận diện những cạm bẫy âm thầm giết chết hiệu năng — như kích thước đặc trưng co về 0 ở tầng sâu, mất thông tin biên ảnh, hay chi phí tính toán phình to khi triển khai lên điện thoại — và biết chọn biến thể tích chập (Depthwise Separable, Dilated) cho từng bài toán.
 
 ## Kiến thức cần nhớ: Bốn nhánh kiến thức nâng cao về Tích chập
 
@@ -74,7 +74,7 @@ Với nhân gốc $$k = 3$$ và hệ số giãn $$d$$, kích thước cửa sổ
 - Tạo đường dẫn trực tiếp cho tín hiệu và gradient đi qua nhiều tầng.
 - Cho phép huấn luyện hiệu quả các mạng rất sâu (trên 100 tầng).
 - Biểu thức đầu ra: $$\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$$.
-- Đóng góp cốt lõi của kiến trúc ResNet (2015).
+- Đóng góp phần chính của kiến trúc ResNet (2015).
 
 ### Tích chập Tách theo Chiều sâu (*Depthwise Separable Convolutions*)
 - Tách phép tích chập chuẩn thành hai bước: *depthwise* và *pointwise*.

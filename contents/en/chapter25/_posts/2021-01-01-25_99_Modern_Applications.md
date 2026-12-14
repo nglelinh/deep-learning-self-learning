@@ -14,10 +14,10 @@ For five years, the scaling game had only one lever: make pretraining bigger. Be
 
 ## Key ideas: What Shipped at the Frontier (2022–2026)
 
-- **Pillar 1 — Test-Time Compute Scaling**: Trades extra inference tokens (long chains of thought, best-of-$$N$$ verifier search, tree search) for dramatic gains on math, coding, and planning—complementing pretraining scaling.
-- **Pillar 2 — Tool-Using Agent Loops**: Connects LLM reasoning to deterministic external execution (Python sandboxes, SQL, browsers, MCP tools) via structured observe–think–act–verify loops.
-- **Pillar 3 — Native Multimodal Architectures**: Tokenizes text, image patches, audio frames, and video clips into one shared Transformer backbone instead of bolting fragile adapters onto a text-only LLM.
-- **Pillar 4 — Energy, Cost, and Routing Constraints**: Uses model routing (small fast models for easy queries, large reasoning models for hard ones) and batching to bound carbon footprint and serving cost.
+- **Part 1 — Test-Time Compute Scaling**: Trades extra inference tokens (long chains of thought, best-of-$$N$$ verifier search, tree search) for dramatic gains on math, coding, and planning—complementing pretraining scaling.
+- **Part 2 — Tool-Using Agent Loops**: Connects LLM reasoning to deterministic external execution (Python sandboxes, SQL, browsers, MCP tools) via structured observe–think–act–verify loops.
+- **Part 3 — Native Multimodal Architectures**: Tokenizes text, image patches, audio frames, and video clips into one shared Transformer backbone instead of bolting fragile adapters onto a text-only LLM.
+- **Part 4 — Energy, Cost, and Routing Constraints**: Uses model routing (small fast models for easy queries, large reasoning models for hard ones) and batching to bound carbon footprint and serving cost.
 
 ### Worked example: Pass@$$k$$ / Best-of-$$N$$ Test-Time Compute Trade-off
 

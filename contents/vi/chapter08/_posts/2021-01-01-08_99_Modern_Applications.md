@@ -40,7 +40,7 @@ Dù hai từ đứng ở đầu hay ở tận cuối một tài liệu dài 100.
 
 > Bài này mang tính **tùy chọn** và **không** thay thế phần lý thuyết encoder/decoder hay mã hóa vị trí. Nội dung đối chiếu khối Transformer năm 2017 với cấu trúc LLM giai đoạn 2022–2026 gồm RoPE, KV-cache, mô hình trọng số mở và hạ tầng phục vụ.
 
-Mỗi tầng Transformer vẫn giữ cấu trúc cốt lõi: trao đổi thông tin qua attention rồi biến đổi cục bộ qua MLP. Từ cuối năm 2022 sau sự xuất hiện của ChatGPT, khối kiến trúc này trở thành nền tảng phổ biến cho xử lý ngôn ngữ, sinh mã nguồn và nhiều hệ thống đa phương thức.
+Mỗi tầng Transformer vẫn giữ cấu trúc chính: trao đổi thông tin qua attention rồi biến đổi cục bộ qua MLP. Từ cuối năm 2022 sau sự xuất hiện của ChatGPT, khối kiến trúc này trở thành nền tảng phổ biến cho xử lý ngôn ngữ, sinh mã nguồn và nhiều hệ thống đa phương thức.
 
 ## 1. Những thay đổi chính trong khối kiến trúc
 
@@ -89,7 +89,7 @@ Các hệ thống kết hợp Vision Transformer (ViT) với decoder ngôn ngữ
 - [RoFormer / RoPE (Su et al.)](https://arxiv.org/abs/2104.09864).
 - [Speculative Decoding (Leviathan et al., 2023)](https://arxiv.org/abs/2211.17192).
 
-## 5. Vai trò bổ trợ cho nội dung cốt lõi
+## 5. Vai trò bổ trợ cho nội dung chính
 
 Bạn nên hoàn thành phần suy diễn encoder–decoder và cài đặt Transformer nhỏ bằng PyTorch trước. Bài đọc thêm này kết nối các khái niệm đó với **hệ thống LLM thực tế**. Chi tiết công thức, sơ đồ khối RMSNorm → attention + RoPE → SwiGLU cùng ước lượng tham số và FLOP được trình bày trong bài **26-07**.
 

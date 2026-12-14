@@ -13,10 +13,10 @@ Raw gradient saliency maps suffer from a nasty mathematical flaw: inside a satur
 
 ## Key ideas: Axiomatic Attribution Theory
 
-- **Pillar 1 — Integrated Gradients & Completeness**: Integrates gradients along the straight-line path from baseline $$x'$$ to input $$x$$: $$\text{IG}_i(x) = (x_i - x'_i)\int_0^1 \frac{\partial F(x' + \alpha(x-x'))}{\partial x_i}\,d\alpha$$, satisfying both Sensitivity and Completeness axioms.
-- **Pillar 2 — Cooperative Game Theory & Shapley Values (SHAP)**: Treats features as players in a coalition game and proves there is a *unique* attribution satisfying Efficiency, Symmetry, Dummy, and Additivity.
-- **Pillar 3 — Layer-Wise Relevance Propagation (LRP)**: Propagates the output logit $$f(x)$$ backward layer by layer while conserving total relevance $$\sum_i R_i^{(l)} = \sum_j R_j^{(l+1)}$$ at every layer.
-- **Pillar 4 — Attention vs. Explanation Debate**: Clarifies why raw Transformer attention weights do not automatically equal causal feature importance unless validated by gradient or ablation tests.
+- **Part 1 — Integrated Gradients & Completeness**: Integrates gradients along the straight-line path from baseline $$x'$$ to input $$x$$: $$\text{IG}_i(x) = (x_i - x'_i)\int_0^1 \frac{\partial F(x' + \alpha(x-x'))}{\partial x_i}\,d\alpha$$, satisfying both Sensitivity and Completeness axioms.
+- **Part 2 — Cooperative Game Theory & Shapley Values (SHAP)**: Treats features as players in a coalition game and proves there is a *unique* attribution satisfying Efficiency, Symmetry, Dummy, and Additivity.
+- **Part 3 — Layer-Wise Relevance Propagation (LRP)**: Propagates the output logit $$f(x)$$ backward layer by layer while conserving total relevance $$\sum_i R_i^{(l)} = \sum_j R_j^{(l+1)}$$ at every layer.
+- **Part 4 — Attention vs. Explanation Debate**: Clarifies why raw Transformer attention weights do not automatically equal causal feature importance unless validated by gradient or ablation tests.
 
 ### Worked example: Computing Exact Shapley Values for a 2-Feature Classifier
 

@@ -109,7 +109,7 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 - Cơ sở về mạng nơ-ron
 - Kỹ thuật huấn luyện (lan truyền ngược, tối ưu hóa)
 
-### Phần II: Kiến trúc cốt lõi (Chương 04–08)
+### Phần II: Kiến trúc chính (Chương 04–08)
 - CNN cho thị giác máy tính
 - RNN cho dữ liệu chuỗi
 - Cơ chế chú ý (*Attention*) và Transformer
@@ -161,7 +161,7 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 
 ## Tư duy khi làm việc với học sâu
 
-### Nguyên tắc then chốt
+### Nguyên tắc quan trọng
 
 1. **Bắt đầu đơn giản:** dựng mô hình cơ bản trước rồi mới tăng dần độ phức tạp.
 2. **Trực quan hóa:** vẽ đường cong mất mát, bản đồ chú ý (*attention map*) và đặc trưng trung gian.
@@ -182,7 +182,7 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 ## Lộ trình phía trước
 
 Học sâu là lĩnh vực thay đổi nhanh chóng. Khóa học hướng tới việc trang bị:
-- **Nền tảng vững chắc** về mạng nơ-ron.
+- **Cơ sở** về mạng nơ-ron.
 - **Kỹ năng thực hành** xây dựng và huấn luyện mô hình.
 - **Hiểu biết hệ thống** về các kiến trúc hiện đại.
 - **Sự chuẩn bị cần thiết** cho nghiên cứu và ứng dụng nâng cao.
@@ -197,7 +197,7 @@ Sau khi hoàn thành khóa học, bạn sẽ có khả năng:
 
 - **Học sâu:** sử dụng mạng nơ-ron nhiều tầng để học biểu diễn phân cấp.
 - **Tác động thực tiễn:** mở rộng đáng kể phạm vi ứng dụng của AI trong nhiều lĩnh vực.
-- **Ý tưởng cốt lõi:** tự động học đặc trưng trực tiếp từ dữ liệu thô.
+- **Ý chính:** tự động học đặc trưng trực tiếp từ dữ liệu thô.
 - **Kiến trúc tiêu biểu:** MLP, CNN, RNN, Transformer.
 - **Ứng dụng:** thị giác máy tính, NLP, tiếng nói, trò chơi, y tế và nhiều lĩnh vực khác.
 - **Mục tiêu khóa học:** nắm vững cả nền tảng lý thuyết lẫn kỹ năng thực hành học sâu.
@@ -206,13 +206,13 @@ Sau khi hoàn thành khóa học, bạn sẽ có khả năng:
 
 Bài mở đầu này đặt nền tảng khái niệm cho toàn bộ hành trình học sâu phía trước:
 
-**1. Khái niệm cốt lõi:** Học sâu dùng mạng nơ-ron nhiều tầng để tự động học biểu diễn phân cấp từ dữ liệu, giảm sự phụ thuộc vào việc thiết kế đặc trưng thủ công.
+**1. Khái niệm chính:** Học sâu dùng mạng nơ-ron nhiều tầng để tự động học biểu diễn phân cấp từ dữ liệu, giảm sự phụ thuộc vào việc thiết kế đặc trưng thủ công.
 
 **2. Nền tảng toán học:** Mạng nơ-ron là bộ xấp xỉ hàm phổ quát, được huấn luyện bằng *gradient descent* và lan truyền ngược; độ sâu mang lại lợi thế biểu diễn theo cấp số mũ đối với các hàm có cấu trúc hợp thành.
 
 **3. Hiệu quả thực tiễn:** Từ bài toán nhận dạng chữ số MNIST đạt trên 97% độ chính xác chỉ sau vài phút huấn luyện đến các hệ thống hiện đại xử lý nhiều tác vụ phức tạp, học sâu đã đưa AI từ phòng thí nghiệm vào ứng dụng thực tế.
 
-**4. Bối cảnh lịch sử:** Lĩnh vực phát triển qua nhiều giai đoạn thăng trầm, trong đó các đóng góp then chốt như lan truyền ngược, CNN và Transformer kế thừa lẫn nhau để tạo nên các hệ thống ngày nay.
+**4. Bối cảnh lịch sử:** Lĩnh vực phát triển qua nhiều giai đoạn thăng trầm, trong đó các đóng góp quan trọng như lan truyền ngược, CNN và Transformer kế thừa lẫn nhau để tạo nên các hệ thống ngày nay.
 
 **5. Mối liên hệ rộng hơn:** Học sâu gắn kết chặt chẽ với học máy cổ điển, học chuyển giao và sự phối hợp giữa ba yếu tố kiến trúc, dữ liệu và tính toán.
 
@@ -231,7 +231,7 @@ Bài mở đầu này đặt nền tảng khái niệm cho toàn bộ hành trì
 Khi kết hợp nền tảng khái niệm từ phần giới thiệu này với cơ chế chi tiết ở chương sau, bạn sẽ sẵn sàng tiếp cận thuật toán huấn luyện, tự cài đặt mô hình và phân tích các kiến trúc hiện đại.
 
 <div class="textbook-statement" markdown="1">
-**Ghi nhớ:** Về bản chất, học sâu để dữ liệu tự bộc lộ cấu trúc thay vì áp đặt các giả định thủ công của con người. Sự chuyển dịch từ đặc trưng thiết kế tay sang biểu diễn được học là điểm khác biệt cốt lõi giữa học sâu và các cách tiếp cận truyền thống. Nguyên lý này sẽ lặp lại dưới nhiều hình thức khác nhau xuyên suốt các chương của khóa học.
+**Ghi nhớ:** Về bản chất, học sâu để dữ liệu tự bộc lộ cấu trúc thay vì áp đặt các giả định thủ công của con người. Sự chuyển dịch từ đặc trưng thiết kế tay sang biểu diễn được học là điểm khác biệt chính giữa học sâu và các cách tiếp cận truyền thống. Nguyên lý này sẽ lặp lại dưới nhiều hình thức khác nhau xuyên suốt các chương của khóa học.
 </div>
 
 ## Video tham khảo

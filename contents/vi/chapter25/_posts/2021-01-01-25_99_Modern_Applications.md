@@ -12,7 +12,7 @@ lesson_type: optional
 
 Nếu thập kỷ trước là cuộc đua xây những mô hình ngày càng lớn hơn lúc *huấn luyện*, thì giai đoạn 2024–2026 mở ra một trục mở rộng hoàn toàn mới: **cho mô hình thêm thời gian suy nghĩ và công cụ lúc suy luận**! Từ các mô hình suy luận tự kiểm tra từng bước (Inference-Time Scaling), các tác tử lập trình/nghiên cứu gọi công cụ qua vòng lặp phản hồi (Tool-Using Agents), đến các mô hình đa phương thức nguyên bản hiểu liền mạch văn bản, ảnh, âm thanh và video — bài cập nhật này tổng kết những hướng nghiên cứu đã chính thức bước vào sản phẩm hàng ngày.
 
-## Kiến thức cần nhớ: Ba trụ cột đã bước vào thực tế (2024–2026)
+## Kiến thức cần nhớ: Ba phần chính đã bước vào thực tế (2024–2026)
 
 - **Mở rộng tính toán lúc suy luận (Inference-Time / Test-Time Scaling):** Dùng chuỗi tư duy dài (Long CoT), lấy mẫu song song Best-of-$$N$$ kết hợp bộ chấm điểm (Verifier/PRM) để đổi thêm token suy nghĩ lấy bước nhảy vượt bậc về độ chính xác toán/code.
 - **Tác tử sử dụng công cụ (Tool-Using Agents — ReAct & Function Calling):** Đóng gói LLM trong vòng lặp `Suy nghĩ → Gọi công cụ (tìm kiếm, chạy Python, đọc API) → Quan sát kết quả → Tự sửa lỗi`, chuyển AI từ "trả lời một lượt" sang "giải quyết tác vụ đa bước".
@@ -35,7 +35,7 @@ Con số này cho thấy vì sao mọi tác tử thực chiến đều bắt bu�
 
 > Bài này là **tùy chọn**, **không** viết lại phần tổng quan về định luật mở rộng, đa phương thức hay an toàn AI của chương. Nội dung cập nhật **các hệ thống cụ thể đã được triển khai trong giai đoạn 2024–2026**, giúp kết nối các xu hướng tương lai với những công cụ có thể sử dụng ngay.
 
-Định luật lũy thừa trong bài cốt lõi
+Định luật lũy thừa trong bài chính
 
 $$L \propto N^{-\alpha}$$
 
@@ -57,7 +57,7 @@ Các hệ thống “tác tử” (*agent*) trong thực tế giai đoạn 2024�
 
 ### Mô hình đa phương thức nguyên bản
 
-Các hệ thống như GPT-4V, Gemini và các mô hình thị giác–ngôn ngữ mở (LLaVA, Qwen2-VL, PaliGemma) xử lý trực tiếp văn bản, hình ảnh và âm thanh trong cùng một kiến trúc. Nếu CLIP và Flamingo trong bài cốt lõi là nền tảng nghiên cứu ban đầu, thì đây là các sản phẩm và API hoàn chỉnh phát triển từ nền tảng đó.
+Các hệ thống như GPT-4V, Gemini và các mô hình thị giác–ngôn ngữ mở (LLaVA, Qwen2-VL, PaliGemma) xử lý trực tiếp văn bản, hình ảnh và âm thanh trong cùng một kiến trúc. Nếu CLIP và Flamingo trong bài chính là nền tảng nghiên cứu ban đầu, thì đây là các sản phẩm và API hoàn chỉnh phát triển từ nền tảng đó.
 
 ### Tính bền vững trở thành ràng buộc kỹ thuật
 
@@ -75,9 +75,9 @@ Việc dùng mô hình 70B cho mọi yêu cầu người dùng không còn là c
 - [DeepSeek-R1 (DeepSeek-AI, 2025)](https://arxiv.org/abs/2501.12948) — huấn luyện năng lực suy luận quy mô lớn bằng học tăng cường (xem thêm bài tùy chọn Chương 21).
 - [LLaVA (Liu et al., 2023)](https://arxiv.org/abs/2304.08485) — công thức xây dựng mô hình thị giác–ngôn ngữ mở được áp dụng rộng rãi trong giai đoạn 2024–2026.
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
-Phần thảo luận về định luật mở rộng, NAS, học liên tục và an toàn trong bài cốt lõi vẫn giữ vai trò định hướng. Bài này cập nhật ba mảng — **tính toán lúc suy luận, tác tử dùng công cụ và mô hình đa phương thức mở** — đã chuyển từ hướng nghiên cứu sang hệ thống thực tế trong giai đoạn 2024–2026.
+Phần thảo luận về định luật mở rộng, NAS, học liên tục và an toàn trong bài chính vẫn giữ vai trò định hướng. Bài này cập nhật ba mảng — **tính toán lúc suy luận, tác tử dùng công cụ và mô hình đa phương thức mở** — đã chuyển từ hướng nghiên cứu sang hệ thống thực tế trong giai đoạn 2024–2026.
 
 ## Video tham khảo
 

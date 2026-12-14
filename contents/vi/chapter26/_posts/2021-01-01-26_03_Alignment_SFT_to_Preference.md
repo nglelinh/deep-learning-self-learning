@@ -11,7 +11,7 @@ categories:
 
 Một mô hình vừa hoàn tất tiền huấn luyện trên toàn bộ Internet giống như một thư viện khổng lồ biết mọi thứ — từ thơ lục bát đến mã độc mạng — nhưng hoàn toàn không biết phân biệt điều gì hữu ích, trung thực hay an toàn khi trò chuyện với con người. **Căn chỉnh (Alignment)** là quy trình "điêu khắc" hành vi từ khối đá thô đó qua ba bước kinh điển: **SFT → Mô hình phần thưởng (RM) → Tối ưu sở thích (RLHF / DPO)**.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Căn chỉnh LLM (từ SFT đến DPO/RLHF)
+## Kiến thức cần nhớ: Bốn phần chính của Căn chỉnh LLM (từ SFT đến DPO/RLHF)
 
 - **Tinh chỉnh có giám sát (SFT — Supervised Fine-Tuning):** Dùng tập dữ liệu hội thoại chất lượng cao để dạy định dạng lượt nói, cấu trúc suy luận và chỉ tính loss trên phần phản hồi của trợ lý (*assistant token masking*).
 - **Mô hình hóa sở thích con người (Bradley–Terry Reward Model):** Thay vì yêu cầu con người chấm điểm tuyệt đối từ 1–10 (rất nhiễu), chỉ cần so sánh cặp $$(y_w \succ y_l)$$ và tối ưu $$\mathcal{L}_{\text{RM}} = -\ln\sigma(r_\phi(x, y_w) - r_\phi(x, y_l))$$.
@@ -37,7 +37,7 @@ Giả sử tổng log-xác suất trên toàn câu phản hồi tại bước hi
 
 Tiền huấn luyện dạy mô hình *cấu trúc và phân bố của văn bản*. Tinh chỉnh có giám sát (SFT) dạy mô hình *cách phản hồi một yêu cầu*. **Căn chỉnh** (*alignment*) là bước tiếp theo: trong số nhiều câu trả lời cùng trôi chảy, ưu tiên những câu trả lời được con người (hoặc mô hình đánh giá) xếp hạng cao hơn về mức độ hữu ích, trung thực và an toàn.
 
-Bài này cung cấp **bức tranh tổng thể** về quy trình căn chỉnh trong LLM, không lặp lại toàn bộ phần chứng minh học tăng cường (MDP, hàm lợi thế và PPO đã nằm ở Chương 20–21, còn hệ sinh thái thực tế 2022–2026 nằm ở bài **21-99**).
+Bài này cung cấp **tổng quan** về quy trình căn chỉnh trong LLM, không lặp lại toàn bộ phần chứng minh học tăng cường (MDP, hàm lợi thế và PPO đã nằm ở Chương 20–21, còn hệ sinh thái thực tế 2022–2026 nằm ở bài **21-99**).
 
 ## 1. Quy trình ba giai đoạn phổ biến
 
@@ -53,13 +53,13 @@ LM tiền huấn luyện  →  SFT (minh họa)  →  tối ưu sở thích
 
 **Giai đoạn C — Tối ưu sở thích trực tiếp không cần vòng lấy mẫu RL.** [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) (DPO) biến đổi bài toán tối ưu có ràng buộc KL thành một hàm mất mát phân loại trực tiếp trên các cặp $$(y_w, y_l)$$, đối chiếu $$\pi_\theta$$ với mô hình tham chiếu đóng băng $$\pi_{\mathrm{ref}}$$. Do không cần huấn luyện mô hình phần thưởng riêng và không cần vòng lấy mẫu trực tuyến của PPO, DPO trở thành lựa chọn phổ biến trong hệ sinh thái mã nguồn mở giai đoạn 2024–2025 (như thư viện trl).
 
-Nguyên tắc cốt lõi cần nhớ về vai trò của hai bước:
+Nguyên tắc chính cần nhớ về vai trò của hai bước:
 
 $$\text{SFT xác định miền hành vi khả dĩ; tối ưu sở thích phân bổ lại xác suất trên miền hành vi đó.}$$
 
 Nếu dữ liệu SFT không chứa các mẫu từ chối phù hợp, trích dẫn nguồn hay gọi công cụ, thì bước tối ưu sở thích chỉ dựa trên tín hiệu so sánh hơn/kém rất khó tự tạo ra những kỹ năng đó.
 
-## 2. Các hàm mục tiêu cốt lõi
+## 2. Các hàm mục tiêu chính
 
 Xem LLM là chính sách $$\pi_\theta(y\mid x)$$ sinh chuỗi token $$y$$ ứng với prompt $$x$$. Dưới đây là bốn biểu thức nền tảng thường gặp trong tài liệu (chi tiết chứng minh và các biến thể như IPO, KTO, ORPO có thể xem thêm ở Chương 20–21 và bài **21-99**).
 
@@ -130,7 +130,7 @@ Với một prompt $$x$$:
 ## Điểm chính cần nhớ
 
 - Quy trình căn chỉnh phổ biến gồm SFT rồi tối ưu lại phân bố phản hồi theo sở thích.
-- Ba công thức cốt lõi cần nắm: gradient chính sách $$\hat{A}\nabla\log\pi$$, mục tiêu RLHF (phần thưởng trừ $$\beta\,\mathrm{KL}$$ so với mô hình tham chiếu) và hàm mục tiêu cắt ngưỡng của PPO.
+- Ba công thức chính cần nắm: gradient chính sách $$\hat{A}\nabla\log\pi$$, mục tiêu RLHF (phần thưởng trừ $$\beta\,\mathrm{KL}$$ so với mô hình tham chiếu) và hàm mục tiêu cắt ngưỡng của PPO.
 - DPO chuyển cùng bài toán tối ưu có phạt KL thành hàm mất mát logistic trực tiếp trên cặp $$(y_w, y_l)$$, không cần mô hình phần thưởng riêng lúc huấn luyện.
 - Năng lực và tri thức đến từ dữ liệu (cùng công cụ); căn chỉnh giúp ưu tiên những hành vi mong muốn trong số năng lực đã có.
 

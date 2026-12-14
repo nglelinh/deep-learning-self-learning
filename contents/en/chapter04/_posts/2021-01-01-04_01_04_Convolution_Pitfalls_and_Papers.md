@@ -104,7 +104,7 @@ AlexNet won ImageNet 2012 by a huge margin (top-5 error: 15.3% vs 26.2% runner-u
 
 **["Very Deep Convolutional Networks for Large-Scale Image Recognition" (2015)](https://arxiv.org/abs/1409.1556)**  
 *Authors*: Karen Simonyan, Andrew Zisserman  
-VGGNet demonstrated that network depth is crucial for performance. Used exclusively small 3×3 filters stacked to achieve large receptive fields, showing that two 3×3 convs have the same receptive field as one 5×5 but with fewer parameters and more non-linearity. The simple, repeating architecture became a template for future designs.
+VGGNet demonstrated that network depth is important for performance. Used exclusively small 3×3 filters stacked to achieve large receptive fields, showing that two 3×3 convs have the same receptive field as one 5×5 but with fewer parameters and more non-linearity. The simple, repeating architecture became a template for future designs.
 
 **["Deep Residual Learning for Image Recognition" (2016)](https://arxiv.org/abs/1512.03385)**  
 *Authors*: Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun  
@@ -245,7 +245,7 @@ print(f"Receptive field: {receptive_field_1d(layers)}")  # 14
 
 5. **Small Filters Rule**: Stack 3×3 convolutions instead of using larger kernels (more nonlinearity, fewer parameters).
 
-6. **Receptive Field**: Grows with depth. Understanding receptive field is crucial for architecture design.
+6. **Receptive Field**: Grows with depth. Understanding receptive field is important for architecture design.
 
 7. **Modern Best Practices**:
    - Conv → BatchNorm → ReLU

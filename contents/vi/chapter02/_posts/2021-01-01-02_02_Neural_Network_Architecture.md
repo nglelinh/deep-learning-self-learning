@@ -11,7 +11,7 @@ categories:
 
 Một viên gạch riêng lẻ không thể che nắng mưa, nhưng biết cách xếp gạch thành vòm, cột và mái sẽ tạo nên một tòa nhà vững chãi. Mạng nơ-ron cũng vậy: từ cùng một loại nơ-ron đơn giản, cách bạn tổ chức số tầng (*depth*), số nơ-ron mỗi tầng (*width*), kiểu kết nối (*dense*, *residual*, *bottleneck*) sẽ quyết định liệu mạng có thể học được bài toán phức tạp hay bị kẹt cứng khi huấn luyện. Mục tổng quan này mở đầu hai bài chuyên sâu về lý thuyết kiến trúc và nghệ thuật cân bằng độ sâu—độ rộng.
 
-## Kiến thức cần nhớ: Ba trụ cột của Thiết kế Kiến trúc Mạng Nơ-ron
+## Kiến thức cần nhớ: Ba phần chính của Thiết kế Kiến trúc Mạng Nơ-ron
 
 1. **Lớp vào, Lớp ẩn và Lớp ra (Input, Hidden, Output Layers)**:
    Lớp vào giữ biểu diễn thô, các lớp ẩn đóng vai trò "xưởng chế biến" liên tục uốn cong không gian dữ liệu để các lớp bị trộn lẫn trở nên tách rời tuyến tính, còn lớp ra chiếu về đúng định dạng bài toán.

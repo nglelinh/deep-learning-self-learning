@@ -11,7 +11,7 @@ categories:
 
 Nếu mô hình phân loại ảnh của bạn đoán xác suất bức ảnh là con chó bằng $$0.99$$ khi nhãn thật là con mèo, sai lầm đó không chỉ "sai 1 điểm" mà là một sự tự tin mù quáng cần bị phạt cực nặng. Đó là lý do các bài toán phân loại trong Học sâu hầu như luôn xoay quanh **Cross-Entropy (Log Loss)**—hàm mất mát có nguồn gốc từ Lý thuyết Thông tin và MLE—cùng những biến thể chuyên trị dữ liệu mất cân bằng như **Focal Loss**, **Label Smoothing** và **Hinge Loss**. Bài học này giải phẫu trọn vẹn bộ hàm mất mát phân loại và quy tắc lựa chọn trong từng tình huống.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Hàm Mất mát Phân loại
+## Kiến thức cần nhớ: Bốn phần chính của Hàm Mất mát Phân loại
 
 1. **Binary Cross-Entropy (BCE) cho Phân loại Nhị phân & Đa nhãn**:
    $$L = -[y\ln p + (1-y)\ln(1-p)]$$ với $$p = \sigma(z)$$. Trong PyTorch, luôn dùng `BCEWithLogitsLoss` (nhận trực tiếp logit $$z$$) thay vì tự chạy `Sigmoid` rồi `BCELoss` để đảm bảo ổn định số học.

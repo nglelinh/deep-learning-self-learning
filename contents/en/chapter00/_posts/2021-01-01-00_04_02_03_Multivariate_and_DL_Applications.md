@@ -121,7 +121,7 @@ Distributions can be used as priors to regularize deep-learning problems:
 #### Stochastic Deep Learning
 Distributions model noise and uncertainty in objective functions and constraints.
 
-### Key Insights for Deep Learning
+### Main ideas for Deep Learning
 
 1. **Model Selection**: Choose distributions that match your data's characteristics
 2. **Parameter Estimation**: Use MLE or Bayesian methods to estimate distribution parameters
@@ -129,7 +129,7 @@ Distributions model noise and uncertainty in objective functions and constraints
 4. **Regularization**: Prior distributions can prevent overfitting
 5. **Computational Efficiency**: Some distributions have closed-form solutions for common operations
 
-Understanding these distributions and their properties is crucial for formulating and solving deep-learning problems in machine learning, statistics, and engineering applications.
+Understanding these distributions and their properties is important for formulating and solving deep-learning problems in machine learning, statistics, and engineering applications.
 
 <script>
 class MultivariateDemo {

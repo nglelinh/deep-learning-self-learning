@@ -11,7 +11,7 @@ categories:
 
 Nếu chỉ nhìn ma trận như một bảng Excel chứa đầy con số, phép nhân ma trận sẽ trông như một quy tắc nhân-rồi-cộng kỳ quặc và vô nghĩa. Nhưng ngay khi bạn đeo cặp kính hình học vào, mọi thứ bỗng bừng sáng: một ma trận $$m \times n$$ chính là một cỗ máy biến đổi toàn bộ không gian $$\mathbb{R}^n$$ sang $$\mathbb{R}^m$$—xoay, lật, kéo giãn hoặc chiếu bẹp nó xuống chiều thấp hơn. Mỗi tầng `Linear` hay tích chập trong mạng nơ-ron sâu đều là một phép biến đổi ma trận như vậy, và nhân nhiều ma trận liên tiếp chính là ghép nối các tầng mạng lại với nhau.
 
-## Kiến thức cần nhớ: Bốn góc nhìn thiết yếu về Ma trận và Phép biến đổi Tuyến tính
+## Kiến thức cần nhớ: Bốn cách nhìn thiết yếu về Ma trận và Phép biến đổi Tuyến tính
 
 1. **Phép nhân ma trận là phép hợp hàm (Composition of Transformations)**:
    Áp dụng ma trận $$\mathbf{A}$$ rồi đến $$\mathbf{B}$$ tương đương với một phép biến đổi duy nhất $$\mathbf{B}\mathbf{A}$$. Điều này giải thích ngay vì sao mạng nhiều tầng *không có hàm kích hoạt phi tuyến* chỉ tương đương một ma trận duy nhất!

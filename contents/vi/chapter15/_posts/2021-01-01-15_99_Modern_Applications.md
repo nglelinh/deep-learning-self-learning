@@ -12,7 +12,7 @@ lesson_type: optional
 
 Khi mô hình nền lớn lên tới 7 tỷ, 70 tỷ hay hàng trăm tỷ tham số, việc "mở khóa toàn bộ mạng để tinh chỉnh" theo kiểu cổ điển trở nên xa xỉ tới mức chỉ vài phòng thí nghiệm lớn mới đủ GPU. Bước ngoặt mang tên **PEFT (Parameter-Efficient Fine-Tuning)** — với hai ngôi sao **LoRA** và **QLoRA** — đã dân chủ hóa hoàn toàn học chuyển giao, giúp bạn tinh chỉnh một mô hình khổng lồ ngay trên một chiếc GPU tiêu dùng mà chất lượng vẫn tiệm cận tinh chỉnh toàn phần.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Học Chuyển giao hiện đại (PEFT 2022–2026)
+## Kiến thức cần nhớ: Bốn phần chính của Học Chuyển giao hiện đại (PEFT 2022–2026)
 
 - **Giả thuyết hạng thấp nội tại (Intrinsic Low-Rank) của LoRA:** Thay vì cập nhật ma trận đầy đủ $$\Delta W \in \mathbb{R}^{d \times k}$$, phân tích $$\Delta W = \frac{\alpha}{r} B A$$ với $$B \in \mathbb{R}^{d \times r}, A \in \mathbb{R}^{r \times k}$$ ($$r \ll \min(d, k)$$) và khởi tạo $$B = 0$$ để lúc đầu không làm xáo trộn mô hình gốc.
 - **QLoRA (Quantized LoRA):** Đóng băng xương sống ở định dạng 4-bit NormalFloat (NF4) kết hợp lượng tử hóa kép (double quantization) và chỉ giữ trạng thái bộ tối ưu Adam cho các ma trận LoRA nhỏ bé ở BF16.
@@ -70,7 +70,7 @@ Với mạng CNN cỡ nhỏ, mô hình dữ liệu bảng huấn luyện từ đ
 - [QLoRA (Dettmers et al., 2023)](https://arxiv.org/abs/2305.14314).
 - [Prompt Tuning (Lester et al., 2021)](https://arxiv.org/abs/2104.08691) — một hướng tiếp cận khác trong nhóm PEFT.
 
-## 5. Phần bổ sung so với nội dung cốt lõi
+## 5. Phần bổ sung so với nội dung chính
 
 Bạn nên hoàn thành phần thực hành tinh chỉnh ResNet/BERT trước. Bài này bổ sung cách tiếp cận chuyển giao **hạng thấp và lượng tử hóa**, thay thế cho cách "mở băng vài tầng cuối" truyền thống khi làm việc với LLM.
 

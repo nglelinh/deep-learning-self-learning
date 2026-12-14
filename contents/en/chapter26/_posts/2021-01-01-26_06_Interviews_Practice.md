@@ -14,10 +14,10 @@ Senior LLM engineering interviews test whether you can reason across the full st
 
 ## Key ideas: Full-Stack LLM Interview Readiness
 
-- **Pillar 1 — Build-vs-Retrieve-vs-Adapt Decision Tree**: Separates knowledge injection (RAG), style/format adaptation (prompting / LoRA SFT), and preference/reasoning shaping (DPO / GRPO).
-- **Pillar 2 — Serving & Compression Triage**: Evaluates latency and VRAM bottlenecks quantitatively—choosing quantization, prefix caching, or speculative decoding before retraining a student model.
-- **Pillar 3 — Core Math Derivations on Demand**: Fluently derives $$\partial\mathcal{L}/\partial z = p - t$$, temperature-scaled KD gradients, and attention FLOP / KV-cache scaling formulas.
-- **Pillar 4 — Architecture Accounting**: Identifies RMSNorm, RoPE, SwiGLU, and GQA in modern checkpoints and verifies parameter counts and memory budgets on the spot.
+- **Part 1 — Build-vs-Retrieve-vs-Adapt Decision Tree**: Separates knowledge injection (RAG), style/format adaptation (prompting / LoRA SFT), and preference/reasoning shaping (DPO / GRPO).
+- **Part 2 — Serving & Compression Triage**: Evaluates latency and VRAM bottlenecks quantitatively—choosing quantization, prefix caching, or speculative decoding before retraining a student model.
+- **Part 3 — Core Math Derivations on Demand**: Fluently derives $$\partial\mathcal{L}/\partial z = p - t$$, temperature-scaled KD gradients, and attention FLOP / KV-cache scaling formulas.
+- **Part 4 — Architecture Accounting**: Identifies RMSNorm, RoPE, SwiGLU, and GQA in modern checkpoints and verifies parameter counts and memory budgets on the spot.
 
 ### Worked example: Solving an Interview Triage Prompt — RAG vs. Fine-Tune Latency & Cost
 

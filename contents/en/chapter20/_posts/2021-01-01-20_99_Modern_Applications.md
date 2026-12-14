@@ -14,10 +14,10 @@ You might think tabular MDPs only live in toy GridWorlds—until you realize tha
 
 ## Key ideas: Classical RL Concepts in Production (2022–2026)
 
-- **Pillar 1 — RLHF as a Token-Level MDP**: Maps prompt-to-response generation directly onto $$(\mathcal{S}, \mathcal{A}, P, R, \gamma)$$ with deterministic string-concatenation transitions and terminal reward plus per-token KL penalty.
-- **Pillar 2 — Contextual Bandits in Ranking & RecSys**: Solves 1-step MDPs ($$\gamma = 0$$) where context $$x$$ is the user/session, actions $$a$$ are candidate items, and algorithms like LinUCB or Thompson Sampling balance revenue against exploration.
-- **Pillar 3 — Offline / Batch RL & Propensity Weighting**: Learns improved policies strictly from logged historical interactions using Inverse Propensity Scoring (IPS) or Conservative Q-Learning (CQL) when live exploration is risky or expensive.
-- **Pillar 4 — Sim-to-Real & Reward Hacking Prevention**: Tests policies in simulators before deployment and guards against Goodhart's Law (where optimizing a proxy metric like clickbait destroys true user satisfaction).
+- **Part 1 — RLHF as a Token-Level MDP**: Maps prompt-to-response generation directly onto $$(\mathcal{S}, \mathcal{A}, P, R, \gamma)$$ with deterministic string-concatenation transitions and terminal reward plus per-token KL penalty.
+- **Part 2 — Contextual Bandits in Ranking & RecSys**: Solves 1-step MDPs ($$\gamma = 0$$) where context $$x$$ is the user/session, actions $$a$$ are candidate items, and algorithms like LinUCB or Thompson Sampling balance revenue against exploration.
+- **Part 3 — Offline / Batch RL & Propensity Weighting**: Learns improved policies strictly from logged historical interactions using Inverse Propensity Scoring (IPS) or Conservative Q-Learning (CQL) when live exploration is risky or expensive.
+- **Part 4 — Sim-to-Real & Reward Hacking Prevention**: Tests policies in simulators before deployment and guards against Goodhart's Law (where optimizing a proxy metric like clickbait destroys true user satisfaction).
 
 ### Worked example: Inverse Propensity Scoring (IPS) for Offline Policy Evaluation
 

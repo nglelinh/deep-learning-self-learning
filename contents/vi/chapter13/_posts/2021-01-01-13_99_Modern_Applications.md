@@ -33,7 +33,7 @@ Xét một đoạn video 4 giây ở tốc độ 24 khung hình/giây ($$T = 96$
 
 # Tùy chọn: VAE trong vai trò không gian ẩn cho khuếch tán, video và nén
 
-> Bài này mang tính **tùy chọn** và **không** thay thế phần ELBO, thủ thuật tái tham số hóa hay cài đặt VAE cốt lõi. Nội dung cho thấy cùng kiến trúc autoencoder biến phân đã trở thành **bộ nén (codec)** chuẩn trong các hệ thống sinh giai đoạn 2022–2026 như thế nào.
+> Bài này mang tính **tùy chọn** và **không** thay thế phần ELBO, thủ thuật tái tham số hóa hay cài đặt VAE chính. Nội dung cho thấy cùng kiến trúc autoencoder biến phân đã trở thành **bộ nén (codec)** chuẩn trong các hệ thống sinh giai đoạn 2022–2026 như thế nào.
 
 Mục tiêu ELBO:
 
@@ -53,7 +53,7 @@ Stable Video Diffusion và các mô hình sinh video sau này tái sử dụng V
 
 ### Mô hình nhất quán (*consistency models*) và bộ sinh một bước trong không gian ẩn
 
-[Song et al., 2023](https://arxiv.org/abs/2303.01469) (consistency models) và Latent Consistency Models (LCM) chưng cất quá trình giải ODE khuếch tán ngay trong không gian ẩn của VAE. Trong các hệ thống này, VAE được giữ cố định và phần cải tiến tập trung vào bộ lấy mẫu — cho thấy VAE vẫn là thành phần cốt lõi ngay cả khi khuếch tán chiếm ưu thế.
+[Song et al., 2023](https://arxiv.org/abs/2303.01469) (consistency models) và Latent Consistency Models (LCM) chưng cất quá trình giải ODE khuếch tán ngay trong không gian ẩn của VAE. Trong các hệ thống này, VAE được giữ cố định và phần cải tiến tập trung vào bộ lấy mẫu — cho thấy VAE vẫn là thành phần chính ngay cả khi khuếch tán chiếm ưu thế.
 
 ### Học biểu diễn
 
@@ -71,7 +71,7 @@ Hướng tách nhân tố bằng $$\beta$$-VAE không còn là tâm điểm như
 - [Consistency Models (Song et al., 2023)](https://arxiv.org/abs/2303.01469).
 - [SD3 (Esser et al., 2024)](https://arxiv.org/abs/2403.03206) — tiếp tục kết hợp autoencoder ẩn với flow matching.
 
-## 5. Phần bổ sung so với nội dung cốt lõi
+## 5. Phần bổ sung so với nội dung chính
 
 Bạn nên tự suy ra ELBO và nắm vững thủ thuật tái tham số hóa trước. Bài này chỉ minh họa **không gian ẩn $$z$$ được khai thác ở đâu** trong các hệ thống giai đoạn 2022–2026 chứ không thay đổi cận dưới ELBO cơ bản.
 

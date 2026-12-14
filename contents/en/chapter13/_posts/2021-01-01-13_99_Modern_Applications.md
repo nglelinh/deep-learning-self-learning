@@ -14,10 +14,10 @@ If you open the checkpoint of Stable Diffusion, Flux, Sora, or modern video gene
 
 ## Key ideas: VAEs in Modern Multimodal Systems (2022–2026)
 
-- **Pillar 1 — Perceptual Latent VAEs (KL-f8 / SDXL / Flux)**: Uses a very tiny KL weight ($$\beta \approx 10^{-6}$$) plus LPIPS and PatchGAN losses so the VAE preserves crisp high-frequency textures while keeping latents smoothly Gaussian for downstream diffusion.
-- **Pillar 2 — Spatiotemporal 3D Causal VAEs for Video**: Compresses video tensors $$(T, H, W, 3)$$ across both time (e.g., $$4\times$$) and space ($$8\times \times 8\times$$) using causal 3D convolutions so frames can be decoded streamingly without future leakage.
-- **Pillar 3 — Latent Scaling Factors**: Normalizes encoded latents by an empirical scale factor $$s$$ (e.g., $0.18215$ in SD 1.5) so latent variance equals $1.0$, aligning perfectly with standard diffusion noise schedules.
-- **Pillar 4 — Channel Width vs. Reconstruction Trade-off**: Explains why modern VAEs increased latent channels from $4$ (SD 1.5) to $16$ (SD3 / Flux)—dramatically improving small text, faces, and fine edges.
+- **Part 1 — Perceptual Latent VAEs (KL-f8 / SDXL / Flux)**: Uses a very tiny KL weight ($$\beta \approx 10^{-6}$$) plus LPIPS and PatchGAN losses so the VAE preserves crisp high-frequency textures while keeping latents smoothly Gaussian for downstream diffusion.
+- **Part 2 — Spatiotemporal 3D Causal VAEs for Video**: Compresses video tensors $$(T, H, W, 3)$$ across both time (e.g., $$4\times$$) and space ($$8\times \times 8\times$$) using causal 3D convolutions so frames can be decoded streamingly without future leakage.
+- **Part 3 — Latent Scaling Factors**: Normalizes encoded latents by an empirical scale factor $$s$$ (e.g., $0.18215$ in SD 1.5) so latent variance equals $1.0$, aligning perfectly with standard diffusion noise schedules.
+- **Part 4 — Channel Width vs. Reconstruction Trade-off**: Explains why modern VAEs increased latent channels from $4$ (SD 1.5) to $16$ (SD3 / Flux)—dramatically improving small text, faces, and fine edges.
 
 ### Worked example: Spatiotemporal Compression Factor of a Video VAE
 

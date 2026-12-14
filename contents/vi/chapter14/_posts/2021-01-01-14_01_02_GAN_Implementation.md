@@ -314,7 +314,7 @@ GAN cũng có liên hệ gần với bài toán mẫu đối kháng (*adversaria
 
 Ngoài nhiệm vụ sinh mẫu, GAN còn hỗ trợ học bán giám sát (*semi-supervised learning*). Khi mở rộng bộ phân biệt để vừa phân biệt thật/giả vừa phân loại nhãn trên phần dữ liệu có nhãn, mô hình có thể khai thác thêm tập dữ liệu lớn không nhãn nhằm cải thiện hiệu năng phân loại trong bối cảnh thiếu nhãn.
 
-Từ góc nhìn học tăng cường (RL), bộ sinh không nhận nhãn đầu ra trực tiếp mà học qua tín hiệu đánh giá từ bộ phân biệt — tương tự tác nhân học từ phần thưởng (*reward*) trong các phương pháp policy gradient. Mối liên hệ này tạo tiền đề cho nhiều hướng kết hợp giữa huấn luyện đối kháng và học tăng cường.
+Từ cách nhìn học tăng cường (RL), bộ sinh không nhận nhãn đầu ra trực tiếp mà học qua tín hiệu đánh giá từ bộ phân biệt — tương tự tác nhân học từ phần thưởng (*reward*) trong các phương pháp policy gradient. Mối liên hệ này tạo tiền đề cho nhiều hướng kết hợp giữa huấn luyện đối kháng và học tăng cường.
 
 ## 6. Các bài báo nền tảng
 
@@ -350,7 +350,7 @@ StyleGAN thiết kế lại bộ sinh bằng cách ánh xạ vector nhiễu qua 
 
 **Spectral normalization** là kỹ thuật hiệu quả và ít tốn chi phí để ổn định bộ phân biệt bằng cách chuẩn hóa ma trận trọng số theo giá trị kỳ dị lớn nhất (ràng buộc hằng số Lipschitz), ngăn gradient bùng nổ và đã trở thành cấu hình tiêu chuẩn trong nhiều kiến trúc GAN hiện đại.
 
-## Điểm then chốt
+## Điểm chính
 
 GAN tổng hợp dữ liệu bằng cơ chế cạnh tranh minimax giữa bộ sinh và bộ phân biệt, học ngầm cách lấy mẫu từ phân phối dữ liệu mà không cần biểu diễn mật độ tường minh. Quá trình huấn luyện luân phiên giữa hai mạng đòi hỏi cân bằng chặt chẽ để tránh tình trạng bộ phân biệt áp đảo hoặc sụp đổ mode. Dù khó huấn luyện và khó đánh giá hơn VAE, GAN tạo ra mẫu sắc nét và không gian ẩn giàu cấu trúc ngữ nghĩa, đồng thời chứng minh rằng huấn luyện đối kháng là một nguyên lý hiệu quả vượt ra ngoài phạm vi mô hình hóa sinh.
 

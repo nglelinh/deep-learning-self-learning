@@ -11,7 +11,7 @@ categories:
 
 Trước năm 2015, huấn luyện một mạng CNN trên 10 tầng giống như việc cân bằng một chồng đĩa sứ cao ngất: chỉ cần chỉnh nhích learning rate lên một chút hoặc khởi tạo trọng số hơi lệch, các tầng sâu lập tức nhận đầu vào trôi dạt vào vùng bão hòa và toàn bộ quá trình huấn luyện đổ vỡ. Sự ra đời của **Batch Normalization** (Ioffe & Szegedy, 2015) đã thay đổi cuộc chơi mãi mãi — biến việc huấn luyện mạng cực sâu trở nên ổn định, nhanh gấp nhiều lần và mở đường cho cả họ chuẩn hóa hiện đại (LayerNorm, GroupNorm, RMSNorm).
 
-## Kiến thức cần nhớ: Ba trụ cột của Chuẩn hóa Batch và Họ Chuẩn hóa
+## Kiến thức cần nhớ: Ba phần chính của Chuẩn hóa Batch và Họ Chuẩn hóa
 
 1. **Cơ chế chuẩn hóa 4 bước kèm tham số khôi phục $$(\gamma, \beta)$$**:
    Tính trung bình $$\mu_B$$ và phương sai $$\sigma_B^2$$ trên mini-batch, chuẩn hóa về phân phối chuẩn $$(0, 1)$$, rồi cho phép mạng tự học lại tỷ lệ $$\gamma$$ và độ dịch $$\beta$$ để không làm mất sức biểu đạt.
@@ -31,7 +31,7 @@ Giả sử ta có một batch ảnh kích thước `(N=8, C=64, H=16, W=16)`:
 | **InstanceNorm** | `(H, W)` — riêng từng mẫu và từng kênh | $$N \times C = 512$$ | **Không** (chuẩn Style Transfer) |
 | **GroupNorm** ($$G=8$$ nhóm) | `(C/G, H, W)` — từng nhóm kênh của mỗi mẫu | $$N \times G = 64$$ | **Không** (tốt cho Detection batch nhỏ) |
 
-Nắm chắc bảng 4 dòng này giúp bạn chọn đúng chuẩn hóa cho mọi kiến trúc Deep Learning chỉ trong 3 giây!
+Nắm chắc bảng 4 dòng này giúp bạn chọn chuẩn hóa cho mọi kiến trúc Deep Learning chỉ trong 3 giây!
 
 Mục này trình bày kỹ thuật chuẩn hóa theo lô (*Batch Normalization*) qua hai bài:
 

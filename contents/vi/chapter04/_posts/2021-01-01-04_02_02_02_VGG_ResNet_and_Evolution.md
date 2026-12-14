@@ -369,7 +369,7 @@ Sử dụng tìm kiếm kiến trúc neuron để xây dựng mạng cơ sở hi
 
 ---
 
-## 6. Điểm Then chốt
+## 6. Điểm chính
 
 1. **Tầng gộp** giảm kích thước không gian trong khi giữ lại thông tin đặc trưng chính; max pooling thường ưu tiên cho phân loại, còn average pooling phù hợp hơn cho các tác vụ cần bảo toàn thông tin nền hoặc ở dạng global pooling.
 2. **Global Average Pooling** thay thế các tầng liên kết đầy đủ nặng tham số, giảm khoảng 40 lần tham số ở phần đầu ra và hỗ trợ khái quát hóa tốt hơn.

@@ -170,7 +170,7 @@ This simple example demonstrates core deep learning principles:
 
 **3. The Training Loop**: The standard pattern of forward pass → compute loss → backpropagate → update weights that underlies all deep learning.
 
-**4. Nonlinearity is Crucial**: ReLU activation functions between layers enable learning complex, nonlinear functions. Without them, multiple layers would collapse to a single linear transformation.
+**4. Nonlinearity is Important**: ReLU activation functions between layers enable learning complex, nonlinear functions. Without them, multiple layers would collapse to a single linear transformation.
 
 **5. Scalability**: This same code structure, with appropriate modifications, works for much larger datasets and more complex tasks—computer vision, natural language processing, etc.
 
@@ -184,7 +184,7 @@ Understanding deep learning requires seeing how it connects to broader machine l
 
 **Supervised Learning** (what we've primarily discussed) learns from labeled examples: input-output pairs like (image, label) or (sentence, translation). The network learns to map inputs to correct outputs.
 
-**Unsupervised Learning** discovers structure in data without labels. Autoencoders learn compressed representations. Clustering groups similar examples. Generative models learn data distributions to create new samples. These techniques are crucial when labels are expensive or unavailable.
+**Unsupervised Learning** discovers structure in data without labels. Autoencoders learn compressed representations. Clustering groups similar examples. Generative models learn data distributions to create new samples. These techniques are important when labels are expensive or unavailable.
 
 **Reinforcement Learning** learns from interaction: an agent takes actions in an environment, receives rewards, and learns policies to maximize cumulative reward. This enables learning behaviors (game playing, robotics) where we can't provide explicit correct actions for every situation, only feedback on outcomes.
 
@@ -208,7 +208,7 @@ Neither approach is universally superior—classical ML can be better for small 
 
 ### Transfer Learning and Pre-training
 
-One of deep learning's most powerful techniques is **transfer learning**: training a network on one task (e.g., ImageNet classification) then adapting it to related tasks (medical image analysis, wildlife detection). The network's learned representations—edge detectors, texture patterns, shape recognizers—transfer across domains.
+One of deep learning's most useful techniques is **transfer learning**: training a network on one task (e.g., ImageNet classification) then adapting it to related tasks (medical image analysis, wildlife detection). The network's learned representations—edge detectors, texture patterns, shape recognizers—transfer across domains.
 
 **Pre-training** on large general datasets, then **fine-tuning** on specific tasks, has become standard practice. GPT, BERT, and other large language models are pre-trained on massive text corpora, then specialized for particular applications through fine-tuning with much less task-specific data. This dramatically reduces data requirements for new tasks.
 
@@ -250,7 +250,7 @@ The Transformer architecture introduced here has become the foundation of modern
 
 **["Deep Residual Learning for Image Recognition" (2016)](https://arxiv.org/abs/1512.03385)**  
 *Authors*: Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun  
-ResNet introduced skip connections that enabled training networks hundreds of layers deep by providing direct gradient pathways. Beyond winning ImageNet 2015, this work fundamentally changed how we think about deep architectures—depth is crucial, but networks need architectural innovations (skip connections, careful normalization) to train effectively. ResNet's principles appear in most modern deep architectures.
+ResNet introduced skip connections that enabled training networks hundreds of layers deep by providing direct gradient pathways. Beyond winning ImageNet 2015, this work fundamentally changed how we think about deep architectures—depth is important, but networks need architectural innovations (skip connections, careful normalization) to train effectively. ResNet's principles appear in most modern deep architectures.
 
 
 ## Video tham khảo

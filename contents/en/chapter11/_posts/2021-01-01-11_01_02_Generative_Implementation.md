@@ -13,10 +13,10 @@ Knowing the math of generative models on a whiteboard is only half the craft; th
 
 ## Key ideas: From Generative Equations to Running Code
 
-- **Pillar 1 — Synthetic Benchmark Design**: Uses low-dimensional multi-modal distributions (like 8 Gaussians on a circle) where ground-truth density and mode locations are known analytically, making every failure mode visually and numerically transparent.
-- **Pillar 2 — Explicit Conditional Implementation**: Translates $$p_\theta(x_1)p_\theta(x_2 \mid x_1)$$ into differentiable PyTorch modules with mixture parameters and stable log-likelihood loss.
-- **Pillar 3 — Implicit Adversarial Training Loops**: Implements alternating discriminator/generator updates, highlighting why optimizer state, learning-rate balance, and gradient flow govern stability.
-- **Pillar 4 — Quantitative Model Comparison**: Establishes disciplined evaluation habits—comparing held-out negative log-likelihood where available alongside mode-counting diagnostics for implicit models.
+- **Part 1 — Synthetic Benchmark Design**: Uses low-dimensional multi-modal distributions (like 8 Gaussians on a circle) where ground-truth density and mode locations are known analytically, making every failure mode visually and numerically transparent.
+- **Part 2 — Explicit Conditional Implementation**: Translates $$p_\theta(x_1)p_\theta(x_2 \mid x_1)$$ into differentiable PyTorch modules with mixture parameters and stable log-likelihood loss.
+- **Part 3 — Implicit Adversarial Training Loops**: Implements alternating discriminator/generator updates, highlighting why optimizer state, learning-rate balance, and gradient flow govern stability.
+- **Part 4 — Quantitative Model Comparison**: Establishes disciplined evaluation habits—comparing held-out negative log-likelihood where available alongside mode-counting diagnostics for implicit models.
 
 ### Worked example: Designing the 8-Gaussian Circle Geometry
 

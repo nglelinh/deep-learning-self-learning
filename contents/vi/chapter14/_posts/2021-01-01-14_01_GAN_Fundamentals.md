@@ -11,7 +11,7 @@ categories:
 
 Giữa ba đại gia mô hình sinh cổ điển — Autoregressive, VAE và GAN — GAN luôn là cái tên gây ấn tượng thị giác mạnh nhất ngay từ cái nhìn đầu tiên nhờ độ sắc nét vượt trội. Trang nền tảng này kết nối lý thuyết đối kháng (**14-01-01**) với thực hành cài đặt PyTorch (**14-01-02**), giúp bạn nắm chắc khi nào nên dùng GAN và cách đọc vị đường cong loss đầy biến động của nó.
 
-## Kiến thức cần nhớ: Khung tư duy cốt lõi về Mạng Sinh Đối kháng
+## Kiến thức cần nhớ: Khung tư duy chính về Mạng Sinh Đối kháng
 
 - **Tư duy học hàm mất mát thay vì cố định hàm mất mát:** Bộ phân biệt $$D$$ thực chất đóng vai trò một *hàm mất mát học được* tự thích nghi theo từng lỗi tinh vi nhất của ảnh sinh.
 - **Nhịp độ cân bằng giữa $$G$$ và $$D$$:** Hiểu vì sao loss của $$D$$ và $$G$$ không giảm đơn điệu về 0 mà dao động quanh ngưỡng cân bằng.

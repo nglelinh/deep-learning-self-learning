@@ -402,7 +402,7 @@ Cắt ngưỡng gradient (*gradient clipping*) là kỹ thuật quan trọng khi
 
 Cuối cùng, vì lan truyền ngược đơn thuần là quy tắc dây chuyền trên từng phép toán, bạn hoàn toàn có thể tự định nghĩa đạo hàm cục bộ cho các lớp tùy chỉnh và ghép chúng vào mạng để hệ thống autograd xử lý phần còn lại.
 
-## Điểm Then chốt
+## Điểm chính
 
 Lan truyền ngược áp dụng quy tắc dây chuyền một cách hiệu quả để tính đồng thời gradient cho mọi tham số với chi phí tương đương một lượt lan truyền xuôi. Thuật toán duyệt ngược qua các lớp, truyền tín hiệu sai số và kết hợp với các giá trị trung gian đã lưu đệm để tính đạo hàm. Các cặp hàm mất mát và kích hoạt chuẩn mang lại biểu thức sai số đầu ra rất gọn ($$\boldsymbol{\delta}^{[L]} = \mathbf{a}^{[L]} - \mathbf{y}$$). Dù các framework hiện đại đã tự động hóa quy trình này bằng vi phân tự động chế độ ngược, việc hiểu rõ cơ chế bên trong — từ lưu đệm, kích thước ma trận đến nguyên nhân gradient biến mất hay bùng nổ — vẫn là nền tảng thiết yếu để gỡ lỗi và thiết kế mô hình hiệu quả.
 

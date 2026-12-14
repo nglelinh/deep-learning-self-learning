@@ -38,7 +38,7 @@ Công thức Attention chuẩn có một điểm yếu chí mạng ở cấp đ�
 
 > Bài này mang tính **tùy chọn** và **không** thay thế phần toán học scaled dot-product hay multi-head attention. Nội dung tập trung vào các kỹ thuật hệ thống và biến thể kiến trúc giúp attention vận hành hiệu quả ở quy mô LLM.
 
-Công thức cốt lõi vẫn giữ nguyên:
+Công thức chính vẫn giữ nguyên:
 
 $$\mathrm{Attn}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d}}\right)V.$$
 
@@ -80,9 +80,9 @@ Attention **cửa sổ trượt** (*sliding-window*, như trong Mistral) và cá
 - [PagedAttention (Kwon et al., 2023)](https://arxiv.org/abs/2309.06180).
 - [GQA (Ainslie et al., 2023)](https://arxiv.org/abs/2305.13245).
 
-## 5. Vai trò bổ trợ cho nội dung cốt lõi
+## 5. Vai trò bổ trợ cho nội dung chính
 
-Bạn nên hoàn thành phần cài đặt attention bằng NumPy và bài về các bẫy multi-head trước. Bài đọc thêm này bổ sung góc nhìn về **kernel tối ưu, KV-cache và GQA** thường gặp trong mã nguồn LLM hiện đại. Bạn có thể xem thêm Chương **26-07** về cơ chế chia khối kết hợp softmax trực tuyến của FlashAttention cùng GQA trong khối decoder, và Chương **26-04** về quản lý KV-cache khi phục vụ mô hình.
+Bạn nên hoàn thành phần cài đặt attention bằng NumPy và bài về các bẫy multi-head trước. Bài đọc thêm này bổ sung cách nhìn về **kernel tối ưu, KV-cache và GQA** thường gặp trong mã nguồn LLM hiện đại. Bạn có thể xem thêm Chương **26-07** về cơ chế chia khối kết hợp softmax trực tuyến của FlashAttention cùng GQA trong khối decoder, và Chương **26-04** về quản lý KV-cache khi phục vụ mô hình.
 
 ## Video tham khảo
 

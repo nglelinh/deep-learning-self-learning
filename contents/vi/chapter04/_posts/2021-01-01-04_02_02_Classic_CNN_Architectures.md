@@ -24,14 +24,14 @@ Năm 2012, tại cuộc thi thị giác máy tính danh giá ImageNet, một mô
 
 ### Giải thích: Bảng đối chiếu quy mô và bước nhảy vọt hiệu năng trên ImageNet
 
-| Kiến trúc | Năm | Độ sâu có trọng số | Top-5 Error (ImageNet) | Đột phá cốt lõi |
+| Kiến trúc | Năm | Độ sâu có trọng số | Top-5 Error (ImageNet) | Đột phá chính |
 | :--- | :---: | :---: | :---: | :--- |
 | **LeNet-5** | 1998 | 5 tầng | — (MNIST ~0,95%) | Kết hợp Conv + Pooling + Backprop đầu tiên |
 | **AlexNet** | 2012 | 8 tầng | **16,4%** | ReLU, Dropout, huấn luyện trên 2 GPU |
 | **VGG-16** | 2014 | 16 tầng | **7,3%** | Chuẩn hóa hoàn toàn bằng nhân nhỏ $$3 \times 3$$ |
 | **ResNet-152** | 2015 | 152 tầng | **3,57%** | Kết nối tắt $$y = F(x) + x$$, vượt chuẩn người (~5%) |
 
-Chỉ trong 3 năm (2012–2015), sai số Top-5 giảm gần **5 lần** trong khi độ sâu tăng gần **20 lần** — tất cả xoay quanh hai câu hỏi cốt lõi: *dùng bộ lọc cỡ nào* và *giữ gradient sống sót ra sao*.
+Chỉ trong 3 năm (2012–2015), sai số Top-5 giảm gần **5 lần** trong khi độ sâu tăng gần **20 lần** — tất cả xoay quanh hai câu hỏi chính: *dùng bộ lọc cỡ nào* và *giữ gradient sống sót ra sao*.
 
 Phần này giới thiệu các kiến trúc CNN kinh điển theo tiến trình phát triển:
 

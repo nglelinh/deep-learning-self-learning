@@ -285,7 +285,7 @@ Gradients become too small or too large in deep networks.
 - **Gradient descent** is the fundamental deep-learning algorithm for neural networks
 - **Update rule**: $$\theta := \theta - \eta \nabla_{\theta} J(\theta)$$
 - **Mini-batch gradient descent** is the most commonly used variant
-- **Learning rate** $$\eta$$ is crucial: too small → slow, too large → unstable
+- **Learning rate** $$\eta$$ is important: too small → slow, too large → unstable
 - **Learning rate schedules** can improve convergence
 - **Convergence criteria** help determine when to stop training
 - **Challenges** include local minima, saddle points, and gradient issues

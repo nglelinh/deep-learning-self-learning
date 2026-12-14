@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 08-01-02-01 Cài đặt Cốt lõi Transformer
+title: 08-01-02-01 Cài đặt Chính Transformer
 chapter: '08'
 order: 5
 owner: Deep Learning Course
@@ -38,7 +38,7 @@ Cho batch `B = 4`, độ dài chuỗi `L = 16`, kích thước ẩn `d_model = 1
 
 Khi tính `CrossEntropyLoss`, ta duỗi 2 chiều đầu của logits thành `(4*16, 1000) = (64, 1000)` và nhãn đích thành `(64,)` — khớp chính xác từng chiều một!
 
-# Cài đặt Cốt lõi Transformer
+# Cài đặt Chính Transformer
 
 Bài này cài đặt các **khối nền tảng** của một encoder Transformer (cùng lõi attention dùng chung với decoder) bằng PyTorch. Mã nguồn ưu tiên tính minh bạch và kiểm soát đúng kích thước tensor; trong hệ thống sản xuất, các khối này thường được thay bằng hàm tối ưu hóa tích hợp (`scaled_dot_product_attention`) với quy mô lớn hơn.
 

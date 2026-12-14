@@ -11,7 +11,7 @@ categories:
 
 Trong thực tế lập trình Deep Learning, 90% lỗi liên quan đến Attention không nằm ở chỗ viết sai công thức toán, mà nằm ở ba chỗ âm thầm: **nhầm chiều `transpose` khi tách head**, **áp sai chiều broadcast của mask**, hoặc **quên chia cho $$\sqrt{d_k}$$**. Danh mục kiểm tra và lộ trình cài đặt ở mục này giúp bạn viết code Attention sạch, dễ kiểm thử và không dính bẫy ngầm.
 
-## Kiến thức cần nhớ: Ba trụ cột khi triển khai mã nguồn Attention
+## Kiến thức cần nhớ: Ba phần chính khi triển khai mã nguồn Attention
 
 1. **Từ vòng lặp tường minh (Bahdanau) đến vector hóa theo batch (Scaled Dot-Product)**:
    Viết bản Bahdanau tường minh giúp nhìn thấy rõ bảng gióng hàng giữa từng từ nguồn–đích, sau đó chuyển sang phép nhân tensor 4D `(B, H, L, d_k)` của Multi-Head Attention.
@@ -39,7 +39,7 @@ Phần toán học xác định rõ attention tính những đại lượng nào
 
 ## Các bài trong mục này
 
-1. **Cài đặt cốt lõi**  
+1. **Cài đặt chính**  
    Cài đặt attention Bahdanau và scaled self-attention từ đầu, chạy ví dụ minh họa kiểu dịch máy và đối chiếu phiên bản NumPy với PyTorch.
 
 2. **Multi-Head, Papers và Cạm bẫy**  
@@ -56,7 +56,7 @@ Phần toán học xác định rõ attention tính những đại lượng nào
 | Padding mask khi huấn luyện theo batch | Tránh phân bổ trọng số vào các token `PAD` |
 | Reshape multi-head: `(B,L,H,d)` ↔ `(B,H,L,d)` | Hoán vị sai chiều làm trộn lẫn đặc trưng dù chương trình vẫn chạy không báo lỗi |
 
-Hãy bắt đầu từ bài **Cài đặt cốt lõi**, sau đó tiếp tục sang phần multi-head và các cạm bẫy thường gặp.
+Hãy bắt đầu từ bài **Cài đặt chính**, sau đó tiếp tục sang phần multi-head và các cạm bẫy thường gặp.
 
 ## Video tham khảo
 

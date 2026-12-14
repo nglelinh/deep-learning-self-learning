@@ -11,7 +11,7 @@ categories:
 
 Đọc công thức GPT-2 trên giấy giống như đọc bản vẽ kiến trúc của một tòa nhà, còn tương tác trực tiếp với **Transformer Explainer** (công cụ trực quan hóa chạy ngay GPT-2 trong trình duyệt của nhóm nghiên cứu Georgia Tech) giống như bước thẳng vào bên trong tòa nhà đó và nhìn dòng điện chạy qua từng dây dẫn: từ lúc một câu tiếng Anh bị cắt thành token, đi qua 12 tầng Multi-Head Attention và MLP, cho tới khi biến thành xác suất chọn từ tiếp theo!
 
-## Kiến thức cần nhớ: Bốn chặng quan sát cốt lõi trên Transformer Explainer
+## Kiến thức cần nhớ: Bốn chặng quan sát chính trên Transformer Explainer
 
 1. **Từ văn bản thô sang Token ID và Vector Embedding + Vị trí**:
    Thấy trực tiếp cách bộ tách từ BPE (Byte-Pair Encoding) chia từ hiếm thành nhiều mảnh (*subwords*) và cộng vector ngữ nghĩa với vector vị trí thành đầu vào `768` chiều của GPT-2 Small.
@@ -74,7 +74,7 @@ Khi mở cột **Embedding**, prompt trước tiên được tách thành các t
 ![Embedding: token, token embedding và mã hóa vị trí]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_explainer_embedding.png)
 *Bốn bước embedding cho prompt "Data visualization empowers users to": (1) tách token, (2) tra cứu token embedding theo id, (3) mã hóa vị trí, (4) cộng hai vector. Nguồn: Polo Club of Data Science, Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (giấy phép MIT).*
 
-**Mã hóa vị trí được cộng trực tiếp thay vì ghép nối.** Khác với bảng sin–cos cố định của Transformer gốc, GPT-2 học một ma trận embedding vị trí trong lúc huấn luyện rồi cộng vào token embedding. Nguyên tắc cốt lõi vẫn không đổi: vì self-attention thuần không tự nhận biết thứ tự, mỗi vector đầu vào sau phép cộng cần mang đồng thời thông tin nội dung và vị trí của token.
+**Mã hóa vị trí được cộng trực tiếp thay vì ghép nối.** Khác với bảng sin–cos cố định của Transformer gốc, GPT-2 học một ma trận embedding vị trí trong lúc huấn luyện rồi cộng vào token embedding. Nguyên tắc chính vẫn không đổi: vì self-attention thuần không tự nhận biết thứ tự, mỗi vector đầu vào sau phép cộng cần mang đồng thời thông tin nội dung và vị trí của token.
 
 ### Query, Key, Value và multi-head self-attention
 

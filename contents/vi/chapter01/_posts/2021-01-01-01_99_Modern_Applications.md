@@ -41,9 +41,9 @@ Chỉ bằng một phép nhân đơn giản ($$\text{Số tham số} \times \tex
 
 # Tùy chọn: Thực hành học sâu trong kỷ nguyên mô hình nền tảng
 
-> Bài này là phần **tùy chọn**, **không** thay thế các bài cốt lõi về giới thiệu học sâu, MNIST hay hướng dẫn khóa học. Mục đích của bài là cập nhật *quy trình thực hành* trong ngành kể từ khi mô hình nền tảng (*foundation model*) trở thành điểm xuất phát mặc định.
+> Bài này là phần **tùy chọn**, **không** thay thế các bài chính về giới thiệu học sâu, MNIST hay hướng dẫn khóa học. Mục đích của bài là cập nhật *quy trình thực hành* trong ngành kể từ khi mô hình nền tảng (*foundation model*) trở thành điểm xuất phát mặc định.
 
-Ý tưởng trọng tâm của Chương 01 là mô hình sâu học các đặc trưng phân cấp từ dữ liệu. Từ năm 2022 trở đi, phần lớn dự án thực tế không còn bắt đầu từ một mạng MNIST khởi tạo ngẫu nhiên mà xuất phát từ mô hình **đã được tiền huấn luyện** (*pretrained*) cùng một hạ tầng phục vụ (*serving stack*). Tuy vậy, những câu hỏi cốt lõi — khi nào học sâu thực sự hữu ích, cần loại dữ liệu nào và mô hình dễ sai ở đâu — vẫn quyết định hiệu quả của hệ thống.
+Ý tưởng trọng tâm của Chương 01 là mô hình sâu học các đặc trưng phân cấp từ dữ liệu. Từ năm 2022 trở đi, phần lớn dự án thực tế không còn bắt đầu từ một mạng MNIST khởi tạo ngẫu nhiên mà xuất phát từ mô hình **đã được tiền huấn luyện** (*pretrained*) cùng một hạ tầng phục vụ (*serving stack*). Tuy vậy, những câu hỏi chính — khi nào học sâu thực sự hữu ích, cần loại dữ liệu nào và mô hình dễ sai ở đâu — vẫn quyết định hiệu quả của hệ thống.
 
 ## 1. Quy trình mặc định mới
 
@@ -81,9 +81,9 @@ Các thế hệ [LLaMA](https://arxiv.org/abs/2302.13971), [Llama 2](https://arx
 - [LLaMA (Touvron et al., 2023)](https://arxiv.org/abs/2302.13971) — mô hình ngôn ngữ nền tảng công bố chi tiết kỹ thuật, tạo bước chuyển lớn cho hệ sinh thái mô hình mở.
 - [Llama 2 (Touvron et al., 2023)](https://arxiv.org/abs/2307.09288) — mô hình trọng số mở được tinh chỉnh hội thoại và căn chỉnh bằng RLHF.
 
-## 5. Vai trò của bài này đối với phần cốt lõi
+## 5. Vai trò của bài này đối với phần chính
 
-Các bài *Học sâu là gì* và *Bước đầu với MNIST* vẫn là nền tảng định nghĩa lĩnh vực. Bài tùy chọn này chỉ cập nhật *điểm khởi đầu thực tế* vào năm 2026 — gồm trọng số tiền huấn luyện, kho mô hình và cách phân bổ ngân sách theo quy luật mở rộng — chứ không thay đổi khái niệm cốt lõi của mạng nơ-ron.
+Các bài *Học sâu là gì* và *Bước đầu với MNIST* vẫn là nền tảng định nghĩa lĩnh vực. Bài tùy chọn này chỉ cập nhật *điểm khởi đầu thực tế* vào năm 2026 — gồm trọng số tiền huấn luyện, kho mô hình và cách phân bổ ngân sách theo quy luật mở rộng — chứ không thay đổi khái niệm phần chính của mạng nơ-ron.
 
 ## Video tham khảo
 

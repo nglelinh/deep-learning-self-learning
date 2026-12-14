@@ -11,7 +11,7 @@ categories:
 
 Trong phòng thí nghiệm giải phẫu thần kinh năm 1959, David Hubel và Torsten Wiesel tình cờ phát hiện một điều kinh ngạc: tế bào vỏ não thị giác mèo không hề phản ứng với một đốm sáng tròn, nhưng lại phát xung dữ dội ngay khi mép tấm kính trượt tạo thành một **vạch thẳng nghiêng** lướt ngang trường nhìn. Hơn nửa thế kỷ sau, phép toán mô phỏng lại cơ chế quét mẫu cục bộ ấy — tích chập 2D đa kênh — đã trở thành ngôn ngữ nền tảng của toàn bộ thị giác máy tính.
 
-## Kiến thức cần nhớ: Bốn trụ cột toán học của Tầng Tích chập
+## Kiến thức cần nhớ: Bốn phần chính toán học của Tầng Tích chập
 
 1. **Tích chập (Convolution) vs. Tương quan chéo (Cross-Correlation)**:
    Xử lý tín hiệu lật ngược bộ lọc 180° trước khi trượt để phép toán có tính giao hoán; Deep Learning bỏ bước lật vì trọng số do mạng tự học nên lật hay không cho cùng không gian hàm.
@@ -52,7 +52,7 @@ Kết quả $$O = \begin{bmatrix} 4 & 1 \\ 0 & 0 \end{bmatrix}$$ cho thấy ph�
 - **Học đặc trưng phân cấp:** Tự động trích xuất dần từ đặc trưng mức thấp đến mức trung bình và mức cao.
 - **Hiệu quả thực tiễn cao:** Đạt kết quả tốt trên nhiều bài toán thị giác máy tính.
 
-**Ý tưởng cốt lõi:** Ảnh có cấu trúc không gian chặt chẽ — các điểm ảnh lân cận thường liên hệ mật thiết với nhau. Tầng tích chập khai thác tính chất này thông qua **kết nối cục bộ** và **chia sẻ tham số**.
+**Ý chính:** Ảnh có cấu trúc không gian chặt chẽ — các điểm ảnh lân cận thường liên hệ mật thiết với nhau. Tầng tích chập khai thác tính chất này thông qua **kết nối cục bộ** và **chia sẻ tham số**.
 
 **Trực giác:** Có thể hình dung phép tích chập giống như việc trượt một kính lúp (bộ lọc) khắp bức ảnh để tìm một mẫu cụ thể (như cạnh, kết cấu hay hình dạng). Mỗi bộ lọc chuyên phát hiện một loại đặc trưng, và ta dùng cùng một bộ lọc đó cho mọi vị trí thay vì học riêng từng bộ trọng số cho từng vùng ảnh.
 
@@ -122,7 +122,7 @@ Như vậy, bản đã lật sẽ phát hiện sự chuyển sáng–tối theo 
 
 #### Vì sao Học sâu Dùng Tương quan chéo nhưng Vẫn Gọi là "Tích chập"
 
-Điểm mấu chốt là **trong học sâu, trọng số của nhân được học tự động từ dữ liệu**:
+Điểm chính là **trong học sâu, trọng số của nhân được học tự động từ dữ liệu**:
 
 1. **Nếu cài đặt tích chập có lật:** Mạng học ma trận trọng số $$W$$ rồi lật nó khi tính lượt xuôi.
 2. **Nếu cài đặt tương quan chéo:** Mạng học trực tiếp ma trận trọng số $$W'$$ mà không cần bước lật.

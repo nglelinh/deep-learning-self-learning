@@ -9,7 +9,7 @@ categories:
 - chapter02
 ---
 
-ReLU đã giải cứu Deep Learning khỏi cơn ác mộng bão hòa của Sigmoid, nhưng nó vẫn để lại hai vết gợn nhỏ: góc gãy không khả vi tại $$0$$ và những "nơ-ron chết" (*dying ReLU*) không bao giờ tỉnh lại khi bị đẩy sang vùng âm. Để đẩy độ chính xác và độ ổn định lên tầm cao mới cho BERT, GPT, Vision Transformer và Llama, cộng đồng nghiên cứu đã sáng tạo ra thế hệ hàm kích hoạt hiện đại: **Leaky ReLU, ELU, GELU, SiLU (Swish) và SwiGLU**. Bài học này giúp bạn chọn đúng hàm kích hoạt cho từng tầng và làm chủ toàn bộ bộ công cụ chống gradient biến mất.
+ReLU đã giải cứu Deep Learning khỏi cơn ác mộng bão hòa của Sigmoid, nhưng nó vẫn để lại hai vết gợn nhỏ: góc gãy không khả vi tại $$0$$ và những "nơ-ron chết" (*dying ReLU*) không bao giờ tỉnh lại khi bị đẩy sang vùng âm. Để đẩy độ chính xác và độ ổn định lên tầm cao mới cho BERT, GPT, Vision Transformer và Llama, cộng đồng nghiên cứu đã sáng tạo ra thế hệ hàm kích hoạt hiện đại: **Leaky ReLU, ELU, GELU, SiLU (Swish) và SwiGLU**. Bài học này giúp bạn chọn hàm kích hoạt cho từng tầng và làm chủ toàn bộ bộ công cụ chống gradient biến mất.
 
 ## Kiến thức cần nhớ: Bốn mũi nhọn của Hàm Kích hoạt Hiện đại và Chống Gradient Biến mất
 

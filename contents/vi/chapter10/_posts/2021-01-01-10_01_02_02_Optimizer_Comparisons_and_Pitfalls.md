@@ -310,7 +310,7 @@ Gradient clipping cũng tương tác trực tiếp với các bộ tối ưu th�
 
 Cuối cùng, lịch trình learning rate chu kỳ (*cyclical learning rate*) — thay đổi learning rate luân phiên giữa hai ngưỡng trong quá trình huấn luyện — có thể giúp mô hình thoát khỏi cực tiểu địa phương và tìm được vùng nghiệm tốt hơn. Khi kết hợp với *snapshot ensembling* (lưu lại các checkpoint ở cuối mỗi chu kỳ rồi kết hợp dự đoán của chúng), kỹ thuật này có thể cải thiện hiệu năng mà không tốn thêm đáng kể chi phí huấn luyện.
 
-## Điểm then chốt
+## Điểm chính
 
 Các thuật toán tối ưu nâng cao cải thiện hạ gradient thuần túy thông qua hai ý tưởng chính: tích lũy momentum để tăng tốc theo hướng nhất quán và giảm dao động, cùng với việc thích nghi learning rate cho từng tham số dựa trên lịch sử gradient. SGD kết hợp momentum xây dựng vận tốc từ trung bình trượt mũ của gradient, giúp vượt qua bề mặt dạng hẻm núi và các vùng phẳng. RMSprop thích nghi bước học theo trung bình trượt mũ của bình phương gradient, tự cân bằng cập nhật theo độ lớn gradient đặc trưng của từng tham số. Adam kết hợp cả hai cơ chế cùng bước hiệu chỉnh độ lệch ở giai đoạn đầu, trở thành lựa chọn mặc định đáng tin cậy nhờ ít nhạy với siêu tham số. AdamW hoàn thiện Adam bằng cách tách weight decay khỏi bước chuẩn hóa thích nghi, đảm bảo chính quy hóa đồng đều hơn và đặc biệt hiệu quả với Transformer lớn.
 

@@ -14,10 +14,10 @@ In senior ML engineering interviews, transfer learning questions rarely ask you 
 
 ## Key ideas: Interview Reasoning on Transfer & Feature Extraction
 
-- **Pillar 1 — Bias–Variance Trade-off in Adaptation**: Diagnoses when frozen features underfit (high bias under domain shift) versus when full fine-tuning overfits (high variance on scarce labels).
-- **Pillar 2 — Layer Selection & Feature Extraction Mechanics**: Distinguishes penultimate pooled embeddings from intermediate spatial feature maps depending on whether the task needs semantic class identity or fine-grained localization.
-- **Pillar 3 — Domain Shift Diagnostics**: Separates covariate shift (input style/lighting changes), label shift (class priors change), and concept drift (label definitions change).
-- **Pillar 4 — Failure Modes in Low-Data Regimes**: Anticipates BatchNorm instability on small batches, head-initialization gradient shock (fixed by LP-FT), and negative transfer.
+- **Part 1 — Bias–Variance Trade-off in Adaptation**: Diagnoses when frozen features underfit (high bias under domain shift) versus when full fine-tuning overfits (high variance on scarce labels).
+- **Part 2 — Layer Selection & Feature Extraction Mechanics**: Distinguishes penultimate pooled embeddings from intermediate spatial feature maps depending on whether the task needs semantic class identity or fine-grained localization.
+- **Part 3 — Domain Shift Diagnostics**: Separates covariate shift (input style/lighting changes), label shift (class priors change), and concept drift (label definitions change).
+- **Part 4 — Failure Modes in Low-Data Regimes**: Anticipates BatchNorm instability on small batches, head-initialization gradient shock (fixed by LP-FT), and negative transfer.
 
 ### Worked example: Diagnosing Feature-Distribution Drift via Cosine Similarity
 

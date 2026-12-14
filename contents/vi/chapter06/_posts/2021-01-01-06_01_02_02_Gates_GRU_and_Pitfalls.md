@@ -177,7 +177,7 @@ print("GRU: Đơn giản hơn, nhanh hơn. LSTM: Linh hoạt hơn, đôi khi t�
 
 Bước chuyển từ RNN cơ bản sang LSTM phản ánh một hướng tiếp cận phổ biến trong học sâu: phân tích rõ điểm yếu toán học của kiến trúc cũ để thiết kế cải tiến trực tiếp vào cấu trúc mạng. RNN cơ bản gặp khó trên chuỗi dài do gradient biến mất trong BPTT. LSTM giải quyết bằng cách bổ sung trạng thái tế bào với phép cập nhật cộng theo phần tử kết hợp các cổng điều tiết, giúp luồng gradient truyền ổn định hơn.
 
-Bước tinh giản từ LSTM sang GRU lại minh họa nguyên tắc tối giản hóa kiến trúc khi vẫn bảo toàn cơ chế cốt lõi. GRU đạt hiệu năng tương đương LSTM trên nhiều bài toán nhưng giảm khoảng 25% số tham số và bỏ trạng thái tế bào riêng biệt. Cổng *update* đảm nhận vai trò kết hợp giữa cổng quên và cổng vào, trong khi cổng *reset* kiểm soát mức độ tham gia của trạng thái trước đó vào ứng viên mới. Trong thực hành, ta thường bắt đầu với GRU vì đơn giản và huấn luyện nhanh hơn, rồi mới chuyển sang LSTM nếu bài toán thực sự cần thêm dung lượng biểu diễn.
+Bước tinh giản từ LSTM sang GRU lại minh họa nguyên tắc tối giản hóa kiến trúc khi vẫn bảo toàn cơ chế chính. GRU đạt hiệu năng tương đương LSTM trên nhiều bài toán nhưng giảm khoảng 25% số tham số và bỏ trạng thái tế bào riêng biệt. Cổng *update* đảm nhận vai trò kết hợp giữa cổng quên và cổng vào, trong khi cổng *reset* kiểm soát mức độ tham gia của trạng thái trước đó vào ứng viên mới. Trong thực hành, ta thường bắt đầu với GRU vì đơn giản và huấn luyện nhanh hơn, rồi mới chuyển sang LSTM nếu bài toán thực sự cần thêm dung lượng biểu diễn.
 
 Cơ chế cổng — dùng hàm kích hoạt sigmoid có đầu ra trong khoảng (0, 1) để điều tiết luồng dữ liệu — xuất hiện rộng rãi trong nhiều kiến trúc học sâu khác. Highway Network dùng cổng để kiểm soát kết nối bỏ qua; cơ chế attention dùng trọng số chuẩn hóa để chọn lọc thông tin; Neural Turing Machine dùng cổng để điều khiển thao tác đọc và ghi bộ nhớ. Điểm chung của các thiết kế này là khả năng học quy tắc điều hướng thông tin một cách trơn và khả vi.
 
@@ -191,7 +191,7 @@ Nhìn chung, chuỗi phát triển từ RNN sang LSTM rồi Transformer cho th�
 
 **["Long Short-Term Memory" (1997)](https://www.bioinf.jku.at/publications/older/2604.pdf)**  
 *Tác giả*: Sepp Hochreiter, Jürgen Schmidhuber  
-Bài báo nền tảng này giới thiệu kiến trúc LSTM kèm phân tích toán học chặt chẽ lý giải vì sao RNN cơ bản thất bại khi học phụ thuộc tầm xa. Hai tác giả chứng minh trong lan truyền ngược theo thời gian, gradient sẽ biến mất hoặc bùng nổ theo hàm mũ trừ khi mạng có cơ chế truyền sai số ổn định. Họ đề xuất cơ chế *constant error carousel* (trạng thái tế bào) để duy trì luồng gradient qua nhiều bước thời gian. Dù phải mất nhiều năm sau LSTM mới được ứng dụng rộng rãi khi năng lực tính toán và dữ liệu tăng lên, bài báo này đã đặt nền móng lý thuyết cho gần hai thập kỷ phát triển của mô hình hóa chuỗi.
+Bài báo nền tảng này giới thiệu kiến trúc LSTM kèm phân tích toán học chặt chẽ lý giải vì sao RNN cơ bản thất bại khi học phụ thuộc tầm xa. Hai tác giả chứng minh trong lan truyền ngược theo thời gian, gradient sẽ biến mất hoặc bùng nổ theo hàm mũ trừ khi mạng có cơ chế truyền sai số ổn định. Họ đề xuất cơ chế *constant error carousel* (trạng thái tế bào) để duy trì luồng gradient qua nhiều bước thời gian. Dù phải mất nhiều năm sau LSTM mới được ứng dụng rộng rãi khi năng lực tính toán và dữ liệu tăng lên, bài báo này đã xây dựng cơ sở lý thuyết cho gần hai thập kỷ phát triển của mô hình hóa chuỗi.
 
 **["Learning to Forget: Continual Prediction with LSTM" (2000)](https://doi.org/10.1162/089976600300015015)**  
 *Tác giả*: Felix A. Gers, Jürgen Schmidhuber, Fred Cummins  
@@ -230,7 +230,7 @@ Cuối cùng, trực quan hóa giá trị kích hoạt của các cổng $$f_t$$
 
 ## Điểm chính
 
-LSTM khắc phục hiện tượng gradient biến mất của RNN cơ bản bằng cách bổ sung trạng thái tế bào (*cell state*) với cơ chế cập nhật cộng theo phần tử được điều khiển bởi ba cổng (*forget*, *input*, *output*). Cấu trúc này giúp gradient lan truyền ổn định qua hàng trăm bước thời gian và mang lại hiệu quả cao cho nhiều bài toán dữ liệu chuỗi. GRU tinh giản thiết kế của LSTM xuống còn hai cổng và một trạng thái duy nhất, thường đạt hiệu năng tương đương với chi phí tính toán thấp hơn. Hiểu rõ vai trò của từng cổng và lý do tồn tại của phép cập nhật cộng là chìa khóa để sử dụng và gỡ lỗi hiệu quả các mô hình hồi quy có cổng.
+LSTM khắc phục hiện tượng gradient biến mất của RNN cơ bản bằng cách bổ sung trạng thái tế bào (*cell state*) với cơ chế cập nhật cộng theo phần tử được điều khiển bởi ba cổng (*forget*, *input*, *output*). Cấu trúc này giúp gradient lan truyền ổn định qua hàng trăm bước thời gian và mang lại hiệu quả cao cho nhiều bài toán dữ liệu chuỗi. GRU tinh giản thiết kế của LSTM xuống còn hai cổng và một trạng thái duy nhất, thường đạt hiệu năng tương đương với chi phí tính toán thấp hơn. Hiểu rõ vai trò của từng cổng và lý do tồn tại của phép cập nhật cộng là điều quan trọng để sử dụng và gỡ lỗi hiệu quả các mô hình hồi quy có cổng.
 
 Thành công của LSTM cũng cho thấy một bài học quan trọng trong thiết kế mạng sâu: phân tích chặt chẽ động lực gradient giúp tạo ra những thay đổi kiến trúc giải quyết tận gốc các giới hạn huấn luyện.
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 10-01-02-01 Cài đặt Cốt lõi Bộ tối ưu
+title: 10-01-02-01 Cài đặt Chính Bộ tối ưu
 chapter: '10'
 order: 5
 owner: Deep Learning Course

@@ -13,10 +13,10 @@ As deep learning matures from isolated benchmarks into general-purpose infrastru
 
 ## Key ideas: Mathematical Core of Emerging Deep Learning Paradigms
 
-- **Pillar 1 — Power-Law Scaling & Irreducible Entropy**: Models test loss as $$L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}$$, separating reducible capacity/data error from the irreducible entropy floor $$E$$ of natural language.
-- **Pillar 2 — Bi-Level Meta-Learning (MAML) & Metric Few-Shot**: Finds an initialization $$\theta^*$$ such that just 1–5 gradient steps on a new task $$\mathcal{T}_i$$ yield strong generalization, or classifies queries by distance to class prototypes in embedding space.
-- **Pillar 3 — Continual Learning & Fisher Information (EWC)**: Protects parameters vital to Task A when learning Task B by adding a quadratic penalty $$\frac{\lambda}{2}\sum_i F_i (\theta_i - \theta_{A,i}^*)^2$$ weighted by the diagonal Fisher Information Matrix $$F_i$$.
-- **Pillar 4 — Multi-Objective Optimization & Pareto Fronts**: Balances competing objectives (engagement vs. diversity vs. safety) using Pareto-optimal trade-offs rather than myopic single-metric maximization.
+- **Part 1 — Power-Law Scaling & Irreducible Entropy**: Models test loss as $$L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}$$, separating reducible capacity/data error from the irreducible entropy floor $$E$$ of natural language.
+- **Part 2 — Bi-Level Meta-Learning (MAML) & Metric Few-Shot**: Finds an initialization $$\theta^*$$ such that just 1–5 gradient steps on a new task $$\mathcal{T}_i$$ yield strong generalization, or classifies queries by distance to class prototypes in embedding space.
+- **Part 3 — Continual Learning & Fisher Information (EWC)**: Protects parameters vital to Task A when learning Task B by adding a quadratic penalty $$\frac{\lambda}{2}\sum_i F_i (\theta_i - \theta_{A,i}^*)^2$$ weighted by the diagonal Fisher Information Matrix $$F_i$$.
+- **Part 4 — Multi-Objective Optimization & Pareto Fronts**: Balances competing objectives (engagement vs. diversity vs. safety) using Pareto-optimal trade-offs rather than myopic single-metric maximization.
 
 ### Worked example: Computing an Elastic Weight Consolidation (EWC) Penalty
 
@@ -38,11 +38,11 @@ Deep learning has achieved remarkable success over the past decade, yet we stand
 
 The scaling hypothesis has driven much recent progress: larger models trained on more data with more compute consistently improve performance, with no clear ceiling yet observed. GPT-3's 175 billion parameters exceeded GPT-2's 1.5 billion by 100×, producing qualitatively new capabilities like few-shot learning. Yet scaling raises critical questions: Is this trend sustainable given energy costs and data availability? Do we hit fundamental limits or discover emergent capabilities? How do we train and serve models orders of magnitude larger? Understanding scaling's promises and limitations shapes expectations for AI's trajectory.
 
-Multimodal learning—systems processing multiple modalities (vision, language, audio) together—represents a crucial frontier because human intelligence is inherently multimodal. Models like CLIP (learning from image-text pairs) and GPT-4 (processing both text and images) demonstrate that multimodal pre-training enables rich cross-modal understanding: describing images, answering visual questions, generating images from text descriptions. Future systems will likely be inherently multimodal, learning unified representations spanning modalities much as humans seamlessly integrate sight, sound, and language.
+Multimodal learning—systems processing multiple modalities (vision, language, audio) together—represents a important frontier because human intelligence is inherently multimodal. Models like CLIP (learning from image-text pairs) and GPT-4 (processing both text and images) demonstrate that multimodal pre-training enables rich cross-modal understanding: describing images, answering visual questions, generating images from text descriptions. Future systems will likely be inherently multimodal, learning unified representations spanning modalities much as humans smoothly integrate sight, sound, and language.
 
 Efficiency and sustainability emerge as critical concerns as models grow. Training GPT-3 reportedly consumed hundreds of thousands of dollars in compute and substantial carbon emissions. Democratizing AI requires techniques making advanced capabilities accessible beyond tech giants: efficient architectures, better algorithms requiring less data or compute, knowledge distillation from large to small models, and specialized hardware. Understanding the efficiency frontier—how to maximize capabilities per unit computation—will increasingly matter as AI deployment scales.
 
-Safety, robustness, and alignment represent perhaps the most important challenges. Current systems can be brittle (failing unpredictably on out-of-distribution inputs), biased (reflecting and amplifying societal biases in training data), and misaligned (optimizing objectives that don't match true human values). As AI systems become more capable and deployed in critical applications, ensuring they behave reliably and beneficially becomes paramount. Research on adversarial robustness, fairness, interpretability, and value alignment will be crucial for responsible AI development.
+Safety, robustness, and alignment represent perhaps the most important challenges. Current systems can be brittle (failing unpredictably on out-of-distribution inputs), biased (reflecting and amplifying societal biases in training data), and misaligned (optimizing objectives that don't match true human values). As AI systems become more capable and deployed in critical applications, ensuring they behave reliably and beneficially becomes paramount. Research on adversarial robustness, fairness, interpretability, and value alignment will be important for responsible AI development.
 
 ## 2. Mathematical Foundation
 
@@ -86,7 +86,7 @@ Consider the progression from GPT-2 (1.5B parameters) to GPT-3 (175B parameters)
 
 These aren't just quantitative improvements but qualitative capability changes. GPT-3 could follow instructions it wasn't explicitly trained on. GPT-4 can reason about images. These emergent abilities—capabilities that appear suddenly at certain scales—suggest scaling might continue yielding surprises.
 
-Multimodal learning enables novel applications. DALL-E generates images from text: "an astronaut riding a horse in photorealistic style." The model must understand both language (parsing the description) and vision (what astronauts and horses look like, what photorealistic means) and the mapping between them (how linguistic concepts translate to visual features). Future systems might seamlessly process video, audio, and text together, much closer to human-like perception.
+Multimodal learning enables novel applications. DALL-E generates images from text: "an astronaut riding a horse in photorealistic style." The model must understand both language (parsing the description) and vision (what astronauts and horses look like, what photorealistic means) and the mapping between them (how linguistic concepts translate to visual features). Future systems might smoothly process video, audio, and text together, much closer to human-like perception.
 
 ### Recommendation systems: multi-objective optimization & responsibility
 

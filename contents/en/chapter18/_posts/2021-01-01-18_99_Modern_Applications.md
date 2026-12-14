@@ -14,10 +14,10 @@ Today's NLP pipelines rarely train static Word2Vec embeddings from scratch, yet 
 
 ## Key ideas: Applied Modern NLP (2022–2026)
 
-- **Pillar 1 — Dense Bi-Encoder Retrieval & RAG**: Encodes queries and document chunks into normalized vectors via contrastive embedding models, retrieves top-$$k$$ passages via Approximate Nearest Neighbors (HNSW/FAISS), and injects them into an LLM prompt.
-- **Pillar 2 — Hybrid Search & Cross-Encoder Reranking**: Combines lexical BM25 (exact IDs, rare jargon) with dense semantic search via Reciprocal Rank Fusion (RRF), then reranks top candidates with a cross-encoder.
-- **Pillar 3 — Structured Extraction & Constrained Decoding**: Uses JSON schemas and grammar-constrained sampling so generative LLMs reliably emit typed records for downstream databases.
-- **Pillar 4 — Applied Tokenization Economics**: Tracks token-to-word ratios across languages and code, directly controlling API latency, context-window utilization, and billing cost.
+- **Part 1 — Dense Bi-Encoder Retrieval & RAG**: Encodes queries and document chunks into normalized vectors via contrastive embedding models, retrieves top-$$k$$ passages via Approximate Nearest Neighbors (HNSW/FAISS), and injects them into an LLM prompt.
+- **Part 2 — Hybrid Search & Cross-Encoder Reranking**: Combines lexical BM25 (exact IDs, rare jargon) with dense semantic search via Reciprocal Rank Fusion (RRF), then reranks top candidates with a cross-encoder.
+- **Part 3 — Structured Extraction & Constrained Decoding**: Uses JSON schemas and grammar-constrained sampling so generative LLMs reliably emit typed records for downstream databases.
+- **Part 4 — Applied Tokenization Economics**: Tracks token-to-word ratios across languages and code, directly controlling API latency, context-window utilization, and billing cost.
 
 ### Worked example: Reciprocal Rank Fusion (RRF) for Hybrid RAG Search
 

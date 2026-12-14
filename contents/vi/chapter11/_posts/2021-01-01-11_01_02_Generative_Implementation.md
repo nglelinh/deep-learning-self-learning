@@ -9,14 +9,14 @@ categories:
 - chapter11
 ---
 
-Đọc công thức MLE hay minimax thường mang lại cảm giác mọi thứ đều trơn tru, cho đến khi bạn bấm chạy vòng lặp huấn luyện đầu tiên và thấy đường loss nhảy múa không ngừng. Trang tổng hợp cài đặt này đóng vai trò cầu nối giữa hai thế giới: biến lý thuyết mô hình sinh thành mã nguồn chạy được trên bộ dữ liệu 8-Gaussian kinh điển để bạn trực tiếp so sánh mô hình tự hồi quy với GAN.
+Đọc công thức MLE hay minimax thường mang lại cảm giác mọi thứ đều trơn tru, cho đến khi bạn bấm chạy vòng lặp huấn luyện đầu tiên và thấy đường loss nhảy múa không ngừng. Trang tổng hợp cài đặt này nối giữa hai thế giới: biến lý thuyết mô hình sinh thành mã nguồn chạy được trên bộ dữ liệu 8-Gaussian kinh điển để bạn trực tiếp so sánh mô hình tự hồi quy với GAN.
 
 ## Kiến thức cần nhớ: Lộ trình từ mô hình toán học sang thí nghiệm sinh dữ liệu
 
 - **Thiết kế tập dữ liệu chuẩn đoán (Toy Benchmark):** Dùng hỗn hợp 8 phân phối chuẩn 2D đặt trên vòng tròn giúp trực quan hóa tức thì độ phủ mode, độ sắc nét và mật độ tràn mà không cần GPU lớn.
 - **Nhánh 1 — Cài đặt tự hồi quy:** Thực hành tách biến, tối ưu NLL chính xác và sinh mẫu tuần tự để thấy ưu thế ổn định của mật độ tường minh.
 - **Nhánh 2 — Cài đặt GAN và kiểm tra bẫy:** Thực hành vòng lặp đối kháng, đo độ phủ mode tự động và nhận diện lỗi huấn luyện phổ biến.
-- **Đánh giá thực nghiệm đa góc nhìn:** Kết hợp cả thước đo định lượng (log-likelihood, số mode phủ được) lẫn trực quan hóa phân bố mẫu sinh.
+- **Đánh giá thực nghiệm đa cách nhìn:** Kết hợp cả thước đo định lượng (log-likelihood, số mode phủ được) lẫn trực quan hóa phân bố mẫu sinh.
 
 ### Giải thích: Cách tính nhanh chỉ số độ phủ mode (Mode Coverage) trên 8 cụm Gaussian
 
@@ -30,7 +30,7 @@ Giả sử 8 tâm cụm nằm trên vòng tròn bán kính $$R = 2{,}0$$ tại c
 Phần cài đặt mô hình sinh gồm hai bài:
 
 1. **Mô hình tự hồi quy (Autoregressive Model)** — tạo tập dữ liệu hỗn hợp 2D đơn giản và huấn luyện mô hình tự hồi quy.
-2. **GAN đơn giản, Bài báo và Bẫy thường gặp** — cài đặt GAN để so sánh trực tiếp, giới thiệu các chỉ số đánh giá, bài báo nền tảng và điểm then chốt.
+2. **GAN đơn giản, Bài báo và Bẫy thường gặp** — cài đặt GAN để so sánh trực tiếp, giới thiệu các chỉ số đánh giá, bài báo nền tảng và điểm chính.
 
 ## Video tham khảo
 

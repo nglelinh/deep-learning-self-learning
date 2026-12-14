@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 07-02-02-01 Cài đặt Attention Cốt lõi
+title: 07-02-02-01 Cài đặt Attention Chính
 chapter: '07'
 order: 6
 owner: Deep Learning Course
@@ -11,7 +11,7 @@ categories:
 
 Cách tốt nhất để biến công thức Attention từ một dòng ký hiệu trừu tượng thành công cụ bạn thực sự làm chủ là tự tay viết hàm `bahdanau_attention` và `scaled_dot_product_attention`, chạy trên một ví dụ nhỏ và **in thẳng ma trận trọng số chú ý $$\alpha$$ ra màn hình**. Khi thấy từng con số xác suất tự động sáng lên ở đúng các cặp từ tương ứng, trực giác về soft alignment sẽ khắc sâu ngay lập tức.
 
-## Kiến thức cần nhớ: Bốn kỹ thuật lập trình cốt lõi cho Attention
+## Kiến thức cần nhớ: Bốn kỹ thuật lập trình chính cho Attention
 
 1. **Ổn định số học cho Softmax (Log-Sum-Exp Trick)**:
    Trừ đi `max` trên trục tính softmax trước khi lấy `exp` giúp tránh tràn số `exp(1000) = inf`, đảm bảo kết quả luôn hữu hạn và chính xác.
@@ -37,7 +37,7 @@ Giả sử một hàng điểm chú ý trước softmax là $$\mathbf{s} = [100{
 
 Không hề có tràn số FP16, tổng xác suất bằng đúng `1.0000`, và vị trí `<PAD>` nhận trọng số `0.0000` tuyệt đối!
 
-# Cài đặt Attention Cốt lõi
+# Cài đặt Attention Chính
 
 Bài này chuyển các phương trình attention thành mã nguồn chạy được. Ta sẽ cài đặt attention cộng tính (Bahdanau) cho mô hình encoder–decoder và scaled self-attention bằng cả NumPy lẫn PyTorch, chú trọng vào kích thước tensor và độ ổn định số học.
 

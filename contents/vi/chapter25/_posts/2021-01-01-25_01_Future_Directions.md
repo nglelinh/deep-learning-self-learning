@@ -203,7 +203,7 @@ Một sai lệch nhận thức phổ biến là đánh giá quá cao tiến đ�
 
 ## Điểm chính cần nhớ
 
-Các hướng phát triển chính của học sâu bao gồm mở rộng quy mô hợp lý theo định luật *scaling*, xây dựng hệ thống đa phương thức tích hợp văn bản–thị giác–âm thanh, nâng cao hiệu quả tính toán và năng lượng, cải thiện khả năng học từ ít dữ liệu (*few-shot / meta-learning*), học liên tục không quên, và tăng cường độ vững chắc, công bằng cùng căn chỉnh giá trị. Những bài toán mở cốt lõi vẫn xoay quanh hiệu quả mẫu, suy luận đáng tin cậy, khả năng diễn giải và độ bền trước dịch chuyển phân bố dữ liệu.
+Các hướng phát triển chính của học sâu bao gồm mở rộng quy mô hợp lý theo định luật *scaling*, xây dựng hệ thống đa phương thức tích hợp văn bản–thị giác–âm thanh, nâng cao hiệu quả tính toán và năng lượng, cải thiện khả năng học từ ít dữ liệu (*few-shot / meta-learning*), học liên tục không quên, và tăng cường độ vững chắc, công bằng cùng căn chỉnh giá trị. Những bài toán mở chính vẫn xoay quanh hiệu quả mẫu, suy luận đáng tin cậy, khả năng diễn giải và độ bền trước dịch chuyển phân bố dữ liệu.
 
 <!-- video-references -->
 

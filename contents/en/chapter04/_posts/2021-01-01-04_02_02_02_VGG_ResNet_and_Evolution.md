@@ -40,7 +40,7 @@ Assume input and output feature maps both have $$C$$ channels, with stride $$s =
 
 VGG by Simonyan and Zisserman showed that **depth matters** and **simple is better**.
 
-**Key insight**: Use only 3×3 convolutions stacked deeply.
+**Main idea**: Use only 3×3 convolutions stacked deeply.
 
 **VGG-16 Architecture**:
 ```

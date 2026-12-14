@@ -178,7 +178,7 @@ $$\mathbf{x}^T \mathbf{y} = (1)(3) + (2)(4) = 3 + 8 = 11$$
 
 ## Applications in Deep Learning
 
-Understanding vectors and vector spaces is crucial for deep-learning because:
+Understanding vectors and vector spaces is important for deep-learning because:
 
 1. **Decision Variables:** Deep Learning problems often involve finding the best values for multiple variables, naturally represented as vectors.
 

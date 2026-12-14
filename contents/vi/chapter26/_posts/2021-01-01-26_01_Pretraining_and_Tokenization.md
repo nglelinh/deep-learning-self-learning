@@ -11,7 +11,7 @@ categories:
 
 Trước khi một dòng văn bản kịp chạm tới tầng Attention đầu tiên, nó phải đi qua "cánh cửa" **Tokenizer** — nơi một câu tiếng Việt có thể bị cắt thành vài token đẹp đẽ hoặc vụn vỡ thành hàng chục mảnh byte tùy cách huấn luyện BPE. Ngay sau đó là trái tim toán học của tiền huấn luyện LLM: công thức đạo hàm siêu gọn $$\partial\mathcal{L}/\partial z = p - t$$, mẹo **Log-Sum-Exp** chống tràn số mũ (tiền đề của FlashAttention), và quy ước chuyển vị $$X W^\top$$ của PyTorch.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Tiền huấn luyện và Tokenization
+## Kiến thức cần nhớ: Bốn phần chính của Tiền huấn luyện và Tokenization
 
 - **Mô hình hóa ngôn ngữ tự hồi quy (Next-Token Prediction):** Tối ưu hóa trung bình Negative Log-Likelihood trên toàn chuỗi $$\mathcal{L} = -\frac{1}{T}\sum_{t=1}^T \ln P_\theta(x_t \mid x_{<t})$$, liên hệ trực tiếp với chỉ số Perplexity $$\text{PPL} = e^{\mathcal{L}}$$.
 - **Softmax + Cross-Entropy và đạo hàm $$p - t$$:** Rút gọn đạo hàm của tổ hợp hai hàm phức tạp thành hiệu trực giác giữa phân phối dự đoán $$p$$ và nhãn one-hot $$t$$.
@@ -37,7 +37,7 @@ Giả sử từ điển thu nhỏ có 3 token `[mèo, chó, cá]`, nhãn đúng 
 
 Mô hình ngôn ngữ lớn (LLM) hiện đại được tiền huấn luyện với mục tiêu **dự đoán token kế tiếp**. Mọi năng lực phía sau — *prompting*, tuân thủ chỉ dẫn hay sử dụng công cụ — đều xây dựng trên một mô hình nhận chuỗi token tiền tố $$x_1,\ldots,x_{t-1}$$ và xuất ra phân bố xác suất cho token kế tiếp $$x_t$$.
 
-Bài này tập trung vào ba nền tảng cốt lõi ở mức khái niệm và toán học: hàm mục tiêu tiền huấn luyện, bộ tách token xác định tập ký hiệu đầu vào, và cửa sổ ngữ cảnh giới hạn phạm vi thông tin mô hình xử lý được.
+Bài này tập trung vào ba nền tảng chính ở mức khái niệm và toán học: hàm mục tiêu tiền huấn luyện, bộ tách token xác định tập ký hiệu đầu vào, và cửa sổ ngữ cảnh giới hạn phạm vi thông tin mô hình xử lý được.
 
 ## 1. Dự đoán token kế tiếp
 
@@ -181,7 +181,7 @@ Các cải tiến như cửa sổ trượt (*sliding window*), *grouped-query at
 
 ## 9. Dữ liệu tiền huấn luyện
 
-Kho dữ liệu tiền huấn luyện thường kết hợp văn bản web đã lọc, sách, mã nguồn và các tài liệu chuyên ngành. Ba điểm cốt lõi cần lưu ý:
+Kho dữ liệu tiền huấn luyện thường kết hợp văn bản web đã lọc, sách, mã nguồn và các tài liệu chuyên ngành. Ba điểm chính cần lưu ý:
 
 - Hàm mất mát thưởng cho **độ trôi chảy và mức độ phù hợp thống kê với ngữ liệu**, không đảm bảo tính đúng đắn sự kiện; hiện tượng ảo giác (*hallucination*) là hệ quả tự nhiên khi lấy mẫu từ một phân bố $$p_\theta$$ chưa hoàn hảo.
 - Quy trình lọc dữ liệu và khử trùng lặp là một phần quan trọng quyết định chất lượng mô hình: hai mô hình giống hệt kiến trúc có thể cho hành vi rất khác nhau nếu huấn luyện trên hai kho dữ liệu khác nhau.

@@ -13,10 +13,10 @@ Grad-CAM is the Swiss Army knife of visual debugging in PyTorch because it requi
 
 ## Key ideas: Implementing Grad-CAM & Attribution Hooks in PyTorch
 
-- **Pillar 1 — Forward & Backward Hook Mechanics**: Captures intermediate convolutional feature maps $$A^k \in \mathbb{R}^{H \times W}$$ during the forward pass and class-specific gradients $$\frac{\partial y^c}{\partial A^k}$$ during `.backward()`, always removing hooks after use.
-- **Pillar 2 — Global Average Pooling of Gradients**: Collapses spatial gradients into per-channel importance weights $$\alpha_k^c = \frac{1}{HW}\sum_{i,j} \frac{\partial y^c}{\partial A^k_{ij}}$$ before forming the linear combination $$\sum_k \alpha_k^c A^k$$.
-- **Pillar 3 — ReLU Positive Filtering & Bilinear Upsampling**: Applies $$\operatorname{ReLU}(\cdot)$$ to keep only pixels that *positively* support target class $$c$$, then upsamples the coarse $$(7 \times 7)$$ map to full image resolution $$(224 \times 224)$$.
-- **Pillar 4 — Faithfulness Verification (Deletion Metric)**: Masks out the top-$$p\%$$ Grad-CAM pixels and checks whether target class confidence drops sharply, confirming the heatmap is causally faithful.
+- **Part 1 — Forward & Backward Hook Mechanics**: Captures intermediate convolutional feature maps $$A^k \in \mathbb{R}^{H \times W}$$ during the forward pass and class-specific gradients $$\frac{\partial y^c}{\partial A^k}$$ during `.backward()`, always removing hooks after use.
+- **Part 2 — Global Average Pooling of Gradients**: Collapses spatial gradients into per-channel importance weights $$\alpha_k^c = \frac{1}{HW}\sum_{i,j} \frac{\partial y^c}{\partial A^k_{ij}}$$ before forming the linear combination $$\sum_k \alpha_k^c A^k$$.
+- **Part 3 — ReLU Positive Filtering & Bilinear Upsampling**: Applies $$\operatorname{ReLU}(\cdot)$$ to keep only pixels that *positively* support target class $$c$$, then upsamples the coarse $$(7 \times 7)$$ map to full image resolution $$(224 \times 224)$$.
+- **Part 4 — Faithfulness Verification (Deletion Metric)**: Masks out the top-$$p\%$$ Grad-CAM pixels and checks whether target class confidence drops sharply, confirming the heatmap is causally faithful.
 
 ### Worked example: Computing a Exact $$2 \times 2$$ Grad-CAM Heatmap by Hand
 

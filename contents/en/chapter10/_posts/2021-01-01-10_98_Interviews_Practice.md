@@ -12,7 +12,7 @@ lesson_type: optional
 
 Optimization questions are a favorite stress test in ML interviews because they expose whether you understand *why* training recipes work rather than blindly copying `Adam(lr=1e-3)` from a tutorial. Can you explain on a whiteboard why Adam's bias correction matters specifically at $$t = 1$$, why AdamW fixes a genuine bug in L2-regularized Adam, or why warmup stabilizes early Transformer updates? These five prompts drill the exact intuition interviewers look for.
 
-## Key ideas: Core Interview Competency Pillars for Optimizers
+## Key ideas: Core Interview Competency Main parts for Optimizers
 
 - **Momentum & Ravine Geometry**: Explaining how exponential velocity averaging cancels alternating orthogonal gradients across steep canyon walls while compounding parallel descent components.
 - **Adam Bias Correction & Stability**: Proving from $$m_t = (1-\beta_1)\sum \beta_1^{t-i} g_i$$ why dividing by $$(1 - \beta^t)$$ prevents zero-bias distortion during early steps.

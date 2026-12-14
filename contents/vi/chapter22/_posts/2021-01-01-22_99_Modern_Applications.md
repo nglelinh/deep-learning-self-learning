@@ -10,7 +10,7 @@ categories:
 lesson_type: optional
 ---
 
-Năm 2024, giải Nobel Hóa học gọi tên đột phá dự đoán cấu trúc protein — và ở trái tim của cuộc cách mạng khoa học đó (từ AlphaFold 2 đến **AlphaFold 3**) là sự giao thoa giữa **học sâu hình học trên đồ thị**, **Graph Transformer** và **mô hình khuếch tán 3D**. Bài cập nhật này cho thấy GNN hiện đại đã vượt xa khung truyền thông điệp cục bộ để chinh phục từ thiết kế dược phẩm đến đồ thị tri thức (GraphRAG) và hệ thống gợi ý hàng tỷ nút.
+Năm 2024, giải Nobel Hóa học gọi tên đột phá dự đoán cấu trúc protein — và ở phần chính của cuộc cách mạng khoa học đó (từ AlphaFold 2 đến **AlphaFold 3**) là sự giao thoa giữa **học sâu hình học trên đồ thị**, **Graph Transformer** và **mô hình khuếch tán 3D**. Bài cập nhật này cho thấy GNN hiện đại đã vượt xa khung truyền thông điệp cục bộ để chinh phục từ thiết kế dược phẩm đến đồ thị tri thức (GraphRAG) và hệ thống gợi ý hàng tỷ nút.
 
 ## Kiến thức cần nhớ: Ba mặt trận hiện đại của Học sâu trên Đồ thị (2022–2026)
 
@@ -41,7 +41,7 @@ Công thức truyền thông điệp (MPNN):
 
 $$\mathbf{h}_i^{(t+1)} = \mathrm{UPD}\Big(\mathbf{h}_i^{(t)},\; \mathrm{AGG}_{j\in\mathcal{N}(i)} \mathrm{MSG}(\mathbf{h}_i^{(t)},\mathbf{h}_j^{(t)},e_{ij})\Big)$$
 
-vẫn là nền tảng cốt lõi. Tuy nhiên, nhiều mô hình hiện đại cho phép **mọi nút chú ý trực tiếp đến nhiều nút khác** (như Graphormer, GraphGPS) khi kích thước đồ thị đủ nhỏ (ví dụ phân tử hoặc protein).
+vẫn là nền tảng chính. Tuy nhiên, nhiều mô hình hiện đại cho phép **mọi nút chú ý trực tiếp đến nhiều nút khác** (như Graphormer, GraphGPS) khi kích thước đồ thị đủ nhỏ (ví dụ phân tử hoặc protein).
 
 ## 1. Graph Transformer
 
@@ -69,9 +69,9 @@ Các hệ thống gợi ý thực tế vẫn sử dụng phổ biến **GNN trê
 - [Graphormer (Ying et al., 2021)](https://arxiv.org/abs/2106.05234).
 - [AlphaFold 3 (Abramson et al., 2024)](https://www.nature.com/articles/s41586-024-07487-w).
 
-## 4. Bài này bổ sung gì cho ghi chú cốt lõi
+## 4. Bài này bổ sung gì cho ghi chú chính
 
-Trước hết nên tự cài đặt một lớp truyền thông điệp cơ bản từ bài cốt lõi. Bài này bổ sung **Graph Transformer** và **AlphaFold 3** như những ví dụ tiêu biểu ứng dụng ý tưởng của chương trong giai đoạn 2024–2026.
+Trước hết nên tự cài đặt một lớp truyền thông điệp cơ bản từ bài chính. Bài này bổ sung **Graph Transformer** và **AlphaFold 3** như những ví dụ tiêu biểu ứng dụng ý tưởng của chương trong giai đoạn 2024–2026.
 
 ## Video tham khảo
 

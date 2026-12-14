@@ -81,9 +81,9 @@ LayerNorm và RMSNorm thay thế BatchNorm trong hầu hết mô hình chuỗi h
 - [ConvNeXt (Liu et al., 2022)](https://arxiv.org/abs/2201.03545) — sử dụng stochastic depth như thành phần tiêu chuẩn trong cấu hình huấn luyện.
 - [AdamW (Loshchilov & Hutter, 2019)](https://arxiv.org/abs/1711.05101) — tách riêng weight decay khỏi bước cập nhật thích nghi, vẫn là bộ tối ưu mặc định cho LLM.
 
-## 5. Vai trò bổ trợ cho nội dung cốt lõi
+## 5. Vai trò bổ trợ cho nội dung chính
 
-Bạn nên nắm vững cơ chế inverted dropout và vị trí đặt BatchNorm trong phần cốt lõi trước. Bài đọc thêm này cập nhật thêm **SAM** và **DropPath**, đồng thời làm rõ sự dịch chuyển của các mô hình nền tảng rời xa dropout nặng trên từng đơn vị ẩn.
+Bạn nên nắm vững cơ chế inverted dropout và vị trí đặt BatchNorm trong phần chính trước. Bài đọc thêm này cập nhật thêm **SAM** và **DropPath**, đồng thời làm rõ sự dịch chuyển của các mô hình nền tảng rời xa dropout nặng trên từng đơn vị ẩn.
 
 ## Video tham khảo
 

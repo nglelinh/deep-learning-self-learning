@@ -11,7 +11,7 @@ categories:
 
 Nếu lan truyền ngược là quá trình "học từ sai lầm", thì **lan truyền xuôi (*forward propagation*)** chính là quá trình mạng nơ-ron "suy nghĩ và đưa ra câu trả lời". Viết vòng lặp `for` lồng nhau cho từng nơ-ron và từng mẫu dữ liệu bằng Python thuần có thể mất hàng giờ đồng hồ, nhưng chỉ cần viết lại đúng phép tính đó dưới dạng **nhân ma trận theo batch (vectorization)**, GPU có thể xử lý xong hàng chục nghìn ảnh trong vài mili-giây. Bài học này dẫn bạn đi từng bước toán học của lan truyền xuôi, từ một mẫu đơn lẻ đến mini-batch đa chiều và trực giác hình học đằng sau mỗi tầng biến đổi.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Lan truyền Xuôi
+## Kiến thức cần nhớ: Bốn phần chính của Lan truyền Xuôi
 
 1. **Chuỗi Biến đổi Đệ quy qua từng Tầng**:
    Bắt đầu từ $$\mathbf{A}^{(0)} = \mathbf{X}$$, mỗi tầng $$\ell = 1, \dots, L$$ thực hiện đúng hai bước: biến đổi tuyến tính $$\mathbf{Z}^{(\ell)} = \mathbf{A}^{(\ell-1)}\mathbf{W}^{(\ell)} + \mathbf{b}^{(\ell)}$$ (có broadcasting cho $$\mathbf{b}^{(\ell)}$$) và kích hoạt phi tuyến $$\mathbf{A}^{(\ell)} = \sigma_\ell(\mathbf{Z}^{(\ell)})$$.

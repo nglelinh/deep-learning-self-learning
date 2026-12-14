@@ -13,7 +13,7 @@ Trong tối ưu hóa, mạng nơ-ron không hề hiểu khái niệm "ảnh đ�
 
 ## Kiến thức cần nhớ: Ba nguyên tắc chọn Hàm Mất mát chuẩn xác
 
-1. **Khớp với Bản chất Đầu ra và Phân phối Xác suất (Góc nhìn MLE)**:
+1. **Khớp với Bản chất Đầu ra và Phân phối Xác suất (Cách nhìn MLE)**:
    Nhiễu chuẩn trên số thực $$\to$$ MSE; nhiễu đuôi dày nhiều ngoại lai $$\to$$ MAE hoặc Huber; nhãn nhị phân $$\to$$ Binary Cross-Entropy; nhãn đa lớp $$\to$$ Categorical Cross-Entropy.
 
 2. **Khả vi và Hành vi Gradient tốt**:

@@ -11,7 +11,7 @@ categories:
 
 > *Two teams can take the exact same neural network architecture and dataset—one gets 94% accuracy in ten minutes, while the other stares at a flat loss curve for hours. The difference almost always lives in the practical training techniques: initialization, normalization, batching, and diagnostic monitoring.*
 
-## Key ideas: Pillars of Stable Neural Training
+## Key ideas: Main parts of Stable Neural Training
 
 1. **Symmetry-Breaking & Variance-Preserving Initialization**: Uses Xavier/Glorot (for tanh/sigmoid) or He/Kaiming (for ReLU) scaling so activations and gradients neither vanish nor explode at step 0.
 2. **Data Preprocessing & Leakage-Free Splits**: Standardizes inputs using strictly training-set statistics ($$\mu_{\text{train}}, \sigma_{\text{train}}$$) and enforces clean train/validation/test separation.

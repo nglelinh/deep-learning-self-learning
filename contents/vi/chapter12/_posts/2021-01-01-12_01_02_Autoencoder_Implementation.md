@@ -9,7 +9,7 @@ categories:
 - chapter12
 ---
 
-Hiểu một Autoencoder trên giấy chỉ là nửa chặng đường; nửa còn lại thú vị hơn nhiều: nhìn một bức ảnh nhiễu hạt biến thành chữ số sắc nét ngay trên màn hình, rồi tự tay xoay vòng trong không gian ẩn 2D để xem máy tính tự sắp xếp 10 chữ số ra sao. Mục cài đặt này gom gọn hai phần thực hành trọng tâm: xây dựng các biến thể Autoencoder cốt lõi và khảo sát cấu trúc không gian ẩn.
+Hiểu một Autoencoder trên giấy chỉ là nửa chặng đường; nửa còn lại thú vị hơn nhiều: nhìn một bức ảnh nhiễu hạt biến thành chữ số sắc nét ngay trên màn hình, rồi tự tay xoay vòng trong không gian ẩn 2D để xem máy tính tự sắp xếp 10 chữ số ra sao. Mục cài đặt này gom gọn hai phần thực hành trọng tâm: xây dựng các biến thể Autoencoder chính và khảo sát cấu trúc không gian ẩn.
 
 ## Kiến thức cần nhớ: Bản đồ thực hành cài đặt Autoencoder
 
@@ -30,8 +30,8 @@ Giả sử điểm ảnh thật là $$x = 0{,}9$$ và bộ giải mã dự đoá
 
 Phần cài đặt autoencoder gồm hai bài:
 
-1. **Cài đặt Cốt lõi** — xây dựng, huấn luyện và đánh giá tái tạo autoencoder chuẩn và khử nhiễu trên MNIST.
-2. **Không gian Ẩn, Bài báo và Bẫy thường gặp** — nội suy mã ẩn, trực quan hóa không gian ẩn 2D, autoencoder tích chập, khái niệm liên quan và điểm then chốt.
+1. **Cài đặt Chính** — xây dựng, huấn luyện và đánh giá tái tạo autoencoder chuẩn và khử nhiễu trên MNIST.
+2. **Không gian Ẩn, Bài báo và Bẫy thường gặp** — nội suy mã ẩn, trực quan hóa không gian ẩn 2D, autoencoder tích chập, khái niệm liên quan và điểm chính.
 
 ## Video tham khảo
 

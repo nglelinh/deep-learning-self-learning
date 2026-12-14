@@ -9,14 +9,14 @@ categories:
 - chapter15
 ---
 
-Transfer learning is the quiet superpower behind almost every real-world deep learning deployment: almost nobody trains a vision or language backbone from scratch when a strong pretrained checkpoint exists. Pairing the theory of domain shift with concrete PyTorch freezing and fine-tuning recipes gives you a reliable decision matrix for any dataset size and domain distance.
+Transfer learning is the quiet strength behind almost every real-world deep learning deployment: almost nobody trains a vision or language backbone from scratch when a strong pretrained checkpoint exists. Pairing the theory of domain shift with concrete PyTorch freezing and fine-tuning recipes gives you a reliable decision matrix for any dataset size and domain distance.
 
 ## Key ideas: Transfer Learning Decision Matrix
 
-- **Pillar 1 — The 2×2 Data-vs-Similarity Grid**: Maps target dataset size (small vs. large) and domain similarity (close vs. distant) directly to linear probing, partial unfreezing, or full fine-tuning.
-- **Pillar 2 — Representation Depth & Generality**: Connects shallow universal features to deep task-specific features so you know *which* layers to freeze.
-- **Pillar 3 — Optimization Hygiene**: Uses LP-FT warm-up, differential learning rates, and weight decay to avoid catastrophic forgetting.
-- **Pillar 4 — Empirical Validation**: Benchmarks feature extraction against full fine-tuning on identical data splits to measure true generalization gain.
+- **Part 1 — The 2×2 Data-vs-Similarity Grid**: Maps target dataset size (small vs. large) and domain similarity (close vs. distant) directly to linear probing, partial unfreezing, or full fine-tuning.
+- **Part 2 — Representation Depth & Generality**: Connects shallow universal features to deep task-specific features so you know *which* layers to freeze.
+- **Part 3 — Optimization Hygiene**: Uses LP-FT warm-up, differential learning rates, and weight decay to avoid catastrophic forgetting.
+- **Part 4 — Empirical Validation**: Benchmarks feature extraction against full fine-tuning on identical data splits to measure true generalization gain.
 
 ### Worked example: Memory Savings of Freezing 80% of a Backbone
 

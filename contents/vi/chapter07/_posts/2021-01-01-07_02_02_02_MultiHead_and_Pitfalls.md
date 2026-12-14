@@ -11,7 +11,7 @@ categories:
 
 Trong câu *"Con mèo không băng qua đường vì **nó** quá mệt"*, để hiểu đại từ **"nó"** chỉ con mèo (không phải con đường), mô hình vừa cần theo dõi quan hệ ngữ pháp chủ–vị, vừa cần theo dõi quan hệ ngữ nghĩa giữa *"mệt"* và sinh vật sống. Nếu chỉ dùng **một** đầu chú ý duy nhất, việc lấy trung bình tất cả các quan hệ khác nhau vào cùng một phân phối softmax sẽ làm mờ nhạt thông tin. **Multi-Head Attention** giải quyết bài toán này bằng cách cho phép nhiều đầu chú ý cùng hoạt động song song trên các không gian con khác nhau.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Multi-Head Attention và Cạm bẫy Thực tế
+## Kiến thức cần nhớ: Bốn phần chính của Multi-Head Attention và Cạm bẫy Thực tế
 
 1. **Phép chiếu đa không gian con ($$W_i^Q, W_i^K, W_i^V$$) và ghép nối $$W^O$$**:
    Mỗi đầu $$i \in \{1 \dots H\}$$ chiếu vector $$d_{\text{model}}$$ xuống chiều nhỏ hơn $$d_k = d_{\text{model}} / H$$, tính attention độc lập, rồi ghép (concat) cả $$H$$ đầu về lại $$d_{\text{model}}$$ và trộn qua ma trận chiếu đầu ra $$W^O$$.
@@ -335,7 +335,7 @@ def plot_attention(weights_2d, x_labels=None, y_labels=None, title="Attention"):
 4. Chuỗi bài báo từ Bahdanau, Luong đến Vaswani đánh dấu bước chuyển từ thành phần bổ trợ cho RNN sang kiến trúc độc lập.
 5. Phần lớn lỗi khi attention không hội tụ xuất phát từ **sai trục softmax, sai mask hoặc thiếu chia tỷ lệ**, hơn là do bộ tối ưu.
 
-Đến đây, bạn đã đi trọn mạch từ trực giác, toán học, mã nguồn cốt lõi đến multi-head attention. Chương 08 sẽ kết hợp các khối này cùng mạng feed-forward, kết nối phần dư và mã hóa vị trí để xây dựng kiến trúc Transformer hoàn chỉnh.
+Đến đây, bạn đã đi trọn mạch từ trực giác, toán học, mã nguồn chính đến multi-head attention. Chương 08 sẽ kết hợp các khối này cùng mạng feed-forward, kết nối phần dư và mã hóa vị trí để xây dựng kiến trúc Transformer hoàn chỉnh.
 
 <!-- video-references -->
 

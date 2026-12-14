@@ -11,7 +11,7 @@ categories:
 
 Ở Chương 23, chưng cất tri thức (Knowledge Distillation) trông rất gọn gàng: chỉ cần lấy toàn bộ vector logit của mô hình thầy chia nhiệt độ $$T$$ rồi dạy mô hình học sinh. Nhưng bước sang thế giới LLM, công thức đó lập tức vấp phải ba bức tường thực tế: từ điển thầy–trò có thể khác nhau, ma trận logit cho chuỗi 4.096 token với từ điển 128.000 từ nặng hàng gigabyte, và nhiều mô hình thầy mạnh nhất chỉ mở qua API "hộp đen"! Bài học này giải mã ba trường phái chưng cất LLM hiện đại.
 
-## Kiến thức cần nhớ: Bốn trụ cột của Chưng cất Mô hình cho LLM
+## Kiến thức cần nhớ: Bốn phần chính của Chưng cất Mô hình cho LLM
 
 - **Ôn lại KD cổ điển và điểm nghẽn trên LLM:** Khi $$\vert V\vert  = 128{,}000$$, việc lưu và truyền phân phối Softmax đầy đủ trên mỗi token trở nên quá đắt đỏ, chưa kể bài toán lệch bộ tách từ (*tokenizer mismatch*).
 - **Nhóm 1 — Chưng cất hộp đen qua dữ liệu tổng hợp (Sequence-Level / CoT Distillation):** Dùng mô hình thầy sinh lời giải kèm chuỗi tư duy chi tiết, lọc chất lượng bằng bộ kiểm chứng (verifier), rồi huấn luyện SFT cho học sinh.
@@ -103,7 +103,7 @@ Chưng cất là kỹ thuật nén và tối ưu hóa tiêu chuẩn khi bạn **
 
 Vấn đề pháp lý và sản phẩm phát sinh từ đặc điểm cố hữu: **đầu ra văn bản của một API đủ hữu ích cũng đồng thời là tín hiệu huấn luyện**. Do đó, nhiều nhà cung cấp đặt ra **điều khoản dịch vụ** và biện pháp kỹ thuật (giới hạn tần suất, phát hiện lạm dụng) nhằm ngăn việc thu thập đầu ra API để huấn luyện mô hình cạnh tranh.
 
-Nguyên tắc thực hành rõ ràng: nếu bạn không sở hữu mô hình giáo viên và điều khoản dịch vụ cấm dùng đầu ra để huấn luyện mô hình khác, không nên xây dựng tập dữ liệu chưng cất từ API đó; hãy sử dụng mô hình giáo viên có giấy phép mở phù hợp, mô hình tự huấn luyện hoặc tập dữ liệu công khai. Nếu muốn đọc thêm góc nhìn tổng quan về chủ đề này, có thể tham khảo bài viết [A Gentle Introduction to Model Distillation](https://machinelearningmastery.com/a-gentle-introduction-to-model-distillation/) trên Machine Learning Mastery (Chugani, 2026).
+Nguyên tắc thực hành rõ ràng: nếu bạn không sở hữu mô hình giáo viên và điều khoản dịch vụ cấm dùng đầu ra để huấn luyện mô hình khác, không nên xây dựng tập dữ liệu chưng cất từ API đó; hãy sử dụng mô hình giáo viên có giấy phép mở phù hợp, mô hình tự huấn luyện hoặc tập dữ liệu công khai. Nếu muốn đọc thêm cách nhìn tổng quan về chủ đề này, có thể tham khảo bài viết [A Gentle Introduction to Model Distillation](https://machinelearningmastery.com/a-gentle-introduction-to-model-distillation/) trên Machine Learning Mastery (Chugani, 2026).
 
 ## 5. Mã minh họa
 

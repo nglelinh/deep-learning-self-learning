@@ -11,7 +11,7 @@ categories:
 
 Nếu tầng tích chập là đôi mắt tinh tường phát hiện từng chi tiết nhỏ, thì **tầng gộp (pooling)** và **kiến trúc tổng thể** chính là cách bộ não chắt lọc thông tin: bỏ qua những xê dịch nhỏ không đáng kể, nén dần không gian để tập trung vào ngữ nghĩa, và tổ chức hàng chục đến hàng trăm tầng sao cho tín hiệu học không bao giờ bị nghẽn.
 
-## Kiến thức cần nhớ: Ba trụ cột của Tầng Gộp và Thiết kế Kiến trúc CNN
+## Kiến thức cần nhớ: Ba phần chính của Tầng Gộp và Thiết kế Kiến trúc CNN
 
 1. **Tầng Gộp (Max, Average, Global Average Pooling)**:
    Đóng vai trò giảm độ phân giải không gian, tiết kiệm bộ nhớ/FLOPs, tăng trường tiếp nhận và mang lại tính bất biến cục bộ trước các dịch chuyển nhỏ vài pixel.
@@ -35,7 +35,7 @@ Giả sử trước bộ phân loại 1.000 lớp (ImageNet), bản đồ đặc
 
 Chiến lược GAP cắt giảm hơn **200 lần** số tham số ở phần đầu ra, đồng thời giúp mạng chấp nhận ảnh đầu vào với nhiều độ phân giải khác nhau.
 
-Phần này hoàn thiện các thành phần cốt lõi của CNN: **tầng gộp** (*pooling*) dùng để giảm kích thước không gian và **các kiến trúc kinh điển** minh họa cách kết hợp tầng tích chập cùng tầng gộp trong thực tế.
+Phần này hoàn thiện các thành phần phần chính của CNN: **tầng gộp** (*pooling*) dùng để giảm kích thước không gian và **các kiến trúc kinh điển** minh họa cách kết hợp tầng tích chập cùng tầng gộp trong thực tế.
 
 1. **Tầng Gộp** — max pooling, average pooling, global average pooling, nền tảng toán học và cài đặt
 2. **Kiến trúc CNN Kinh điển** — LeNet, AlexNet, VGG, ResNet, các bài báo nền tảng và tổng kết

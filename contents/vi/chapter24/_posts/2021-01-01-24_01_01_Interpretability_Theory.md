@@ -40,7 +40,7 @@ Với 2 đặc trưng có $$2! = 2$$ thứ tự thêm vào ($$x_1 \to x_2$$ và 
 
 ## 1. Tổng quan khái niệm
 
-Diễn giải mạng nơ-ron (*neural network interpretability*) giải quyết câu hỏi cốt lõi trong học sâu: vì sao mô hình lại đưa ra một dự đoán cụ thể? Dù mạng nơ-ron đạt độ chính xác cao trên nhiều tác vụ, quá trình suy luận bên trong thường khó quan sát vì hàng triệu tham số tương tác qua nhiều tầng biến đổi phi tuyến. Tính chất “hộp đen” này trở thành rào cản trong các lĩnh vực có mức độ rủi ro cao như y khoa (vì sao mô hình chẩn đoán bệnh này?), pháp lý (vì sao đánh giá rủi ro cao?) hay xe tự lái (vì sao xe phanh gấp?), nơi hệ thống cần không chỉ dự đoán đúng mà còn có căn cứ để kiểm toán, tin cậy và gỡ lỗi.
+Diễn giải mạng nơ-ron (*neural network interpretability*) giải quyết câu hỏi chính trong học sâu: vì sao mô hình lại đưa ra một dự đoán cụ thể? Dù mạng nơ-ron đạt độ chính xác cao trên nhiều tác vụ, quá trình suy luận bên trong thường khó quan sát vì hàng triệu tham số tương tác qua nhiều tầng biến đổi phi tuyến. Tính chất “hộp đen” này trở thành rào cản trong các lĩnh vực có mức độ rủi ro cao như y khoa (vì sao mô hình chẩn đoán bệnh này?), pháp lý (vì sao đánh giá rủi ro cao?) hay xe tự lái (vì sao xe phanh gấp?), nơi hệ thống cần không chỉ dự đoán đúng mà còn có căn cứ để kiểm toán, tin cậy và gỡ lỗi.
 
 Cần phân biệt rõ giữa *khả năng diễn giải* (*interpretability*) và *khả năng giải thích* (*explainability*). Một mô hình có khả năng diễn giải khi cơ chế tính toán nội tại của nó minh bạch — chẳng hạn hồi quy tuyến tính hoặc cây quyết định nông, nơi ta nhìn trực tiếp cách các đặc trưng kết hợp thành đầu ra. Khả năng giải thích là việc cung cấp lời giải thích hậu kỳ (*post-hoc*) cho một dự đoán cụ thể, ngay cả khi bản thân mô hình không minh bạch. Mạng nơ-ron sâu hiếm khi diễn giải trực tiếp được toàn bộ tham số, nhưng có thể được giải thích thông qua các kỹ thuật làm nổi bật vùng đầu vào quan trọng, trực quan hóa đặc trưng đã học hoặc xấp xỉ quyết định cục bộ bằng một mô hình thay thế đơn giản hơn.
 
@@ -105,7 +105,7 @@ Phóng to bản đồ nhiệt này lên kích thước ảnh gốc và chồng l
 
 Nếu vùng nền cỏ có giá trị SHAP lớn, ta phát hiện được thiên lệch dữ liệu (chó thường xuất hiện trên cỏ) để bổ sung dữ liệu đa dạng hơn hoặc tăng cường dữ liệu.
 
-- **Ví dụ đối kháng** (*adversarial example*) cung cấp một góc nhìn khác về độ vững chắc: tìm nhiễu đầu vào nhỏ nhất làm thay đổi dự đoán. Nếu một nhiễu rất nhỏ không thể nhận ra bằng mắt thường khiến ảnh “chó” bị phân loại thành “mèo”, biên quyết định của mô hình còn mong manh và có thể đang dựa vào các mẫu tín hiệu thiếu bền vững.
+- **Ví dụ đối kháng** (*adversarial example*) cung cấp một cách nhìn khác về độ vững chắc: tìm nhiễu đầu vào nhỏ nhất làm thay đổi dự đoán. Nếu một nhiễu rất nhỏ không thể nhận ra bằng mắt thường khiến ảnh “chó” bị phân loại thành “mèo”, biên quyết định của mô hình còn mong manh và có thể đang dựa vào các mẫu tín hiệu thiếu bền vững.
 
 ## Video tham khảo
 

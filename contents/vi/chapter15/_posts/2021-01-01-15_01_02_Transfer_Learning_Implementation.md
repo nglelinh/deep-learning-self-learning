@@ -324,7 +324,7 @@ Học chuyển giao cũng liên hệ với **meta-learning** ("học cách học
 
 Trong xử lý ngôn ngữ tự nhiên (NLP), học chuyển giao đã phát triển qua nhiều giai đoạn: từ chuyển giao embedding từ tĩnh (Word2Vec, GloVe), sang biểu diễn ngữ cảnh (ELMo), đến tiền huấn luyện toàn bộ kiến trúc Transformer bằng masked language modeling rồi tinh chỉnh cho từng tác vụ (BERT), và tiếp đến là các mô hình ngôn ngữ lớn dòng GPT cho phép thích nghi vài mẫu (*few-shot*) qua ngữ cảnh prompt mà không cần cập nhật trọng số.
 
-Từ góc nhìn **curriculum learning**, học chuyển giao tương tự lộ trình học theo từng bước: học đặc trưng tổng quát trên tập lớn trước rồi mới chuyên biệt hóa sang bài toán đích. Điều này gợi ý chiến lược chuyển giao nhiều giai đoạn — ví dụ tiền huấn luyện trên ảnh tự nhiên (ImageNet), huấn luyện trung gian trên tập ảnh y khoa tổng quát, rồi mới tinh chỉnh trên bài toán chẩn đoán cụ thể.
+Từ cách nhìn **curriculum learning**, học chuyển giao tương tự lộ trình học theo từng bước: học đặc trưng tổng quát trên tập lớn trước rồi mới chuyên biệt hóa sang bài toán đích. Điều này gợi ý chiến lược chuyển giao nhiều giai đoạn — ví dụ tiền huấn luyện trên ảnh tự nhiên (ImageNet), huấn luyện trung gian trên tập ảnh y khoa tổng quát, rồi mới tinh chỉnh trên bài toán chẩn đoán cụ thể.
 
 Cuối cùng, học chuyển giao giải quyết trực tiếp bài toán **hiệu quả mẫu (*sample efficiency*)**: chi phí học các đặc trưng nền tảng được phân bổ trên nhiều tác vụ về sau, giúp ứng dụng học sâu khả thi ở những lĩnh vực chi phí gán nhãn cao hoặc khó thu thập dữ liệu quy mô lớn.
 
@@ -362,7 +362,7 @@ Bài báo chỉ ra rằng khi bài toán đích có đủ dữ liệu lớn (hà
 
 **Chiến lược mở băng dần (*gradual unfreezing*) và learning rate chu kỳ:** bắt đầu bằng việc chỉ huấn luyện tầng đầu ra, sau đó mở băng dần từ tầng sâu ngược về tầng sớm kết hợp điều chỉnh learning rate giúp mô hình thích nghi êm hơn mà vẫn bảo toàn đặc trưng tổng quát. Khi miền đích khác nhiều so với miền nguồn, tinh chỉnh một phần (đóng băng các tầng sớm, tinh chỉnh tầng giữa và sâu) thường cân bằng tốt giữa độ ổn định và khả năng thích nghi.
 
-## Điểm then chốt
+## Điểm chính
 
 Học chuyển giao khai thác các mô hình tiền huấn luyện để đạt hiệu năng tốt khi dữ liệu đích còn hạn chế. Nhờ tính phân cấp của đặc trưng mạng sâu, ta có thể chọn trích xuất đặc trưng (đóng băng thân mạng, phù hợp khi dữ liệu rất ít) hoặc tinh chỉnh toàn bộ/một phần mạng với learning rate nhỏ hoặc phân biệt theo tầng (phù hợp khi có thêm dữ liệu hoặc cần thích nghi sâu hơn). Hiệu quả chuyển giao phụ thuộc vào chất lượng mô hình tiền huấn luyện và mức độ tương đồng giữa hai miền; đây đã trở thành quy trình khởi đầu tiêu chuẩn trong thị giác máy tính, xử lý ngôn ngữ tự nhiên và xử lý giọng nói.
 

@@ -12,7 +12,7 @@ lesson_type: optional
 
 Chỉ vài năm trước, muốn xây dựng một hệ thống nhận dạng tiếng nói cho tiếng Việt hoặc một chuyên ngành hẹp, bạn phải gom hàng nghìn giờ ghi âm căn chỉnh thủ công theo từng âm vị cùng mô hình ngôn ngữ rời rạc. Sự xuất hiện của **Whisper**, các **Neural Audio Codec** (EnCodec, Mimi) và hệ thống hội thoại giọng nói song công (full-duplex speech-to-speech) đã thống nhất hoàn toàn thế giới âm thanh với kiến trúc Transformer.
 
-## Kiến thức cần nhớ: Bốn trụ cột của công nghệ Tiếng nói hiện đại (2022–2026)
+## Kiến thức cần nhớ: Bốn phần chính của công nghệ Tiếng nói hiện đại (2022–2026)
 
 - **Whisper và huấn luyện giám sát yếu đa nhiệm:** Dùng một kiến trúc Encoder–Decoder duy nhất trên 680.000+ giờ âm thanh đa ngữ để đồng thời nhận dạng ngôn ngữ, ghi chép có dấu câu, gắn mốc thời gian và dịch sang tiếng Anh.
 - **Thước đo chất lượng ASR — Word Error Rate (WER) và CER:** Đo lường chính xác sai số thay thế (S), xóa (D) và chèn (I) dựa trên khoảng cách biên tập Levenshtein.
@@ -66,7 +66,7 @@ Kết hợp Whisper với pyannote là quy trình phổ biến cho hệ thống 
 - [SeamlessM4T (2023)](https://arxiv.org/abs/2308.11596).
 - [EnCodec (Défossez et al., 2022)](https://arxiv.org/abs/2210.13438) và [DAC (Kumar et al., 2023)](https://arxiv.org/abs/2306.06546).
 
-## 5. Bài này bổ sung gì cho ghi chú cốt lõi
+## 5. Bài này bổ sung gì cho ghi chú chính
 
 Phần mở đầu chương phác họa bức tranh nền tảng (spectrogram, DeepSpeech, WaveNet), còn bài này cập nhật các **mô hình tiền huấn luyện và codec** thường được cài đặt và sử dụng trong thực tế đến năm 2026.
 

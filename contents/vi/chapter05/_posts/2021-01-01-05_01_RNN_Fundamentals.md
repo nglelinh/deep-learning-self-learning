@@ -9,9 +9,9 @@ categories:
 - chapter05
 ---
 
-Để hiểu vì sao những mô hình ngôn ngữ khổng lồ ngày nay phải tốn hàng tỷ đô-la nghiên cứu kiến trúc chuỗi, bước đi đúng đắn nhất là bắt đầu từ chính phương trình hồi quy đơn giản nhất của RNN. Nắm vững cách trải phẳng (unrolling) theo thời gian và lan truyền ngược BPTT sẽ cho bạn nền tảng vững chắc để đọc hiểu mọi kiến trúc xử lý chuỗi về sau.
+Để hiểu vì sao những mô hình ngôn ngữ khổng lồ ngày nay phải tốn hàng tỷ đô-la nghiên cứu kiến trúc chuỗi, bước đi đúng đắn nhất là bắt đầu từ chính phương trình hồi quy đơn giản nhất của RNN. Nắm vững cách trải phẳng (unrolling) theo thời gian và lan truyền ngược BPTT sẽ cho bạn cơ sở để đọc hiểu mọi kiến trúc xử lý chuỗi về sau.
 
-## Kiến thức cần nhớ: Ba trụ cột học phần Cơ bản về RNN
+## Kiến thức cần nhớ: Ba phần chính học phần Cơ bản về RNN
 
 1. **Lý thuyết và trực giác trải phẳng theo thời gian (Unrolling)**:
    Biến một vòng lặp hồi tiếp thành một mạng sâu $$T$$ tầng chia sẻ chung trọng số — nhờ đó quy tắc chuỗi (chain rule) quen thuộc áp dụng được ngay.

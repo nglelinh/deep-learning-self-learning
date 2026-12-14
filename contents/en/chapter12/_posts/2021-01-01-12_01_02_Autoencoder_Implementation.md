@@ -13,10 +13,10 @@ Turning autoencoder theory into reliable PyTorch code involves two distinct skil
 
 ## Key ideas: Autoencoder Engineering Workflow
 
-- **Pillar 1 — Core Reconstruction Pipeline**: Covers dataset normalization, symmetric bottleneck modules, and MSE/BCE optimization loops on MNIST.
-- **Pillar 2 — Corruption-Based Regularization**: Demonstrates how adding noise only at the encoder input transforms memorization into manifold projection.
-- **Pillar 3 — Latent Space Visualization & Morphing**: Uses 2D bottlenecks and linear interpolation paths to inspect class clustering and manifold smoothness.
-- **Pillar 4 — Architectural Scaling to Convolutions**: Transitions from fully connected layers to 2D convolutional bottlenecks suited for spatial image structure.
+- **Part 1 — Core Reconstruction Pipeline**: Covers dataset normalization, symmetric bottleneck modules, and MSE/BCE optimization loops on MNIST.
+- **Part 2 — Corruption-Based Regularization**: Demonstrates how adding noise only at the encoder input transforms memorization into manifold projection.
+- **Part 3 — Latent Space Visualization & Morphing**: Uses 2D bottlenecks and linear interpolation paths to inspect class clustering and manifold smoothness.
+- **Part 4 — Architectural Scaling to Convolutions**: Transitions from fully connected layers to 2D convolutional bottlenecks suited for spatial image structure.
 
 ### Worked example: Comparing Reconstruction Error for Anomaly Detection
 

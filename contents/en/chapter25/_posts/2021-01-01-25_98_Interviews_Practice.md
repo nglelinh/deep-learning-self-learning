@@ -14,10 +14,10 @@ Feed a standard ImageNet classifier a photo of pure TV static, and it will happi
 
 ## Key ideas: Bayesian Deep Learning & Uncertainty Quantification
 
-- **Pillar 1 — Aleatoric vs. Epistemic Uncertainty**: Separates irreducible observation noise in $$p(y \mid x)$$ (unreducible even with infinite data) from parameter uncertainty in $$p(\theta \mid \mathcal{D})$$ (which shrinks as you gather more data).
-- **Pillar 2 — MAP Estimation & Regularization Duality**: Proves that minimizing $$\text{NLL} + \lambda \|\theta\|_2^2$$ is mathematically identical to Maximum A Posteriori (MAP) inference under an isotropic Gaussian prior $$\theta \sim \mathcal{N}(0, \sigma_0^2 I)$$, while L1 corresponds to a Laplace prior.
-- **Pillar 3 — Point Estimates vs. Posterior Predictive Marginalization**: Explains why a single MAP weight $$\hat{\theta}$$ extrapolates linearly with unbounded logits far from training data, whereas averaging $$p(y \mid x, \mathcal{D}) = \int p(y \mid x, \theta)p(\theta \mid \mathcal{D})\,d\theta$$ moderates confidence.
-- **Pillar 4 — Practical Approximations (MC Dropout & Deep Ensembles)**: Runs $$T$$ stochastic forward passes with dropout active at test time (or averages $$M$$ independently trained models) to decompose total predictive variance.
+- **Part 1 — Aleatoric vs. Epistemic Uncertainty**: Separates irreducible observation noise in $$p(y \mid x)$$ (unreducible even with infinite data) from parameter uncertainty in $$p(\theta \mid \mathcal{D})$$ (which shrinks as you gather more data).
+- **Part 2 — MAP Estimation & Regularization Duality**: Proves that minimizing $$\text{NLL} + \lambda \|\theta\|_2^2$$ is mathematically identical to Maximum A Posteriori (MAP) inference under an isotropic Gaussian prior $$\theta \sim \mathcal{N}(0, \sigma_0^2 I)$$, while L1 corresponds to a Laplace prior.
+- **Part 3 — Point Estimates vs. Posterior Predictive Marginalization**: Explains why a single MAP weight $$\hat{\theta}$$ extrapolates linearly with unbounded logits far from training data, whereas averaging $$p(y \mid x, \mathcal{D}) = \int p(y \mid x, \theta)p(\theta \mid \mathcal{D})\,d\theta$$ moderates confidence.
+- **Part 4 — Practical Approximations (MC Dropout & Deep Ensembles)**: Runs $$T$$ stochastic forward passes with dropout active at test time (or averages $$M$$ independently trained models) to decompose total predictive variance.
 
 ### Worked example: Decomposing Predictive Uncertainty via MC Dropout
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 12-01-02-01 Cài đặt Cốt lõi Autoencoder
+title: 12-01-02-01 Cài đặt Chính Autoencoder
 chapter: '12'
 order: 5
 owner: Deep Learning Course

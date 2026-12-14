@@ -30,7 +30,7 @@ Suppose a network predicts a scalar mean $$\mu_\theta(x) = 3.0$$ for a continuou
    - Constant term (independent of $$\theta$$): $$\ln(2\sqrt{2\pi}) \approx \ln(5.0133) \approx 1.6121$$.
    - Data-fit term: $$\frac{(5.0 - 3.0)^2}{2(2.0)^2} = \frac{4.0}{8.0} = 0.5000$$.
    - Total NLL: $$1.6121 + 0.5000 = 2.1121\text{ nats}$$.
-4. **Key Insight**:
+4. **Main idea**:
    Because $$\ln(\sqrt{2\pi}\sigma)$$ and $$\frac{1}{2\sigma^2}$$ are constants with respect to $$\theta$$, minimizing Gaussian NLL produces the exact same optimal weights as minimizing Mean Squared Error $$(y - \mu_\theta(x))^2$$.
 
 This lesson surveys probability distributions used throughout deep learning:

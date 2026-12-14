@@ -13,10 +13,10 @@ Object detection is where deep learning leaves tidy single-label benchmarks and 
 
 ## Key ideas: Object Detection Theory-to-Code Bridge
 
-- **Pillar 1 — Two-Stage vs. One-Stage Architectures**: Contrasts proposal-then-refine pipelines (Faster R-CNN) with dense single-shot grids (YOLO, RetinaNet) across accuracy–latency curves.
-- **Pillar 2 — Geometric Overlap & Anchor Assignment**: Uses IoU thresholds to match dense anchors to ground-truth objects and regress scale-invariant deltas.
-- **Pillar 3 — Post-Processing & Evaluation**: Applies NMS to deduplicate boxes and measures detector quality with precision–recall Area Under Curve (AP / mAP).
-- **Pillar 4 — PyTorch Detection Engineering**: Handles ragged multi-box batches, background class indexing, and pretrained FPN backbone fine-tuning.
+- **Part 1 — Two-Stage vs. One-Stage Architectures**: Contrasts proposal-then-refine pipelines (Faster R-CNN) with dense single-shot grids (YOLO, RetinaNet) across accuracy–latency curves.
+- **Part 2 — Geometric Overlap & Anchor Assignment**: Uses IoU thresholds to match dense anchors to ground-truth objects and regress scale-invariant deltas.
+- **Part 3 — Post-Processing & Evaluation**: Applies NMS to deduplicate boxes and measures detector quality with precision–recall Area Under Curve (AP / mAP).
+- **Part 4 — PyTorch Detection Engineering**: Handles ragged multi-box batches, background class indexing, and pretrained FPN backbone fine-tuning.
 
 ### Worked example: Computing Precision, Recall, and AP from 4 Ranked Detections
 

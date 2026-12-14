@@ -13,10 +13,10 @@ In 2020, SimCLR startled the computer vision community by showing that a simple 
 
 ## Key ideas: Mathematical & Architectural Mechanics of SSL
 
-- **Pillar 1 — Mutual Information & InfoNCE Bounds**: Proves that minimizing InfoNCE maximizes a lower bound $$I(X; Y) \ge \log(N) - \mathcal{L}_{\text{InfoNCE}}$$, explaining why larger batch sizes $$N$$ tighten the bound.
-- **Pillar 2 — Alignment & Uniformity on the Hypersphere**: Decomposes contrastive learning into two geometric forces: *alignment* (positive views map to nearby unit vectors) and *uniformity* (all embeddings spread evenly across $$\mathbb{S}^{d-1}$$).
-- **Pillar 3 — Role of the Nonlinear Projection Head $$g(\cdot)$$**: Absorbs augmentation-specific invariance (like color distortion) inside $$z = g(h)$$, keeping the upstream representation $$h = f(x)$$ rich in color and pose information for downstream tasks.
-- **Pillar 4 — Masked Modeling vs. Joint-Embedding Architectures**: Contrasts pixel/token reconstruction (BERT, MAE) with representation-space prediction (BYOL, DINO, SimCLR), clarifying their inductive biases.
+- **Part 1 — Mutual Information & InfoNCE Bounds**: Proves that minimizing InfoNCE maximizes a lower bound $$I(X; Y) \ge \log(N) - \mathcal{L}_{\text{InfoNCE}}$$, explaining why larger batch sizes $$N$$ tighten the bound.
+- **Part 2 — Alignment & Uniformity on the Hypersphere**: Decomposes contrastive learning into two geometric forces: *alignment* (positive views map to nearby unit vectors) and *uniformity* (all embeddings spread evenly across $$\mathbb{S}^{d-1}$$).
+- **Part 3 — Role of the Nonlinear Projection Head $$g(\cdot)$$**: Absorbs augmentation-specific invariance (like color distortion) inside $$z = g(h)$$, keeping the upstream representation $$h = f(x)$$ rich in color and pose information for downstream tasks.
+- **Part 4 — Masked Modeling vs. Joint-Embedding Architectures**: Contrasts pixel/token reconstruction (BERT, MAE) with representation-space prediction (BYOL, DINO, SimCLR), clarifying their inductive biases.
 
 ### Worked example: How Temperature $$\tau$$ Reweights Hard vs. Easy Negatives
 
@@ -36,7 +36,7 @@ Using the cosine similarities $$s_+ = 0.80$$, $$s_{\text{hard}} = 0.60$$, $$s_{\
 
 ## 1. Concept Overview
 
-Self-supervised learning represents a paradigm shift in how we leverage unlabeled data, creating supervision signals automatically from the data itself rather than requiring expensive human annotations. The key insight is that data contains inherent structure and relationships that can serve as learning signals: images have spatial structure allowing us to predict one part from others, text has sequential structure enabling prediction of masked words from context, videos have temporal coherence making frame ordering predictable. By formulating prediction tasks that exploit these structures, we can train neural networks on massive unlabeled datasets, learning representations that transfer effectively to downstream supervised tasks.
+Self-supervised learning represents a paradigm shift in how we leverage unlabeled data, creating supervision signals automatically from the data itself rather than requiring expensive human annotations. The main idea is that data contains inherent structure and relationships that can serve as learning signals: images have spatial structure allowing us to predict one part from others, text has sequential structure enabling prediction of masked words from context, videos have temporal coherence making frame ordering predictable. By formulating prediction tasks that exploit these structures, we can train neural networks on massive unlabeled datasets, learning representations that transfer effectively to downstream supervised tasks.
 
 The distinction between self-supervised and unsupervised learning is subtle but important. Traditional unsupervised learning (clustering, PCA) discovers structure without using it for prediction. Self-supervised learning formulates supervised prediction tasks using automatically generated labels from data structure, essentially converting unsupervised data into supervised learning problems through clever task design. Masked language modeling in BERT—predicting masked words from context—is supervised learning where labels (the original words) come from the data itself rather than human annotators.
 

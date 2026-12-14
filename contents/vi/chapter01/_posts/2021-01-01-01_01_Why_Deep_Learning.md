@@ -9,9 +9,9 @@ categories:
 - chapter01
 ---
 
-Nếu các thuật toán kinh điển như Random Forest, XGBoost hay SVM đã hoạt động xuất sắc suốt nhiều thập kỷ, vì sao thế giới lại đổ hàng trăm tỷ đô-la vào GPU và Học sâu? Câu trả lời không nằm ở sự cường điệu truyền thông, mà nằm ở **nút thắt đặc trưng** (*feature bottleneck*) trên dữ liệu phi cấu trúc: ảnh, video, âm thanh và ngôn ngữ tự nhiên. Bài tổng quan này định vị chính xác nơi Học sâu tạo ra bước nhảy vọt về chất, đồng thời giữ cho bạn cái đầu lạnh để chọn đúng công cụ cho đúng bài toán.
+Nếu các thuật toán kinh điển như Random Forest, XGBoost hay SVM đã hoạt động xuất sắc suốt nhiều thập kỷ, vì sao thế giới lại đổ hàng trăm tỷ đô-la vào GPU và Học sâu? Câu trả lời không nằm ở sự cường điệu truyền thông, mà nằm ở **nút thắt đặc trưng** (*feature bottleneck*) trên dữ liệu phi cấu trúc: ảnh, video, âm thanh và ngôn ngữ tự nhiên. Bài tổng quan này định vị chính xác nơi Học sâu tạo ra bước nhảy vọt về chất, đồng thời giữ cho bạn cái đầu lạnh để chọn công cụ cho đúng bài toán.
 
-## Kiến thức cần nhớ: Ba trụ cột lý giải "Vì sao Học sâu?"
+## Kiến thức cần nhớ: Ba phần chính lý giải "Vì sao Học sâu?"
 
 1. **Giới hạn của Đặc trưng Thủ công (Hand-crafted Features)**:
    Các bộ mô tả cổ điển như SIFT, HOG (ảnh) hay TF-IDF (văn bản) tốn công sức chuyên gia thiết kế, dễ gãy khi đổi ánh sáng, góc chụp hay ngữ cảnh ngôn ngữ, và không thể tinh chỉnh theo hàm mất mát cuối cùng.

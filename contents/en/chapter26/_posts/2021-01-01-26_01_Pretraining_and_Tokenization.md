@@ -13,10 +13,10 @@ At the bottom of every trillion-parameter LLM lies one astonishingly clean equat
 
 ## Key ideas: Foundations of LLM Pretraining & Tokenization
 
-- **Pillar 1 — Causal Next-Token Objective & Softmax Gradient**: Shifts inputs `x[:-1]` against targets `x[1:]` across sequence length $$T$$ and exploits $$\frac{\partial \mathcal{L}}{\partial z} = p - t$$ for fast, clean backpropagation.
-- **Pillar 2 — Log-Sum-Exp & Online Softmax Stability**: Subtracts $$m = \max_j z_j$$ before exponentiating to eliminate `inf`/`NaN` overflows, and generalizes to streaming block-wise max/normalizer updates inside FlashAttention.
-- **Pillar 3 — Modern FFN Activations & Selective AdamW Decay**: Uses SwiGLU gated linear units and applies AdamW decoupled weight decay *only* to 2D weight matrices—never to 1D LayerNorm/RMSNorm scales or biases.
-- **Pillar 4 — Byte-Pair Encoding (BPE) Subword Trade-offs**: Iteratively merges the most frequent adjacent byte/symbol pairs to balance sequence compression against embedding-table size $$\vert V\vert  \times d_{\text{model}}$$.
+- **Part 1 — Causal Next-Token Objective & Softmax Gradient**: Shifts inputs `x[:-1]` against targets `x[1:]` across sequence length $$T$$ and exploits $$\frac{\partial \mathcal{L}}{\partial z} = p - t$$ for fast, clean backpropagation.
+- **Part 2 — Log-Sum-Exp & Online Softmax Stability**: Subtracts $$m = \max_j z_j$$ before exponentiating to eliminate `inf`/`NaN` overflows, and generalizes to streaming block-wise max/normalizer updates inside FlashAttention.
+- **Part 3 — Modern FFN Activations & Selective AdamW Decay**: Uses SwiGLU gated linear units and applies AdamW decoupled weight decay *only* to 2D weight matrices—never to 1D LayerNorm/RMSNorm scales or biases.
+- **Part 4 — Byte-Pair Encoding (BPE) Subword Trade-offs**: Iteratively merges the most frequent adjacent byte/symbol pairs to balance sequence compression against embedding-table size $$\vert V\vert  \times d_{\text{model}}$$.
 
 ### Worked example: Log-Sum-Exp Softmax, Cross-Entropy Loss, and Exact Logit Gradient
 

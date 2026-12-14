@@ -11,7 +11,7 @@ categories:
 
 Giữa việc hiểu phương trình $$h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$$ trên bảng và việc huấn luyện thành công một mô hình ngôn ngữ biết tự sinh văn bản là cả một khoảng cách kỹ thuật: cách tổ chức kích thước tensor 3D `(batch, seq_len, input_size)`, cách ngắt đồ thị tính toán (`detach()`) khi chạy chuỗi dài, và cách lấy mẫu phân phối đầu ra bằng nhiệt độ (*temperature*).
 
-## Kiến thức cần nhớ: Ba trụ cột thực hành khi lập trình RNN
+## Kiến thức cần nhớ: Ba phần chính thực hành khi lập trình RNN
 
 1. **Quản lý hình dạng tensor 3D và cờ `batch_first`**:
    Trong PyTorch, `nn.RNN` mặc định kỳ vọng `(seq_len, batch, input_size)` trừ khi bạn truyền tường minh `batch_first=True` để đổi thành `(batch, seq_len, input_size)` — nhầm thứ tự hai trục đầu là lỗi phổ biến nhất.
@@ -35,7 +35,7 @@ Lưu ý chi tiết thực tế: công thức tổng quát của `nn.RNN` trong P
 
 Phần cài đặt RNN gồm hai nội dung chính:
 
-1. **Triển khai Cốt lõi** — cài đặt RNN từ đầu bằng NumPy, dự đoán chuỗi và đối chiếu với PyTorch.
+1. **Triển khai Chính** — cài đặt RNN từ đầu bằng NumPy, dự đoán chuỗi và đối chiếu với PyTorch.
 2. **Mô hình ngôn ngữ cấp ký tự, Papers và Bẫy thường gặp** — xây dựng mô hình ngôn ngữ, các khái niệm liên quan, bài báo nền tảng và lưu ý thực hành.
 
 ## Video tham khảo

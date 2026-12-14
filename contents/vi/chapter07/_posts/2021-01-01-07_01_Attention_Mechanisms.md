@@ -9,9 +9,9 @@ categories:
 - chapter07
 ---
 
-Nếu bài học trước cho bạn thấy động lực ra đời của Attention trong bài toán dịch máy Seq2Seq, thì phần đi sâu này sẽ nâng Attention lên thành một **phép toán tensor tổng quát** có thể đứng độc lập mà không cần RNN. Đây chính là bước chuyển hóa biến Attention từ một "phụ kiện" gắn kèm LSTM trở thành trái tim của toàn bộ kiến trúc Transformer.
+Nếu bài học trước cho bạn thấy động lực ra đời của Attention trong bài toán dịch máy Seq2Seq, thì phần đi sâu này sẽ nâng Attention lên thành một **phép toán tensor tổng quát** có thể đứng độc lập mà không cần RNN. Đây chính là bước chuyển hóa biến Attention từ một "phụ kiện" gắn kèm LSTM trở thành phần chính của toàn bộ kiến trúc Transformer.
 
-## Kiến thức cần nhớ: Ba trụ cột khi đi sâu vào Cơ chế Chú ý
+## Kiến thức cần nhớ: Ba phần chính khi đi sâu vào Cơ chế Chú ý
 
 1. **Toán học của Scaled Dot-Product Attention và lập luận phương sai**:
    Hiểu chính xác tại sao phải chia tích vô hướng $$Q K^T$$ cho $$\sqrt{d_k}$$ trước khi đưa qua `softmax`, và cách viết toàn bộ phép tính gọn gàng thành một tích ma trận theo batch.
@@ -48,9 +48,9 @@ Phần này mở rộng sâu hơn so với bài cơ sở (07-01). Sau khi đã h
 
 | Thứ tự | Bài | Mục tiêu đạt được |
 |--------|-----|------------------|
-| 1 | **07-02-01 Toán học Attention** | Nắm chắc và tự viết lại được toàn bộ các công thức cốt lõi |
+| 1 | **07-02-01 Toán học Attention** | Nắm chắc và tự viết lại được toàn bộ các công thức chính |
 | 2 | **07-02-02 Cài đặt** (tổng quan) | Đối chiếu từ công thức toán sang cấu trúc các module mã nguồn |
-| 3 | **07-02-02-01 Cài đặt cốt lõi** | Chạy và kiểm chứng được mã nguồn Bahdanau và self-attention |
+| 3 | **07-02-02-01 Cài đặt chính** | Chạy và kiểm chứng được mã nguồn Bahdanau và self-attention |
 | 4 | **07-02-02-02 Multi-Head, Papers, Cạm bẫy** | Nắm vững multi-head, causal mask, tài liệu nền tảng và quy trình gỡ lỗi |
 
 Nếu một biểu thức trong bài **07-02-01** còn trừu tượng, bạn có thể xem trước đoạn mã minh họa tương ứng ở **07-02-02-01** rồi quay lại đối chiếu.

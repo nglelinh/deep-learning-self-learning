@@ -37,7 +37,7 @@ Consider the symmetric Hessian matrix $$H = \begin{bmatrix} 5 & 2 \\ 2 & 2 \end{
    - Condition number: $$\kappa(H) = \frac{\lambda_1}{\lambda_2} = \frac{6}{1} = 6$$.
    - Maximum stable gradient descent learning rate: $$\eta_{\max} = \frac{2}{\lambda_{\max}} = \frac{2}{6} = \frac{1}{3} \approx 0.333$$. Any step size $$\eta > 1/3$$ will oscillate and diverge along $$\mathbf{q}_1$$!
 
-This lesson covers eigenvalues and eigenvectors, which are crucial for understanding the behavior of linear transformations and quadratic functions in deep-learning.
+This lesson covers eigenvalues and eigenvectors, which are important for understanding the behavior of linear transformations and quadratic functions in deep-learning.
 
 ---
 
@@ -167,7 +167,7 @@ where:
 
 ## Applications in Deep Learning
 
-Eigenvalues and eigenvectors are crucial in deep-learning for several reasons:
+Eigenvalues and eigenvectors are important in deep-learning for several reasons:
 
 ### 1. Quadratic Forms and Definiteness
 
