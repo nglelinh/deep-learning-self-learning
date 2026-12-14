@@ -232,7 +232,7 @@ print(f"Trường tiếp nhận: {receptive_field_1d(layers)}")  # 8
 
 ---
 
-## 8. Tóm tắt các Điểm chính
+## 8. Tóm tắt các quan trọng
 
 1. **Tích chập và Tương quan chéo:** Học sâu thường cài đặt tương quan chéo nhưng gọi chung là tích chập; việc có lật nhân hay không không làm thay đổi khả năng học vì trọng số được tối ưu từ dữ liệu.
 2. **Kết nối Cục bộ và Chia sẻ Trọng số:** Hai cơ chế này giúp CNN tiết kiệm tham số hơn rất nhiều so với mạng liên kết đầy đủ.
