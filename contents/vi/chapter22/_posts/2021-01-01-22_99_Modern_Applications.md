@@ -10,7 +10,7 @@ categories:
 lesson_type: optional
 ---
 
-Năm 2024, giải Nobel Hóa học gọi tên đột phá dự đoán cấu trúc protein — và ở phần chính của cuộc cách mạng khoa học đó (từ AlphaFold 2 đến **AlphaFold 3**) là sự giao thoa giữa **học sâu hình học trên đồ thị**, **Graph Transformer** và **mô hình khuếch tán 3D**. Bài cập nhật này cho thấy GNN hiện đại đã vượt xa khung truyền thông điệp cục bộ để chinh phục từ thiết kế dược phẩm đến đồ thị tri thức (GraphRAG) và hệ thống gợi ý hàng tỷ nút.
+Năm 2024, giải Nobel Hóa học gọi tên đột phá dự đoán cấu trúc protein — và ở trung tâm của cuộc cách mạng khoa học đó (từ AlphaFold 2 đến **AlphaFold 3**) là sự giao thoa giữa **học sâu hình học trên đồ thị**, **Graph Transformer** và **mô hình khuếch tán 3D**. Bài cập nhật này cho thấy GNN hiện đại đã vượt xa khung truyền thông điệp cục bộ để chinh phục từ thiết kế dược phẩm đến đồ thị tri thức (GraphRAG) và hệ thống gợi ý hàng tỷ nút.
 
 ## Kiến thức cần nhớ: Ba mặt trận hiện đại của Học sâu trên Đồ thị (2022–2026)
 
