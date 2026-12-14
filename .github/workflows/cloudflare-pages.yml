@@ -8,6 +8,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      full_check:
+        description: "Check LaTeX in ALL sources and built pages (default: only the files changed by the latest commit)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # HEAD~1 for manual runs; the push "before" commit is fetched on demand below
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -45,8 +52,57 @@ jobs:
           done
           exit $bad
 
-      - name: Check LaTeX (sources and built pages)
-        run: python3 tools/check_latex.py --root . --site _site --quiet
+      # Incremental: only the .md files added/changed by this push (and the built pages made from them,
+      # found through .jekyll-cache/source_map.json written by _plugins/site_indexes.rb).
+      # The whole site is checked when the math config/escape plugin changed, on a manual run
+      # with full_check, or when the previous commit is not available (force push).
+      - name: Check LaTeX (changed sources and their built pages)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          FULL_CHECK: ${{ inputs.full_check }}
+        run: |
+          full=0
+          base=""
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$FULL_CHECK" = "true" ]; then
+            full=1
+          elif [ "$EVENT_NAME" = "push" ] && [ -n "$BEFORE_SHA" ] && ! echo "$BEFORE_SHA" | grep -Eq '^0+$'; then
+            git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null || true
+            if git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+              base="$BEFORE_SHA"
+            else
+              echo "::notice::Previous commit $BEFORE_SHA is not available (force push?): running the full check"
+              full=1
+            fi
+          fi
+          if [ "$full" = 0 ] && [ -z "$base" ]; then
+            if git rev-parse -q --verify HEAD~1 >/dev/null; then
+              base="HEAD~1"
+            else
+              echo "::notice::No parent commit: running the full check"
+              full=1
+            fi
+          fi
+          if [ "$full" = 0 ]; then
+            git -c core.quotepath=off diff --name-only --diff-filter=ACMR "$base" "$GITHUB_SHA" > "$RUNNER_TEMP/changed_all.txt"
+            if grep -Eq '^(_plugins/inline_math_escape\.rb|_includes/head\.html|_config(\.cloudflare)?\.yml|\.latexcheckignore)$' "$RUNNER_TEMP/changed_all.txt"; then
+              echo "::notice::The math configuration or the math escape plugin changed: running the full check"
+              full=1
+            fi
+          fi
+          if [ "$full" = 1 ]; then
+            python3 tools/check_latex.py --root . --site _site --quiet
+            exit $?
+          fi
+          grep -E '\.(md|markdown)$' "$RUNNER_TEMP/changed_all.txt" > "$RUNNER_TEMP/changed_md.txt" || true
+          n=$(wc -l < "$RUNNER_TEMP/changed_md.txt" | tr -d ' ')
+          if [ "$n" = "0" ]; then
+            echo "No markdown files were added or changed between $base and $GITHUB_SHA: nothing to check (0 errors)."
+            exit 0
+          fi
+          echo "Checking $n added/changed markdown file(s) since $base:"
+          head -40 "$RUNNER_TEMP/changed_md.txt"
+          python3 tools/check_latex.py --root . --site _site --quiet --files-from "$RUNNER_TEMP/changed_md.txt"
 
       - name: Check file sizes (Cloudflare Pages limit is 25 MiB per file)
         run: |

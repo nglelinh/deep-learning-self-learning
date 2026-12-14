@@ -8,6 +8,9 @@ Usage (from a repo root):
   python3 tools/check_latex.py --py            # also scan .py generators for non-raw "\\theta" strings
   python3 tools/check_latex.py --fix           # safe auto-fix: bare | in inline math -> \\vert (see PIPE)
   options: --root DIR  --warn-only (never exit 1)  --quiet (errors only)  --max N (limit lines printed)
+  incremental (CI): --files a.md b.md ... | --files-from LIST.txt   check ONLY these markdown sources and, with --site,
+                 only the built pages they produce (found via --source-map, default <root>/.jekyll-cache/source_map.json
+                 written by _plugins/site_indexes.rb; else the front matter permalink, else the default path).
 
 Exit code 1 when there is at least one ERROR (warnings never fail).
 
@@ -615,11 +618,37 @@ def scan_html(path, rel, out, site_dir='.'):
         k = text.find(ctx[:15]) if ctx[:15] else -1
         add('ERROR', 'H-RAW', k if k >= 0 else 0, 'TeX command outside math %r near: %s' % (m.group(0), re.sub(r'\s+', ' ', ctx)))
 
+def built_pages_for(rel_md, root, site_dir, source_map):
+    """Built .html files (absolute paths) produced by the markdown source rel_md (path relative to root)."""
+    cands = []
+    if rel_md in source_map: cands.append(source_map[rel_md])
+    else:
+        try:
+            txt = open(os.path.join(root, rel_md), encoding='utf8', errors='replace').read()
+            front = txt[:split_front(txt)[0]]
+        except Exception: front = ''
+        m = re.search(r'^permalink:\s*[\'"]?([^\'"\n#]+?)[\'"]?\s*$', front, re.M)
+        if m and m.group(1).startswith('/'):
+            u = m.group(1).strip().lstrip('/')
+            cands.append(u if u.endswith('.html') else os.path.join(u, 'index.html'))
+        else:
+            base = re.sub(r'\.(md|markdown)$', '', rel_md)
+            cands += [base + '.html', os.path.join(base, 'index.html')]
+            if os.path.basename(base) == 'index': cands.append(base + '.html')
+    out = []
+    for c in cands:
+        fp = os.path.join(site_dir, c.lstrip('/'))
+        if fp.endswith('.html') and os.path.isfile(fp) and fp not in out: out.append(fp)
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.'); ap.add_argument('--site'); ap.add_argument('--no-src', action='store_true')
     ap.add_argument('--py', action='store_true'); ap.add_argument('--fix', action='store_true')
     ap.add_argument('--warn-only', action='store_true'); ap.add_argument('--quiet', action='store_true'); ap.add_argument('--max', type=int, default=0)
+    ap.add_argument('--files', nargs='*', help='check only these markdown files (and their built pages with --site)')
+    ap.add_argument('--files-from', help='file with one repo-relative markdown path per line (incremental check)')
+    ap.add_argument('--source-map', help='JSON map source .md -> built .html relative to --site (default <root>/.jekyll-cache/source_map.json)')
     a = ap.parse_args()
     root = os.path.abspath(a.root); out = Out(a.quiet, a.max)
     has_plugin = os.path.exists(os.path.join(root, '_plugins', 'inline_math_escape.rb'))
@@ -630,6 +659,40 @@ def main():
     ip = os.path.join(root, '.latexcheckignore')
     if os.path.exists(ip):
         ignore = [l.strip().rstrip('/') for l in open(ip, encoding='utf-8') if l.strip() and not l.startswith('#')]
+    incremental = a.files is not None or a.files_from is not None
+    if incremental:
+        chosen = list(a.files or [])
+        if a.files_from:
+            chosen += [l.strip() for l in open(a.files_from, encoding='utf-8') if l.strip()]
+        sel = []
+        for c in chosen:
+            rel = os.path.relpath(os.path.join(root, c), root)
+            parts = rel.split(os.sep)
+            if not rel.endswith(('.md', '.markdown')) or not os.path.isfile(os.path.join(root, rel)): continue
+            if any(x in SKIP_DIRS or x.startswith('.') for x in parts[:-1]): continue
+            if any(rel == i or rel.startswith(i + '/') for i in ignore): continue
+            if rel not in sel: sel.append(rel)
+        print('INCREMENTAL: %d markdown file(s) to check' % len(sel))
+        if not a.no_src:
+            for rel in sel:
+                if a.fix: fix_ctrl(os.path.join(root, rel), rel); fix_delims(os.path.join(root, rel), rel)
+                scan_markdown(os.path.join(root, rel), rel, out, has_plugin, a.fix, has_single)
+        if a.site:
+            sd = os.path.join(root, a.site) if not os.path.isabs(a.site) else a.site
+            mp = a.source_map or os.path.join(root, '.jekyll-cache', 'source_map.json')
+            smap = {}
+            if os.path.exists(mp):
+                import json
+                try: smap = json.load(open(mp, encoding='utf-8'))
+                except Exception: smap = {}
+            nhtml = 0; missing = 0
+            for rel in sel:
+                pages = built_pages_for(rel, root, sd, smap)
+                if not pages: missing += 1; print('NOTE no built page found for %s (skipped; not published?)' % rel); continue
+                for fp in pages: scan_html(fp, os.path.relpath(fp, sd), out, sd); nhtml += 1
+            print('INCREMENTAL: %d built page(s) checked, %d source(s) without a built page' % (nhtml, missing))
+        print('SUMMARY errors=%d warnings=%d %s' % (out.err, out.warn, ' '.join('%s=%d' % (c, n) for (l, c), n in sorted(out.codes.items()))))
+        sys.exit(1 if (out.err and not a.warn_only) else 0)
     if not a.no_src:
         for dp, dn, fn in os.walk(root):
             dn[:] = [d for d in dn if d not in SKIP_DIRS and not d.startswith('.')
