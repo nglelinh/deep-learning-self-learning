@@ -2,9 +2,11 @@
 // sets the signed session cookie (HttpOnly) plus the readable flag + display-name cookies used by the
 // page gate script, and returns the visitor to the page they came from.
 import config from '../_lib/config.js';
+import { recordLogin } from '../_lib/logins.js';
 import { MEZON_TOKEN_URL, MEZON_USERINFO_URL, TX_COOKIE, cookie, getCookie, isConfigured, notConfigured, redirect, redirectUri, safeReturnPath, sessionTtl, signToken, unseal } from '../_lib/mezon.js';
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;
   if (!isConfigured(env)) return notConfigured();
   const url = new URL(request.url);
   const clearTx = cookie(request, TX_COOKIE, '', { path: '/auth', maxAge: 0 });
@@ -43,6 +45,10 @@ export async function onRequestGet({ request, env }) {
   const info = await infoRes.json();
   // Docs: key users on user_id (never mezon_id). Email is deliberately NOT stored.
   if (!info.user_id) return fail('userinfo_failed');
+
+  // Remember who logged in (best effort, never blocks login).
+  const rec = recordLogin(env, request, info);
+  if (typeof context.waitUntil === 'function') context.waitUntil(rec); else await rec;
 
   const now = Math.floor(Date.now() / 1000);
   const ttl = sessionTtl(env);
