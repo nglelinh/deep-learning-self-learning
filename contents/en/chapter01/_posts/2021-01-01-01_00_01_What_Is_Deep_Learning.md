@@ -208,3 +208,4 @@ Some figures in this lesson are screenshots from the following videos (Machine L
 
 - **xem trước** [But what is a neural network? &#124; Deep learning chapter 1](https://www.youtube.com/watch?v=aircAruvnKk) — 3Blue1Brown, English. Layered neurons as a function approximator are the definition this lesson builds.
 - [The Essential Main Ideas of Neural Networks](https://www.youtube.com/watch?v=CqOfi41LfDw) — StatQuest with Josh Starmer, English. A slower pass over the same nodes, weights, and squiggle-fitting idea, with every quantity labeled.
+- [How AI Actually Works](https://www.facebook.com/61580788710455/videos/how-ai-actually-works/1524347006279994/): a short explanation of how AI and neural networks work.
