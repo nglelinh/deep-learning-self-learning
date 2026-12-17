@@ -149,3 +149,68 @@ test('page gate include: checks mz_auth/mz_open and sends others to the login pa
   assert.match(inc, /html\.mz-gate body\{display:none/);
   assert.match(readFileSync(new URL('_includes/head.html', ROOT), 'utf8'), /\{% include mezon-gate\.html %\}/);
 });
+
+// ---- return-to-page and "never show Login again" ----
+
+test('return path: the login page itself is never a return target (no loop)', () => {
+  for (const p of ['/login/', '/login', '/login/?next=/x', '/auth/login']) assert.equal(safeReturnPath(p), '/', p);
+  assert.equal(safeReturnPath('/loginfo/page'), '/loginfo/page');
+});
+
+test('login: "next" is kept through Mezon and callback sends the visitor back to it', async () => {
+  const res = await login({ request: req('/auth/login?next=' + encodeURIComponent('/lessons/a/b?x=1#y')), env });
+  assert.equal(res.status, 302);
+  assert.match(res.headers.get('Location'), /^https:\/\/oauth2\.mezon\.ai\//);
+  const auth = new URL(res.headers.get('Location'));
+  const tx = res.headers.get('Set-Cookie').split(';')[0];
+  mockMezon([]);
+  const cb = await callback({ request: req('/auth/callback?code=CODE&state=' + auth.searchParams.get('state'), { headers: { Cookie: tx } }), env });
+  assert.equal(cb.status, 302);
+  assert.equal(cb.headers.get('Location'), '/lessons/a/b?x=1');
+});
+
+test('login: no next, an unsafe next or the login page falls back to the homepage', async () => {
+  for (const q of ['', '?next=https://evil.example/', '?next=//evil.example', '?next=/login/', '?return=javascript:1']) {
+    const res = await login({ request: req('/auth/login' + q), env });
+    const auth = new URL(res.headers.get('Location'));
+    const tx = res.headers.get('Set-Cookie').split(';')[0];
+    mockMezon([]);
+    const cb = await callback({ request: req('/auth/callback?code=C&state=' + auth.searchParams.get('state'), { headers: { Cookie: tx } }), env });
+    assert.equal(cb.headers.get('Location'), '/', q);
+  }
+});
+
+test('login: the old "return" parameter still works, "next" wins when both are given', async () => {
+  const one = await login({ request: req('/auth/login?return=/old/'), env });
+  const two = await login({ request: req('/auth/login?return=/old/&next=/new/'), env });
+  for (const [res, want] of [[one, '/old/'], [two, '/new/']]) {
+    const auth = new URL(res.headers.get('Location'));
+    const tx = res.headers.get('Set-Cookie').split(';')[0];
+    mockMezon([]);
+    const cb = await callback({ request: req('/auth/callback?code=C&state=' + auth.searchParams.get('state'), { headers: { Cookie: tx } }), env });
+    assert.equal(cb.headers.get('Location'), want);
+  }
+});
+
+test('login: a visitor who is already logged in skips Mezon and goes straight back', async () => {
+  const { session } = await fullLogin();
+  const res = await login({ request: req('/auth/login?next=/lessons/x/', { headers: { Cookie: session } }), env });
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('Location'), '/lessons/x/');
+  const c = res.headers.getSetCookie();
+  assert.ok(c.some((x) => x.startsWith('mz_auth=1;')));
+  assert.ok(!c.some((x) => x.startsWith('mz_tx=')), 'no new login transaction');
+  const home = await login({ request: req('/auth/login?next=/login/', { headers: { Cookie: session } }), env });
+  assert.equal(home.headers.get('Location'), '/');
+});
+
+test('login page + gate: logged-in visitors are redirected before the screen shows', () => {
+  const gate = readFileSync(new URL('_includes/mezon-gate.html', ROOT), 'utf8');
+  assert.match(gate, /\?next='\+encodeURIComponent\(l\.pathname\+l\.search\)/);
+  assert.match(gate, /mz-checking/);
+  assert.match(gate, /l\.replace\(n\)/);
+  const js = readFileSync(new URL('public/js/mezon-login.js', ROOT), 'utf8');
+  assert.match(js, /params\.get\('next'\)/);
+  assert.match(js, /\/auth\/login\?next=/);
+  assert.match(js, /onLoginPage && loggedIn/);
+});

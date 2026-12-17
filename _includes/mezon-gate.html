@@ -4,7 +4,7 @@
   Public pages are decided here at build time from _config.yml -> mezon_login.public_paths
   (page.url; a trailing * matches a prefix), the login page, and front matter `mezon_public: true`.
   On every other page: no `mz_auth=1` cookie (set by /auth/callback) -> hide the page and go to the
-  login page with ?return=<this path+query>. `mz_open=1` is set by the login page when the site has
+  login page with ?next=<this path+query> (the login page also accepts the older ?return=). `mz_open=1` is set by the login page when the site has
   no Mezon secrets configured, which keeps the site open as before.
   This is a convenience gate: anyone with a direct link and JS turned off can still read the page.
 {%- endcomment -%}
@@ -30,6 +30,10 @@
   {%- endunless -%}
   {%- unless mz_public %}
   <style>html.mz-gate body{display:none!important}</style>
-  <script>(function(d,l){window.MEZON_GATED=true;if(/(?:^|;\s*)mz_(?:auth|open)=1(?:;|$)/.test(d.cookie))return;d.documentElement.className+=' mz-gate';l.replace({{ mz_login_page | relative_url | jsonify }}+'?return='+encodeURIComponent(l.pathname+l.search));})(document,location);</script>
+  <script>(function(d,l){window.MEZON_GATED=true;if(/(?:^|;\s*)mz_(?:auth|open)=1(?:;|$)/.test(d.cookie))return;d.documentElement.className+=' mz-gate';l.replace({{ mz_login_page | relative_url | jsonify }}+'?next='+encodeURIComponent(l.pathname+l.search));})(document,location);</script>
   {%- endunless -%}
+  {%- if page.url == mz_login_page %}
+  <style>html.mz-checking body{visibility:hidden}</style>
+  <script>(function(d,l){var p=new URLSearchParams(l.search);if(p.get('error'))return;var n=p.get('next')||p.get('return')||'/';if(n.charAt(0)!=='/'||n.charAt(1)==='/'||n.charAt(1)==='\\'||n.indexOf('/auth/')===0||/^\/login\/?(?:[?#]|$)/.test(n))n='/';d.documentElement.className+=' mz-checking';if(/(?:^|;\s*)mz_(?:auth|open)=1(?:;|$)/.test(d.cookie))l.replace(n);})(document,location);</script>
+  {%- endif -%}
 {%- endif -%}

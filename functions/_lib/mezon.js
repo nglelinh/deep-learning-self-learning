@@ -119,11 +119,16 @@ export function safeReturnPath(value) {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return '/';
   try {
     const u = new URL(value, 'https://placeholder.invalid');
-    if (u.origin !== 'https://placeholder.invalid' || u.pathname.startsWith('/auth/')) return '/';
+    if (u.origin !== 'https://placeholder.invalid' || u.pathname.startsWith('/auth/') || /^\/login\/?$/.test(u.pathname)) return '/';
     return u.pathname + u.search;
   } catch (e) {
     return '/';
   }
+}
+
+// "next" (or the older "return") query parameter -> safe path, "/" when missing or unsafe.
+export function returnParam(url) {
+  return safeReturnPath(url.searchParams.get('next') || url.searchParams.get('return'));
 }
 
 export async function readSession(request, env) {

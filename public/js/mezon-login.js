@@ -7,7 +7,7 @@
  *
  *   header       -> name from sessionStorage (filled by one GET /auth/me per browser session)
  *                   or from mz_name; login button when mz_auth is missing
- *   click login  -> /auth/login?return=<this page>
+ *   click login  -> /auth/login?next=<this page>
  *   click logout -> POST /auth/logout, clear the readable cookies + cache, reload
  *   /login/ page -> one GET /auth/me: an older session without mz_auth gets it back; a site without
  *                   Mezon secrets sets mz_open=1 (site stays open, like before); then back to ?return=
@@ -45,10 +45,10 @@
     try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(user)); } catch (e) { /* private mode */ }
   }
   function safePath(p) {
-    return typeof p === 'string' && p.charAt(0) === '/' && p.charAt(1) !== '/' && p.charAt(1) !== '\\' && p.indexOf('/auth/') !== 0 ? p : '/';
+    return typeof p === 'string' && p.charAt(0) === '/' && p.charAt(1) !== '/' && p.charAt(1) !== '\\' && p.indexOf('/auth/') !== 0 && !/^\/login\/?(?:[?#]|$)/.test(p) ? p : '/';
   }
   function loginUrl(returnPath) {
-    return authBase + '/auth/login?return=' + encodeURIComponent(returnPath);
+    return authBase + '/auth/login?next=' + encodeURIComponent(returnPath);
   }
   function here() {
     return window.location.pathname + window.location.search;
@@ -65,26 +65,39 @@
 
   // Login page helpers (work even without the header widget).
   var params = new URLSearchParams(window.location.search);
-  var back = safePath(params.get('return') || '/');
+  var back = safePath(params.get('next') || params.get('return') || '/');
   var loginLinks = document.querySelectorAll('[data-mezon-login-link]');
   Array.prototype.forEach.call(loginLinks, function (a) { a.setAttribute('href', loginUrl(back)); });
   if (params.get('error')) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-mezon-login-error]'), function (el) { el.hidden = false; });
   }
-  if (loginLinks.length && !loggedIn && !params.get('error')) {
-    fetchMe().then(function (data) {
-      if (!data) return;
-      if (data.configured === false) {
-        setCookie('mz_open', '1', 86400);
-        window.location.replace(back);
-      } else if (data.user) {
-        var left = Math.max(60, (data.user.expires_at || 0) - Math.floor(Date.now() / 1000));
-        setCookie('mz_auth', '1', left);
-        setCookie('mz_name', encodeURIComponent(data.user.name || data.user.username || ''), left);
-        writeCache(data.user);
-        window.location.replace(back);
-      }
-    });
+  // Login page: never leave a logged-in visitor on the login screen. The inline script in
+  // _includes/mezon-gate.html hides the page (html.mz-checking) and, with the mz_auth flag, has
+  // already sent the visitor back; this is the backup, plus the check for a session whose flag cookie is missing.
+  function reveal() { document.documentElement.classList.remove('mz-checking'); }
+  var onLoginPage = loginLinks.length > 0;
+  if (onLoginPage) {
+    setTimeout(reveal, 2500);
+    if (params.get('error')) {
+      reveal();
+    } else if (onLoginPage && loggedIn) {
+      window.location.replace(back);
+    } else {
+      fetchMe().then(function (data) {
+        if (data && data.configured === false) {
+          setCookie('mz_open', '1', 86400);
+          window.location.replace(back);
+        } else if (data && data.user) {
+          var left = Math.max(60, (data.user.expires_at || 0) - Math.floor(Date.now() / 1000));
+          setCookie('mz_auth', '1', left);
+          setCookie('mz_name', encodeURIComponent(data.user.name || data.user.username || ''), left);
+          writeCache(data.user);
+          window.location.replace(back);
+        } else {
+          reveal();
+        }
+      });
+    }
   }
 
   if (!root) return;
@@ -144,7 +157,7 @@
     if (data.configured === false) return;
     // The flag cookie outlived the real session (expired or the secret changed): log in again.
     clearLocal();
-    if (window.MEZON_GATED) window.location.replace('/login/?return=' + encodeURIComponent(here()));
+    if (window.MEZON_GATED) window.location.replace('/login/?next=' + encodeURIComponent(here()));
     else render(null);
   });
 })();
