@@ -16,6 +16,19 @@ This course provides a complete learning path from neural network basics to cutt
 - **Modern architectures** including Transformers and attention mechanisms
 - **Optional interview practice track** mapped to Kashani & Ivry, *Deep Learning Interviews* ([arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) — original prompts only; start at lesson **01-98**
 
+## 🧪 Hands-On Debugging Labs (`labs/`)
+
+Want to understand every major Deep Learning architecture by running and stepping through the code in a debugger? Start with **[`labs/README.md`](labs/README.md)** (or lesson **01-97**):
+
+- **12 self-contained pure NumPy + Matplotlib labs** — zero PyTorch/GPU setup friction
+- Covers **Perceptron & MLP**, **Mini-Autograd**, **Optimizers & Dropout**, **CNN**, **ResNet & Norm**, **RNN/BPTT**, **LSTM & GRU**, **Attention**, **Mini-GPT Transformer**, **AE & VAE**, **GAN**, and **GNN + Diffusion**
+- Every lab includes Vietnamese explanations, tensor-shape traces, VS Code breakpoint guides, numerical gradient checks, and diagnostic plots
+
+```bash
+pip install -r labs/requirements.txt
+python3 labs/run_all.py
+```
+
 ## 📚 Course Structure
 
 ### Part I: Foundations (Chapters 00-03)
