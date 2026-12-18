@@ -20,13 +20,14 @@ This course provides a complete learning path from neural network basics to cutt
 
 Want to understand every major Deep Learning architecture by running and stepping through the code in a debugger? Start with **[`labs/README.md`](labs/README.md)** (or lesson **01-97**):
 
-- **12 self-contained pure NumPy + Matplotlib labs** — zero PyTorch/GPU setup friction
+- **12 self-contained pure NumPy + Matplotlib labs** (`lab.ipynb` interactive notebooks + `run.py` debugger scripts) — zero PyTorch/GPU setup friction
 - Covers **Perceptron & MLP**, **Mini-Autograd**, **Optimizers & Dropout**, **CNN**, **ResNet & Norm**, **RNN/BPTT**, **LSTM & GRU**, **Attention**, **Mini-GPT Transformer**, **AE & VAE**, **GAN**, and **GNN + Diffusion**
 - Every lab includes Vietnamese explanations, tensor-shape traces, VS Code breakpoint guides, numerical gradient checks, and diagnostic plots
 
 ```bash
 pip install -r labs/requirements.txt
-python3 labs/run_all.py
+jupyter lab labs/          # Open interactive notebooks (lab.ipynb)
+python3 labs/run_all.py    # Run all 12 verification scripts
 ```
 
 ## 📚 Course Structure

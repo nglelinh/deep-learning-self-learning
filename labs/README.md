@@ -20,7 +20,11 @@ python3 labs/run_all.py   # Chạy kiểm tra toàn bộ 12 bài cùng lúc
 ### Thứ 7 — Nền tảng, Tối ưu, Thị giác & Chuỗi thời gian
 | Bài Lab | Kiến trúc / Khái niệm | Liên kết khóa học | Lệnh chạy |
 | :--- | :--- | :--- | :--- |
-| **[Lab 01](01_perceptron_and_mlp/README.md)** | Perceptron vs MLP 2 lớp (XOR & Decision Boundary) | Chương 02 | `python3 labs/01_perceptron_and_mlp/run.py` |
+| **[Lab 01](01_perceptron_and_mlp/README.md)** | Perceptron vs MLP 2 lớp (XOR & Decision Boundary) | Chương 02 | `# Mở Notebook tương tác (khuyên dùng để vừa đọc vừa chạy từng cell & xem hình trực tiếp)
+jupyter lab labs/01_perceptron_and_mlp/lab.ipynb
+
+# Hoặc chạy script .py để đặt breakpoint debug sâu trong VS Code
+python3 labs/01_perceptron_and_mlp/run.py` |
 | **[Lab 02](02_autograd_and_backprop/README.md)** | Mini-Autograd Engine (DAG & Backpropagation) | Chương 03 | `python3 labs/02_autograd_and_backprop/run.py` |
 | **[Lab 03](03_optimizers_and_regularization/README.md)** | SGD, Momentum, RMSProp, Adam & L2 / Dropout | Chương 09–10 | `python3 labs/03_optimizers_and_regularization/run.py` |
 | **[Lab 04](04_cnn_from_scratch/README.md)** | CNN 2D từ đầu (`Conv2D`, `MaxPool2D`, Feature Maps) | Chương 04 | `python3 labs/04_cnn_from_scratch/run.py` |

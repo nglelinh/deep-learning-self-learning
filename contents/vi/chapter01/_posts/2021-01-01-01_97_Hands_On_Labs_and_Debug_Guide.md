@@ -28,12 +28,16 @@ pip install -r labs/requirements.txt
 # Chạy kiểm thử toàn bộ 12 bài lab (~18 giây)
 python3 labs/run_all.py
 
-# Hoặc chạy từng bài riêng lẻ để vừa học vừa debug
+# Mở Jupyter Notebook tương tác (vừa đọc công thức, vừa chạy từng cell & xem biểu đồ inline)
+jupyter lab labs/01_perceptron_and_mlp/lab.ipynb
+
+# Hoặc chạy script .py khi cần đặt breakpoint debug sâu trong VS Code
 python3 labs/01_perceptron_and_mlp/run.py
 ```
 
-Mỗi thư mục `labs/XX_*/` gồm đúng 3 thành phần:
+Mỗi thư mục `labs/XX_*/` gồm 4 thành phần:
 - `README.md`: giải thích trực quan, sơ đồ kích thước tensor, **điểm đặt breakpoint gợi ý** và các thí nghiệm nhỏ nên thử sửa.
+- `lab.ipynb`: Jupyter Notebook tương tác chia sẵn theo từng cell (kèm giải thích, đầu ra và hình vẽ inline) — khuyên dùng khi học lần đầu.
 - `run.py`: mã nguồn NumPy tự chứa, có sẵn kiểm tra đạo hàm số (`assert rel_err < 1e-6`) và tự động vẽ hình minh họa.
 - `outputs/*.png`: biểu đồ trực quan (ranh giới quyết định, dòng chảy gradient, bản đồ đặc trưng CNN, ma trận Attention, phân bố sinh dữ liệu GAN/Diffusion...).
 

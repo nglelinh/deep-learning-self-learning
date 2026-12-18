@@ -28,12 +28,16 @@ pip install -r labs/requirements.txt
 # Run the full 12-lab verification suite (~18 seconds)
 python3 labs/run_all.py
 
-# Or run any individual lab to study and debug step-by-step
+# Launch interactive Jupyter Notebooks (equations, step-by-step cells & inline plots)
+jupyter lab labs/01_perceptron_and_mlp/lab.ipynb
+
+# Or run/debug the standalone .py script in VS Code
 python3 labs/01_perceptron_and_mlp/run.py
 ```
 
-Each `labs/XX_*/` folder contains three self-contained pieces:
+Each `labs/XX_*/` folder contains four self-contained pieces:
 - `README.md`: intuitive walkthrough, tensor-shape diagram, **recommended breakpoint locations**, and controlled mini-experiments.
+- `lab.ipynb`: interactive Jupyter Notebook organized into digestible cells with pre-rendered outputs and inline plots.
 - `run.py`: standalone NumPy implementation with numerical gradient checks (`assert rel_err < 1e-6`) and automatic Matplotlib visualizations.
 - `outputs/*.png`: diagnostic figures (XOR decision boundaries, gradient flow across depth/time, CNN feature maps, attention heatmaps, generative distributions).
 
