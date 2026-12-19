@@ -61,6 +61,8 @@ mezon_login:
   # a trailing * matches a prefix (e.g. "/contents/en/free/*"). The login page is always public, home-page
   # pagination follows "/", and a page can also set `mezon_public: true` in its front matter.
   public_paths: ["/", "/index.html", "/404.html"]
+  # Option B SEO: keep chapter/index pages public while gating individual lessons.
+  public_chapters: true
 
 exclude:
   - functions

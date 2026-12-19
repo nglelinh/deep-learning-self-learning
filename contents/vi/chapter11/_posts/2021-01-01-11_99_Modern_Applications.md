@@ -32,7 +32,7 @@ Xét một giá trị điểm ảnh (đã chuẩn hóa) $$x_0 = 0{,}8$$ và mộ
    - Vận tốc mục tiêu không đổi dọc đường thẳng: $$u_t = x_1 - x_0^{\text{nhiễu}} = 0{,}8 - (-0{,}5) = 1{,}3$$.
    - Khi suy luận bằng 2 bước Euler ($$\Delta t = 0{,}5$$) với vận tốc chuẩn $$v = 1{,}3$$: $$-0{,}5 \xrightarrow{+0{,}65} 0{,}15 \xrightarrow{+0{,}65} 0{,}80$$ — chạm đúng ảnh thật chỉ sau 2 bước vì quỹ đạo là đường thẳng!
 
-# Tùy chọn: Mô hình sinh sau GAN — Khuếch tán và Flow Matching
+## Tùy chọn: Mô hình sinh sau GAN — Khuếch tán và Flow Matching
 
 > Bài này mang tính **tùy chọn**, **không** thay thế phần nền tảng về hàm hợp lý, MLE và đánh giá mô hình của chương, cũng **không** thay thế các chương về VAE hay GAN. Nội dung ghi nhận sự chuyển dịch lớn giai đoạn 2022–2026: **mô hình khuếch tán dựa trên score** và **flow matching** đã trở thành lựa chọn mặc định cho sinh ảnh, sau đó mở rộng sang video và âm thanh.
 

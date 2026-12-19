@@ -33,7 +33,7 @@ Suppose a 2D data point is $$x_1 = (4.0, 2.0)$$, sampled noise is $$x_0 = (0.0, 
    $$x_{0.50} = x_{0.25} + \Delta t \cdot v_\theta(x_{0.25}, 0.25) = (1.0, -1.0) + 0.25(3.5, 4.5) = (1.875,\; 0.125).$$
 5. **Takeaway**: Unlike GANs, training reduces to simple regression on straight velocity vectors, and because the true path is linear, even coarse Euler steps stay close to the exact trajectory.
 
-# Optional: generative modeling after GANs — diffusion and flow matching
+## Optional: generative modeling after GANs — diffusion and flow matching
 
 > This lesson is **optional**. It does **not** replace the likelihood / MLE / evaluation fundamentals in this chapter, and it does **not** steal the VAE or GAN chapters. It records the 2022–2026 shift: **score-based diffusion** and **flow matching** became the default generative families for images (and then video/audio).
 

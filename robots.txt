@@ -1,4 +1,8 @@
+---
+layout: null
+---
 User-agent: *
 Allow: /
+Disallow: /login/
 
-Sitemap: https://---.github.io/sitemap.xml
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml

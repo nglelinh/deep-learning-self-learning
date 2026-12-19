@@ -957,3 +957,20 @@
 }
 html[lang="en"] .textbook-lesson figcaption::before { content: "Figure " counter(tb-figure) ": "; }
 html[lang="en"] .textbook-figure-caption::before { content: "Figure "; }
+
+.seo-breadcrumb {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.seo-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+.seo-breadcrumb a:hover {
+  text-decoration: underline;
+}

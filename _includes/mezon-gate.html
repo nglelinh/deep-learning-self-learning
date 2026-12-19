@@ -2,9 +2,10 @@
   Client-side page gate for "Login with Mezon" (no Pages Function runs for pages; see MEZON_LOGIN.md).
   Included at the top of <head>. Renders nothing unless mezon_login.enabled (the Cloudflare build).
   Public pages are decided here at build time from _config.yml -> mezon_login.public_paths
-  (page.url; a trailing * matches a prefix), the login page, and front matter `mezon_public: true`.
-  On every other page: no `mz_auth=1` cookie (set by /auth/callback) -> hide the page and go to the
-  login page with ?next=<this path+query> (the login page also accepts the older ?return=). `mz_open=1` is set by the login page when the site has
+  (page.url; a trailing * matches a prefix), chapter index pages (when public_chapters is not false),
+  the login page, and front matter mezon_public: true.
+  On every other page: no mz_auth=1 cookie (set by /auth/callback) -> hide the page and go to the
+  login page with ?next=<this path+query> (the login page also accepts the older ?return=). mz_open=1 is set by the login page when the site has
   no Mezon secrets configured, which keeps the site open as before.
   This is a convenience gate: anyone with a direct link and JS turned off can still read the page.
 {%- endcomment -%}
@@ -13,6 +14,7 @@
   {%- assign mz_login_page = mz_cfg.login_page | default: '/login/' -%}
   {%- assign mz_public = false -%}
   {%- if page.mezon_public or page.url == mz_login_page -%}{%- assign mz_public = true -%}{%- endif -%}
+  {%- if mz_cfg.public_chapters != false and page.chapter and page.collection == nil -%}{%- assign mz_public = true -%}{%- endif -%}
   {%- comment -%} Home page pagination (/page2/ ...) follows the home page. {%- endcomment -%}
   {%- if paginator.page and mz_cfg.public_paths contains '/' -%}{%- assign mz_public = true -%}{%- endif -%}
   {%- unless mz_public -%}
