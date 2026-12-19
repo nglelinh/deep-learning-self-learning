@@ -23,7 +23,7 @@ Nếu một xét nghiệm y khoa AI có độ chính xác 99% báo bạn dương
    Hai biến cố độc lập thỏa $$P(A \cap B) = P(A)P(B)$$. Trong huấn luyện mạng nơ-ron, giả định các mẫu dữ liệu độc lập cho phép tách tích xác suất toàn tập thành tổng các log-loss riêng lẻ.
 
 4. **Định lý Xác suất Toàn phần (Law of Total Probability)**:
-   Tính xác suất biên $$P(A) = \sum_i P(A \mid B_i)P(B_i)$$ bằng cách cộng theo từng kịch bản—phần chính của cơ chế biên hóa biến ẩn (*latent variables*) trong mô hình sinh.
+   Tính xác suất biên $$P(A) = \sum_i P(A \mid B_i)P(B_i)$$ bằng cách cộng theo từng trường hợp—phần chính của cơ chế biên hóa biến ẩn (*latent variables*) trong mô hình sinh.
 
 ### Giải thích: Giải tay nghịch lý chẩn đoán bệnh hiếm bằng Định lý Bayes
 

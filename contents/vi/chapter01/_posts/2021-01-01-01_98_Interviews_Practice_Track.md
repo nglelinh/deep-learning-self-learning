@@ -21,7 +21,7 @@ Chuẩn bị phỏng vấn Deep Learning mà chỉ học tủ danh sách câu h�
    Tính kích thước đầu ra tầng tích chập (Conv2D), so sánh BatchNorm vs. LayerNorm, giải thích cơ chế Scaled Dot-Product Attention $$\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}$$ và lý do chia cho $$\sqrt{d_k}$$.
 
 3. **Gỡ lỗi Huấn luyện & Thực chiến (Training & Debugging)**:
-   Chẩn đoán các kịch bản quen thuộc: train loss giảm nhưng val loss tăng (overfitting), cả hai cùng cao (underfitting/bug), loss bất ngờ vọt lên `NaN` (learning rate cao hoặc chia 0).
+   Chẩn đoán các trường hợp quen thuộc: train loss giảm nhưng val loss tăng (overfitting), cả hai cùng cao (underfitting/bug), loss bất ngờ vọt lên `NaN` (learning rate cao hoặc chia 0).
 
 4. **Thiết kế Hệ thống ML (ML System Design)**:
    Biết chọn metric kinh doanh và metric mô hình, xử lý mất cân bằng dữ liệu, trôi phân phối (*data drift*) và tối ưu độ trễ suy luận (*latency/throughput*).

@@ -86,7 +86,7 @@ transform_train = transforms.Compose([
     transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])  # Thống kê ImageNet
 ])
 
-# Mô phỏng kịch bản dữ liệu hạn chế: chỉ dùng 1000 ảnh huấn luyện
+# Mô phỏng trường hợp dữ liệu hạn chế: chỉ dùng 1000 ảnh huấn luyện
 full_dataset = datasets.CIFAR10('./data', train=True, download=True, transform=transform_train)
 
 # Lấy tập con để mô phỏng dữ liệu hạn chế

@@ -227,7 +227,7 @@ Khái niệm dãy và giới hạn trên tập hợp là công cụ cần thiế
 ### 5. Phép toán tập hợp trong biểu diễn bài toán
 
 - **Giao:** xác định tập các điểm thỏa mãn đồng thời nhiều ràng buộc.
-- **Hợp:** gộp các miền khả thi từ nhiều kịch bản khác nhau.
+- **Hợp:** gộp các miền khả thi từ nhiều trường hợp khác nhau.
 - **Phần bù:** xác định miền không khả thi.
 
 **Ví dụ:** Trong quy hoạch tuyến tính, miền khả thi có dạng:

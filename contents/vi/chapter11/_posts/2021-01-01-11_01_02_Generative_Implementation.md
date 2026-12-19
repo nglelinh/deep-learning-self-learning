@@ -23,9 +23,9 @@ categories:
 Giả sử 8 tâm cụm nằm trên vòng tròn bán kính $$R = 2{,}0$$ tại các góc $$\theta_k = \frac{2\pi k}{8}$$ ($$k = 0,\dots,7$$), mỗi cụm có độ lệch chuẩn $$\sigma = 0{,}1$$. Ta rút $$N = 800$$ mẫu từ mô hình và gán mỗi mẫu vào tâm gần nhất nếu khoảng cách Euclid $$d < 3\sigma = 0{,}3$$.
 
 1. **Kỳ vọng lý tưởng:** Mỗi cụm nhận khoảng $$800 / 8 = 100$$ mẫu ($$12{,}5\%$$), tỷ lệ mẫu hợp lệ (nằm trong bán kính $$0{,}3$$ quanh một tâm) đạt gần $$99\%$$.
-2. **Kịch bản GAN bị sụp đổ mode:** Giả sử đếm được số mẫu ở 8 cụm là `[390, 0, 0, 385, 0, 0, 0, 0]` và $$25$$ mẫu rơi ngoài bán kính $$0{,}3$$.
+2. **Trường hợp GAN bị sụp đổ mode:** Giả sử đếm được số mẫu ở 8 cụm là `[390, 0, 0, 385, 0, 0, 0, 0]` và $$25$$ mẫu rơi ngoài bán kính $$0{,}3$$.
    - **Độ phủ mode:** chỉ $$2/8 = 25\%$$ (thất bại nghiêm trọng dù $$775/800 = 96{,}9\%$$ mẫu trông "rất thật"!).
-3. **Kịch bản tự hồi quy đơn đỉnh:** Phủ được cả $$8/8$$ hướng nhưng có tới $$320/800 = 40\%$$ mẫu rơi vào khoảng trống giữa các cụm (chất lượng cao về độ phủ nhưng thấp về độ sắc nét). Con số đơn giản này cho thấy vì sao một chỉ số duy nhất không bao giờ đủ để đánh giá mô hình sinh.
+3. **Trường hợp tự hồi quy đơn đỉnh:** Phủ được cả $$8/8$$ hướng nhưng có tới $$320/800 = 40\%$$ mẫu rơi vào khoảng trống giữa các cụm (chất lượng cao về độ phủ nhưng thấp về độ sắc nét). Con số đơn giản này cho thấy vì sao một chỉ số duy nhất không bao giờ đủ để đánh giá mô hình sinh.
 
 Phần cài đặt mô hình sinh gồm hai bài:
 

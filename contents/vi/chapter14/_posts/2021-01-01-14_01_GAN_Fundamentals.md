@@ -18,7 +18,7 @@ Giữa ba đại gia mô hình sinh cổ điển — Autoregressive, VAE và GAN
 - **Các biến thể nền tảng:** Từ Vanilla GAN, DCGAN (tích chập), Conditional GAN (sinh theo nhãn lớp) đến WGAN-GP (ổn định hình học).
 - **Tiêu chuẩn chẩn đoán trực quan:** Luôn theo dõi lưới ảnh từ `fixed_noise` song song với đường cong loss để phát hiện sớm hiện tượng sụp đổ mode.
 
-### Giải thích: Đọc vị 3 kịch bản đường cong loss của $$D$$ và $$G$$ khi huấn luyện GAN
+### Giải thích: Đọc vị 3 trường hợp đường cong loss của $$D$$ và $$G$$ khi huấn luyện GAN
 
 Nhớ rằng tại điểm cân bằng lý tưởng $$D(x) = D(G(z)) = 0{,}5$$, ta có:
 - $$\mathcal{L}_D = -\ln(0{,}5) - \ln(0{,}5) = 2\ln 2 \approx 1{,}386$$ (hoặc $$0{,}693$$ nếu lấy trung bình hai phần).

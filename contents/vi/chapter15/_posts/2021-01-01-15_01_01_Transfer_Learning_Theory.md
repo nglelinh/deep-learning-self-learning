@@ -122,7 +122,7 @@ Trọng số tiền huấn luyện: $$w_{\text{pre}} = 0.523$$
 Gradient trên dữ liệu chim: $$\nabla w = 0.015$$  
 Trọng số sau cập nhật: $$w_{\text{fine}} = 0.523 - 0.0001 \times 0.015 = 0.5229985$$
 
-Những điều chỉnh rất nhỏ nhưng đồng loạt trên hàng nghìn trọng số giúp mạng chuyên biệt hóa dần cho bài toán mới mà không phá vỡ cấu trúc đặc trưng đã học từ ImageNet. Trong kịch bản minh họa 500 ảnh này, trích xuất đặc trưng có thể đạt quanh 85% độ chính xác và tinh chỉnh đạt quanh 92%, vượt xa mức khoảng 60% khi huấn luyện từ đầu.
+Những điều chỉnh rất nhỏ nhưng đồng loạt trên hàng nghìn trọng số giúp mạng chuyên biệt hóa dần cho bài toán mới mà không phá vỡ cấu trúc đặc trưng đã học từ ImageNet. Trong trường hợp minh họa 500 ảnh này, trích xuất đặc trưng có thể đạt quanh 85% độ chính xác và tinh chỉnh đạt quanh 92%, vượt xa mức khoảng 60% khi huấn luyện từ đầu.
 
 ## Video tham khảo
 
