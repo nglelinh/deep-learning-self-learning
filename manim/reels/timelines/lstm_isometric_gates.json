@@ -1,0 +1,8 @@
+{
+  "beat1_rnn_forget": 0.0,
+  "beat2_cell_conveyor": 8.5,
+  "beat3_three_gates": 17.0,
+  "beat4_3d_highway": 29.6,
+  "beat5_summary": 39.5,
+  "end": 49.0
+}

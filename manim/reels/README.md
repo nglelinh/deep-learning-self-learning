@@ -12,3 +12,7 @@
 | `resnet_isometric_skip.py` | `ResNetIsometricSkip` | `public/videos/reels/resnet-isometric-skip.mp4` | 53.3s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `04_02_02_02_VGG_ResNet_and_Evolution` (VI & EN) |
 | `dropout_isometric_ensemble.py` | `DropoutIsometricEnsemble` | `public/videos/reels/dropout-isometric-ensemble.mp4` | 48.8s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `09_01_01_Dropout_Theory` (VI & EN) |
 | `vae_isometric_latent.py` | `VAEIsometricLatent` | `public/videos/reels/vae-isometric-latent.mp4` | 54.6s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `13_01_01_VAE_Theory` (VI & EN) |
+| `lstm_isometric_gates.py` | `LSTMIsometricGates` | `public/videos/reels/lstm-isometric-gates.mp4` | 49.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `06_01_01_LSTM_Theory` (VI & EN) |
+| `gan_isometric_minimax.py` | `GANIsometricMinimax` | `public/videos/reels/gan-isometric-minimax.mp4` | 50.9s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `14_01_01_GAN_Theory` (VI & EN) |
+| `ssl_isometric_contrastive.py` | `SSLIsometricContrastive` | `public/videos/reels/ssl-isometric-contrastive.mp4` | 50.9s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `16_01_Self_Supervised_Learning` (VI & EN) |
+| `gnn_isometric_message.py` | `GNNIsometricMessage` | `public/videos/reels/gnn-isometric-message.mp4` | 52.7s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `22_01_GNN_Fundamentals` (VI & EN) |
