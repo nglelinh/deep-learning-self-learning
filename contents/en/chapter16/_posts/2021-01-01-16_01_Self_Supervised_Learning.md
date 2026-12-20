@@ -46,6 +46,14 @@ Understanding self-supervised learning deeply requires appreciating the pretext 
 
 ## 2. Mathematical Foundation
 
+### Short Video: Self-Supervised Contrastive Learning, InfoNCE & the 3D Unit Hypersphere
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/ssl-isometric-contrastive.mp4"></video>
+</div>
+
+51-second narrated visual walkthrough (Vietnamese voiceover): showing how self-supervised learning turns unlabeled images into augmented positive pairs, how InfoNCE pulls positives together while pushing batch negatives apart with temperature $$	au$$, and how Alignment + Uniformity on a 3D isometric unit hypersphere prevent representation collapse.
+
 ### Contrastive Learning
 
 Contrastive methods learn by distinguishing similar (positive) pairs from dissimilar (negative) pairs. Given anchor $$\mathbf{x}$$, positive $$\mathbf{x}^+$$ (augmented version of same image), and negatives $$\{\mathbf{x}_i^-\}$$ (different images):
