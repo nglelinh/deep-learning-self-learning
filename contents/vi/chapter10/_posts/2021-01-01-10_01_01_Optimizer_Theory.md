@@ -52,6 +52,14 @@ Tuy nhiên, dù các thuật toán ngày càng tinh vi, nguyên lý chính vẫn
 
 ## 2. Nền tảng toán học
 
+### Video ngắn: Trực giác Adam, AdamW & Cuộc đua trên Thung lũng 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/adamw-isometric-valley.mp4"></video>
+</div>
+
+Video dài 57 giây (có thuyết minh tiếng Việt): trực quan hóa nguyên nhân SGD dao động zíc zắc trên thung lũng hẹp có độ điều kiện lớn, cách Momentum $$m_t$$ làm mượt quán tính và Adam thêm phương sai bậc hai $$v_t$$ để tự cân chỉnh tốc độ học từng trục trên mặt cong 3D isometric, trước khi tách hẳn weight decay $$-\eta \lambda w$$ trong AdamW.
+
 Ta sẽ xây dựng cơ sở toán học của các bộ tối ưu nâng cao theo trình tự từ đơn giản đến phức tạp, bắt đầu từ momentum để thấy rõ vai trò của từng thành phần.
 
 ### Momentum: Tích lũy vận tốc
