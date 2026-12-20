@@ -1,0 +1,10 @@
+{
+  "beat1_sequence_hook": 0.0,
+  "beat2_2d_forward": 10.2,
+  "beat3_3d_unroll": 19.8,
+  "beat4_bptt_wave": 26.8,
+  "beat5_vanishing_decay": 34.0,
+  "beat6_lstm_highway": 42.4,
+  "beat7_formula_rewind": 50.9,
+  "end": 58.7
+}
