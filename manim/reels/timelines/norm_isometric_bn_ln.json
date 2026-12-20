@@ -1,0 +1,8 @@
+{
+  "beat1_hook": 0.0,
+  "beat2_standardize": 10.6,
+  "beat3_batchnorm": 22.8,
+  "beat4_layernorm": 35.1,
+  "beat5_summary": 46.8,
+  "end": 58.3
+}

@@ -154,6 +154,14 @@ class BatchNorm2D:
 
 ## Các biến thể chuẩn hóa thay thế
 
+### Video ngắn: So sánh trực quan BatchNorm vs LayerNorm trên khối Tensor 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/norm-isometric-bn-ln.mp4"></video>
+</div>
+
+Video dài 58 giây (có thuyết minh tiếng Việt): từ hiện tượng phân phối kích hoạt trôi qua các tầng sâu, chuẩn hóa về $$\mu = 0, \sigma = 1$$ kèm co giãn $$\gamma, \beta$$, cho tới lát cắt 3D isometric trên khối tensor $$(N, C, L)$$ phân biệt rành mạch BatchNorm (cắt theo trục Batch cho CNN) và LayerNorm (cắt theo trục Đặc trưng cho Transformer/LLM).
+
 ### 1. Chuẩn hóa lớp (*Layer Normalization*)
 
 Chuẩn hóa dọc theo chiều đặc trưng của từng mẫu độc lập thay vì dọc theo batch:

@@ -150,6 +150,14 @@ class BatchNorm2D:
 
 ## Variants and Alternatives
 
+### Short Video: BatchNorm vs LayerNorm Slicing a 3D Isometric Tensor
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/norm-isometric-bn-ln.mp4"></video>
+</div>
+
+58-second narrated visual walkthrough (Vietnamese voiceover): showing activation drift across deep layers, standardizing to $$\mu = 0, \sigma = 1$$ with learnable affine parameters $$\gamma, \beta$$, and slicing a 3D isometric $$(N, C, L)$$ tensor along the Batch axis (BatchNorm for CNNs) versus the Feature axis (LayerNorm for Transformers and LLMs).
+
 ### 1. Layer Normalization
 
 Normalize across features instead of batch:
