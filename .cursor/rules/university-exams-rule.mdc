@@ -1,0 +1,32 @@
+---
+description: Thu thập và đăng đề thi các trường đại học vào mục Đề thi của khóa học
+alwaysApply: true
+---
+
+# Đề thi các trường đại học
+
+## Thu thập đề thi
+
+Khi tìm thấy đề thi đại học phù hợp với môn học (giữa kỳ, cuối kỳ, kiểm tra từ các trường như BK/HCMUT, IUH, KHTN, UIT, ĐHQG, v.v.), thu thập đầy đủ ảnh đề gốc và thông tin môn học, kỳ thi, năm học, rồi tổng hợp và đăng vào chương/mục **Đề thi** (`Exam Problems`) của khóa học. Nếu khóa chưa có mục Đề thi, đề xuất tạo chương Đề thi ở cuối khóa.
+
+Nếu gặp đề mới khi duyệt Facebook, gửi giảng viên xem trước; chỉ đưa vào khóa sau khi giảng viên duyệt.
+
+## Trình bày gọn với ảnh đề gốc
+
+- Lưu ảnh đề gốc trong `img/chapterXX/` của chương Đề thi (nén hợp lý, dung lượng nhẹ, tuân thủ giới hạn file của Cloudflare Pages). Nhúng trực tiếp thành lưới 2×2 ngay đầu trang; bấm vào ảnh mở ảnh đầy đủ ở tab mới.
+- Không chép lại nguyên văn toàn bộ đề bài và các phương án trắc nghiệm nếu đã đọc rõ trên ảnh gốc.
+- Đặt **bảng đáp án nhanh kèm bài học tham chiếu** luôn hiển thị ngay dưới phần ảnh, với các cột `Câu | Đáp án | Chủ đề | Bài học tham chiếu`. Bấm số câu nhảy xuống nhóm lời giải tương ứng.
+- Gom lời giải theo chủ đề vào các khối `<details>` ngắn gọn. Hiển thị link bài học liên quan ngay trên dòng `<summary>`; mỗi câu giải gọn 1–3 dòng và gắn link bài học cho từng bước.
+- Xuất bản song ngữ Việt – Anh, cùng `chapter` và `order`, dùng chung bộ ảnh đề gốc.
+- Mẫu tham khảo: trang đề MT2013 trong `probability-and-statistics-self-learning`, `contents/vi/chapter09/_posts/`.
+
+## Rà soát độ phủ bài học
+
+Đối chiếu từng câu trong đề thi với nội dung thực tế của các bài học hiện có. Nếu đề có kiến thức chưa có hoặc mới được phủ một phần trong khóa, trên trang đề thi dẫn tạm về bài nền tảng gần nhất, và đề xuất cho giảng viên danh sách mục/bài cần bổ sung.
+
+## Kiểm tra trước khi đăng
+
+- Kiểm chứng toàn bộ tính toán bằng Python/SymPy.
+- Chạy `python3 tools/check_latex.py` đạt 0 lỗi.
+- Kiểm tra mọi link bài học đều hợp lệ.
+- Không đưa tên riêng, dữ liệu sinh viên, thông tin cá nhân hay ghi chú tiến độ/số hóa vào văn bản trang.
