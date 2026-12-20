@@ -1,0 +1,8 @@
+{
+  "beat1_compress": 0.0,
+  "beat2_hourglass": 13.9,
+  "beat3_denoising": 28.0,
+  "beat4_3d_manifold": 40.2,
+  "beat5_summary": 52.7,
+  "end": 63.5
+}

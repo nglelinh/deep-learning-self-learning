@@ -35,6 +35,12 @@ Suppose a 3-class classifier outputs logits $$\mathbf{z} = [2.0, 1.0, 0.0]$$ for
 
 ## Loss Functions for Binary Classification
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/loss-isometric-crossentropy.mp4"></video>
+</div>
+
+67-second narrated visual walkthrough (Vietnamese voiceover): explaining why MSE paired with Sigmoid stalls on confident wrong predictions, plotting the $$-\ln(p)$$ Cross-Entropy penalty, showing how saturation cancels to yield $$\partial \mathcal{L}/\partial z = p - y$$, and morphing a flat MSE plateau into a 3D isometric convex Cross-Entropy bowl.
+
 ### 1. Binary Cross-Entropy (Log Loss)
 
 **Formula:**

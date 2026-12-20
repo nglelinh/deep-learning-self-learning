@@ -1,0 +1,8 @@
+{
+  "beat1_linearity": 0.0,
+  "beat2_sigmoid_vanish": 13.5,
+  "beat3_relu_flow": 28.8,
+  "beat4_3d_gelu": 43.7,
+  "beat5_summary": 55.1,
+  "end": 66.0
+}

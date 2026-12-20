@@ -41,6 +41,12 @@ The compression math — quantization grids, pruning scores, classical KD — st
 
 ## 1. Prefill vs decode
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/kvcache-isometric-serving.mp4"></video>
+</div>
+
+64-second narrated visual walkthrough (Vietnamese voiceover): contrasting parallel compute-bound Prefill against sequential memory-bandwidth-bound Decode, showing how KV Cache reuses past Keys and Values to cut per-step cost from $$O(T^2)$$ to $$O(T)$$, and animating growing 3D isometric GQA + PagedAttention KV Cache blocks.
+
 Autoregressive generation has two phases:
 
 **Prefill.** The full prompt (system + history + user + retrieved text) is consumed in parallel. You pay attention over the prompt length once and write a **KV-cache**: for each layer and each prompt token, store the key and value vectors.

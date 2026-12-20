@@ -42,6 +42,12 @@ Giả sử bài toán 3 lớp có nhãn thật là lớp 0 ($$\mathbf{y} = [1, 0
 
 ## Hàm Mất mát cho Phân loại Nhị phân
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/loss-isometric-crossentropy.mp4"></video>
+</div>
+
+Video dài 67 giây (có thuyết minh tiếng Việt): chỉ ra lý do MSE ghép Sigmoid bị kẹt gradient khi dự đoán sai tự tin, trực quan hóa đường cong phạt $$-\ln(p)$$ của Cross-Entropy, phép triệt tiêu đạo hàm bão hòa còn $$\partial \mathcal{L}/\partial z = p - y$$, và mặt mất mát 3D isometric lồi mượt dẫn quả cầu tối ưu về đáy toàn cục.
+
 ### 1. Entropy Chéo Nhị phân (Log Loss)
 
 **Công thức:**
