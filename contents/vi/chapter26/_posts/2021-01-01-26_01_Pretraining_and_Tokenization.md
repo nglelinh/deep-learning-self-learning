@@ -41,6 +41,12 @@ Bài này tập trung vào ba nền tảng chính ở mức khái niệm và to�
 
 ## 1. Dự đoán token kế tiếp
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/llm-isometric-pretrain.mp4"></video>
+</div>
+
+Video dài 54 giây (có thuyết minh tiếng Việt): minh họa thuật toán tách từ BPE gộp dần cặp ký tự phổ biến nhất thành từ điển subword, mục tiêu tiền huấn luyện dự đoán token kế tiếp $$P_\theta(x_t \mid x_{<t})$$, mặt nạ nhân quả tam giác dưới giúp huấn luyện song song toàn bộ chuỗi trên GPU, và gradient tinh gọn $$\partial \mathcal{L}/\partial z = p - t$$ trên phân phối từ điển 3D isometric.
+
 Gọi $$x = (x_1,\ldots,x_T)$$ là một chuỗi token. Mô hình ngôn ngữ nhân quả phân rã xác suất đồng thời của chuỗi thành tích các xác suất có điều kiện:
 
 $$p_\theta(x) = \prod_{t=1}^{T} p_\theta(x_t \mid x_{<t}).$$

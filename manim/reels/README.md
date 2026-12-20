@@ -20,3 +20,7 @@
 | `objdet_isometric_nms.py` | `ObjDetIsometricNMS` | `public/videos/reels/objdet-isometric-nms.mp4` | 54.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `17_01_01_Object_Detection_Theory` (VI & EN) |
 | `deeprl_isometric_bellman.py` | `DeepRLIsometricBellman` | `public/videos/reels/deeprl-isometric-bellman.mp4` | 51.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `21_01_Deep_RL` (VI & EN) |
 | `compress_isometric_quant.py` | `CompressIsometricQuant` | `public/videos/reels/compress-isometric-quant.mp4` | 48.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `23_01_Model_Compression` (VI & EN) |
+| `transfer_isometric_finetune.py` | `TransferIsometricFinetune` | `public/videos/reels/transfer-isometric-finetune.mp4` | 50.5s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `15_01_01_Transfer_Learning_Theory` (VI & EN) |
+| `interp_isometric_gradcam.py` | `InterpIsometricGradCAM` | `public/videos/reels/interp-isometric-gradcam.mp4` | 50.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `24_01_01_Interpretability_Theory` (VI & EN) |
+| `llm_isometric_pretrain.py` | `LLMIsometricPretrain` | `public/videos/reels/llm-isometric-pretrain.mp4` | 54.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_01_Pretraining_and_Tokenization` (VI & EN) |
+| `align_isometric_rlhf.py` | `AlignIsometricRLHF` | `public/videos/reels/align-isometric-rlhf.mp4` | 56.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_03_Alignment_SFT_to_Preference` (VI & EN) |

@@ -41,6 +41,12 @@ This lesson stays conceptual. You do not need a full training stack; you need th
 
 ## 1. Next-token prediction
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/llm-isometric-pretrain.mp4"></video>
+</div>
+
+54-second narrated visual walkthrough (Vietnamese voiceover): demonstrating BPE subword merging from characters into a compact vocabulary, next-token prediction $$P_\theta(x_t \mid x_{<t})$$, the lower-triangular causal attention mask enabling parallel sequence training on GPUs, and the clean softmax cross-entropy gradient $$\partial \mathcal{L}/\partial z = p - t$$ over a 3D isometric vocabulary probability distribution.
+
 Let $$x = (x_1,\ldots,x_T)$$ be a token sequence. A causal language model factorizes
 
 $$p_\theta(x) = \prod_{t=1}^{T} p_\theta(x_t \mid x_{<t}).$$

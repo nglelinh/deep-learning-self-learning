@@ -52,6 +52,12 @@ Diễn giải mô hình cũng luôn đi kèm các sự đánh đổi: mô hình 
 
 ## 2. Nền tảng toán học
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/interp-isometric-gradcam.mp4"></video>
+</div>
+
+Video dài 50 giây (có thuyết minh tiếng Việt): phơi bày cái bẫy học đường tắt của mô hình hộp đen, trực quan hóa cách Grad-CAM trọng số hóa bản đồ đặc trưng bằng gradient $$\alpha_k$$ qua hàm ReLU, cách SHAP phân bổ công bằng đóng góp từng đặc trưng sao cho $$f(x) = \varphi_0 + \sum \varphi_i$$, và bản đồ nhiệt Saliency 3D isometric nổi cao đúng vùng ảnh quyết định.
+
 Các phương pháp quy kết hình thức hóa câu hỏi “đặc trưng đầu vào nào ảnh hưởng nhiều nhất đến dự đoán?” bằng một vector quy kết $$\mathbf{a}$$ cho đầu vào $$\mathbf{x}$$ và mô hình $$f$$, trong đó $$a_i$$ biểu thị mức độ quan trọng của thành phần đầu vào thứ $$i$$ đối với $$f(\mathbf{x})$$.
 
 ### Bản đồ nổi bật dựa trên Gradient (Gradient-based Saliency)

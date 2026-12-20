@@ -41,6 +41,12 @@ Bài này cung cấp **tổng quan** về quy trình căn chỉnh trong LLM, kh�
 
 ## 1. Quy trình ba giai đoạn phổ biến
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/align-isometric-rlhf.mp4"></video>
+</div>
+
+Video dài 56 giây (có thuyết minh tiếng Việt): phân biệt Base LLM thuần nối chữ với trợ lý đã căn chỉnh, đi qua lộ trình ba bước SFT, RLHF với mô hình phần thưởng và hình phạt phân kỳ KL chống gian lận điểm thưởng, và cơ chế DPO 3D isometric nâng xác suất câu trả lời ưa thích $$y_w$$ đồng thời hạ câu từ chối $$y_l$$ trực tiếp so với mô hình chuẩn $$\pi_{\text{ref}}$$.
+
 ```
 LM tiền huấn luyện  →  SFT (minh họa)  →  tối ưu sở thích
 ```

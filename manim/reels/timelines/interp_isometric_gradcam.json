@@ -1,0 +1,8 @@
+{
+  "beat1_blackbox": 0.0,
+  "beat2_gradcam": 10.5,
+  "beat3_shap": 20.0,
+  "beat4_3d_heatmap": 29.5,
+  "beat5_summary": 40.6,
+  "end": 50.0
+}
