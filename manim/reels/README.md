@@ -16,3 +16,7 @@
 | `gan_isometric_minimax.py` | `GANIsometricMinimax` | `public/videos/reels/gan-isometric-minimax.mp4` | 50.9s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `14_01_01_GAN_Theory` (VI & EN) |
 | `ssl_isometric_contrastive.py` | `SSLIsometricContrastive` | `public/videos/reels/ssl-isometric-contrastive.mp4` | 50.9s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `16_01_Self_Supervised_Learning` (VI & EN) |
 | `gnn_isometric_message.py` | `GNNIsometricMessage` | `public/videos/reels/gnn-isometric-message.mp4` | 52.7s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `22_01_GNN_Fundamentals` (VI & EN) |
+| `wordemb_isometric_vector.py` | `WordEmbIsometricVector` | `public/videos/reels/wordemb-isometric-vector.mp4` | 47.3s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `18_01_Word_Embeddings` (VI & EN) |
+| `objdet_isometric_nms.py` | `ObjDetIsometricNMS` | `public/videos/reels/objdet-isometric-nms.mp4` | 54.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `17_01_01_Object_Detection_Theory` (VI & EN) |
+| `deeprl_isometric_bellman.py` | `DeepRLIsometricBellman` | `public/videos/reels/deeprl-isometric-bellman.mp4` | 51.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `21_01_Deep_RL` (VI & EN) |
+| `compress_isometric_quant.py` | `CompressIsometricQuant` | `public/videos/reels/compress-isometric-quant.mp4` | 48.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `23_01_Model_Compression` (VI & EN) |

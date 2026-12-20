@@ -50,6 +50,14 @@ Understanding object detection deeply requires grasping several technical innova
 
 ## 2. Mathematical Foundation
 
+### Short Video: Object Detection, IoU, YOLO Anchors & 3D Isometric NMS
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/objdet-isometric-nms.mp4"></video>
+</div>
+
+54-second narrated visual walkthrough (Vietnamese voiceover): illustrating multi-object localization, interactive $$	ext{IoU} = rac{	ext{Area}(B_{	ext{pred}} \cap B_{	ext{gt}})}{	ext{Area}(B_{	ext{pred}} \cup B_{	ext{gt}})}$$, single-stage YOLO $$S 	imes S$$ grids with multi-scale anchor boxes, and 3D isometric confidence-layered Non-Maximum Suppression (NMS).
+
 Object detection requires formalizing what we're predicting and how we measure success. An object detection is a tuple $$(\text{class}, x, y, w, h)$$ specifying the object's category and bounding box (center coordinates $$x,y$$ and dimensions $$w,h$$). For an image with $$N$$ objects, the ground truth is a set of such tuples: $$\{(\text{class}_i, x_i, y_i, w_i, h_i)\}_{i=1}^N$$. Our detector must predict this set, which is challenging because $$N$$ varies across images.
 
 ### Intersection over Union (IoU)

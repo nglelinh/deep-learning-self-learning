@@ -47,6 +47,14 @@ Song song với việc nén mô hình có sẵn, các kiến trúc hiệu quả 
 
 ## 2. Nền tảng toán học
 
+### Video ngắn: Nén Mô hình — Cắt tỉa, Lượng tử hóa & Chưng cất 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/compress-isometric-quant.mp4"></video>
+</div>
+
+Video dài 48 giây (có thuyết minh tiếng Việt): đối chiếu dung lượng RAM của mô hình 7B từ FP32 (28 GB) xuống INT4 (3,5 GB), trực quan hóa cắt tỉa trọng số thưa (Magnitude Pruning), lượng tử hóa bậc thang INT8/INT4, và chưng cất tri thức 3D isometric từ mô hình Thầy sang mô hình Trò bằng phân phối mềm nhiệt độ $$T$$.
+
 ### Cắt tỉa (Pruning)
 
 Mức độ quan trọng của tham số $$w$$ thường được ước lượng theo một trong hai cách:

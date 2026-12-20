@@ -80,6 +80,14 @@ Nhúng từ mở đường cho học sâu trong xử lý ngôn ngữ tự nhiên
 
 ## 2. Nền tảng toán học
 
+### Video ngắn: Word Embeddings, Skip-Gram & Đại số Ngữ nghĩa 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/wordemb-isometric-vector.mp4"></video>
+</div>
+
+Video dài 47 giây (có thuyết minh tiếng Việt): đối chiếu vector one-hot thưa vuông góc với không gian nhúng liên tục $$\mathbb{R}^d$$, minh họa cơ chế dự đoán ngữ cảnh Skip-Gram trong Word2Vec, và hình bình hành ngữ nghĩa 3D isometric $$v(	ext{Vua}) - v(	ext{Nam}) + v(	ext{Nữ}) pprox v(	ext{Hoàng hậu})$$.
+
 Nhúng từ ánh xạ các ký hiệu rời rạc (từ) sang vector liên tục sao cho bảo toàn độ tương tự ngữ nghĩa. Cụ thể, với tập từ vựng $$V$$ có kích thước $$\vert V\vert $$, ta học ma trận nhúng $$\mathbf{E} \in \mathbb{R}^{d \times \vert V\vert }$$, trong đó mỗi cột $$\mathbf{e}_w \in \mathbb{R}^d$$ là vector nhúng của từ $$w$$. Số chiều nhúng thường là $$d = 100\text{–}300$$, nhỏ hơn rất nhiều so với kích thước từ vựng (10.000–100.000).
 
 ### Word2Vec: Mô hình Skip-gram
