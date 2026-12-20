@@ -38,6 +38,12 @@ Phần toán học nền tảng về nén mô hình nằm ở **Chương 23**, c
 
 ## 1. Hai pha suy luận: Prefill và Decode
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/kvcache-isometric-serving.mp4"></video>
+</div>
+
+Video dài 64 giây (có thuyết minh tiếng Việt): đối chiếu pha Prefill (nghẽn tính toán GPU, song song toàn prompt) với pha Decode (nghẽn băng thông VRAM, sinh từng token), cách KV Cache tái sử dụng Key/Value cũ để cắt độ phức tạp từ $$O(T^2)$$ xuống $$O(T)$$, và khối bộ nhớ KV 3D isometric tối ưu bằng GQA và PagedAttention.
+
 Quá trình sinh tự hồi quy gồm hai pha có đặc tính tính toán khác nhau:
 
 **Pha Prefill:** Toàn bộ prompt đầu vào (gồm *system prompt*, lịch sử hội thoại, câu hỏi người dùng và văn bản truy hồi) được xử lý song song. Mô hình tính *attention* trên toàn bộ prompt một lần và lưu kết quả vào **KV-cache**: với mỗi tầng và mỗi token đầu vào, các vector *key* và *value* được giữ lại trong bộ nhớ.

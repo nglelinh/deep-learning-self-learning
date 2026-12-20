@@ -49,6 +49,12 @@ Tuy vậy, autoencoder chuẩn có những giới hạn rõ rệt khi dùng làm
 
 ## 2. Nền tảng toán học
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/autoencoder-isometric-bottleneck.mp4"></video>
+</div>
+
+Video dài 64 giây (có thuyết minh tiếng Việt): minh họa cơ chế tự học nén không cần nhãn $$x \to z \to \hat{x}$$, kiến trúc đồng hồ cát Encoder–Cổ chai–Decoder, biến thể Denoising Autoencoder khôi phục ảnh sạch từ đầu vào nhiễu, và phép trải phẳng đa tạp cong 3D isometric xuống mặt phẳng ẩn 2D gọn gàng.
+
 Cấu trúc toán học của autoencoder tương đối gọn gàng nhưng mang nhiều hệ quả quan trọng. Mô hình gồm hai mạng nơ-ron nối tiếp: bộ mã hóa $$f_\phi$$ với tham số $$\phi$$ và bộ giải mã $$g_\theta$$ với tham số $$\theta$$. Với đầu vào $$\mathbf{x} \in \mathbb{R}^{d}$$, bộ mã hóa tạo ra biểu diễn ẩn:
 
 $$\mathbf{z} = f_\phi(\mathbf{x}) \in \mathbb{R}^{k}$$

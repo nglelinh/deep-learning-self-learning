@@ -144,6 +144,12 @@ print("Tanh:", Activations.tanh(z))
 
 ## The Vanishing Gradient Problem
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/activation-isometric-relu.mp4"></video>
+</div>
+
+66-second narrated visual walkthrough (Vietnamese voiceover): illustrating why stacking linear layers collapses into one linear map, demonstrating Sigmoid saturation where $$0.25^{10} \approx 9.5 \times 10^{-7}$$, ReLU's unit-slope gradient highway, and a 3D isometric morph from sharp ReLU into smooth GELU/SwiGLU around the origin.
+
 ### Why It Matters
 
 During backpropagation, gradients are multiplied through layers:

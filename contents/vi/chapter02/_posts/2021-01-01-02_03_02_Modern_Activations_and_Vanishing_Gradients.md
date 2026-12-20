@@ -153,6 +153,12 @@ print("Tanh:", Activations.tanh(z))
 
 ## Bài toán Gradient Biến mất
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/activation-isometric-relu.mp4"></video>
+</div>
+
+Video dài 66 giây (có thuyết minh tiếng Việt): giải thích vì sao xếp chồng tầng tuyến tính không thể tách dữ liệu cong, chứng minh hiện tượng bão hòa của Sigmoid khi $$0{,}25^{10} \approx 9{,}5 \times 10^{-7}$$, cơ chế cao tốc gradient bằng 1 của ReLU, và hình học 3D isometric mượt mà của GELU/SwiGLU quanh gốc tọa độ giúp tránh neuron chết cứng.
+
 ### Vì sao Điều này Quan trọng
 
 Trong quá trình lan truyền ngược, gradient được tính bằng cách nhân liên tiếp các đạo hàm qua từng lớp:

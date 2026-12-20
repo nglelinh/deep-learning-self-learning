@@ -24,3 +24,7 @@
 | `interp_isometric_gradcam.py` | `InterpIsometricGradCAM` | `public/videos/reels/interp-isometric-gradcam.mp4` | 50.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `24_01_01_Interpretability_Theory` (VI & EN) |
 | `llm_isometric_pretrain.py` | `LLMIsometricPretrain` | `public/videos/reels/llm-isometric-pretrain.mp4` | 54.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_01_Pretraining_and_Tokenization` (VI & EN) |
 | `align_isometric_rlhf.py` | `AlignIsometricRLHF` | `public/videos/reels/align-isometric-rlhf.mp4` | 56.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_03_Alignment_SFT_to_Preference` (VI & EN) |
+| `activation_isometric_relu.py` | `ActivationIsometricReLU` | `public/videos/reels/activation-isometric-relu.mp4` | 66.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `02_03_02_Modern_Activations_and_Vanishing_Gradients` (VI & EN) |
+| `loss_isometric_crossentropy.py` | `LossIsometricCrossEntropy` | `public/videos/reels/loss-isometric-crossentropy.mp4` | 67.2s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `03_01_02_Classification_Losses` (VI & EN) |
+| `autoencoder_isometric_bottleneck.py` | `AutoencoderIsometricBottleneck` | `public/videos/reels/autoencoder-isometric-bottleneck.mp4` | 63.5s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `12_01_01_Autoencoder_Theory` (VI & EN) |
+| `kvcache_isometric_serving.py` | `KVCacheIsometricServing` | `public/videos/reels/kvcache-isometric-serving.mp4` | 63.7s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_04_Serving_and_Efficiency` (VI & EN) |

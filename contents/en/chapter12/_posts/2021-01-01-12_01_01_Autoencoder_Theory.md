@@ -50,6 +50,12 @@ Yet autoencoders have important limitations that motivate more sophisticated gen
 
 ## 2. Mathematical Foundation
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/autoencoder-isometric-bottleneck.mp4"></video>
+</div>
+
+64-second narrated visual walkthrough (Vietnamese voiceover): illustrating unsupervised compression and reconstruction $$x \to z \to \hat{x}$$, the symmetric hourglass Encoder–Bottleneck–Decoder architecture, Denoising Autoencoder corruption recovery, and a 3D isometric curved manifold unrolling onto a clean 2D latent plane.
+
 The mathematical framework of autoencoders is elegantly simple yet rich in implications. An autoencoder consists of two neural networks composed sequentially: an encoder $$f_\phi$$ parameterized by $$\phi$$ and a decoder $$g_\theta$$ parameterized by $$\theta$$. Given input $$\mathbf{x} \in \mathbb{R}^{d}$$, the encoder produces a latent representation:
 
 $$\mathbf{z} = f_\phi(\mathbf{x}) \in \mathbb{R}^{k}$$
