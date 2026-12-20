@@ -39,6 +39,12 @@ Nền tảng đại số của Transformer năm 2017 vẫn giữ nguyên; điể
 
 ## 1. Cấu trúc khối decoder hiện đại
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/rope-isometric-decoder.mp4"></video>
+</div>
+
+Video dài 60 giây (có thuyết minh tiếng Việt): tổng hợp 4 nâng cấp cốt lõi của khối Decoder LLM hiện đại (Pre-RMSNorm, RoPE, SwiGLU, GQA), giải thích cách Pre-RMSNorm giữ thông luồng kết nối tắt, cách RoPE xoay cặp tọa độ $$Q, K$$ để tích vô hướng chỉ phụ thuộc khoảng cách tương đối $$(m - n)$$, và đồng hồ đa tần số RoPE 3D isometric.
+
 Một tầng trong các mô hình họ Llama vẫn tuân theo cấu trúc “trao đổi thông tin qua *attention*, sau đó xử lý theo vị trí bằng FFN” với kết nối phần dư (*residual connection*) bọc quanh từng nhánh con và chuẩn hóa đặt trước (*pre-norm*):
 
 ```mermaid

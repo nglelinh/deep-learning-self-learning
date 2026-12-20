@@ -41,6 +41,12 @@ This lesson covers practical techniques and best practices for training neural n
 
 ## Weight Initialization
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/init-isometric-xavier-he.mp4"></video>
+</div>
+
+60-second narrated visual walkthrough (Vietnamese voiceover): illustrating symmetry collapse under $$W = 0$$, signal explosion and vanishing under poorly scaled random weights, Xavier $$2/(n_{\text{in}} + n_{\text{out}})$$ vs He $$2/n_{\text{in}}$$ variance scaling, and a 3D isometric variance-preserving signal cylinder across deep layers.
+
 Proper initialization is important for successful training. Poor initialization can lead to vanishing/exploding gradients or slow convergence.
 
 ### Bad Initialization Methods
