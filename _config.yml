@@ -72,6 +72,8 @@ exclude:
   - README.md
   - AGENTS.md
   - DEPLOYMENT.md
+  - COURSE_FINAL_COMPLETE.md
+  - ULTIMATE_COMPLETION.md
 
 include:
   - _routes.json

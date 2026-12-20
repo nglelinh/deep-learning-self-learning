@@ -96,14 +96,6 @@
     {% endfor %}
 
     {% if chapter_count == 0 %}
-      <div class="sidebar-nav-item" style="color: #999; font-style: italic;">
-        {% if current_lang == 'vi' %}
-          Nội dung tiếng Việt đang được cập nhật...
-        {% else %}
-          Content is being updated...
-        {% endif %}
-      </div>
-
       {% assign other_lang = 'en' %}
       {% if current_lang == 'en' %}
         {% assign other_lang = 'vi' %}
