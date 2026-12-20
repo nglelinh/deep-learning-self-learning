@@ -333,3 +333,9 @@
   }
   </script>
 {%- endif -%}
+{%- comment -%} Navbar Mezon clan link styling (kept in <head>; a <style> inside .header-actions would be shown as text). {%- endcomment -%}
+<style>
+.header-actions .mezon-clan-link{display:inline-flex;align-items:center;height:1.75rem;padding:0 .6rem;border-radius:999px;border:1px solid var(--course-border-strong,#c9d1d9);background:transparent;color:var(--course-text,#24292f)!important;font-family:var(--course-sans,inherit);font-size:.78rem;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none!important;opacity:.9;transition:background-color .15s ease,border-color .15s ease}
+.header-actions .mezon-clan-link:hover,.header-actions .mezon-clan-link:focus{opacity:1;border-color:#5865f2;color:#5865f2!important;background:rgba(88,101,242,.08)}
+@media (max-width:23em){.header-actions .mezon-clan-link{padding:0 .45rem;font-size:.72rem}}
+</style>
