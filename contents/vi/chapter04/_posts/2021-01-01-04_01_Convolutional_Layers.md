@@ -28,7 +28,7 @@ Mọi hệ thống nhận diện khuôn mặt, xe tự lái hay chẩn đoán �
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/cnn-isometric-sword.mp4"></video>
 </div>
 
-Video dài 34 giây: đi từ ảnh pixel 16×16 hình thanh kiếm kim cương, khoanh vùng cục bộ 3×3, trượt tích chập tạo 4 bản đồ đặc trưng màu neon, nghiêng 2D sang khối tensor 3D isometric, xếp chồng các lớp ReLU sâu dần, đến bước làm phẳng phân loại xác suất và tua ngược khép vòng.
+Video dài 47 giây (có thuyết minh tiếng Việt): đi từ ảnh pixel 16×16 hình thanh kiếm kim cương, khoanh vùng cục bộ 3×3, trượt tích chập tạo 4 bản đồ đặc trưng màu neon, nghiêng 2D sang khối tensor 3D isometric, xếp chồng các lớp ReLU sâu dần, đến bước làm phẳng phân loại xác suất và tua ngược khép vòng.
 
 ### Giải thích: Tính nhanh một tầng tích chập 4 tham số trên giấy
 

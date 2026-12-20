@@ -24,7 +24,7 @@ At the heart of every convolutional neural network—from LeNet reading handwrit
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/cnn-isometric-sword.mp4"></video>
 </div>
 
-34-second visual walkthrough: starting from a 16×16 pixel-art diamond sword, lifting a 3×3 local patch, sliding a 3×3 convolution kernel into four neon feature maps, tilting 2D planes into a 3D isometric tensor stack, climbing deep ReLU layers, flattening to softmax class probabilities, and rewinding back to the pixel grid.
+47-second narrated visual walkthrough (Vietnamese voiceover): starting from a 16×16 pixel-art diamond sword, lifting a 3×3 local patch, sliding a 3×3 convolution kernel into four neon feature maps, tilting 2D planes into a 3D isometric tensor stack, climbing deep ReLU layers, flattening to softmax class probabilities, and rewinding back to the pixel grid.
 
 ### Worked example: One-Shot Sanity Check of a Conv Layer Specification
 

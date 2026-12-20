@@ -407,8 +407,8 @@ class CNNIsometricSwordReel(Scene):
             corner_radius=0.14, width=16 * 0.36 + 0.18, height=16 * 0.36 + 0.18,
             fill_opacity=0, stroke_color=CYAN_NEON, stroke_width=2.0, stroke_opacity=0.75,
         ).move_to(sword_full.get_center())
-        self.play(Create(sword_border), run_time=0.6)
-        self.wait(0.5)
+        self.play(Create(sword_border), run_time=0.7)
+        self.wait(1.5)
 
         # ===================================================================
         # BEAT 2: Mẫu cục bộ 3×3 trên chuôi kiếm -> kéo lên thành ma trận số nguyên
@@ -467,9 +467,9 @@ class CNNIsometricSwordReel(Scene):
             Create(ray1), Create(ray2),
             FadeIn(mat_grp, scale=0.6),
             prog_t.animate.set_value(0.30),
-            run_time=1.2,
+            run_time=1.4,
         )
-        self.wait(1.2)
+        self.wait(2.7)
 
         # ===================================================================
         # BEAT 3: Tích chập (Convolution) — Trượt kernel 3×3 qua toàn ảnh
@@ -555,7 +555,7 @@ class CNNIsometricSwordReel(Scene):
             run_time=3.6,
             rate_func=linear,
         )
-        self.wait(0.5)
+        self.wait(0.8)
 
         # ===================================================================
         # BEAT 4: 4 Bộ lọc khác nhau -> 4 Feature Maps (Cam, Tím, Cyan, Xanh dương)
@@ -618,8 +618,8 @@ class CNNIsometricSwordReel(Scene):
             return grp
 
         four_planes = make_redraw(build_four_planes)
-        self.play(FadeIn(four_planes, scale=0.88), prog_t.animate.set_value(0.60), run_time=1.2)
-        self.wait(1.3)
+        self.play(FadeIn(four_planes, scale=0.88), prog_t.animate.set_value(0.60), run_time=1.3)
+        self.wait(2.6)
 
         # ===================================================================
         # BEAT 5: Nghiêng 2D -> 3D Isometric & Xếp chồng thành Khối Tensor 3D
@@ -643,7 +643,7 @@ class CNNIsometricSwordReel(Scene):
             run_time=1.8,
             rate_func=rate_functions.ease_in_out_cubic,
         )
-        self.wait(0.7)
+        self.wait(1.3)
 
         # ===================================================================
         # BEAT 6: Xếp nhiều lớp sâu F^(ℓ+1) = ReLU(F^(ℓ) ∗ K^(ℓ))
@@ -707,10 +707,10 @@ class CNNIsometricSwordReel(Scene):
             tower_scroll.animate.set_value(1.0),
             tower_azim.animate.set_value(-0.28),
             prog_t.animate.set_value(0.85),
-            run_time=3.2,
+            run_time=4.8,
             rate_func=rate_functions.ease_in_out_sine,
         )
-        self.wait(0.5)
+        self.wait(1.6)
 
         # ===================================================================
         # BEAT 7: Làm phẳng 10 nút 1D -> Biểu đồ xác suất p(sword | I) & Tua ngược
@@ -805,8 +805,8 @@ class CNNIsometricSwordReel(Scene):
             corner_radius=0.18, width=7.55, height=0.95,
             fill_opacity=0, stroke_color=EMERALD_NEON, stroke_width=3.0,
         ).move_to([0.0, bar_ys[0], 0.0])
-        self.play(Create(winner_ring), run_time=0.5)
-        self.wait(1.3)
+        self.play(Create(winner_ring), run_time=0.7)
+        self.wait(3.3)
 
         # ===================================================================
         # SEAMLESS FAST-REWIND LOOP back to the 16x16 pixel diamond sword
@@ -833,7 +833,7 @@ class CNNIsometricSwordReel(Scene):
             run_time=1.4,
             rate_func=rate_functions.ease_in_out_expo,
         )
-        self.wait(1.0)
+        self.wait(3.8)
         mark("end")
 
         # Save scene timeline JSON
