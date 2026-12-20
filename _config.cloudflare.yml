@@ -5,4 +5,4 @@ baseurl: ""
 imgurl: /img
 
 mezon_login:
-  enabled: true
+  enabled: false

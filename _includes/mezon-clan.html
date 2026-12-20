@@ -1,0 +1,12 @@
+{%- comment -%}
+  Compact link to the Math Community self-learning clan on Mezon, shown in the navbar.
+{%- endcomment -%}
+{%- assign clan_lang = page.lang | default: site.default_lang | default: 'vi' -%}
+<a class="mezon-clan-link" href="https://mezon.ai/invite/2129788545399787520" target="_blank" rel="noopener noreferrer"
+   title="{% if clan_lang == 'en' %}Join Math Community on Mezon{% else %}Tham gia cộng đồng tự học toán trên Mezon{% endif %}"
+   aria-label="{% if clan_lang == 'en' %}Join Math Community on Mezon{% else %}Tham gia cộng đồng tự học toán trên Mezon{% endif %}">Mezon</a>
+<style>
+.header-actions .mezon-clan-link{display:inline-flex;align-items:center;height:1.75rem;padding:0 .6rem;border-radius:999px;border:1px solid var(--course-border-strong,#c9d1d9);background:transparent;color:var(--course-text,#24292f)!important;font-family:var(--course-sans,inherit);font-size:.78rem;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none!important;opacity:.9;transition:background-color .15s ease,border-color .15s ease}
+.header-actions .mezon-clan-link:hover,.header-actions .mezon-clan-link:focus{opacity:1;border-color:#5865f2;color:#5865f2!important;background:rgba(88,101,242,.08)}
+@media (max-width:23em){.header-actions .mezon-clan-link{padding:0 .45rem;font-size:.72rem}}
+</style>

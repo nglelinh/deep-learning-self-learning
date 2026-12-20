@@ -3,11 +3,17 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+  Full public sitemap: home, chapter/section pages, and every lesson, article and problem (VI & EN).
+  Excludes utility pages (/login/, /404, /search/, /auth/), redirect stubs, pages with noindex: true,
+  and non-HTML files.
+{%- endcomment -%}
 {%- assign sm_mz = site.mezon_login -%}
 {%- assign sm_login = '/login/' -%}
 {%- if sm_mz and sm_mz.login_page -%}{%- assign sm_login = sm_mz.login_page -%}{%- endif -%}
 {%- assign sm_seen = '|' -%}
-{%- for p in site.pages -%}
+{%- assign sm_all = site.pages | concat: site.documents -%}
+{%- for p in sm_all -%}
   {%- assign p_url = p.url | default: '' -%}
   {%- assign p_ext = p_url | slice: -5, 5 -%}
   {%- assign p_slash = p_url | slice: -1, 1 -%}
@@ -15,30 +21,9 @@ layout: null
   {%- assign p_norm = p_url | replace: '/index.html', '/' -%}
   {%- if p_norm == '' -%}{%- assign p_norm = '/' -%}{%- endif -%}
   {%- if p.noindex or p_url == sm_login or p_norm == '/login/' or p_url == '/404.html' or p_url == '/404' -%}{%- continue -%}{%- endif -%}
-  {%- if p_url contains '/author-details' or p_url contains '/makers' or p_url contains '/contribution' -%}{%- continue -%}{%- endif -%}
-  {%- assign p_pub = false -%}
-  {%- if p.mezon_public -%}{%- assign p_pub = true -%}{%- endif -%}
-  {%- if sm_mz == nil or sm_mz.public_chapters != false -%}
-    {%- if p.chapter and p.collection == nil -%}{%- assign p_pub = true -%}{%- endif -%}
-  {%- endif -%}
-  {%- unless p_pub -%}
-    {%- if sm_mz and sm_mz.public_paths -%}
-      {%- for sp in sm_mz.public_paths -%}
-        {%- assign sp_last = sp | slice: -1, 1 -%}
-        {%- if sp_last == '*' -%}
-          {%- assign sp_n = sp.size | minus: 1 -%}
-          {%- assign sp_pre = sp | slice: 0, sp_n -%}
-          {%- assign sp_head = p_url | slice: 0, sp_n -%}
-          {%- if sp_head == sp_pre -%}{%- assign p_pub = true -%}{%- break -%}{%- endif -%}
-        {%- elsif p_url == sp or p_norm == sp -%}
-          {%- assign p_pub = true -%}{%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
-    {%- elsif p_norm == '/' -%}
-      {%- assign p_pub = true -%}
-    {%- endif -%}
-  {%- endunless -%}
-  {%- unless p_pub -%}{%- continue -%}{%- endunless -%}
+  {%- if p_url contains '/search' or p_url contains '/auth/' or p_url contains 'googlec40e73ffee333df9' -%}{%- continue -%}{%- endif -%}
+  {%- if p.sitemap == false -%}{%- continue -%}{%- endif -%}
+  {%- if p.content contains 'http-equiv="refresh"' and p.content contains 'Redirecting' -%}{%- continue -%}{%- endif -%}
   {%- assign sm_key = '|' | append: p_norm | append: '|' -%}
   {%- if sm_seen contains sm_key -%}{%- continue -%}{%- endif -%}
   {%- assign sm_seen = sm_seen | append: p_norm | append: '|' %}
@@ -46,7 +31,7 @@ layout: null
     <loc>{{ site.url }}{{ site.baseurl }}{{ p_norm | escape }}</loc>
     <lastmod>{% if p.lastmod %}{{ p.lastmod | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>{% if p_norm == '/' or p_norm == '/en/' %}1.0{% else %}0.8{% endif %}</priority>
+    <priority>{% if p_norm == '/' or p_norm == '/en/' %}1.0{% elsif p.chapter and p.collection == nil %}0.8{% else %}0.7{% endif %}</priority>
   </url>
 {%- endfor %}
 </urlset>

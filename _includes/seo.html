@@ -1,6 +1,7 @@
 {%- comment -%}
-  Unified SEO metadata (Option B: homepage & chapter/index pages public & indexable;
-  gated lessons, /login/, and 404 emit noindex, follow). No personal/author info.
+  Unified SEO metadata. All public pages (home, chapters, lessons, articles, problems, VI & EN)
+  are indexable; only utility pages (/login/, /404.html, /search/, /auth/) and pages with
+  front matter noindex: true emit noindex, follow. No personal/author info.
 {%- endcomment -%}
 {%- assign seo_lang = page.lang | default: site.default_lang | default: 'vi' -%}
 {%- assign seo_site_title = site.title -%}
@@ -8,6 +9,10 @@
   {%- assign seo_site_title = site.t[seo_lang].title -%}
 {%- endif -%}
 {%- assign seo_site_title = seo_site_title | strip_html | normalize_whitespace -%}
+{%- assign seo_site_desc = '' -%}
+{%- if site.t and site.t[seo_lang] and site.t[seo_lang].description -%}{%- assign seo_site_desc = site.t[seo_lang].description -%}
+{%- elsif site.description -%}{%- assign seo_site_desc = site.description -%}{%- endif -%}
+{%- assign seo_site_desc = seo_site_desc | strip_html | normalize_whitespace -%}
 
 {%- assign seo_canonical_path = page.url | replace: '/index.html', '/' -%}
 {%- if seo_canonical_path == '' -%}{%- assign seo_canonical_path = '/' -%}{%- endif -%}
@@ -26,44 +31,29 @@
 {%- assign seo_mz = site.mezon_login -%}
 {%- assign seo_login_page = '/login/' -%}
 {%- if seo_mz and seo_mz.login_page -%}{%- assign seo_login_page = seo_mz.login_page -%}{%- endif -%}
-{%- assign seo_is_login_or_404 = false -%}
-{%- if page.url == seo_login_page or seo_canonical_path == '/login/' or page.url == '/404.html' or page.url == '/404' -%}
-  {%- assign seo_is_login_or_404 = true -%}
+{%- assign seo_is_utility = false -%}
+{%- if page.url == seo_login_page or seo_canonical_path == '/login/' or page.url == '/404.html' or page.url == '/404' or page.url contains '/search' or page.url contains '/auth/' -%}
+  {%- assign seo_is_utility = true -%}
 {%- endif -%}
-{%- assign seo_is_excluded = false -%}
-{%- if page.noindex or page.url contains '/author-details' or page.url contains '/makers' or page.url contains '/contribution' -%}
-  {%- assign seo_is_excluded = true -%}
-{%- endif -%}
+{%- assign seo_indexable = true -%}
+{%- if seo_is_utility or page.noindex -%}{%- assign seo_indexable = false -%}{%- endif -%}
 
-{%- assign seo_is_public = false -%}
-{%- if page.mezon_public -%}{%- assign seo_is_public = true -%}{%- endif -%}
-{%- if seo_mz == nil or seo_mz.public_chapters != false -%}
-  {%- if page.chapter and page.collection == nil -%}{%- assign seo_is_public = true -%}{%- endif -%}
+{%- comment -%} Chapter / section index pages. {%- endcomment -%}
+{%- assign seo_is_chapter = false -%}
+{%- if page.chapter and page.collection == nil -%}{%- assign seo_is_chapter = true -%}{%- endif -%}
+{%- assign seo_is_collection = false -%}
+{%- if seo_is_chapter -%}{%- assign seo_is_collection = true -%}{%- endif -%}
+{%- assign seo_layout = page.layout | default: '' -%}
+{%- if seo_layout contains '_index' or seo_layout contains '_issue' or seo_layout contains '_grade' or seo_layout contains '_section' or seo_layout == 'chapter' or seo_layout == 'chapter_index' -%}
+  {%- assign seo_is_collection = true -%}
 {%- endif -%}
-{%- if paginator.page and seo_mz and seo_mz.public_paths contains '/' -%}{%- assign seo_is_public = true -%}{%- endif -%}
-{%- unless seo_is_public -%}
-  {%- if seo_mz and seo_mz.public_paths -%}
-    {%- for sp in seo_mz.public_paths -%}
-      {%- assign sp_last = sp | slice: -1, 1 -%}
-      {%- if sp_last == '*' -%}
-        {%- assign sp_n = sp.size | minus: 1 -%}
-        {%- assign sp_pre = sp | slice: 0, sp_n -%}
-        {%- assign sp_head = page.url | slice: 0, sp_n -%}
-        {%- if sp_head == sp_pre -%}{%- assign seo_is_public = true -%}{%- break -%}{%- endif -%}
-      {%- elsif page.url == sp or seo_canonical_path == sp -%}
-        {%- assign seo_is_public = true -%}{%- break -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- elsif seo_is_home -%}
-    {%- assign seo_is_public = true -%}
-  {%- endif -%}
-{%- endunless -%}
+{%- assign seo_slash_parts = seo_canonical_path | split: '/' -%}
+{%- if seo_slash_parts.size == 2 and seo_is_home == false -%}{%- assign seo_is_collection = true -%}{%- endif -%}
 
-{%- assign seo_indexable = false -%}
-{%- if seo_is_public and seo_is_login_or_404 == false and seo_is_excluded == false -%}
-  {%- assign seo_indexable = true -%}
-{%- endif -%}
-
+{%- comment -%} Description: front matter first; otherwise a cleaned snippet of the page text
+  (Liquid tags, markdown and LaTeX markup removed). Pagination pages reuse the site description. {%- endcomment -%}
+{%- assign seo_is_paged = false -%}
+{%- if paginator.page and paginator.page > 1 -%}{%- assign seo_is_paged = true -%}{%- endif -%}
 {%- assign seo_desc = '' -%}
 {%- if page.description and page.description != '' -%}
   {%- assign seo_desc = page.description -%}
@@ -71,16 +61,55 @@
   {%- assign seo_desc = page.summary -%}
 {%- elsif page.subtitle and page.subtitle != '' -%}
   {%- assign seo_desc = page.subtitle -%}
-{%- elsif seo_is_home == false and page.excerpt and page.excerpt != '' -%}
+{%- elsif seo_is_home == false and seo_is_paged == false and page.excerpt and page.excerpt != '' and page.collection == 'posts' -%}
   {%- assign seo_desc = page.excerpt -%}
-{%- elsif site.t and site.t[seo_lang] and site.t[seo_lang].description and site.t[seo_lang].description != '' -%}
-  {%- assign seo_desc = site.t[seo_lang].description -%}
-{%- elsif site.description and site.description != '' -%}
-  {%- assign seo_desc = site.description -%}
-{%- else -%}
-  {%- assign seo_desc = seo_site_title -%}
 {%- endif -%}
-{%- assign seo_desc = seo_desc | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- assign seo_desc = seo_desc | strip_html | normalize_whitespace -%}
+{%- if seo_desc.size < 40 and seo_desc != '' and seo_is_home == false -%}{%- assign seo_desc_short = seo_desc -%}{%- assign seo_desc = '' -%}{%- else -%}{%- assign seo_desc_short = '' -%}{%- endif -%}
+{%- if seo_is_home == false and seo_is_paged == false and seo_page_title != '' -%}
+  {%- if seo_desc == '' or seo_desc == seo_site_desc or seo_desc == seo_site_title -%}
+    {%- assign seo_content = page.content | default: '' -%}
+    {%- assign seo_raw = seo_content | split: '$$' -%}
+    {%- assign seo_txt = '' -%}
+    {%- for seo_part in seo_raw -%}{%- assign seo_mod = forloop.index0 | modulo: 2 -%}{%- if seo_mod == 0 -%}{%- assign seo_txt = seo_txt | append: ' ' | append: seo_part -%}{%- endif -%}{%- endfor -%}
+    {%- assign seo_raw = seo_txt | split: '$' -%}
+    {%- assign seo_txt = '' -%}
+    {%- for seo_part in seo_raw -%}{%- assign seo_mod = forloop.index0 | modulo: 2 -%}{%- if seo_mod == 0 -%}{%- assign seo_txt = seo_txt | append: ' ' | append: seo_part -%}{%- endif -%}{%- endfor -%}
+    {%- assign seo_open = '{' | append: '%' -%}{%- assign seo_close = '%' | append: '}' -%}
+    {%- assign seo_raw = seo_txt | split: seo_open -%}
+    {%- assign seo_txt = seo_raw[0] -%}
+    {%- for seo_part in seo_raw offset: 1 -%}{%- assign seo_after = seo_part | split: seo_close -%}{%- for seo_x in seo_after offset: 1 -%}{%- assign seo_txt = seo_txt | append: ' ' | append: seo_x -%}{%- endfor -%}{%- endfor -%}
+    {%- assign seo_open2 = '{' | append: '{' -%}{%- assign seo_close2 = '}' | append: '}' -%}
+    {%- assign seo_raw = seo_txt | split: seo_open2 -%}
+    {%- assign seo_txt = seo_raw[0] -%}
+    {%- for seo_part in seo_raw offset: 1 -%}{%- assign seo_after = seo_part | split: seo_close2 -%}{%- for seo_x in seo_after offset: 1 -%}{%- assign seo_txt = seo_txt | append: ' ' | append: seo_x -%}{%- endfor -%}{%- endfor -%}
+    {%- assign seo_txt = seo_txt | replace: '</p>', ' ¶ ' | replace: '</h1>', ' ¶ ' | replace: '</h2>', ' ¶ ' | replace: '</h3>', ' ¶ ' | replace: '</li>', ' ¶ ' | replace: '</div>', ' ¶ ' | replace: '</blockquote>', ' ¶ ' | newline_to_br | replace: '<br />', ' ¶ ' | strip_html -%}
+    {%- assign seo_txt = seo_txt | replace: '#', ' ' | replace: '**', '' | replace: '__', '' | replace: '&gt;', ' ' | replace: '](', ' (' -%}
+    {%- assign seo_paras = seo_txt | split: '¶' -%}
+    {%- assign seo_snip = '' -%}
+    {%- for seo_para in seo_paras -%}
+      {%- assign seo_pt = seo_para | normalize_whitespace | remove_first: '> ' | strip -%}
+      {%- assign seo_words = seo_pt | split: ' ' | size -%}
+      {%- if seo_pt.size > 50 and seo_words > 8 -%}
+        {%- assign seo_snip = seo_snip | append: seo_pt | append: ' ' -%}
+        {%- if seo_snip.size > 140 -%}{%- break -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign seo_snip = seo_snip | normalize_whitespace -%}
+    {%- if seo_snip.size > 60 -%}
+      {%- assign seo_desc = seo_page_title | append: ': ' | append: seo_snip -%}
+      {%- if seo_desc_short != '' -%}{%- assign seo_desc = seo_desc_short | append: '. ' | append: seo_snip -%}{%- endif -%}
+    {%- else -%}
+      {%- assign seo_desc = seo_page_title | append: ' · ' | append: seo_site_title -%}
+      {%- if seo_desc_short != '' -%}{%- assign seo_desc = seo_desc_short | append: '. ' | append: seo_desc -%}{%- endif -%}
+      {%- if seo_site_desc != '' -%}{%- assign seo_desc = seo_desc | append: '. ' | append: seo_site_desc -%}{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if seo_desc == '' and seo_desc_short != '' -%}{%- assign seo_desc = seo_desc_short -%}{%- endif -%}
+{%- if seo_desc == '' -%}{%- assign seo_desc = seo_site_desc -%}{%- endif -%}
+{%- if seo_desc == '' -%}{%- assign seo_desc = seo_site_title -%}{%- endif -%}
+{%- assign seo_desc = seo_desc | truncate: 160 -%}
 
 {%- if page.image and page.image != '' -%}
   {%- if page.image contains '://' -%}
@@ -95,7 +124,7 @@
 {%- endif -%}
 
 {%- assign seo_og_type = 'article' -%}
-{%- if seo_is_home -%}{%- assign seo_og_type = 'website' -%}{%- endif -%}
+{%- if seo_is_home or seo_is_collection -%}{%- assign seo_og_type = 'website' -%}{%- endif -%}
 {%- assign seo_og_locale = 'en_US' -%}
 {%- if seo_lang == 'vi' -%}{%- assign seo_og_locale = 'vi_VN' -%}{%- endif -%}
   <title>{{ seo_full_title | escape }}</title>
@@ -105,37 +134,60 @@
   <meta name="description" content="{{ seo_desc | escape }}">
   <link rel="canonical" href="{{ seo_canonical_url | escape }}">
 {%- if seo_indexable -%}
+  {%- comment -%} hreflang: VI/EN counterpart from the precomputed URL list (site_indexes plugin) or a scan. {%- endcomment -%}
   {%- assign seo_alt_path = '' -%}
   {%- assign seo_vi_path = '' -%}
   {%- assign seo_en_path = '' -%}
   {%- assign seo_p_13 = seo_canonical_path | slice: 0, 13 -%}
   {%- assign seo_p_4 = seo_canonical_path | slice: 0, 4 -%}
-  {%- if seo_p_13 == '/contents/vi/' -%}
-    {%- assign seo_alt_path = seo_canonical_path | replace_first: '/contents/vi/', '/contents/en/' -%}
-    {%- assign seo_vi_path = seo_canonical_path -%}
-    {%- assign seo_en_path = seo_alt_path -%}
-  {%- elsif seo_p_13 == '/contents/en/' -%}
-    {%- assign seo_alt_path = seo_canonical_path | replace_first: '/contents/en/', '/contents/vi/' -%}
-    {%- assign seo_vi_path = seo_alt_path -%}
-    {%- assign seo_en_path = seo_canonical_path -%}
-  {%- elsif seo_p_4 == '/en/' -%}
-    {%- assign seo_alt_path = seo_canonical_path | remove_first: '/en' -%}
-    {%- if seo_alt_path == '' -%}{%- assign seo_alt_path = '/' -%}{%- endif -%}
-    {%- assign seo_vi_path = seo_alt_path -%}
-    {%- assign seo_en_path = seo_canonical_path -%}
-  {%- else -%}
-    {%- assign seo_alt_path = '/en' | append: seo_canonical_path -%}
-    {%- assign seo_vi_path = seo_canonical_path -%}
-    {%- assign seo_en_path = seo_alt_path -%}
+  {%- assign seo_bi = false -%}
+  {%- if site.languages and site.languages.size > 1 -%}{%- assign seo_bi = true -%}{%- endif -%}
+  {%- if seo_bi -%}
+    {%- if seo_p_13 == '/contents/vi/' -%}
+      {%- assign seo_alt_path = seo_canonical_path | replace_first: '/contents/vi/', '/contents/en/' -%}
+      {%- assign seo_vi_path = seo_canonical_path -%}
+      {%- assign seo_en_path = seo_alt_path -%}
+    {%- elsif seo_p_13 == '/contents/en/' -%}
+      {%- assign seo_alt_path = seo_canonical_path | replace_first: '/contents/en/', '/contents/vi/' -%}
+      {%- assign seo_vi_path = seo_alt_path -%}
+      {%- assign seo_en_path = seo_canonical_path -%}
+    {%- elsif seo_p_4 == '/en/' or seo_canonical_path == '/en/' -%}
+      {%- assign seo_alt_path = seo_canonical_path | remove_first: '/en' -%}
+      {%- if seo_alt_path == '' -%}{%- assign seo_alt_path = '/' -%}{%- endif -%}
+      {%- assign seo_vi_path = seo_alt_path -%}
+      {%- assign seo_en_path = seo_canonical_path -%}
+    {%- else -%}
+      {%- assign seo_alt_path = '/en' | append: seo_canonical_path -%}
+      {%- assign seo_vi_path = seo_canonical_path -%}
+      {%- assign seo_en_path = seo_alt_path -%}
+    {%- endif -%}
   {%- endif -%}
   {%- assign seo_alt_found = false -%}
-  {%- if seo_alt_path != '' -%}
-    {%- assign seo_alt_idx = seo_alt_path | append: 'index.html' -%}
-    {%- for spg in site.pages -%}
-      {%- if spg.url == seo_alt_path or spg.url == seo_alt_idx -%}
-        {%- assign seo_alt_found = true -%}{%- break -%}
-      {%- endif -%}
-    {%- endfor -%}
+  {%- if site.data.seo_alt and site.data.seo_alt[seo_canonical_path] -%}
+    {%- assign seo_mapped = site.data.seo_alt[seo_canonical_path] -%}
+    {%- if seo_lang == 'en' -%}
+      {%- assign seo_vi_path = seo_mapped -%}
+      {%- assign seo_en_path = seo_canonical_path -%}
+    {%- else -%}
+      {%- assign seo_vi_path = seo_canonical_path -%}
+      {%- assign seo_en_path = seo_mapped -%}
+    {%- endif -%}
+    {%- assign seo_alt_found = true -%}
+  {%- elsif seo_alt_path != '' -%}
+    {%- if site.data.seo_urls -%}
+      {%- assign seo_alt_key = '|' | append: seo_alt_path | append: '|' -%}
+      {%- if site.data.seo_urls contains seo_alt_key -%}{%- assign seo_alt_found = true -%}{%- endif -%}
+    {%- else -%}
+      {%- assign seo_alt_idx = seo_alt_path | append: 'index.html' -%}
+      {%- for spg in site.pages -%}
+        {%- if spg.url == seo_alt_path or spg.url == seo_alt_idx -%}{%- assign seo_alt_found = true -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- unless seo_alt_found -%}
+        {%- for spg in site.posts -%}
+          {%- if spg.url == seo_alt_path -%}{%- assign seo_alt_found = true -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endunless -%}
+    {%- endif -%}
   {%- endif -%}
   {%- if seo_alt_found -%}
     {%- assign seo_vi_url = site.url | append: site.baseurl | append: seo_vi_path -%}
@@ -169,30 +221,27 @@
         "name": {{ seo_site_title | jsonify }},
         "url": {{ seo_home_url | jsonify }},
         "description": {{ seo_desc | jsonify }},
-        "inLanguage": ["vi", "en"]
+        "inLanguage": {{ site.languages | default: "vi" | jsonify }}
       },
       {
-        "@type": {% if page.layout == 'smo_index' %}"CollectionPage"{% else %}"Course"{% endif %},
+        "@type": {% if seo_layout contains '_index' or seo_layout == 'smo_index' %}"CollectionPage"{% else %}"Course"{% endif %},
         "name": {{ seo_site_title | jsonify }},
         "description": {{ seo_desc | jsonify }},
         "url": {{ seo_canonical_url | jsonify }},
-        "inLanguage": ["vi", "en"],
+        "inLanguage": {{ site.languages | default: "vi" | jsonify }},
         "isAccessibleForFree": true
       }
     ]
   }
   </script>
-{%- elsif page.chapter and page.collection == nil -%}
-  {%- if page.chapter == "26" -%}
-    {%- assign seo_cat = "reference" -%}
-  {%- else -%}
-    {%- assign seo_cat = page.chapter | prepend: "chapter" -%}
-  {%- endif -%}
+{%- elsif seo_indexable and seo_is_collection -%}
+  {%- assign seo_cat = page.chapter | prepend: "chapter" -%}
+  {%- if page.chapter == "26" -%}{%- assign seo_cat = "reference" -%}{%- endif -%}
   {%- assign seo_ch_posts = nil -%}
-  {%- if site.data.posts_by_lang_category and site.data.posts_by_lang_category[seo_lang] -%}
+  {%- if seo_is_chapter and site.data.posts_by_lang_category and site.data.posts_by_lang_category[seo_lang] -%}
     {%- assign seo_ch_posts = site.data.posts_by_lang_category[seo_lang][seo_cat] -%}
   {%- endif -%}
-  {%- if seo_ch_posts == nil -%}
+  {%- if seo_is_chapter and seo_ch_posts == nil -%}
     {%- assign seo_ch_posts = "" | split: "" -%}
     {%- for p in site.categories[seo_cat] -%}
       {%- if p.lang == seo_lang or p.lang == nil -%}{%- assign seo_ch_posts = seo_ch_posts | push: p -%}{%- endif -%}
@@ -203,6 +252,14 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": {{ seo_page_title | jsonify }},
+        "description": {{ seo_desc | jsonify }},
+        "url": {{ seo_canonical_url | jsonify }},
+        "inLanguage": {{ seo_lang | jsonify }},
+        "isPartOf": { "@type": "WebSite", "name": {{ seo_site_title | jsonify }}, "url": {{ seo_home_url | jsonify }} }
+      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -219,7 +276,7 @@
             "item": {{ seo_canonical_url | jsonify }}
           }
         ]
-      }{% if seo_ch_posts.size > 0 %},
+      }{% if seo_ch_posts and seo_ch_posts.size > 0 %},
       {
         "@type": "ItemList",
         "name": {{ seo_page_title | jsonify }},
@@ -229,7 +286,8 @@
           {
             "@type": "ListItem",
             "position": {{ forloop.index }},
-            "name": {{ p.title | strip_html | normalize_whitespace | jsonify }}
+            "name": {{ p.title | strip_html | normalize_whitespace | jsonify }},
+            "url": {{ p.url | absolute_url | jsonify }}
           }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ]
@@ -238,43 +296,38 @@
   }
   </script>
 {%- elsif seo_indexable %}
+  {%- assign seo_lr_type = 'LearningResource' -%}
+  {%- if seo_layout contains '_article' -%}{%- assign seo_lr_type = 'Article' -%}{%- endif %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": {{ seo_site_title | jsonify }},
-        "item": {{ seo_home_url | jsonify }}
+        "@type": "{{ seo_lr_type }}",
+        "name": {{ seo_page_title | jsonify }},
+        "headline": {{ seo_page_title | jsonify }},
+        "description": {{ seo_desc | jsonify }},
+        "url": {{ seo_canonical_url | jsonify }},
+        "inLanguage": {{ seo_lang | jsonify }},
+        "isAccessibleForFree": true,
+        "isPartOf": { "@type": "WebSite", "name": {{ seo_site_title | jsonify }}, "url": {{ seo_home_url | jsonify }} }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": {{ seo_page_title | jsonify }},
-        "item": {{ seo_canonical_url | jsonify }}
-      }
-    ]
-  }
-  </script>
-{%- elsif page.collection == 'posts' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": {{ seo_site_title | jsonify }},
-        "item": {{ seo_home_url | jsonify }}
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": {{ seo_page_title | jsonify }},
-        "item": {{ seo_canonical_url | jsonify }}
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ seo_site_title | jsonify }},
+            "item": {{ seo_home_url | jsonify }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ seo_page_title | jsonify }},
+            "item": {{ seo_canonical_url | jsonify }}
+          }
+        ]
       }
     ]
   }
