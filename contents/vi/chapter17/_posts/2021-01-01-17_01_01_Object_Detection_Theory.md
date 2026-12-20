@@ -34,8 +34,8 @@ Xét hộp nhãn thật $$B_{gt} = [x_1, y_1, x_2, y_2] = [10, 10, 50, 50]$$ và
 
 # Phát hiện Đối tượng: Định vị và Nhận dạng
 
-![Object Detection Example](https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg/800px-Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg)
-*Hình ảnh: Phát hiện đối tượng với YOLO — nhận dạng và định vị đồng thời nhiều vật thể. Nguồn: Wikimedia Commons*
+![Object Detection Example]({{ site.baseurl }}/img/chapter_img/chapter17/object_detection_example.png)
+*Hình ảnh: Phát hiện đối tượng với YOLO — nhận dạng và định vị đồng thời nhiều vật thể*
 
 ## 1. Tổng quan khái niệm
 

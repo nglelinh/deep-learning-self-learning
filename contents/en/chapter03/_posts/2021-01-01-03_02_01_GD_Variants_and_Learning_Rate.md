@@ -46,8 +46,8 @@ where $$J(\theta)$$ is the average loss over all training examples.
 
 ## Gradient Descent: The Core Idea
 
-![Gradient Descent Visualization](https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Gradient_descent.svg/600px-Gradient_descent.svg.png)
-*Hình ảnh: Minh họa Gradient Descent trên hàm mất mát. Nguồn: Wikimedia Commons*
+![Gradient Descent Visualization]({{ site.baseurl }}/img/chapter_img/chapter03/gradient_descent_3d.png)
+*Hình ảnh: Minh họa Gradient Descent trên hàm mất mát*
 
 **Gradient descent** is an iterative deep-learning algorithm that moves parameters in the direction that decreases the cost function most rapidly.
 

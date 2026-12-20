@@ -34,8 +34,8 @@ with learning rate $$\alpha = 0.25$$ and discount factor $$\gamma = 0.9$$.
 
 # Reinforcement Learning: Learning from Interaction
 
-![Reinforcement Learning Diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Reinforcement_learning_diagram.svg/800px-Reinforcement_learning_diagram.svg.png)
-*Hình ảnh: Sơ đồ Reinforcement Learning với agent, environment, actions và rewards. Nguồn: Wikimedia Commons*
+![Reinforcement Learning Diagram]({{ site.baseurl }}/img/chapter_img/chapter20/reinforcement_learning_diagram.png)
+*Hình ảnh: Sơ đồ Reinforcement Learning với agent, environment, actions và rewards*
 
 ## 1. Concept Overview
 

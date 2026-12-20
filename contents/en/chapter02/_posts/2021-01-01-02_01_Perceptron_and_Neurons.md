@@ -40,8 +40,8 @@ Prediction rule: $$\hat{y} = +1$$ if $$\mathbf{w}^\top\mathbf{x} + b > 0$$, else
 
 # The Perceptron and Artificial Neurons
 
-![Perceptron Diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Perceptron_moj.png/400px-Perceptron_moj.png)
-*Hình ảnh: Sơ đồ cấu trúc của một Perceptron. Nguồn: Wikimedia Commons*
+![Perceptron Diagram]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_diagram.png)
+*Hình ảnh: Sơ đồ cấu trúc của một Perceptron*
 
 ## 1. Concept Overview
 
@@ -55,8 +55,8 @@ The transition from the perceptron to modern artificial neurons involves replaci
 
 ## 2. Mathematical Foundation
 
-![Biological vs Artificial Neuron](https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Blausen_0657_MultipolarNeuron.png/500px-Blausen_0657_MultipolarNeuron.png)
-*Hình ảnh: Neuron sinh học (trái) đã truyền cảm hứng cho neuron nhân tạo. Nguồn: Wikimedia Commons*
+![Biological vs Artificial Neuron]({{ site.baseurl }}/img/chapter_img/chapter02/bio_vs_artificial_neuron.png)
+*Hình ảnh: Neuron sinh học (trái) đã truyền cảm hứng cho neuron nhân tạo*
 
 The perceptron performs a remarkably simple computation, yet understanding its mathematical formulation reveals deep insights about linear classifiers and decision boundaries. Given an input vector $$\mathbf{x} = (x_1, x_2, \ldots, x_n)$$ where each $$x_i$$ represents a feature, and a corresponding weight vector $$\mathbf{w} = (w_1, w_2, \ldots, w_n)$$, the perceptron first computes a weighted sum:
 
@@ -91,8 +91,8 @@ Modern artificial neurons address these limitations while preserving the core in
 
 $$a = \sigma\left(\sum_{i=1}^{n} w_i x_i + b\right) = \sigma(\mathbf{w}^T \mathbf{x} + b)$$
 
-![Activation Functions](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Gjl-t%28x%29.svg/500px-Gjl-t%28x%29.svg.png)
-*Hình ảnh: Các hàm kích hoạt phổ biến (Sigmoid, Tanh, ReLU). Nguồn: Wikimedia Commons*
+![Activation Functions]({{ site.baseurl }}/img/chapter_img/chapter02/activation_functions.png)
+*Hình ảnh: Các hàm kích hoạt phổ biến (Sigmoid, Tanh, ReLU)*
 
 The choice of $$\sigma$$ dramatically affects the neuron's behavior. The sigmoid function $$\sigma(z) = \frac{1}{1+e^{-z}}$$ smoothly transitions between 0 and 1, providing a probabilistic interpretation and importantly, being differentiable everywhere. The hyperbolic tangent $$\tanh(z)$$ ranges from -1 to 1 and is zero-centered, which often improves gradient flow. The Rectified Linear Unit (ReLU), defined as $$\max(0, z)$$, has become dominant in modern deep learning because it's computationally efficient, doesn't saturate for positive inputs (avoiding vanishing gradients), and introduces useful sparsity where negative-activated neurons output exactly zero.
 

@@ -35,7 +35,7 @@ Suppose at decoder step $$t$$, we have scalar decoder state $$s_{t-1} = 1.0$$ an
 # Attention Mechanism Fundamentals
 
 ![Multi-Head Attention]({{ site.baseurl }}/img/chapter_img/chapter07/multihead_attention.png)
-*Multi-head attention schematic (as used in Transformers). Source: Wikimedia Commons*
+*Multi-head attention schematic (as used in Transformers)*
 
 ## 1. Concept Overview
 

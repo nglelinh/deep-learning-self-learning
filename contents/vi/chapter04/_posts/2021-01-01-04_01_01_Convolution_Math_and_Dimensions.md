@@ -74,8 +74,8 @@ Năm 1959, hai nhà thần kinh sinh lý học David Hubel và Torsten Wiesel ph
 
 Đây là điểm khác biệt về thuật ngữ và định nghĩa mà người mới học thường dễ nhầm lẫn.
 
-![Convolution Operation](https://miro.medium.com/v2/resize:fit:1400/1*Zx-ZMLKab7VOCQTxdZ1OAw.gif)
-*Minh họa phép tích chập 2D trên ảnh. Nguồn: Medium*
+![Convolution Operation]({{ site.baseurl }}/img/chapter_img/chapter04/conv2d_operation.png)
+*Minh họa phép tích chập 2D trên ảnh*
 
 ![The Convolution Filter Sliding]({{ site.baseurl }}/img/chapter_img/chapter04/conv4.jpg)
 *Một cửa sổ nhỏ gọi là bộ lọc trượt qua từng vùng của ảnh để kiểm tra sự hiện diện của một đặc trưng nhất định (cạnh, làm mờ, làm nét). Trong quá trình huấn luyện, CNN tự học hàng trăm bộ lọc như vậy. Nguồn: Analytics Vidhya*

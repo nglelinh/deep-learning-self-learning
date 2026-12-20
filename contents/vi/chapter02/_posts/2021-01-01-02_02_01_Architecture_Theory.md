@@ -49,8 +49,8 @@ Hãy chú ý phép kiểm tra cực quan trọng ở dòng cuối: với hệ s�
 
 # Kiến trúc Mạng Neuron: Từ Neuron đến Hệ thống Sâu
 
-![Neural Network Layers](https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Colored_neural_network.svg/500px-Colored_neural_network.svg.png)
-*Hình ảnh: Kiến trúc mạng neuron với lớp đầu vào (input), lớp ẩn (hidden) và lớp đầu ra (output). Nguồn: Wikimedia Commons*
+![Neural Network Layers]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_architecture.png)
+*Hình ảnh: Kiến trúc mạng neuron với lớp đầu vào (input), lớp ẩn (hidden) và lớp đầu ra (output)*
 
 ![Mạng fully connected nhiều lớp]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_fully_connected.jpg)
 *Hình: Mạng feedforward liên kết đầy đủ — input (hồng), hidden (xanh lá), output (xanh dương). (Minh họa từ video nhập môn mạng neuron)*

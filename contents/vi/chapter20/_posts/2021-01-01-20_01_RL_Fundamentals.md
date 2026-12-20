@@ -34,8 +34,8 @@ Giả sử tác tử đang ở ô $$s_1$$, chọn hành động `Phải`, nhận
 
 # Học Tăng cường: Học từ Tương tác
 
-![Reinforcement Learning Diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Reinforcement_learning_diagram.svg/800px-Reinforcement_learning_diagram.svg.png)
-*Hình ảnh: Sơ đồ học tăng cường với tác tử, môi trường, hành động và phần thưởng. Nguồn: Wikimedia Commons*
+![Reinforcement Learning Diagram]({{ site.baseurl }}/img/chapter_img/chapter20/reinforcement_learning_diagram.png)
+*Hình ảnh: Sơ đồ học tăng cường với tác tử, môi trường, hành động và phần thưởng*
 
 ## 1. Tổng quan khái niệm
 

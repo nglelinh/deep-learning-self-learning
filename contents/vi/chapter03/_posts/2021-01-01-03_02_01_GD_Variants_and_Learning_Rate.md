@@ -54,8 +54,8 @@ trong đó $$J(\theta)$$ là giá trị mất mát trung bình trên toàn bộ 
 
 ## Gradient Descent: Ý chính
 
-![Gradient Descent Visualization](https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Gradient_descent.svg/600px-Gradient_descent.svg.png)
-*Hình ảnh: Minh họa thuật toán Gradient Descent trên bề mặt hàm mất mát. Nguồn: Wikimedia Commons*
+![Gradient Descent Visualization]({{ site.baseurl }}/img/chapter_img/chapter03/gradient_descent_3d.png)
+*Hình ảnh: Minh họa thuật toán Gradient Descent trên bề mặt hàm mất mát*
 
 **Gradient descent** là thuật toán tối ưu lặp, cập nhật tham số theo hướng làm giảm hàm chi phí nhanh nhất tại điểm hiện tại.
 

@@ -35,8 +35,8 @@ Suppose an anchor box is $$A = (x_1=10, y_1=10, x_2=50, y_2=50)$$ (center $(30, 
 
 # Object Detection: Localization and Recognition
 
-![Object Detection Example](https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg/800px-Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg)
-*Hình ảnh: Object Detection với YOLO - phát hiện và định vị nhiều vật thể. Nguồn: Wikimedia Commons*
+![Object Detection Example]({{ site.baseurl }}/img/chapter_img/chapter17/object_detection_example.png)
+*Hình ảnh: Object Detection với YOLO - phát hiện và định vị nhiều vật thể*
 
 ## 1. Concept Overview
 

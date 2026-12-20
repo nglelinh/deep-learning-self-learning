@@ -38,8 +38,8 @@ Suppose target word `"king"` has input vector $$v_c = [1.0,\; 0.5]$$, true conte
 
 # Word Embeddings: Representing Language in Vector Space
 
-![Word2Vec Visualization](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Word2vec.png/800px-Word2vec.png)
-*Hình ảnh: Minh họa Word2Vec embeddings trong không gian vector. Nguồn: Wikimedia Commons*
+![Word2Vec Visualization]({{ site.baseurl }}/img/chapter_img/chapter18/word2vec_visualization.png)
+*Hình ảnh: Minh họa Word2Vec embeddings trong không gian vector*
 
 ## 1. Concept Overview
 
