@@ -33,8 +33,8 @@ Suppose a single-layer sigmoid encoder $$z = \sigma(Wx)$$ has weight vector $$w 
 
 # Autoencoders: Learning Efficient Representations
 
-![Autoencoder Architecture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Autoencoder_structure.png/600px-Autoencoder_structure.png)
-*Hình ảnh: Kiến trúc Autoencoder với encoder và decoder. Nguồn: Wikimedia Commons*
+![Autoencoder Architecture]({{ site.baseurl }}/img/chapter_img/chapter12/autoencoder_architecture.png)
+*Hình ảnh: Kiến trúc Autoencoder với encoder và decoder*
 
 ## 1. Concept Overview
 

@@ -35,8 +35,8 @@ Consider the 3-node path $1 - 2 - 3$ with self-loops $$\tilde{A} = A + I = \begi
 
 # Graph Neural Networks: Deep Learning on Graphs
 
-![Graph Neural Network](https://distill.pub/2021/gnn-intro/graph_neural_network.png)
-*Hình ảnh: Kiến trúc Graph Neural Network với message passing. Nguồn: Distill.pub*
+![Graph Neural Network]({{ site.baseurl }}/img/chapter_img/chapter22/graph_neural_network.png)
+*Hình ảnh: Kiến trúc Graph Neural Network với message passing*
 
 ## 1. Concept Overview
 

@@ -75,8 +75,8 @@ In 1959, neurophysiologists David Hubel and Torsten Wiesel discovered that neuro
 
 This is a critical distinction that often confuses newcomers. Let's carefully understand both operations.
 
-![Convolution Operation](https://miro.medium.com/v2/resize:fit:1400/1*Zx-ZMLKab7VOCQTxdZ1OAw.gif)
-*Illustration of 2D convolution operation on an image. Source: Medium*
+![Convolution Operation]({{ site.baseurl }}/img/chapter_img/chapter04/conv2d_operation.png)
+*Illustration of 2D convolution operation on an image*
 
 ![The Convolution Filter Sliding]({{ site.baseurl }}/img/chapter_img/chapter04/conv4.jpg)
 *A small window called a filter slides across the image, scanning every patch. At each position it asks: "Is this feature here?" Different filters detect different patterns — edges, blur, sharpness. A CNN learns hundreds of these filters automatically during training. Source: Analytics Vidhya*

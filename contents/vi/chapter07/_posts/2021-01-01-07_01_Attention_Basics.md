@@ -39,7 +39,7 @@ Giả sử câu nguồn có 2 từ với trạng thái encoder vô hướng $$h_
 # Cơ sở về Cơ chế Chú ý
 
 ![Multi-Head Attention]({{ site.baseurl }}/img/chapter_img/chapter07/multihead_attention.png)
-*Sơ đồ multi-head attention được sử dụng trong Transformer. Nguồn: Wikimedia Commons*
+*Sơ đồ multi-head attention được sử dụng trong Transformer*
 
 ## 1. Tổng quan khái niệm
 

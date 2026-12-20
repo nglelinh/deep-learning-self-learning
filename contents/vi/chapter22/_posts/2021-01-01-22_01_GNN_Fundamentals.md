@@ -32,8 +32,8 @@ Xét đồ thị đường thẳng $$1 - 2 - 3$$ với đặc trưng vô hướn
 
 # Mạng Nơ-ron Đồ thị: Học sâu trên Dữ liệu Đồ thị
 
-![Graph Neural Network](https://distill.pub/2021/gnn-intro/graph_neural_network.png)
-*Hình ảnh: Kiến trúc mạng nơ-ron đồ thị với cơ chế truyền thông điệp. Nguồn: Distill.pub*
+![Graph Neural Network]({{ site.baseurl }}/img/chapter_img/chapter22/graph_neural_network.png)
+*Hình ảnh: Kiến trúc mạng nơ-ron đồ thị với cơ chế truyền thông điệp*
 
 ## 1. Tổng quan khái niệm
 

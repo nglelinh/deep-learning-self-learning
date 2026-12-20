@@ -41,8 +41,8 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 
 ## Ứng dụng của học sâu
 
-![Deep Learning Applications](https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Deep_Learning_Applications.png/800px-Deep_Learning_Applications.png)
-*Hình: Các ứng dụng của học sâu trong nhiều lĩnh vực. Nguồn: Wikimedia Commons*
+![Deep Learning Applications]({{ site.baseurl }}/img/chapter_img/chapter01/dl_applications_map.png)
+*Hình: Các ứng dụng của học sâu trong nhiều lĩnh vực*
 
 ### Thị giác máy tính
 - Phân loại ảnh

@@ -45,8 +45,8 @@ Giả sử tồn tại $$w_1, w_2, b$$ phân tách được XOR:
 
 # Perceptron và Neuron Nhân tạo
 
-![Perceptron Diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Perceptron_moj.png/400px-Perceptron_moj.png)
-*Hình ảnh: Sơ đồ cấu trúc của một Perceptron. Nguồn: Wikimedia Commons*
+![Perceptron Diagram]({{ site.baseurl }}/img/chapter_img/chapter02/perceptron_diagram.png)
+*Hình ảnh: Sơ đồ cấu trúc của một Perceptron*
 
 ## 1. Tổng quan khái niệm
 
@@ -60,8 +60,8 @@ Bước chuyển từ perceptron sang neuron nhân tạo hiện đại nằm ở
 
 ## 2. Nền tảng toán học
 
-![Biological vs Artificial Neuron](https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Blausen_0657_MultipolarNeuron.png/500px-Blausen_0657_MultipolarNeuron.png)
-*Hình ảnh: Neuron sinh học (trái) đã truyền cảm hứng cho neuron nhân tạo. Nguồn: Wikimedia Commons*
+![Biological vs Artificial Neuron]({{ site.baseurl }}/img/chapter_img/chapter02/bio_vs_artificial_neuron.png)
+*Hình ảnh: Neuron sinh học (trái) đã truyền cảm hứng cho neuron nhân tạo*
 
 Perceptron thực hiện một phép tính khá đơn giản, nhưng công thức toán học của nó làm rõ bản chất của bộ phân loại tuyến tính và biên quyết định. Cho vector đầu vào $$\mathbf{x} = (x_1, x_2, \ldots, x_n)$$ với mỗi $$x_i$$ là một đặc trưng, và vector trọng số tương ứng $$\mathbf{w} = (w_1, w_2, \ldots, w_n)$$, perceptron trước hết tính tổng có trọng số:
 
@@ -97,8 +97,8 @@ Neuron nhân tạo hiện đại khắc phục hạn chế đó trong khi vẫn 
 
 $$a = \sigma\left(\sum_{i=1}^{n} w_i x_i + b\right) = \sigma(\mathbf{w}^T \mathbf{x} + b)$$
 
-![Activation Functions](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Gjl-t%28x%29.svg/500px-Gjl-t%28x%29.svg.png)
-*Hình ảnh: Các hàm kích hoạt phổ biến (Sigmoid, Tanh, ReLU). Nguồn: Wikimedia Commons*
+![Activation Functions]({{ site.baseurl }}/img/chapter_img/chapter02/activation_functions.png)
+*Hình ảnh: Các hàm kích hoạt phổ biến (Sigmoid, Tanh, ReLU)*
 
 Cách chọn hàm $$\sigma$$ tác động lớn đến hành vi của neuron. Hàm sigmoid $$\sigma(z) = \frac{1}{1+e^{-z}}$$ chuyển tiếp mượt giữa 0 và 1, cho phép diễn giải như xác suất và quan trọng nhất là khả vi tại mọi điểm. Hàm tang hyperbolic $$\tanh(z)$$ nhận giá trị trong khoảng $$(-1, 1)$$ và đối xứng quanh 0, thường giúp luồng gradient ổn định hơn. Đơn vị tuyến tính chỉnh lưu (ReLU), định nghĩa là $$\max(0, z)$$, trở thành lựa chọn phổ biến nhất trong học sâu hiện đại vì tính toán nhanh, không bị bão hòa ở miền dương (giảm hiện tượng gradient biến mất) và tạo ra biểu diễn thưa khi các đầu vào âm đều cho đầu ra bằng 0.
 

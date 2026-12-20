@@ -36,8 +36,8 @@ A ReLU network partitions its input space into piecewise linear regions. With a 
 
 ## 1. Concept Overview
 
-![Deep Learning Hierarchy](https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/AI-ML-DL.svg/800px-AI-ML-DL.svg.png)
-*Hình ảnh: Mối quan hệ giữa AI, Machine Learning và Deep Learning. Nguồn: Wikimedia Commons*
+![Deep Learning Hierarchy]({{ site.baseurl }}/img/chapter_img/chapter01/ai_ml_dl_hierarchy.png)
+*Hình ảnh: Mối quan hệ giữa AI, Machine Learning và Deep Learning*
 
 Deep Learning represents one of the most transformative technological advances of the 21st century. At its core, **deep learning** is a subset of machine learning that uses artificial neural networks with multiple layers—hence "deep"—to automatically learn hierarchical representations of data. What makes deep learning revolutionary is not just that it works, but how fundamentally it changes our approach to building intelligent systems.
 

@@ -36,8 +36,8 @@ $$\mathcal{L} = -\ln \sigma(\mathbf{u}_+^\top \mathbf{v}) - \sum_{k=1}^{2} \ln \
 
 # Nhúng Từ: Biểu diễn Ngôn ngữ trong Không gian Vector
 
-![Word2Vec Visualization](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Word2vec.png/800px-Word2vec.png)
-*Hình ảnh: Minh họa nhúng Word2Vec trong không gian vector. Nguồn: Wikimedia Commons*
+![Word2Vec Visualization]({{ site.baseurl }}/img/chapter_img/chapter18/word2vec_visualization.png)
+*Hình ảnh: Minh họa nhúng Word2Vec trong không gian vector*
 
 ## 1. Tổng quan khái niệm
 

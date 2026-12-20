@@ -39,7 +39,7 @@ Hãy tưởng tượng một chiếc đồng hồ nhị phân liên tục: cặp
 # Lý thuyết Transformer
 
 ![Transformer Architecture]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_architecture.png)
-*Kiến trúc Transformer encoder–decoder (Vaswani et al., 2017). Nguồn: Wikimedia Commons*
+*Kiến trúc Transformer encoder–decoder (Vaswani et al., 2017)*
 
 ## 1. Tổng quan khái niệm
 

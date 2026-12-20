@@ -32,8 +32,8 @@ So sánh hai nơ-ron ẩn trên cùng một batch:
 
 # Autoencoder: Học biểu diễn hiệu quả
 
-![Autoencoder Architecture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Autoencoder_structure.png/600px-Autoencoder_structure.png)
-*Hình ảnh: Kiến trúc Autoencoder với bộ mã hóa (encoder) và bộ giải mã (decoder). Nguồn: Wikimedia Commons*
+![Autoencoder Architecture]({{ site.baseurl }}/img/chapter_img/chapter12/autoencoder_architecture.png)
+*Hình ảnh: Kiến trúc Autoencoder với bộ mã hóa (encoder) và bộ giải mã (decoder)*
 
 ## 1. Tổng quan khái niệm
 

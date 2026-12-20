@@ -39,8 +39,8 @@ $$W^{[1]} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}, \quad \mathbf{b}^{[1]}
 
 # Neural Network Architecture: From Neurons to Deep Systems
 
-![Neural Network Layers](https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Colored_neural_network.svg/500px-Colored_neural_network.svg.png)
-*Figure: Neural network architecture with input, hidden, and output layers. Source: Wikimedia Commons*
+![Neural Network Layers]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_architecture.png)
+*Figure: Neural network architecture with input, hidden, and output layers*
 
 ![Fully connected multilayer network]({{ site.baseurl }}/img/chapter_img/chapter02/mlp_fully_connected.jpg)
 *Figure: Fully connected feedforward network — input (pink), hidden (green), output (blue). (Illustration from an introductory neural-network video)*

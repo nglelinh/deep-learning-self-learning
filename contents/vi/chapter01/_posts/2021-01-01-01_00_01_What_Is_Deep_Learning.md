@@ -41,8 +41,8 @@ Giả sử bạn muốn mô hình biểu diễn các vật thể theo 4 thuộc 
 
 ## 1. Tổng quan khái niệm
 
-![Deep Learning Hierarchy](https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/AI-ML-DL.svg/800px-AI-ML-DL.svg.png)
-*Hình: Mối quan hệ giữa AI, Học máy và Học sâu. Nguồn: Wikimedia Commons*
+![Deep Learning Hierarchy]({{ site.baseurl }}/img/chapter_img/chapter01/ai_ml_dl_hierarchy.png)
+*Hình: Mối quan hệ giữa AI, Học máy và Học sâu*
 
 Về bản chất, **học sâu** (*deep learning*) là một nhánh của học máy (*machine learning*) sử dụng mạng nơ-ron nhân tạo (*artificial neural networks*) gồm nhiều tầng — do đó gọi là "sâu" — để tự động học các biểu diễn phân cấp của dữ liệu. Điểm tạo nên bước ngoặt của học sâu không chỉ nằm ở hiệu năng thực tế, mà còn ở việc nó thay đổi căn bản cách xây dựng các hệ thống thông minh.
 

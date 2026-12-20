@@ -37,7 +37,7 @@ Consider a canonical Transformer encoder/decoder block with $$d_{\text{model}} =
 # Transformer Theory
 
 ![Transformer Architecture]({{ site.baseurl }}/img/chapter_img/chapter08/transformer_architecture.png)
-*Encoder–decoder Transformer (Vaswani et al., 2017). Source: Wikimedia Commons*
+*Encoder–decoder Transformer (Vaswani et al., 2017)*
 
 ## 1. Concept Overview
 
