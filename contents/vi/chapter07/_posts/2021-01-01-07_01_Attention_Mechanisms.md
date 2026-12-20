@@ -20,6 +20,14 @@ Nếu bài học trước cho bạn thấy động lực ra đời của Attenti
 3. **Cài đặt chuẩn xác và tránh lỗi mặt nạ (Masking)**:
    Nắm vững kỹ thuật che bằng $$-\infty$$ (trước softmax, không phải nhân 0 sau softmax) cho cả **padding mask** lẫn **causal mask**, cùng kiểm chứng hình dạng tensor 4D `(B, H, L, d_k)`.
 
+### Video ngắn: Trực giác Self-Attention & Multi-Head Attention từ 2D đến 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/attention-isometric-mha.mp4"></video>
+</div>
+
+Video dài 46 giây (có thuyết minh tiếng Việt): đi từ ma trận nhúng 2D của câu văn, tách ba góc nhìn Query–Key–Value, quét tích vô hướng có chuẩn hóa, dựng cung trọng số Softmax ("nó" dồn 68% chú ý về "Mèo"), nghiêng 4 đầu chú ý thành khối tensor 3D isometric Multi-Head, xếp chồng các tầng Transformer, rồi hội tụ về biểu diễn giàu ngữ cảnh.
+
 ### Giải thích: Tính tay sự bùng nổ phương sai khi KHÔNG chia cho $$\sqrt{d_k}$$
 
 Giả sử các phần tử của $$\mathbf{q}, \mathbf{k} \in \mathbb{R}^{d_k}$$ độc lập, có trung bình $$0$$ và phương sai $$1$$. Khi đó tích vô hướng $$s = \sum_{i=1}^{d_k} q_i k_i$$ có phương sai bằng đúng $$d_k$$ (độ lệch chuẩn $$\sigma = \sqrt{d_k}$$):
