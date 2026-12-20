@@ -1,0 +1,11 @@
+{
+  "beat1_pixel_grid": 0.0,
+  "beat2_local_patch": 6.1,
+  "beat3_convolution": 11.2,
+  "beat4_four_feature_maps": 17.3,
+  "beat5_3d_isometric_stack": 22.0,
+  "beat6_deep_layers": 26.9,
+  "beat7_classify_and_rewind": 34.6,
+  "beat8_fast_rewind": 41.6,
+  "end": 46.8
+}
