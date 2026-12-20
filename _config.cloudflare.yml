@@ -6,3 +6,5 @@ imgurl: /img
 
 mezon_login:
   enabled: false
+
+  video_gate: true

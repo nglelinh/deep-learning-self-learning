@@ -41,5 +41,6 @@
     <script src='{{ site.baseurl }}/public/js/multilang.js'></script>
     {% if site.mezon_login.enabled %}<script src='{{ site.baseurl }}/public/js/mezon-login.js' defer></script>{% endif %}
     {% include course-search.html %}
+      {% if site.mezon_login.video_gate %}{% include mezon-video-gate.html %}{% endif %}
   </body>
 </html>

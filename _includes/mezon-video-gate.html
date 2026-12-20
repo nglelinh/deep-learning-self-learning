@@ -1,0 +1,121 @@
+{%- comment -%}
+  Video-only Mezon gate. Keeps 100% of lesson HTML/text public for Google SEO,
+  and requires Mezon login only to load and play embedded <video> elements.
+  Paired with server-side Pages Function gating on /public/videos/* (or /assets/videos/*).
+{%- endcomment -%}
+{%- if site.mezon_login.video_gate -%}
+<style>
+.mz-video-gate-card{margin:1rem auto;padding:1.25rem 1.35rem;max-width:560px;border:1px solid var(--course-border,#d0d7de);border-radius:12px;background:var(--course-surface,#f6f8fa);color:var(--course-text,#24292f);text-align:center;font-family:var(--course-sans,inherit);box-sizing:border-box}
+.mz-video-gate-card__icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto .65rem;border-radius:999px;background:rgba(88,101,242,.12);color:#5865f2}
+.mz-video-gate-card__title{margin:0 0 .75rem;font-size:.98rem;font-weight:600;line-height:1.45;color:var(--course-text,#24292f)}
+.mz-video-gate-card__btn{display:inline-flex;align-items:center;justify-content:center;padding:.52rem 1.15rem;border-radius:8px;background:#5865f2;color:#fff!important;font-size:.9rem;font-weight:600;text-decoration:none!important;transition:background-color .15s ease,transform .1s ease}
+.mz-video-gate-card__btn:hover,.mz-video-gate-card__btn:focus{background:#4752c4;color:#fff!important}
+.mz-video-gate-card__sub{margin:.7rem 0 0;font-size:.82rem;color:var(--course-muted,#57606a)}
+.mz-video-gate-card__sub a{color:#5865f2;text-decoration:none}
+.mz-video-gate-card__sub a:hover{text-decoration:underline}
+</style>
+<script>
+(function(){
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
+  if (!videos.length) return;
+
+  var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+  var isEn = htmlLang.indexOf('en') === 0 || /^\/en(\/|$)/.test(location.pathname);
+  var copy = isEn ? {
+    title: 'Sign in with Mezon to watch this illustration video',
+    btn: 'Sign in with Mezon',
+    join: 'Join the community on Mezon'
+  } : {
+    title: 'Đăng nhập bằng Mezon để xem video minh hoạ',
+    btn: 'Đăng nhập Mezon',
+    join: 'Tham gia cộng đồng trên Mezon'
+  };
+
+  var nextUrl = encodeURIComponent(location.pathname + location.search + location.hash);
+  var loginHref = '/auth/login?next=' + nextUrl;
+  var inviteHref = 'https://mezon.ai/invite/2129788545399787520';
+
+  function stashVideo(v) {
+    if (v.dataset.mzStashed === '1') return;
+    v.dataset.mzStashed = '1';
+    try { v.pause(); } catch (_) {}
+    v.preload = 'none';
+    var directSrc = v.getAttribute('src');
+    if (directSrc) {
+      v.dataset.mzSrc = directSrc;
+      v.removeAttribute('src');
+    }
+    var sources = v.querySelectorAll('source');
+    for (var i = 0; i < sources.length; i++) {
+      var sSrc = sources[i].getAttribute('src');
+      if (sSrc) {
+        sources[i].dataset.mzSrc = sSrc;
+        sources[i].removeAttribute('src');
+      }
+    }
+    try { v.load(); } catch (_) {}
+  }
+
+  function showGate(v) {
+    if (v.dataset.mzGated === '1') return;
+    v.dataset.mzGated = '1';
+    v.style.display = 'none';
+    var card = document.createElement('div');
+    card.className = 'mz-video-gate-card';
+    card.setAttribute('data-mz-video-gate', '1');
+    card.innerHTML =
+      '<div class="mz-video-gate-card__icon" aria-hidden="true">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
+          '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
+        '</svg>' +
+      '</div>' +
+      '<p class="mz-video-gate-card__title">' + copy.title + '</p>' +
+      '<a class="mz-video-gate-card__btn" href="' + loginHref + '">' + copy.btn + '</a>' +
+      '<p class="mz-video-gate-card__sub"><a href="' + inviteHref + '" target="_blank" rel="noopener noreferrer">' + copy.join + '</a></p>';
+    v.parentNode.insertBefore(card, v.nextSibling);
+  }
+
+  function unlockVideo(v) {
+    if (v.dataset.mzSrc) {
+      v.setAttribute('src', v.dataset.mzSrc);
+      delete v.dataset.mzSrc;
+    }
+    var sources = v.querySelectorAll('source');
+    for (var i = 0; i < sources.length; i++) {
+      if (sources[i].dataset.mzSrc) {
+        sources[i].setAttribute('src', sources[i].dataset.mzSrc);
+        delete sources[i].dataset.mzSrc;
+      }
+    }
+    delete v.dataset.mzStashed;
+    delete v.dataset.mzGated;
+    v.style.display = '';
+    var next = v.nextSibling;
+    if (next && next.nodeType === 1 && next.getAttribute('data-mz-video-gate') === '1') {
+      next.parentNode.removeChild(next);
+    }
+    try { v.load(); } catch (_) {}
+  }
+
+  var hasAuthHint = /(?:^|;\s*)mz_(?:auth|open)=1(?:;|$)/.test(document.cookie);
+  for (var i = 0; i < videos.length; i++) {
+    stashVideo(videos[i]);
+    if (!hasAuthHint) showGate(videos[i]);
+  }
+
+  fetch('/auth/me', { credentials: 'same-origin', cache: 'no-store' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var allowed = Boolean(data && (data.user || data.configured === false));
+      for (var j = 0; j < videos.length; j++) {
+        if (allowed) unlockVideo(videos[j]);
+        else showGate(videos[j]);
+      }
+    })
+    .catch(function() {
+      for (var j = 0; j < videos.length; j++) showGate(videos[j]);
+    });
+})();
+</script>
+{%- endif -%}
