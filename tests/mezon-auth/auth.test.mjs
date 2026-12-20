@@ -6,6 +6,7 @@ import { onRequestGet as callback } from '../../functions/auth/callback.js';
 import { onRequestGet as me } from '../../functions/auth/me.js';
 import { onRequestPost as logout } from '../../functions/auth/logout.js';
 import { safeReturnPath } from '../../functions/_lib/mezon.js';
+import { onRequest as videoGate } from '../../functions/public/videos/[[path]].js';
 import { existsSync, readFileSync } from 'node:fs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -127,10 +128,33 @@ test('unconfigured site: /auth/me says so (the login page then keeps the site op
   assert.equal(data.user, null);
 });
 
-test('_routes.json runs Functions only for /auth/*; no page middleware', () => {
+test('_routes.json runs Functions only for /auth/* and /public/videos/*; no page middleware', () => {
   const routes = JSON.parse(readFileSync(new URL('_routes.json', ROOT), 'utf8'));
-  assert.deepEqual(routes, { version: 1, include: ['/auth/*'], exclude: [] });
+  assert.deepEqual(routes, { version: 1, include: ['/auth/*', '/public/videos/*'], exclude: [] });
+  assert.ok(!routes.include.includes('/*'), 'must not run Functions on HTML pages');
   assert.ok(!existsSync(new URL('functions/_middleware.js', ROOT)), 'functions/_middleware.js would run for every request');
+});
+
+test('video gate function: blocks unauthenticated .mp4 with 401 and allows authenticated + non-video assets', async () => {
+  let nextCalls = 0;
+  const next = async () => { nextCalls += 1; return new Response('VIDEO_OK', { status: 200 }); };
+
+  const anon = await videoGate({ request: req('/public/videos/demo.mp4'), env, next });
+  assert.equal(anon.status, 401);
+  assert.equal(nextCalls, 0);
+
+  const sub = await videoGate({ request: req('/public/videos/demo.vtt'), env, next });
+  assert.equal(sub.status, 200);
+  assert.equal(nextCalls, 1);
+
+  const uncfg = await videoGate({ request: req('/public/videos/demo.mp4'), env: {}, next });
+  assert.equal(uncfg.status, 200);
+  assert.equal(nextCalls, 2);
+
+  const { session } = await fullLogin();
+  const authed = await videoGate({ request: req('/public/videos/demo.mp4', { headers: { Cookie: session } }), env, next });
+  assert.equal(authed.status, 200);
+  assert.equal(nextCalls, 3);
 });
 
 test('_redirects: static 301 rules only, and Jekyll publishes it', () => {
