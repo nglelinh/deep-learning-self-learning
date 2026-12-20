@@ -118,6 +118,14 @@ class VGG16(nn.Module):
 
 ### ResNet (2015) — The Skip Connection Revolution
 
+#### Short Video: ResNet, Skip Connections & the 3D Isometric Gradient Highway
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/resnet-isometric-skip.mp4"></video>
+</div>
+
+53-second narrated visual walkthrough (Vietnamese voiceover): illustrating the degradation paradox where a 56-layer plain network trains worse than a 20-layer one, vanishing gradients across deep stacks ($$0.65^{20} \approx 0.00018$$), and how residual blocks $$y = F(x) + x$$ introduce a $$+1$$ gradient highway across a 3D isometric stack.
+
 ResNet by He et al. solved the **degradation problem**: deeper networks had *higher* training error than shallow ones. This was counterintuitive—more capacity should help, not hurt.
 
 **The problem**: In very deep networks, gradients either vanish or explode, making optimization difficult. Even with careful initialization and batch normalization, networks deeper than ~20 layers trained poorly.

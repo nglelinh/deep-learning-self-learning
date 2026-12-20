@@ -8,3 +8,7 @@
 | `backprop_isometric_chain.py` | `BackpropIsometricChain` | `public/videos/reels/backprop-isometric-chain.mp4` | 53.1s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `03_03_01_Backprop_Theory` (VI & EN) |
 | `norm_isometric_bn_ln.py` | `NormIsometricBNLN` | `public/videos/reels/norm-isometric-bn-ln.mp4` | 58.3s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `09_02_02_BatchNorm_Placement_and_Variants` (VI & EN) |
 | `posenc_isometric_sinusoid.py` | `PosEncIsometricSinusoid` | `public/videos/reels/posenc-isometric-sinusoid.mp4` | 58.0s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `08_01_01_Transformer_Theory` (VI & EN) |
+| `adamw_isometric_valley.py` | `AdamWIsometricValley` | `public/videos/reels/adamw-isometric-valley.mp4` | 56.6s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `10_01_01_Optimizer_Theory` (VI & EN) |
+| `resnet_isometric_skip.py` | `ResNetIsometricSkip` | `public/videos/reels/resnet-isometric-skip.mp4` | 53.3s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `04_02_02_02_VGG_ResNet_and_Evolution` (VI & EN) |
+| `dropout_isometric_ensemble.py` | `DropoutIsometricEnsemble` | `public/videos/reels/dropout-isometric-ensemble.mp4` | 48.8s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `09_01_01_Dropout_Theory` (VI & EN) |
+| `vae_isometric_latent.py` | `VAEIsometricLatent` | `public/videos/reels/vae-isometric-latent.mp4` | 54.6s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `13_01_01_VAE_Theory` (VI & EN) |

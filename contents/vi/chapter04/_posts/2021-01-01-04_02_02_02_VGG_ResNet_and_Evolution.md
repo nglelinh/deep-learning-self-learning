@@ -118,6 +118,14 @@ class VGG16(nn.Module):
 
 ### ResNet (2015) — Bước tiến từ Kết nối Tắt
 
+#### Video ngắn: ResNet, Kết nối Tắt & Đường cao tốc Gradient 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/resnet-isometric-skip.mp4"></video>
+</div>
+
+Video dài 53 giây (có thuyết minh tiếng Việt): giải thích nghịch lý suy thoái khi mạng 56 tầng có sai số huấn luyện cao hơn mạng 20 tầng, hiện tượng gradient tắt lịm qua 20 tầng phi tuyến ($$0{,}65^{20} \approx 0{,}00018$$), và cách khối phần dư $$y = F(x) + x$$ tạo ra số hạng $$+1$$ trong đạo hàm để tín hiệu truyền thẳng trên đường cao tốc 3D isometric.
+
 ResNet của Kaiming He và cộng sự giải quyết **bài toán suy giảm** (*degradation problem*): khi tăng chiều sâu vượt một ngưỡng nhất định, mạng sâu hơn lại có sai số *huấn luyện* cao hơn mạng nông, dù về lý thuyết có dung lượng lớn hơn.
 
 **Nguyên nhân:** Trong các mạng quá sâu (trên khoảng 20 tầng), dù đã khởi tạo cẩn thận và dùng chuẩn hóa batch, việc tối ưu trực tiếp một chuỗi dài các biến đổi phi tuyến vẫn gặp khó khăn do gradient suy giảm hoặc khó học ánh xạ đồng nhất.

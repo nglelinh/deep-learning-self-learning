@@ -1,0 +1,8 @@
+{
+  "beat1_degradation": 0.0,
+  "beat2_vanishing": 9.2,
+  "beat3_skip_block": 19.7,
+  "beat4_3d_highway": 31.6,
+  "beat5_summary": 42.9,
+  "end": 53.3
+}

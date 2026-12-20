@@ -52,6 +52,14 @@ Yet with all these sophisticated algorithms, the fundamentals remain: we're stil
 
 ## 2. Mathematical Foundation
 
+### Short Video: Adam, AdamW & the 3D Isometric Ravine Race
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/adamw-isometric-valley.mp4"></video>
+</div>
+
+57-second narrated visual walkthrough (Vietnamese voiceover): contrasting SGD's zig-zag oscillations in an ill-conditioned ravine with Momentum's first-moment smoothing $$m_t$$ and Adam's per-axis adaptive scaling $$v_t$$ on a 3D isometric loss surface, culminating in AdamW's decoupled weight decay $$-\eta \lambda w$$.
+
 Let's build up the mathematics of advanced optimizers systematically, understanding each component's purpose and how they combine to improve upon vanilla gradient descent. We'll start with momentum and progress through increasingly sophisticated techniques.
 
 ### Momentum: Building Velocity
