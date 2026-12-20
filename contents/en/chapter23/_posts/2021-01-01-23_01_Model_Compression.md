@@ -49,6 +49,14 @@ Efficient architectures like MobileNet and EfficientNet are designed for efficie
 
 ## 2. Mathematical Foundation
 
+### Short Video: Model Compression — Pruning, Quantization & 3D Isometric Distillation
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/compress-isometric-quant.mp4"></video>
+</div>
+
+48-second narrated visual walkthrough (Vietnamese voiceover): contrasting 7B model memory footprints from FP32 (28 GB) down to INT4 (3.5 GB), animating magnitude pruning into sparse matrices, staircase FP32-to-INT8/4 quantization, and 3D isometric Teacher-to-Student knowledge distillation with soft targets at temperature $$T$$.
+
 ### Pruning
 
 Define importance score for parameter $$w$$:

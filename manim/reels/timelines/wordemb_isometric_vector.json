@@ -1,0 +1,8 @@
+{
+  "beat1_onehot": 0.0,
+  "beat2_distributional": 9.9,
+  "beat3_skipgram": 18.6,
+  "beat4_3d_analogy": 28.2,
+  "beat5_summary": 38.0,
+  "end": 47.2
+}

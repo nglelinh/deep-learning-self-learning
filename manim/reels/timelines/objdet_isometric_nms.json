@@ -1,0 +1,8 @@
+{
+  "beat1_cls_vs_det": 0.0,
+  "beat2_iou": 10.9,
+  "beat3_anchors": 22.0,
+  "beat4_3d_nms": 32.9,
+  "beat5_summary": 42.8,
+  "end": 54.1
+}

@@ -1,0 +1,8 @@
+{
+  "beat1_bloat": 0.0,
+  "beat2_pruning": 9.1,
+  "beat3_quant": 18.0,
+  "beat4_3d_distill": 28.4,
+  "beat5_summary": 38.5,
+  "end": 48.1
+}

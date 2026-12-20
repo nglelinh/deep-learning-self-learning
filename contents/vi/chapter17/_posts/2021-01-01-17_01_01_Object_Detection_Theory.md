@@ -49,6 +49,14 @@ Phát hiện đối tượng hiện đại gồm hai hướng kiến trúc chín
 
 ## 2. Nền tảng toán học
 
+### Video ngắn: Phát hiện Vật thể, IoU, Khung neo YOLO & Lọc NMS 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/objdet-isometric-nms.mp4"></video>
+</div>
+
+Video dài 54 giây (có thuyết minh tiếng Việt): trực quan hóa bài toán định vị đa vật thể, thước đo $$	ext{IoU} = rac{	ext{Area}(B_{	ext{pred}} \cap B_{	ext{gt}})}{	ext{Area}(B_{	ext{pred}} \cup B_{	ext{gt}})}$$, lưới ô $$S 	imes S$$ cùng khung neo đa tỷ lệ của YOLO, và thuật toán lọc NMS 3D isometric xếp tầng theo độ tin cậy.
+
 Phát hiện đối tượng cần mô tả chặt chẽ đầu ra cần dự đoán và thước đo đánh giá. Mỗi đối tượng được biểu diễn bằng bộ $$(\text{class}, x, y, w, h)$$, gồm nhãn lớp và hộp bao (tọa độ tâm $$x, y$$ cùng chiều rộng $$w$$ và chiều cao $$h$$). Với ảnh có $$N$$ đối tượng, nhãn thực tế (*ground truth*) là tập hợp $$\{(\text{class}_i, x_i, y_i, w_i, h_i)\}_{i=1}^N$$. Bộ phát hiện phải dự đoán tập hợp này trong điều kiện số lượng $$N$$ thay đổi tùy theo từng ảnh.
 
 ### Giao trên Hợp (Intersection over Union, IoU)

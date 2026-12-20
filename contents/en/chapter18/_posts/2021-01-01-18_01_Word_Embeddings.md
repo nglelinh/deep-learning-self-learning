@@ -82,6 +82,14 @@ The impact of word embeddings on NLP cannot be overstated. They provided the fou
 
 ## 2. Mathematical Foundation
 
+### Short Video: Word Embeddings, Skip-Gram & 3D Isometric Semantic Algebra
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/wordemb-isometric-vector.mp4"></video>
+</div>
+
+47-second narrated visual walkthrough (Vietnamese voiceover): contrasting sparse orthogonal one-hot vectors against dense embeddings in $$\mathbb{R}^d$$, animating Word2Vec Skip-Gram context prediction, and tracing the 3D isometric semantic analogy $$v(	ext{King}) - v(	ext{Man}) + v(	ext{Woman}) pprox v(	ext{Queen})$$.
+
 Word embeddings map discrete symbols (words) to continuous vectors in a way that captures semantic similarity. Formally, we have a vocabulary $$V$$ of size $$\vert V\vert $$ and learn an embedding matrix $$\mathbf{E} \in \mathbb{R}^{d \times \vert V\vert }$$ where column $$\mathbf{e}_w \in \mathbb{R}^d$$ is the embedding for word $$w$$. Typical embedding dimension $$d = 100\text{-}300$$, much smaller than vocabulary size (10,000-100,000).
 
 ### Word2Vec: Skip-gram Model
