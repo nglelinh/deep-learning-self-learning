@@ -51,6 +51,12 @@ Yet interpretability has fundamental tensions. More interpretable models are oft
 
 ## 2. Mathematical Foundation
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/interp-isometric-gradcam.mp4"></video>
+</div>
+
+50-second narrated visual walkthrough (Vietnamese voiceover): exposing the black-box shortcut learning trap, illustrating how Grad-CAM weights feature maps by class gradients $$\alpha_k$$ through ReLU, showing how SHAP fairly attributes additive feature contributions $$f(x) = \varphi_0 + \sum \varphi_i$$, and raising a 3D isometric Saliency heatmap over the decisive image region.
+
 Interpretability methods often formalize the question "which inputs matter most for this prediction?" through attribution. Given input $$\mathbf{x}$$ and model $$f$$, compute attribution $$\mathbf{a}$$ where $$a_i$$ indicates importance of input dimension $$i$$ for the prediction $$f(\mathbf{x})$$.
 
 ### Gradient-Based Saliency

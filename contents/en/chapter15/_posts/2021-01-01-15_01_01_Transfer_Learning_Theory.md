@@ -46,6 +46,12 @@ Yet transfer learning is not magic, and understanding when it works versus when 
 
 ## 2. Mathematical Foundation
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/transfer-isometric-finetune.mp4"></video>
+</div>
+
+51-second narrated visual walkthrough (Vietnamese voiceover): contrasting convergence of training from scratch versus Transfer Learning on small target datasets, visualizing the feature hierarchy from general early layers to task-specific top layers, comparing Feature Extraction, Full Fine-Tuning, and low-rank LoRA adaptation $$\Delta W = B A$$, and animating a 3D isometric frozen backbone with a domain-adapting head.
+
 The mathematical framework for transfer learning connects to domain adaptation, multi-task learning, and meta-learning. Let's formalize what we're doing when we transfer knowledge and understand the theoretical foundations that explain why it works.
 
 Suppose we have a source domain with distribution $$p_S(\mathbf{x}, y)$$ and abundant labeled data $$\mathcal{D}_S = \{(\mathbf{x}_i^S, y_i^S)\}_{i=1}^{N_S}$$, and a target domain with distribution $$p_T(\mathbf{x}, y)$$ and limited labeled data $$\mathcal{D}_T = \{(\mathbf{x}_j^T, y_j^T)\}_{j=1}^{N_T}$$ where $$N_T \ll N_S$$. We want to learn a predictor $$f_\theta(\mathbf{x})$$ that performs well on the target domain.

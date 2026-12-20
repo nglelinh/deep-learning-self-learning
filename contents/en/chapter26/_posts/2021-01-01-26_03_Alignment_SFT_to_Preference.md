@@ -39,6 +39,12 @@ This lesson is a **map**, not a second RL course. The MDP, advantage, and PPO ma
 
 ## 1. The usual three-stage picture
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/align-isometric-rlhf.mp4"></video>
+</div>
+
+56-second narrated visual walkthrough (Vietnamese voiceover): contrasting an unaligned Base LLM against an aligned assistant, walking through the SFT and RLHF stages with a Reward Model and KL penalty against reward hacking, and illustrating 3D isometric DPO raising preferred responses $$y_w$$ while pushing down rejected ones $$y_l$$ relative to the reference policy $$\pi_{\text{ref}}$$.
+
 ```
 pretrained LM  →  SFT (demonstrations)  →  preference optimization
 ```

@@ -47,6 +47,12 @@ Tuy nhiên, học chuyển giao không phải lúc nào cũng hiệu quả. Phư
 
 ## 2. Nền tảng toán học
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/transfer-isometric-finetune.mp4"></video>
+</div>
+
+Video dài 51 giây (có thuyết minh tiếng Việt): so sánh tốc độ hội tụ giữa huấn luyện từ đầu và Transfer Learning trên dữ liệu đích nhỏ, trực quan hóa phân cấp đặc trưng từ tầng thấp phổ quát đến tầng đỉnh chuyên biệt, đối chiếu chiến lược Feature Extraction, Full Fine-Tuning và LoRA hạng thấp $$\Delta W = B A$$, kèm mô hình 3D isometric đóng băng phần thân và xoay tầng đỉnh thích ứng miền mới.
+
 Cơ sở toán học của học chuyển giao liên hệ trực tiếp với thích ứng miền (*domain adaptation*), học đa tác vụ (*multi-task learning*) và học cách học (*meta-learning*).
 
 Giả sử ta có miền nguồn với phân phối $$p_S(\mathbf{x}, y)$$ và tập dữ liệu gán nhãn lớn $$\mathcal{D}_S = \{(\mathbf{x}_i^S, y_i^S)\}_{i=1}^{N_S}$$, cùng miền đích với phân phối $$p_T(\mathbf{x}, y)$$ và tập dữ liệu gán nhãn nhỏ $$\mathcal{D}_T = \{(\mathbf{x}_j^T, y_j^T)\}_{j=1}^{N_T}$$ sao cho $$N_T \ll N_S$$. Mục tiêu là học bộ dự đoán $$f_\theta(\mathbf{x})$$ đạt hiệu năng tốt trên miền đích.

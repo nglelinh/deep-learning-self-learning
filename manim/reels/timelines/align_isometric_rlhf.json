@@ -1,0 +1,8 @@
+{
+  "beat1_base_llm": 0.0,
+  "beat2_sft": 9.7,
+  "beat3_rlhf": 20.1,
+  "beat4_3d_dpo": 32.3,
+  "beat5_summary": 44.5,
+  "end": 56.0
+}
