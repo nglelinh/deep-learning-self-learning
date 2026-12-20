@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 700" width="1130" height="700" font-family="DejaVu Sans, sans-serif">
+<rect width="1130" height="700" fill="#ffffff"/>
+<text x="565.0" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Encoder-only classification and decoder-only generation</text>
+<line x1="550" y1="70" x2="550" y2="640" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="275.0" y="82" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">Encoder-only: IMDb sentiment classification</text>
+<text x="275.0" y="104" text-anchor="middle" font-size="13" fill="#475569">Bidirectional self-attention, one forward pass</text>
+<rect x="40" y="120" width="470" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="275.0" y="147" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Movie review sentence</text>
+<text x="275.0" y="170" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">“The movie is not good.”</text>
+<line x1="275.0" y1="186" x2="275.0" y2="205" stroke="#64748b" stroke-width="2"/>
+<polygon points="269.0,204 281.0,204 275.0,212" fill="#64748b"/>
+<rect x="40" y="212" width="470" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="275.0" y="239" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Tokenization + special tokens</text>
+<text x="275.0" y="262" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">[CLS] The movie is not good . [SEP]</text>
+<line x1="275.0" y1="278" x2="275.0" y2="297" stroke="#64748b" stroke-width="2"/>
+<polygon points="269.0,296 281.0,296 275.0,304" fill="#64748b"/>
+<rect x="40" y="304" width="470" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="275.0" y="331" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Token embedding + positional embedding</text>
+<text x="275.0" y="354" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">one d-dimensional vector per token</text>
+<line x1="275.0" y1="370" x2="275.0" y2="389" stroke="#64748b" stroke-width="2"/>
+<polygon points="269.0,388 281.0,388 275.0,396" fill="#64748b"/>
+<rect x="40" y="396" width="470" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="275.0" y="423" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">N encoder blocks</text>
+<text x="275.0" y="446" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">bidirectional self-attention + FFN</text>
+<line x1="275.0" y1="462" x2="275.0" y2="481" stroke="#64748b" stroke-width="2"/>
+<polygon points="269.0,480 281.0,480 275.0,488" fill="#64748b"/>
+<rect x="40" y="488" width="470" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="275.0" y="515" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Pooling</text>
+<text x="275.0" y="538" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">hidden vector at the [CLS] position</text>
+<line x1="275.0" y1="554" x2="275.0" y2="573" stroke="#64748b" stroke-width="2"/>
+<polygon points="269.0,572 281.0,572 275.0,580" fill="#64748b"/>
+<rect x="40" y="580" width="470" height="66" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+<text x="275.0" y="607" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Linear classification head + sigmoid</text>
+<text x="275.0" y="630" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">P(positive | sentence), P(negative | sentence)</text>
+<text x="825.0" y="82" text-anchor="middle" font-size="18" font-weight="bold" fill="#7c2d12">Decoder-only: GPT-2 in Transformer Explainer</text>
+<text x="825.0" y="104" text-anchor="middle" font-size="13" fill="#475569">Causal self-attention, autoregressive generation</text>
+<rect x="590" y="120" width="470" height="66" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="825.0" y="147" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Prompt</text>
+<text x="825.0" y="170" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">“Data visualization empowers users to”</text>
+<line x1="825.0" y1="186" x2="825.0" y2="205" stroke="#64748b" stroke-width="2"/>
+<polygon points="819.0,204 831.0,204 825.0,212" fill="#64748b"/>
+<rect x="590" y="212" width="470" height="66" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="825.0" y="239" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">BPE tokenization</text>
+<text x="825.0" y="262" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">Data visualization em powers users to</text>
+<line x1="825.0" y1="278" x2="825.0" y2="297" stroke="#64748b" stroke-width="2"/>
+<polygon points="819.0,296 831.0,296 825.0,304" fill="#64748b"/>
+<rect x="590" y="304" width="470" height="66" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="825.0" y="331" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Token embedding + learned positional embedding</text>
+<text x="825.0" y="354" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">one 768-dimensional vector per token</text>
+<line x1="825.0" y1="370" x2="825.0" y2="389" stroke="#64748b" stroke-width="2"/>
+<polygon points="819.0,388 831.0,388 825.0,396" fill="#64748b"/>
+<rect x="590" y="396" width="470" height="66" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="825.0" y="423" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">12 decoder blocks</text>
+<text x="825.0" y="446" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">causal self-attention + MLP</text>
+<line x1="825.0" y1="462" x2="825.0" y2="481" stroke="#64748b" stroke-width="2"/>
+<polygon points="819.0,480 831.0,480 825.0,488" fill="#64748b"/>
+<rect x="590" y="488" width="470" height="66" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="825.0" y="515" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Hidden state at the last position</text>
+<text x="825.0" y="538" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">768-dimensional vector</text>
+<line x1="825.0" y1="554" x2="825.0" y2="573" stroke="#64748b" stroke-width="2"/>
+<polygon points="819.0,572 831.0,572 825.0,580" fill="#64748b"/>
+<rect x="590" y="580" width="470" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2.4"/>
+<text x="825.0" y="607" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Linear layer + softmax, temperature, top-k / top-p</text>
+<text x="825.0" y="630" text-anchor="middle" font-size="13" fill="#334155" font-family="DejaVu Sans Mono, DejaVu Sans, monospace">distribution over 50,257 vocabulary tokens</text>
+<path d="M 1060 613.0 L 1082 613.0 L 1082 245.0 L 1064 245.0" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="1065,239.0 1065,251.0 1058,245.0" fill="#ea580c"/>
+<text transform="translate(1098,429.0) rotate(-90)" text-anchor="middle" font-size="12" fill="#7c2d12">append chosen token, repeat</text>
+<text x="565.0" y="672" text-anchor="middle" font-size="14" fill="#334155">Same multi-head attention + FFN blocks; the attention mask and the output head differ.</text>
+</svg>

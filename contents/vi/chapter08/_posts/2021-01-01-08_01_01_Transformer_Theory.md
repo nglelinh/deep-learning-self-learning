@@ -263,6 +263,42 @@ Nếu mặt nạ nhân quả cài đặt sai, mô hình sẽ đọc được đ�
 
 Cả hai đều sử dụng cùng khối MultiHead Attention và FFN, chỉ khác mặt nạ và luồng dữ liệu.
 
+### 3.4 Ví dụ: phân loại cảm xúc IMDb bằng Transformer chỉ-encoder
+
+Video [Transformer và Self-Attention hoạt động như thế nào? Giải thích AI phía sau ChatGPT cực dễ hiểu](https://www.facebook.com/share/v/1CxzUzkYuP/?mibextid=wwXIfr) của Machine Learning Thực Chiến lần theo luồng tokenization, embedding, mã hóa vị trí, self-attention với Q, K, V và multi-head attention, sau đó huấn luyện một Transformer trên tập đánh giá phim [IMDb](https://ai.stanford.edu/~amaas/data/sentiment/) (Maas et al., 2011) cho bài toán phân loại cảm xúc. Phần này trình bày luồng đó cho một câu đánh giá cụ thể.
+
+Xét câu `The movie is not good.` với nhãn **tiêu cực**. Mô hình là một Transformer chỉ-encoder theo kiểu BERT, dùng self-attention hai chiều và token `[CLS]` ở đầu chuỗi.
+
+1. **Tách token.** Câu được tách thành các token và thêm hai token đặc biệt: `[CLS]` ở đầu, `[SEP]` ở cuối. Với bộ tách theo từ, chuỗi đầu vào là `[CLS] The movie is not good . [SEP]` (8 token).
+2. **Embedding token và vị trí.** Mỗi token được tra thành một vector $$d$$ chiều, cộng với positional embedding của vị trí tương ứng. Kết quả là ma trận $$X^{(0)} \in \mathbb{R}^{8 \times d}$$. Ở bước này, vector của từ `good` chưa phụ thuộc vào từ `not` đứng trước nó.
+3. **Các khối encoder.** Mỗi khối gồm multi-head self-attention hai chiều và FFN, kèm kết nối phần dư và LayerNorm. Vì không có mặt nạ nhân quả, mọi token đều chú ý được tới mọi token khác, kể cả token đứng sau. Từ `good` nhờ đó nhận thông tin từ `not`, và biểu diễn của `good` sau các khối mang nghĩa bị phủ định. Tương tự, `not` nhận thông tin từ `good`, từ mà nó phủ định. Các head khác nhau có thể tập trung vào những quan hệ khác nhau, chẳng hạn liên kết giữa từ phủ định và tính từ, hoặc liên kết giữa chủ ngữ và vị ngữ.
+4. **Gộp biểu diễn.** Vector đầu ra tại vị trí `[CLS]`, ký hiệu $$h_{\text{[CLS]}}$$, được dùng làm biểu diễn của cả câu. Một cách khác là lấy trung bình các vector đầu ra của mọi token (mean pooling), có loại trừ các vị trí padding.
+5. **Đầu phân loại.** Một lớp tuyến tính ánh xạ $$h_{\text{[CLS]}}$$ thành một logit $$z = w^{\top} h_{\text{[CLS]}} + b$$, sau đó hàm sigmoid cho xác suất câu thuộc lớp tích cực:
+
+$$
+P(\text{tích cực} \mid \text{câu}) = \sigma(z) = \frac{1}{1 + e^{-z}}.
+$$
+
+Mô hình được huấn luyện bằng hàm mất mát binary cross-entropy trên các cặp (câu đánh giá, nhãn) của tập IMDb. Toàn bộ câu được xử lý trong một lượt truyền xuôi và cho ra một nhãn.
+
+<div class="textbook-theorem" markdown="1">
+**Phân loại và sinh văn bản trên cùng một khối kiến trúc.** Transformer chỉ-encoder dùng self-attention hai chiều và gộp cả chuỗi thành một biểu diễn để dự đoán một nhãn. Transformer chỉ-decoder dùng self-attention nhân quả và dự đoán token kế tiếp từ trạng thái ở vị trí cuối, rồi lặp lại quá trình này để sinh chuỗi.
+</div>
+
+<img src="{{ site.baseurl }}/img/chapter_img/chapter08/encoder_vs_decoder_flow_vi.svg" alt="Luồng dữ liệu của Transformer chỉ-encoder cho phân loại cảm xúc IMDb và của GPT-2 chỉ-decoder trong Transformer Explainer" style="max-width: 100%; height: auto;" />
+
+*Hình: Luồng dữ liệu của Transformer chỉ-encoder cho phân loại cảm xúc IMDb (trái) và của GPT-2 chỉ-decoder trong Transformer Explainer (phải).*
+
+| Tiêu chí | Chỉ-encoder (phân loại IMDb) | Chỉ-decoder (GPT-2 trong [Transformer Explainer](https://poloclub.github.io/transformer-explainer/)) |
+|---|---|---|
+| Mặt nạ attention | Hai chiều, mỗi token thấy toàn bộ câu | Nhân quả, mỗi token chỉ thấy chính nó và các token đứng trước |
+| Đầu ra dùng để dự đoán | Vector tại `[CLS]` hoặc trung bình các token | Trạng thái ẩn tại vị trí cuối |
+| Đầu ra cuối | Lớp tuyến tính và sigmoid (hoặc softmax hai lớp) cho nhãn cảm xúc | Lớp tuyến tính và softmax trên 50.257 token từ vựng, điều chỉnh bởi nhiệt độ, top-k, top-p |
+| Kết quả | Một nhãn cho cả câu | Một token kế tiếp, được nối vào chuỗi và lặp lại |
+| Mục tiêu huấn luyện | Phân loại có giám sát (cross-entropy) | Mô hình ngôn ngữ dự đoán token kế tiếp |
+
+Các bước của cột bên phải được quan sát trực tiếp trên GPT-2 small trong bài [08-02 Transformer Explainer]({{ site.baseurl }}/contents/vi/chapter08/08_02_Transformer_Explainer/).
+
 ---
 
 ## 4. Mã minh họa bám theo phương trình
@@ -360,3 +396,4 @@ Một số hình minh họa trong bài được trích từ các video sau (Mach
 - **Xem trước:** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown (tiếng Anh). Trình bày trọn vẹn các thành phần embedding, attention, MLP, softmax và nhiệt độ tương ứng với bài lý thuyết.
 - [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown (tiếng Anh). Đi sâu vào phép tính attention bên trong khối Transformer.
 - [Tất cả những gì bạn cần biết về Transformer trong 35 phút](https://www.youtube.com/watch?v=Gc0HXCWT0IA) — Việt Nguyễn AI (tiếng Việt). Tổng quan đầy đủ về kiến trúc Transformer bằng tiếng Việt.
+- [Transformer và Self-Attention hoạt động như thế nào? Giải thích AI phía sau ChatGPT cực dễ hiểu](https://www.facebook.com/share/v/1CxzUzkYuP/?mibextid=wwXIfr) — Machine Learning Thực Chiến (tiếng Việt). Trình bày luồng tokenization, embedding, mã hóa vị trí, self-attention Q/K/V và multi-head attention, sau đó huấn luyện Transformer phân loại cảm xúc trên tập đánh giá phim IMDb (mục 3.4).

@@ -270,6 +270,42 @@ If the causal mask is wrong, the model cheats during training and collapses at t
 
 Same MultiHead/FFN blocks; different masks and data flow.
 
+### 3.4 Example: IMDb sentiment classification with an encoder-only Transformer
+
+The video [Transformer và Self-Attention hoạt động như thế nào? Giải thích AI phía sau ChatGPT cực dễ hiểu](https://www.facebook.com/share/v/1CxzUzkYuP/?mibextid=wwXIfr) ("How do Transformers and self-attention work?") by Machine Learning Thực Chiến traces tokenization, embeddings, positional encoding, Q/K/V self-attention and multi-head attention, and then trains a Transformer on the [IMDb](https://ai.stanford.edu/~amaas/data/sentiment/) movie-review dataset (Maas et al., 2011) for sentiment classification. This section follows that pipeline for one review sentence.
+
+Consider the sentence `The movie is not good.` with the label **negative**. The model is a BERT-style encoder-only Transformer with bidirectional self-attention and a `[CLS]` token at the start of the sequence.
+
+1. **Tokenization.** The sentence is split into tokens, and two special tokens are added: `[CLS]` at the start and `[SEP]` at the end. With word-level splitting, the input is `[CLS] The movie is not good . [SEP]` (8 tokens).
+2. **Token and positional embeddings.** Each token is looked up as a $$d$$-dimensional vector and added to the positional embedding of its position. The result is a matrix $$X^{(0)} \in \mathbb{R}^{8 \times d}$$. At this stage, the vector of `good` does not depend on the preceding `not`.
+3. **Encoder blocks.** Each block consists of bidirectional multi-head self-attention and an FFN, with residual connections and LayerNorm. Without a causal mask, every token can attend to every other token, including later ones. The token `good` therefore receives information from `not`, and its representation after the blocks carries the negated meaning. Likewise, `not` receives information from `good`, the word it negates. Different heads can focus on different relations, such as the link between a negation and an adjective, or between a subject and a predicate.
+4. **Pooling.** The output vector at the `[CLS]` position, written $$h_{\text{[CLS]}}$$, serves as the representation of the whole sentence. An alternative is to average the output vectors of all tokens (mean pooling), excluding padding positions.
+5. **Classification head.** A linear layer maps $$h_{\text{[CLS]}}$$ to a single logit $$z = w^{\top} h_{\text{[CLS]}} + b$$, and the sigmoid function gives the probability that the sentence is positive:
+
+$$
+P(\text{positive} \mid \text{sentence}) = \sigma(z) = \frac{1}{1 + e^{-z}}.
+$$
+
+The model is trained with the binary cross-entropy loss on (review, label) pairs from IMDb. The whole sentence is processed in one forward pass and yields one label.
+
+<div class="textbook-theorem" markdown="1">
+**Classification and generation on the same block.** An encoder-only Transformer uses bidirectional self-attention and pools the whole sequence into one representation to predict a single label. A decoder-only Transformer uses causal self-attention and predicts the next token from the hidden state at the last position, then repeats this step to generate a sequence.
+</div>
+
+<img src="{{ site.baseurl }}/img/chapter_img/chapter08/encoder_vs_decoder_flow_en.svg" alt="Data flow of an encoder-only Transformer for IMDb sentiment classification and of decoder-only GPT-2 in Transformer Explainer" style="max-width: 100%; height: auto;" />
+
+*Figure: Data flow of an encoder-only Transformer for IMDb sentiment classification (left) and of decoder-only GPT-2 in Transformer Explainer (right).*
+
+| Aspect | Encoder-only (IMDb classification) | Decoder-only (GPT-2 in [Transformer Explainer](https://poloclub.github.io/transformer-explainer/)) |
+|---|---|---|
+| Attention mask | Bidirectional; every token sees the whole sentence | Causal; every token sees only itself and earlier tokens |
+| Output used for prediction | Vector at `[CLS]`, or the mean over tokens | Hidden state at the last position |
+| Final output | Linear layer and sigmoid (or two-class softmax) for the sentiment label | Linear layer and softmax over 50,257 vocabulary tokens, adjusted by temperature, top-k and top-p |
+| Result | One label for the whole sentence | One next token, appended to the sequence and repeated |
+| Training objective | Supervised classification (cross-entropy) | Next-token language modeling |
+
+The steps in the right column can be observed directly on GPT-2 small in [08-02 Transformer Explainer]({{ site.baseurl }}/contents/en/chapter08/08_02_Transformer_Explainer/).
+
 ---
 
 ## 4. Code Snippet (equation-facing)
@@ -367,3 +403,4 @@ Some figures in this lesson are screenshots from the following videos (Machine L
 - **xem trước** [Transformers, the tech behind LLMs &#124; Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M) — 3Blue1Brown, English. Embeddings, attention, MLP, softmax, and temperature are the theory lesson's pieces.
 - [Attention in transformers, step-by-step &#124; Deep Learning Chapter 6](https://www.youtube.com/watch?v=eMlx5fFNoYc) — 3Blue1Brown, English. The attention step inside that block, at the resolution the math section needs.
 - [Positional embeddings in transformers EXPLAINED &#124; Demystifying positional encodings.](https://www.youtube.com/watch?v=1biZfFLPRSY) — AI Coffee Break with Letitia, English. Positional encodings, the piece a bag of tokens otherwise lacks.
+- [Transformer và Self-Attention hoạt động như thế nào? Giải thích AI phía sau ChatGPT cực dễ hiểu](https://www.facebook.com/share/v/1CxzUzkYuP/?mibextid=wwXIfr) — Machine Learning Thực Chiến, Vietnamese. Walks through tokenization, embeddings, positional encoding, Q/K/V self-attention and multi-head attention, then trains a Transformer for sentiment classification on the IMDb movie-review dataset (Section 3.4).

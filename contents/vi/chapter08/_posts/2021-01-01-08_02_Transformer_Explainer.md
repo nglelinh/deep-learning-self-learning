@@ -135,7 +135,33 @@ Hãy mở [demo trực tiếp](https://poloclub.github.io/transformer-explainer/
 6. **So sánh top-k và top-p:** Giữ temperature ở 0.8, thử `top-k = 1`, `top-k = 5`, rồi chuyển sang `top-p`. Quan sát cách các token ngoài ngưỡng biến mất ở cột Softmax.
 7. **Thử với prompt riêng:** Nhập một câu tiếng Anh ngắn (hoặc trộn tiếng Anh và tiếng Việt) rồi nhấn Generate. Lưu ý rằng đây là GPT-2 small chứ không phải LLM hiện đại đã tinh chỉnh theo chỉ dẫn, nên năng lực dự đoán có giới hạn dù dùng chung nền tảng kiến trúc.
 
+### Cấu hình mô hình chạy trong trình duyệt
+
+[Transformer Explainer](https://poloclub.github.io/transformer-explainer/) của Polo Club of Data Science (Georgia Tech) được mô tả trong bài báo [Cho et al., CHI 2026](https://doi.org/10.1145/3772318.3791725) ([arXiv:2408.04619](https://arxiv.org/abs/2408.04619)). Mô hình bên trong công cụ có các thông số sau:
+
+| Thành phần | GPT-2 small trong Transformer Explainer |
+|---|---|
+| Số tham số | 124 triệu |
+| Số khối Transformer | 12 |
+| Số đầu attention mỗi khối | 12 (mỗi đầu 64 chiều) |
+| Chiều embedding | 768 |
+| Chiều lớp ẩn của MLP | 3.072 |
+| Kích thước từ vựng | 50.257 token |
+| Mã hóa vị trí | Tuyệt đối, học được |
+| Mặt nạ attention | Nhân quả |
+| Thực thi | ONNX Runtime trong trình duyệt, chuyển đổi từ nanoGPT |
+| Điều khiển lấy mẫu | Nhiệt độ, top-k, top-p |
+
+### Các quan sát có hướng dẫn bổ sung
+
+1. **Trọng số $$QK^{\top}$$ qua các đầu.** Nhập prompt `The animal did not cross the street because it was too tired`, mở Block 1 và lần lượt chọn từng đầu. Với mỗi đầu, di chuột lên token `it` và ghi lại ba token đứng trước có trọng số lớn nhất. So sánh xem đầu nào tập trung vào `animal`, đầu nào tập trung vào các từ lân cận.
+2. **Tam giác trên của mặt nạ nhân quả.** Trong ma trận sau bước chia tỷ lệ và áp mặt nạ, các ô phía trên đường chéo chính (hàng $$i$$, cột $$j > i$$) nhận giá trị $$-\infty$$ trước softmax, nên trọng số attention tương ứng bằng 0. Đếm số ô bằng 0 trên hàng đầu tiên và hàng cuối cùng của ma trận trọng số.
+3. **Nhiệt độ và độ sắc của phân phối.** Với cùng một prompt, đặt nhiệt độ $$T = 0{,}2$$, $$T = 1{,}0$$ và $$T = 1{,}8$$. Ở $$T < 1$$, logit được chia cho một số nhỏ hơn 1 nên chênh lệch giữa các logit tăng và phân phối tập trung vào token đứng đầu. Ở $$T > 1$$, chênh lệch giảm và xác suất trải đều hơn trên nhiều token.
+4. **Từ đa nghĩa và biểu diễn theo ngữ cảnh.** So sánh hai prompt `I deposited money in the bank` và `I sat on the river bank`. Token `bank` có cùng token embedding ở cả hai prompt, nhưng sau các khối attention, trạng thái của nó phụ thuộc vào các token xung quanh. Quan sát token đứng trước `bank` nhận trọng số lớn trong từng trường hợp, rồi so sánh danh sách token kế tiếp mà mô hình dự đoán sau mỗi prompt.
+5. **Đối chiếu với phân loại.** Đối chiếu luồng sinh tự hồi quy ở đây với luồng phân loại cảm xúc chỉ-encoder trong mục 3.4 của bài [08-01-01 Lý thuyết Transformer]({{ site.baseurl }}/contents/vi/chapter08/08_01_01_Transformer_Theory/).
+
 ## 4. Khái niệm liên quan
+
 
 - **Chương 07**: scaled dot-product attention, multi-head attention và mặt nạ nhân quả chính là các ma trận hiển thị trong công cụ.
 - **08-01-01 Lý thuyết Transformer**: mã hóa vị trí và cấu trúc khối hoàn chỉnh (lưu ý GPT-2 dùng PE tuyệt đối học được thay vì sin–cos cố định).

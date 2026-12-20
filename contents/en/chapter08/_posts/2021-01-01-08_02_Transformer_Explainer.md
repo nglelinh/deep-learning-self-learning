@@ -135,7 +135,33 @@ Open the [live demo](https://poloclub.github.io/transformer-explainer/) and work
 6. **Compare top-k and top-p.** With temperature fixed (try 0.8), set top-k to 1, then to 5, then switch to top-p. What happens to tokens that fall outside the cutoff? How is that visible in the Softmax column?
 7. **Use your own sentence.** Type a short English prompt (or a mix of English and Vietnamese) and press Generate. Does the next-token list match your expectation? If not, remember that this is GPT-2 small, not a modern instruction-tuned LLM — the architecture is the same family, the capacity is not.
 
+### Configuration of the in-browser model
+
+[Transformer Explainer](https://poloclub.github.io/transformer-explainer/) by the Polo Club of Data Science (Georgia Tech) is described in [Cho et al., CHI 2026](https://doi.org/10.1145/3772318.3791725) ([arXiv:2408.04619](https://arxiv.org/abs/2408.04619)). The model inside the tool has the following specifications:
+
+| Component | GPT-2 small in Transformer Explainer |
+|---|---|
+| Parameters | 124 million |
+| Transformer blocks | 12 |
+| Attention heads per block | 12 (64 dimensions each) |
+| Embedding dimension | 768 |
+| MLP hidden dimension | 3,072 |
+| Vocabulary size | 50,257 tokens |
+| Positional encoding | Absolute, learned |
+| Attention mask | Causal |
+| Execution | ONNX Runtime in the browser, converted from nanoGPT |
+| Sampling controls | Temperature, top-k, top-p |
+
+### Additional guided observations
+
+1. **$$QK^{\top}$$ weights across heads.** Enter the prompt `The animal did not cross the street because it was too tired`, open Block 1 and select each head in turn. For each head, hover over the token `it` and record the three earlier tokens with the largest weights. Compare which heads focus on `animal` and which focus on nearby words.
+2. **Upper triangle of the causal mask.** In the matrix after scaling and masking, the entries above the main diagonal (row $$i$$, column $$j > i$$) are set to $$-\infty$$ before softmax, so the corresponding attention weights are zero. Count the zero entries in the first row and in the last row of the weight matrix.
+3. **Temperature and the sharpness of the distribution.** With the same prompt, set the temperature to $$T = 0.2$$, $$T = 1.0$$ and $$T = 1.8$$. For $$T < 1$$, the logits are divided by a number smaller than 1, so the gaps between logits grow and the distribution concentrates on the top token. For $$T > 1$$, the gaps shrink and the probability spreads over more tokens.
+4. **Ambiguous words and contextual representations.** Compare the prompts `I deposited money in the bank` and `I sat on the river bank`. The token `bank` has the same token embedding in both prompts, but after the attention blocks its state depends on the surrounding tokens. Observe which earlier tokens receive large weights from `bank` in each case, then compare the next-token lists predicted after each prompt.
+5. **Comparison with classification.** Compare the autoregressive generation flow here with the encoder-only sentiment classification flow in Section 3.4 of [08-01-01 Transformer Theory]({{ site.baseurl }}/contents/en/chapter08/08_01_01_Transformer_Theory/).
+
 ## 4. Related Concepts
+
 
 - **Chapter 07** — scaled dot-product attention, multi-head attention, and causal masks are exactly the matrices the explainer draws.
 - **08-01-01 Transformer Theory** — positional encodings and the full block (attention + FFN + residual + norm). Note the GPT-2 detail: learned absolute PE rather than sine/cosine PE.
