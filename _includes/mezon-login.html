@@ -5,7 +5,7 @@
   The /auth/* endpoints live at the site root (Cloudflare Pages Functions), NOT under site.baseurl.
 {%- endcomment -%}
 {%- assign mezon_cfg = site.mezon_login -%}
-{%- if mezon_cfg and mezon_cfg.enabled -%}
+{%- if mezon_cfg and mezon_cfg.enabled or mezon_cfg and mezon_cfg.navbar_login -%}
   {%- assign mezon_lang = page.lang | default: site.default_lang | default: "en" -%}
   <div class="mezon-login" id="mezon-login"
        data-auth-base="{{ mezon_cfg.auth_base }}"

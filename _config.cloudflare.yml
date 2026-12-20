@@ -6,5 +6,7 @@ imgurl: /img
 
 mezon_login:
   enabled: false
+  # Navbar login button (_includes/mezon-login.html). Pages stay public; only videos are gated.
+  navbar_login: true
 
   video_gate: true

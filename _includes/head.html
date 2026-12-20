@@ -60,7 +60,7 @@
     ga('send', 'pageview');
   </script>
   {% endif %}
-  {% if site.mezon_login.enabled %}<link rel="stylesheet" href="{{ site.baseurl }}/public/css/mezon-login.css">{% endif %}
+  {% if site.mezon_login.enabled or site.mezon_login.navbar_login %}<link rel="stylesheet" href="{{ site.baseurl }}/public/css/mezon-login.css">{% endif %}
   <script src="{{ site.baseurl }}/public/js/textbook.js" defer></script>
   {% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" %}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'></script>

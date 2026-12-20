@@ -23,7 +23,6 @@
             <div class="language-toggle">
               {% language_switch %}
             </div>
-            {% include mezon-clan.html %}
             {% include mezon-login.html %}
             
           </div>
@@ -39,7 +38,7 @@
 
     <script src='{{ site.baseurl }}/public/js/script.js'></script>
     <script src='{{ site.baseurl }}/public/js/multilang.js'></script>
-    {% if site.mezon_login.enabled %}<script src='{{ site.baseurl }}/public/js/mezon-login.js' defer></script>{% endif %}
+    {% if site.mezon_login.enabled or site.mezon_login.navbar_login %}<script src='{{ site.baseurl }}/public/js/mezon-login.js' defer></script>{% endif %}
     {% include course-search.html %}
       {% if site.mezon_login.video_gate %}{% include mezon-video-gate.html %}{% endif %}
   </body>
