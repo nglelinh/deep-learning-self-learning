@@ -22,6 +22,14 @@ Mọi hệ thống nhận diện khuôn mặt, xe tự lái hay chẩn đoán �
 4. **Biến thể hiện đại và cạm bẫy kỹ thuật**:
    Phân biệt tích chập chuẩn với tích chập $$1\times 1$$, depthwise separable và dilated convolution, đồng thời tránh các lỗi kinh điển như nhầm thứ tự chiều NCHW/NHWC hay quên bias khi dùng BatchNorm.
 
+### Video ngắn: Trực giác Mạng Nơ-ron Tích chập (CNN) từ 2D đến 3D Isometric
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/cnn-isometric-sword.mp4"></video>
+</div>
+
+Video dài 34 giây: đi từ ảnh pixel 16×16 hình thanh kiếm kim cương, khoanh vùng cục bộ 3×3, trượt tích chập tạo 4 bản đồ đặc trưng màu neon, nghiêng 2D sang khối tensor 3D isometric, xếp chồng các lớp ReLU sâu dần, đến bước làm phẳng phân loại xác suất và tua ngược khép vòng.
+
 ### Giải thích: Tính nhanh một tầng tích chập 4 tham số trên giấy
 
 Cho ảnh đầu vào kích thước $$H = 32, W = 32, C_{\text{in}} = 3$$ đi qua tầng `Conv2d(in_channels=3, out_channels=16, kernel_size=3, stride=2, padding=1)`:

@@ -18,6 +18,14 @@ At the heart of every convolutional neural network—from LeNet reading handwrit
 - **Systems & Implementation Fluency**: Translating index loops in NumPy into batched `(N, C, H, W)` PyTorch blocks (with `BatchNorm2d` and `bias=False`) turns theory into trainable GPU code.
 - **Architectural Efficiency & Trade-offs**: Depthwise separable, dilated, and residual convolutions solve the compute, receptive-field, and optimization bottlenecks of plain stacked layers.
 
+### Short Video: Convolutional Neural Networks from 2D Pixels to 3D Isometric Tensors
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/cnn-isometric-sword.mp4"></video>
+</div>
+
+34-second visual walkthrough: starting from a 16×16 pixel-art diamond sword, lifting a 3×3 local patch, sliding a 3×3 convolution kernel into four neon feature maps, tilting 2D planes into a 3D isometric tensor stack, climbing deep ReLU layers, flattening to softmax class probabilities, and rewinding back to the pixel grid.
+
 ### Worked example: One-Shot Sanity Check of a Conv Layer Specification
 
 Before coding any convolutional layer, verify three numbers by hand for `nn.Conv2d(in_channels=3, out_channels=32, kernel_size=5, stride=2, padding=2)` applied to a $$64 \times 64$$ RGB image:
