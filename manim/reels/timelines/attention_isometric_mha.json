@@ -1,0 +1,10 @@
+{
+  "beat1_embeddings": 0.0,
+  "beat2_qkv_projection": 5.8,
+  "beat3_dot_product": 12.6,
+  "beat4_softmax_arcs": 19.8,
+  "beat5_mha_3d_stack": 25.8,
+  "beat6_transformer_stack": 33.0,
+  "beat7_context_rewind": 40.1,
+  "end": 45.7
+}

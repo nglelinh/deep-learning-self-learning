@@ -17,6 +17,14 @@ Once you see how Bahdanau alignment rescues an RNN translator from the fixed-vec
 - **Masking Geometry**: Constructing padding masks (to ignore `<PAD>` tokens) and causal upper-triangular masks (to enforce autoregressive causality) by injecting $$-\infty$$ *before* softmax.
 - **Multi-Head Subspace Decomposition**: Splitting $$d_{\text{model}}$$ into $$h$$ heads of dimension $$d_k = d_{\text{model}}/h$$ so the model can simultaneously track syntactic dependencies, coreference, and positional proximity.
 
+### Short Video: Self-Attention & Multi-Head Attention from 2D Embeddings to 3D Isometric Tensors
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/attention-isometric-mha.mp4"></video>
+</div>
+
+46-second narrated visual walkthrough (Vietnamese voiceover): starting from a 2D token embedding matrix, projecting Query, Key, and Value views, sweeping scaled dot-product scores, tracing Softmax attention arcs, tilting four parallel attention heads into a 3D isometric Multi-Head tensor stack, climbing Transformer layers, and converging to contextualized token representations.
+
 ### Worked example: Shape & Cost Audit of Batched Attention
 
 Consider a batch of $$B = 4$$ sentences of length $$T = 16$$ with model dimension $$d_{\text{model}} = 64$$ split into $$h = 8$$ heads ($$d_k = 64 / 8 = 8$$).
