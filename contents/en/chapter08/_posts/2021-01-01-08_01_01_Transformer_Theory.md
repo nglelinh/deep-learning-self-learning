@@ -81,6 +81,14 @@ Chapter 07 already covered attention math. This lesson places that math inside t
 
 ## 2. Mathematical Foundation
 
+### Short Video: Positional Encoding — Multi-Frequency Sinusoids & 2D Position Rotations
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/posenc-isometric-sinusoid.mp4"></video>
+</div>
+
+58-second narrated visual walkthrough (Vietnamese voiceover): illustrating permutation invariance in Self-Attention, multi-frequency sine and cosine waves forming a unique 3D isometric positional fingerprint matrix, and the 2D rotation property $$\text{PE}(pos + k) = R(\omega k)\,\text{PE}(pos)$$ that underpins relative distance awareness and modern RoPE.
+
 ### 2.1 Input representation
 
 Let tokens be indices $$t_1,\ldots,t_L$$. An embedding matrix $$E$$ maps them to vectors:

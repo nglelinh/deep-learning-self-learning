@@ -82,6 +82,14 @@ Chương 07 đã trình bày chi tiết toán học của attention; bài này g
 ---
 
 ## 2. Nền tảng toán học
+
+### Video ngắn: Positional Encoding — Sóng Sin/Cosin đa tần số & Phép xoay vị trí trong Transformer
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/posenc-isometric-sinusoid.mp4"></video>
+</div>
+
+Video dài 58 giây (có thuyết minh tiếng Việt): giải thích vì sao Self-Attention bất biến với thứ tự từ, cách sóng sin/cosin đa tần số tạo nên ma trận vân tay vị trí 3D isometric duy nhất, và tính chất hình học cốt lõi $$\text{PE}(pos + k) = R(\omega k)\,\text{PE}(pos)$$ mở đường cho mã hóa xoay RoPE trong các mô hình ngôn ngữ lớn.
 ### 2.1 Biểu diễn đầu vào
 
 Với chuỗi chỉ số token $$t_1,\ldots,t_L$$, ma trận nhúng $$E$$ ánh xạ từng token thành vector, sau đó cộng với vector mã hóa vị trí $$\mathbf{p}_i$$:
