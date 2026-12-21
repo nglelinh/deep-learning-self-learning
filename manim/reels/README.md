@@ -28,3 +28,7 @@
 | `loss_isometric_crossentropy.py` | `LossIsometricCrossEntropy` | `public/videos/reels/loss-isometric-crossentropy.mp4` | 67.2s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `03_01_02_Classification_Losses` (VI & EN) |
 | `autoencoder_isometric_bottleneck.py` | `AutoencoderIsometricBottleneck` | `public/videos/reels/autoencoder-isometric-bottleneck.mp4` | 63.5s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `12_01_01_Autoencoder_Theory` (VI & EN) |
 | `kvcache_isometric_serving.py` | `KVCacheIsometricServing` | `public/videos/reels/kvcache-isometric-serving.mp4` | 63.7s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_04_Serving_and_Efficiency` (VI & EN) |
+| `pooling_isometric_maxpool.py` | `PoolingIsometricMaxPool` | `public/videos/reels/pooling-isometric-maxpool.mp4` | 56.3s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `04_02_01_Pooling_Layers` (VI & EN) |
+| `init_isometric_xavier_he.py` | `InitIsometricXavierHe` | `public/videos/reels/init-isometric-xavier-he.mp4` | 59.5s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `03_04_01_Init_Preprocessing_and_Data` (VI & EN) |
+| `rl_isometric_mdp_explore.py` | `RLIsometricMDPExplore` | `public/videos/reels/rl-isometric-mdp-explore.mp4` | 60.9s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `20_01_RL_Fundamentals` (VI & EN) |
+| `rope_isometric_decoder.py` | `RoPEIsometricDecoder` | `public/videos/reels/rope-isometric-decoder.mp4` | 59.9s (1080×1920, 30fps, H.264 + AAC, VI voiceover) | `26_07_Modern_Internals_and_Accounting` (VI & EN) |

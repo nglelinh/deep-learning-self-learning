@@ -42,6 +42,12 @@ The 2017 algebra still holds. What changed is packaging and cost. For the neuron
 
 ## 1. The modern decoder block
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/rope-isometric-decoder.mp4"></video>
+</div>
+
+60-second narrated visual walkthrough (Vietnamese voiceover): summarizing the four core upgrades in modern LLM decoders (Pre-RMSNorm, RoPE, SwiGLU, GQA), showing how Pre-RMSNorm keeps the residual stream clean, how RoPE rotates $$Q, K$$ pairs so dot products depend only on relative distance $$(m - n)$$, and animating 3D isometric multi-frequency RoPE clock planes.
+
 A Llama-family layer is still “communicate, then compute,” with residuals around each sublayer. The default packaging is **pre-norm**:
 
 ```mermaid

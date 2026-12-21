@@ -46,6 +46,12 @@ Bài này tổng hợp các kỹ thuật nền tảng trong giai đoạn chuẩn
 
 ## Khởi tạo Trọng số
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/init-isometric-xavier-he.mp4"></video>
+</div>
+
+Video dài 60 giây (có thuyết minh tiếng Việt): minh họa bẫy đối xứng khi khởi tạo $$W = 0$$, hiện tượng bùng nổ hoặc tắt lịm tín hiệu khi chọn sai phương sai, công thức Xavier $$2/(n_{\text{in}} + n_{\text{out}})$$ và He $$2/n_{\text{in}}$$ cho ReLU, cùng ống tín hiệu 3D isometric bảo toàn phương sai $$\text{Var}(h) \approx 1$$ xuyên suốt mạng sâu.
+
 Khởi tạo trọng số hợp lý ảnh hưởng trực tiếp tới khả năng hội tụ của mạng. Khởi tạo sai có thể dẫn đến hiện tượng gradient biến mất, bùng nổ hoặc khiến quá trình học diễn ra rất chậm.
 
 ### Các Cách Khởi tạo Nên Tránh

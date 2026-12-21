@@ -49,6 +49,12 @@ The connection to deep learning through Deep Reinforcement Learning enables RL t
 
 ## 2. Mathematical Foundation
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/rl-isometric-mdp-explore.mp4"></video>
+</div>
+
+61-second narrated visual walkthrough (Vietnamese voiceover): animating the Agent–Environment loop $$(s_t, a_t, r_{t+1}, s_{t+1})$$, contrasting short-sighted vs far-sighted discount factor $$\gamma \in [0, 1]$$, balancing Exploration and Exploitation via $$\varepsilon$$-greedy, and raising a 3D isometric Q-Learning value hill via Bellman backups.
+
 A Markov Decision Process (MDP) is defined by the tuple $$(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$$:
 
 - $$\mathcal{S}$$: State space (all possible environment configurations)

@@ -49,6 +49,12 @@ Khi kết hợp với học sâu thành học tăng cường sâu (*deep reinfor
 
 ## 2. Nền tảng toán học
 
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/rl-isometric-mdp-explore.mp4"></video>
+</div>
+
+Video dài 61 giây (có thuyết minh tiếng Việt): mô phỏng vòng lặp tương tác Tác tử–Môi trường $$(s_t, a_t, r_{t+1}, s_{t+1})$$, vai trò của hệ số chiết khấu $$\gamma \in [0, 1]$$ trong tổng thưởng $$G_t$$, cân bằng Khám phá và Khai thác với $$\varepsilon$$-greedy, và lưới giá trị Q-Learning 3D isometric lan truyền phần thưởng từ đích theo phương trình Bellman.
+
 Một MDP được định nghĩa bởi bộ năm thành phần $$(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$$:
 
 - $$\mathcal{S}$$: Không gian trạng thái (tập hợp mọi cấu hình khả dĩ của môi trường).

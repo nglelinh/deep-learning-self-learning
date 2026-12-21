@@ -1,0 +1,8 @@
+{
+  "beat1_agent_env": 0.0,
+  "beat2_mdp_gamma": 12.0,
+  "beat3_explore_exploit": 25.0,
+  "beat4_3d_qgrid": 37.1,
+  "beat5_summary": 49.6,
+  "end": 60.9
+}
