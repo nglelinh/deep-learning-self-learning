@@ -95,3 +95,25 @@ if (document.readyState === "loading") {
     if (t) { t.setAttribute("tabindex", "0"); t.setAttribute("role", "button"); t.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open menu" : "Mở menu"); }
   });
 })();
+
+/* Tables: wrap each Markdown <table> in .table-scroll so wide tables scroll
+   horizontally on narrow screens while the table itself stays display: table. */
+(function () {
+  function wrapTables() {
+    var tables = document.querySelectorAll(".content table");
+    for (var i = 0; i < tables.length; i++) {
+      var t = tables[i];
+      var p = t.parentNode;
+      if (!p || (p.classList && p.classList.contains("table-scroll"))) continue;
+      var w = document.createElement("div");
+      w.className = "table-scroll";
+      p.insertBefore(w, t);
+      w.appendChild(t);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wrapTables);
+  } else {
+    wrapTables();
+  }
+})();

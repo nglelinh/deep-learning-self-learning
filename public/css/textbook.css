@@ -974,3 +974,114 @@ html[lang="en"] .textbook-figure-caption::before { content: "Figure "; }
 .seo-breadcrumb a:hover {
   text-decoration: underline;
 }
+
+/* ── Markdown tables: LaTeX booktabs style ─────────────────────────
+   Loaded after poole.css / github-markdown.css but before course-theme.css,
+   so selectors are scoped under .github-md-body .content to win the cascade.
+   Inline style="text-align: …" written by kramdown (:---:, ---:) is kept:
+   text-align is never set with !important. */
+.github-md-body .content table {
+  display: table;
+  /* At least the full text width; grows to content width so wide tables
+     scroll inside .table-scroll instead of squeezing columns. */
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 2px solid var(--tbl-rule, #1a1a1a);
+  border-bottom: 2px solid var(--tbl-rule, #1a1a1a);
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: transparent;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+.github-md-body .content table th,
+.github-md-body .content table td {
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-left: 0;
+  border-right: 0;
+  text-align: left;
+  vertical-align: top;
+  background: transparent;
+  line-height: 1.55;
+}
+
+.github-md-body .content table thead th {
+  background: var(--tbl-head-bg, #f7f7f5);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-bottom: 1.5px solid var(--tbl-rule, #1a1a1a);
+}
+
+/* No zebra striping (poole odd rows, github even rows); only faint row rules. */
+.github-md-body .content table tr,
+.github-md-body .content table tr:nth-child(2n),
+.github-md-body .content table tbody tr:nth-child(odd) td,
+.github-md-body .content table tbody tr:nth-child(odd) th {
+  background-color: transparent;
+  border-top: 0;
+}
+
+.github-md-body .content table tbody td {
+  border-bottom: 1px solid var(--tbl-row-rule, #e6e6e3);
+}
+
+.github-md-body .content table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.github-md-body .content table tbody tr:hover td {
+  background-color: var(--tbl-hover, #fafaf8);
+}
+
+/* Tables without <thead> (raw HTML): treat the first row as header. */
+.github-md-body .content table:not(:has(thead)) > tbody > tr:first-child > td {
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--tbl-rule, #1a1a1a);
+}
+
+/* Horizontal scrolling wrapper (added by public/js/textbook.js). */
+.github-md-body .content .table-scroll {
+  max-width: 100%;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.github-md-body .content .table-scroll > table {
+  margin: 0;
+}
+
+/* Compact exam pages keep their tighter spacing. */
+.github-md-body .content .exam-compact table {
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+}
+.github-md-body .content .exam-compact .table-scroll {
+  margin: 0.6rem 0;
+}
+.github-md-body .content .exam-compact table th,
+.github-md-body .content .exam-compact table td {
+  padding: 0.35rem 0.7rem;
+}
+
+@media (max-width: 600px) {
+  .github-md-body .content table th,
+  .github-md-body .content table td {
+    padding: 0.45rem 0.6rem;
+  }
+}
+
+/* Dark scheme, only if a dark theme is ever enabled on the page. */
+[data-theme="dark"] .github-md-body .content,
+.dark-mode .github-md-body .content,
+.theme-dark .github-md-body .content {
+  --tbl-rule: #d9d6e3;
+  --tbl-head-bg: rgba(255, 255, 255, 0.06);
+  --tbl-row-rule: rgba(255, 255, 255, 0.14);
+  --tbl-hover: rgba(255, 255, 255, 0.04);
+}
