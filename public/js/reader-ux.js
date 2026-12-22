@@ -1,4 +1,4 @@
-/* Reader UX Enhancements: progress bar, reading time, collapsible TOC, heading anchors, code copy, prev/next cards, back-to-top */
+/* Reader UX Enhancements: progress bar, heading anchors, code copy, prev/next cards, back-to-top */
 (function () {
   "use strict";
   if (window.__readerUxInit) return;
@@ -100,29 +100,8 @@
     toggle();
   }
 
-  function initReadingTime(content, en) {
-    if (isHomeOrUtility()) return;
-    if (content.querySelector(".reader-meta-pill")) return;
-    var heading = content.querySelector("h1, .post-title, .page-title");
-    if (!heading) return;
-
-    var clone = content.cloneNode(true);
-    clone.querySelectorAll("script, style, nav, .related, .back-to-chapter, .reader-toc, .mjx-assistive-mml").forEach(function (el) { el.remove(); });
-    var text = (clone.textContent || "").trim();
-    var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
-    if (words < 180) return;
-
-    var mins = Math.max(1, Math.round(words / 220));
-    var pill = document.createElement("div");
-    pill.className = "reader-meta-pill";
-    pill.innerHTML =
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>' +
-      "<span>" + (en ? "~" + mins + " min read" : "~" + mins + " phút đọc") + "</span>";
-    heading.insertAdjacentElement("afterend", pill);
-  }
-
-  function initHeadingAnchorsAndToc(content, en) {
-    var skipSel = ".related, .reader-toc, details, [data-demo], [data-tool], .textbook-example, .chapter-grid, .issue-grid";
+  function initHeadingAnchors(content, en) {
+    var skipSel = ".related, details, [data-demo], [data-tool], .textbook-example, .chapter-grid, .issue-grid";
     var rawHeadings = Array.prototype.slice.call(content.querySelectorAll("h2, h3"));
     var headings = rawHeadings.filter(function (h) {
       if (h.closest(skipSel)) return false;
@@ -164,42 +143,6 @@
       }
     });
 
-    if (isHomeOrUtility()) return;
-    if (headings.length < 3) return;
-    if (content.querySelector(".reader-toc, #toc, .table-of-contents, .toc-box")) return;
-
-    var details = document.createElement("details");
-    details.className = "reader-toc";
-    if (window.innerWidth >= 768 && headings.length <= 14) {
-      details.setAttribute("open", "");
-    }
-
-    var summary = document.createElement("summary");
-    summary.className = "reader-toc-title";
-    summary.textContent = en ? "On this page" : "Mục lục bài viết";
-    details.appendChild(summary);
-
-    var list = document.createElement("ul");
-    list.className = "reader-toc-list";
-    headings.forEach(function (h) {
-      var li = document.createElement("li");
-      li.className = h.tagName === "H3" ? "toc-h3" : "toc-h2";
-      var link = document.createElement("a");
-      link.href = "#" + h.id;
-      var clone = h.cloneNode(true);
-      clone.querySelectorAll(".reader-heading-anchor").forEach(function (x) { x.remove(); });
-      link.textContent = (clone.textContent || "").trim();
-      li.appendChild(link);
-      list.appendChild(li);
-    });
-    details.appendChild(list);
-
-    var anchor = content.querySelector(".reader-meta-pill") || content.querySelector("h1, .post-title, .page-title");
-    if (anchor && anchor.parentNode) {
-      anchor.insertAdjacentElement("afterend", details);
-    } else {
-      content.insertBefore(details, content.firstChild);
-    }
   }
 
   function initCodeCopy(content, en) {
@@ -302,8 +245,7 @@
     initBackToTop(en);
     var content = document.querySelector(".container.content") || document.querySelector(".content");
     if (!content) return;
-    initReadingTime(content, en);
-    initHeadingAnchorsAndToc(content, en);
+    initHeadingAnchors(content, en);
     initCodeCopy(content, en);
     initPrevNextCards(content, en);
   }
