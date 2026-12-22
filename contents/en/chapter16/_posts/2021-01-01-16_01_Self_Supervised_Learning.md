@@ -52,7 +52,7 @@ Understanding self-supervised learning deeply requires appreciating the pretext 
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/ssl-isometric-contrastive.mp4"></video>
 </div>
 
-51-second narrated visual walkthrough (Vietnamese voiceover): showing how self-supervised learning turns unlabeled images into augmented positive pairs, how InfoNCE pulls positives together while pushing batch negatives apart with temperature $$	au$$, and how Alignment + Uniformity on a 3D isometric unit hypersphere prevent representation collapse.
+51-second narrated visual walkthrough (Vietnamese voiceover): showing how self-supervised learning turns unlabeled images into augmented positive pairs, how InfoNCE pulls positives together while pushing batch negatives apart with temperature $$\tau$$, and how Alignment + Uniformity on a 3D isometric unit hypersphere prevent representation collapse.
 
 ### Contrastive Learning
 

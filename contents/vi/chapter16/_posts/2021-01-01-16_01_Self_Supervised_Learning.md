@@ -55,7 +55,7 @@ Học tự giám sát hiện đại đạt hiệu quả cao, đặc biệt trong
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/ssl-isometric-contrastive.mp4"></video>
 </div>
 
-Video dài 51 giây (có thuyết minh tiếng Việt): giải thích cách học tự giám sát khai thác dữ liệu không nhãn bằng hai góc nhìn biến đổi lập cặp dương, cơ chế kéo cặp dương và đẩy mẫu âm của hàm mất mát InfoNCE theo độ tương đồng cosin và nhiệt độ $$	au$$, cùng hai tính chất Alignment + Uniformity trên mặt cầu đơn vị 3D isometric.
+Video dài 51 giây (có thuyết minh tiếng Việt): giải thích cách học tự giám sát khai thác dữ liệu không nhãn bằng hai góc nhìn biến đổi lập cặp dương, cơ chế kéo cặp dương và đẩy mẫu âm của hàm mất mát InfoNCE theo độ tương đồng cosin và nhiệt độ $$\tau$$, cùng hai tính chất Alignment + Uniformity trên mặt cầu đơn vị 3D isometric.
 
 ### Học đối chiếu (Contrastive Learning)
 

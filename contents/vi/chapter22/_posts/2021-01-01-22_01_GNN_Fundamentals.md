@@ -53,7 +53,7 @@ GNN được ứng dụng trong nhiều lĩnh vực: trong hóa học để dự
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/gnn-isometric-message.mp4"></video>
 </div>
 
-Video dài 53 giây (có thuyết minh tiếng Việt): đối chiếu lưới pixel đều của CNN với đồ thị bất quy tắc $$G = (V, E)$$, mô phỏng cơ chế truyền thông điệp gom hàng xóm bất biến hoán vị theo chuẩn hóa bậc $$rac{1}{\sqrt{d_v d_u}}$$, và xếp chồng $$K$$ tầng đồ thị 3D isometric để mở rộng tầm nhìn $$K$$-hop đồng thời tránh hiện tượng làm mượt quá mức (over-smoothing).
+Video dài 53 giây (có thuyết minh tiếng Việt): đối chiếu lưới pixel đều của CNN với đồ thị bất quy tắc $$G = (V, E)$$, mô phỏng cơ chế truyền thông điệp gom hàng xóm bất biến hoán vị theo chuẩn hóa bậc $$\frac{1}{\sqrt{d_v d_u}}$$, và xếp chồng $$K$$ tầng đồ thị 3D isometric để mở rộng tầm nhìn $$K$$-hop đồng thời tránh hiện tượng làm mượt quá mức (over-smoothing).
 
 Một đồ thị $$\mathcal{G} = (\mathcal{V}, \mathcal{E})$$ gồm tập nút $$\mathcal{V} = \{v_1, \ldots, v_n\}$$ và tập cạnh $$\mathcal{E} \subseteq \mathcal{V} \times \mathcal{V}$$. Mỗi nút có vector đặc trưng $$\mathbf{x}_i \in \mathbb{R}^d$$, và mỗi cạnh có thể kèm đặc trưng $$\mathbf{e}_{ij}$$. Ma trận kề $$\mathbf{A} \in \{0,1\}^{n \times n}$$ mã hóa cấu trúc kết nối: $$A_{ij} = 1$$ nếu $$(v_i, v_j) \in \mathcal{E}$$ và bằng 0 trong trường hợp ngược lại.
 

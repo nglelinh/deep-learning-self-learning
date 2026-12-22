@@ -56,7 +56,7 @@ The applications of GNNs span diverse domains. In chemistry, molecular graphs (a
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/gnn-isometric-message.mp4"></video>
 </div>
 
-53-second narrated visual walkthrough (Vietnamese voiceover): contrasting regular CNN image grids with irregular graphs $$G = (V, E)$$, animating permutation-invariant neighborhood message passing with degree normalization $$rac{1}{\sqrt{d_v d_u}}$$, and stacking $$K$$ 3D isometric graph layers to expand the $$K$$-hop receptive field without triggering over-smoothing.
+53-second narrated visual walkthrough (Vietnamese voiceover): contrasting regular CNN image grids with irregular graphs $$G = (V, E)$$, animating permutation-invariant neighborhood message passing with degree normalization $$\frac{1}{\sqrt{d_v d_u}}$$, and stacking $$K$$ 3D isometric graph layers to expand the $$K$$-hop receptive field without triggering over-smoothing.
 
 A graph $$\mathcal{G} = (\mathcal{V}, \mathcal{E})$$ consists of nodes $$\mathcal{V} = \{v_1, \ldots, v_n\}$$ and edges $$\mathcal{E} \subseteq \mathcal{V} \times \mathcal{V}$$. Nodes have features $$\mathbf{x}_i \in \mathbb{R}^d$$, and edges may have features $$\mathbf{e}_{ij}$$. The adjacency matrix $$\mathbf{A} \in \{0,1\}^{n \times n}$$ encodes structure: $$A_{ij} = 1$$ if edge $$(v_i, v_j) \in \mathcal{E}$$, else 0.
 
