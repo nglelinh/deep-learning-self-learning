@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="CS336 Model Building: Pre-Norm Transformer, GQA &amp; Sparse MoE">
+  <defs>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <pattern id="hachure-indigo" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eef2ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c7d2fe" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-teal" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f0fdfa"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99f6e4" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-amber" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fffbeb"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fde68a" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-rose" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fff1f2"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fecdd3" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-slate" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f8fafc"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#e2e8f0" stroke-width="2.0"/>
+    </pattern>
+    <pattern id="hachure-violet" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f5f3ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ddd6fe" stroke-width="2.2"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3730a3"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="560" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="1080" height="560" rx="12" fill="url(#dot-grid)"/>
+  <rect x="1" y="1" width="1078" height="558" rx="11" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="540" y="34" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Kiến trúc LLM hiện đại: Pre-Norm Decoder, GQA Attention &amp; Sparse MoE</text>
+  <text x="540" y="54" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">Bài 26-09 (CS336 Bài 1–4): Luồng phần dư sạch, chia sẻ đầu KV và kích hoạt thưa</text>
+  <rect x="24" y="72" width="410" height="464" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="72" width="410" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="24" y1="104" x2="434" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="40" cy="88" r="4.5" fill="#3730a3"/>
+  <text x="52" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">1. Khối Decoder hiện đại (Pre-Norm)</text>
+  <rect x="110" y="118" width="250" height="38" rx="9" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.7"/>
+  <text x="235" y="136" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">Byte-level BPE + Embedding</text>
+  <text x="235" y="150" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">x ∈ R^(S × d_model)</text>
+  <line x1="235" y1="156" x2="235" y2="180" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="68" y1="168" x2="68" y2="480" stroke="#3730a3" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="52" y="325" font-family="'DejaVu Sans', sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle" transform="rotate(-90 52 325)">Residual Stream</text>
+  <line x1="235" y1="168" x2="68" y2="168" stroke="#3730a3" stroke-width="1.8"/>
+  <rect x="125" y="182" width="220" height="32" rx="7" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="235" y="202" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">RMSNorm (Pre-Norm)</text>
+  <line x1="235" y1="214" x2="235" y2="234" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="105" y="236" width="260" height="52" rx="9" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.7"/>
+  <text x="235" y="256" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#3730a3" text-anchor="middle">Causal Attention (GQA / MLA)</text>
+  <text x="235" y="274" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">RoPE quay (Q, K) • Giảm bộ nhớ KV</text>
+  <line x1="235" y1="288" x2="235" y2="308" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="235" cy="322" r="13" fill="#ffffff" stroke="#3730a3" stroke-width="2"/>
+  <text x="235" y="327" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="16" font-weight="700" fill="#3730a3" text-anchor="middle">+</text>
+  <path d="M 68 322 L 220 322" fill="none" stroke="#3730a3" stroke-width="1.8" marker-end="url(#arrow-indigo)"/>
+  <line x1="235" y1="335" x2="235" y2="356" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="125" y="358" width="220" height="32" rx="7" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="235" y="378" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">RMSNorm (Pre-Norm)</text>
+  <line x1="235" y1="390" x2="235" y2="410" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="105" y="412" width="260" height="50" rx="9" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="235" y="432" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">SwiGLU FFN  /  Sparse MoE</text>
+  <text x="235" y="449" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">(SiLU(xW₁) ⊙ xW₃)W₂  hoặc Top-k</text>
+  <line x1="235" y1="462" x2="235" y2="480" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="235" cy="494" r="13" fill="#ffffff" stroke="#3730a3" stroke-width="2"/>
+  <text x="235" y="499" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="16" font-weight="700" fill="#3730a3" text-anchor="middle">+</text>
+  <path d="M 68 480 L 68 494 L 220 494" fill="none" stroke="#3730a3" stroke-width="1.8" marker-end="url(#arrow-indigo)"/>
+  <text x="330" y="498" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">× L lớp → LM Head</text>
+  <rect x="456" y="72" width="600" height="212" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="456" y="72" width="600" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="456" y1="104" x2="1056" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="472" cy="88" r="4.5" fill="#0f766e"/>
+  <text x="484" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">2. Chia sẻ đầu Attention: MHA vs. GQA vs. MQA</text>
+  <text x="562" y="126" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">MHA (Chuẩn)</text>
+  <text x="562" y="141" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">8 Q • 8 K • 8 V</text>
+  <rect x="482" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="496" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q1</text>
+  <rect x="526" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="540" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q2</text>
+  <rect x="570" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="584" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q3</text>
+  <rect x="614" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="628" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q4</text>
+  <rect x="480" y="204" width="32" height="24" rx="5" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.4"/>
+  <text x="496" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">KV1</text>
+  <rect x="524" y="204" width="32" height="24" rx="5" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.4"/>
+  <text x="540" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">KV2</text>
+  <rect x="568" y="204" width="32" height="24" rx="5" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.4"/>
+  <text x="584" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">KV3</text>
+  <rect x="612" y="204" width="32" height="24" rx="5" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.4"/>
+  <text x="628" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">KV4</text>
+  <line x1="496" y1="174" x2="496" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="540" y1="174" x2="540" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="584" y1="174" x2="584" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="628" y1="174" x2="628" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="490" y="242" width="144" height="26" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+  <text x="562" y="259" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">KV Cache: 100%</text>
+  <text x="758" y="126" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">GQA (Llama 3 / Qwen)</text>
+  <text x="758" y="141" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">8 Q • 2 K • 2 V</text>
+  <rect x="678" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="692" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q1</text>
+  <rect x="722" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="736" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q2</text>
+  <rect x="766" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="780" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q3</text>
+  <rect x="810" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="824" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q4</text>
+  <rect x="698" y="204" width="32" height="24" rx="5" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="714" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">KV1</text>
+  <rect x="786" y="204" width="32" height="24" rx="5" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="802" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">KV2</text>
+  <line x1="692" y1="174" x2="714" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="736" y1="174" x2="714" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="780" y1="174" x2="802" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="824" y1="174" x2="802" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="686" y="242" width="144" height="26" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="758" y="259" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">KV Cache: 25% (−4×)</text>
+  <text x="954" y="126" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">MQA (Siêu gọn)</text>
+  <text x="954" y="141" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">8 Q • 1 K • 1 V</text>
+  <rect x="874" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="888" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q1</text>
+  <rect x="918" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="932" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q2</text>
+  <rect x="962" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="976" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q3</text>
+  <rect x="1006" y="152" width="28" height="22" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="1020" y="167" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Q4</text>
+  <rect x="938" y="204" width="32" height="24" rx="5" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.4"/>
+  <text x="954" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">KV1</text>
+  <line x1="888" y1="174" x2="954" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="932" y1="174" x2="954" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="976" y1="174" x2="954" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="1020" y1="174" x2="954" y2="204" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="882" y="242" width="144" height="26" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+  <text x="954" y="259" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">KV Cache: 12.5% (−8×)</text>
+  <rect x="456" y="304" width="600" height="232" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="456" y="304" width="600" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="456" y1="336" x2="1056" y2="336" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="472" cy="320" r="4.5" fill="#b45309"/>
+  <text x="484" y="325" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">3. Sparse Mixture of Experts (MoE) — Tách dung lượng khỏi FLOPs</text>
+  <rect x="476" y="396" width="86" height="46" rx="8" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.7"/>
+  <text x="519" y="416" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">Token x</text>
+  <text x="519" y="432" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#64748b" text-anchor="middle">d_model</text>
+  <line x1="562" y1="419" x2="596" y2="419" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="598" y="384" width="126" height="70" rx="9" fill="url(#hachure-violet)" stroke="#6d28d9" stroke-width="1.7"/>
+  <text x="661" y="408" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#6d28d9" text-anchor="middle">Router G(x)</text>
+  <text x="661" y="426" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">Top-k Softmax</text>
+  <text x="661" y="442" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#6d28d9" text-anchor="middle">(k = 2 / E = 6)</text>
+  <rect x="768" y="348" width="118" height="23" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.0" stroke-dasharray="6,4"/>
+  <text x="827" y="363.5" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">Expert E1</text>
+  <path d="M 724 419 C 745 419, 745 359.5, 766 359.5" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="768" y="377" width="118" height="23" rx="5" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="827" y="392.5" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Expert E2 (Active)</text>
+  <path d="M 724 419 C 745 419, 745 388.5, 766 388.5" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <path d="M 886 388.5 C 912 388.5, 915 419, 938 419" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="915" y="384" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">w₂=0.63</text>
+  <rect x="768" y="406" width="118" height="23" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.0" stroke-dasharray="6,4"/>
+  <text x="827" y="421.5" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">Expert E3</text>
+  <path d="M 724 419 C 745 419, 745 417.5, 766 417.5" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="768" y="435" width="118" height="23" rx="5" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="827" y="450.5" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Expert E4 (Active)</text>
+  <path d="M 724 419 C 745 419, 745 446.5, 766 446.5" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <path d="M 886 446.5 C 912 446.5, 915 419, 938 419" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="915" y="458" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">w₄=0.37</text>
+  <rect x="768" y="464" width="118" height="23" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.0" stroke-dasharray="6,4"/>
+  <text x="827" y="479.5" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">Expert E5</text>
+  <path d="M 724 419 C 745 419, 745 475.5, 766 475.5" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="768" y="493" width="118" height="23" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.0" stroke-dasharray="6,4"/>
+  <text x="827" y="508.5" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">Expert E6</text>
+  <path d="M 724 419 C 745 419, 745 504.5, 766 504.5" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <circle cx="954" cy="419" r="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="954" y="424" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">Σ</text>
+  <line x1="968" y1="419" x2="992" y2="419" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="994" y="396" width="48" height="46" rx="8" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="1018" y="423" font-family="'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">y</text>
+  <text x="756" y="526" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">N_total lớn, nhưng FLOPs/token chỉ tính trên k chuyên gia kích hoạt (N_active ≪ N_total)</text>
+</svg>

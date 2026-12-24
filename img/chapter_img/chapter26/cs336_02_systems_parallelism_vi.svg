@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="CS336 Systems: GPU Memory Hierarchy, FlashAttention-2 &amp; 3D Parallelism">
+  <defs>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <pattern id="hachure-indigo" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eef2ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c7d2fe" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-teal" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f0fdfa"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99f6e4" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-amber" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fffbeb"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fde68a" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-rose" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fff1f2"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fecdd3" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-slate" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f8fafc"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#e2e8f0" stroke-width="2.0"/>
+    </pattern>
+    <pattern id="hachure-violet" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f5f3ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ddd6fe" stroke-width="2.2"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3730a3"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="560" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="1080" height="560" rx="12" fill="url(#dot-grid)"/>
+  <rect x="1" y="1" width="1078" height="558" rx="11" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="540" y="34" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Tối ưu hệ thống LLM: Phân cấp bộ nhớ GPU, FlashAttention-2 &amp; Song song 3D</text>
+  <text x="540" y="54" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">Bài 26-10 (CS336 Bài 5–8): Vượt nút cổ chai băng thông HBM và mở rộng ra cụm hàng nghìn GPU</text>
+  <rect x="24" y="72" width="500" height="464" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="72" width="500" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="24" y1="104" x2="524" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="40" cy="88" r="4.5" fill="#0f766e"/>
+  <text x="52" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">1. Phân cấp bộ nhớ GPU &amp; Tiling trong FlashAttention-2</text>
+  <rect x="48" y="370" width="452" height="118" rx="10" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.7"/>
+  <text x="274" y="392" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#be123c" text-anchor="middle">HBM (GPU Global Memory) — 80 GB  •  ~3.35 TB/s (Chậm)</text>
+  <rect x="68" y="408" width="86" height="56" rx="7" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+  <text x="111" y="432" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#3730a3" text-anchor="middle">Q</text>
+  <text x="111" y="450" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">N×d</text>
+  <rect x="174" y="408" width="86" height="56" rx="7" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+  <text x="217" y="432" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#3730a3" text-anchor="middle">K</text>
+  <text x="217" y="450" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">N×d</text>
+  <rect x="280" y="408" width="86" height="56" rx="7" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+  <text x="323" y="432" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#3730a3" text-anchor="middle">V</text>
+  <text x="323" y="450" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">N×d</text>
+  <rect x="386" y="408" width="86" height="56" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="429" y="432" font-family="'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#0f766e" text-anchor="middle">O</text>
+  <text x="429" y="450" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#64748b" text-anchor="middle">N×d</text>
+  <rect x="48" y="120" width="452" height="178" rx="10" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="274" y="142" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">On-Chip SRAM — ~20 MB  •  ~19 TB/s (Nhanh ~6×)</text>
+  <rect x="68" y="162" width="108" height="66" rx="7" fill="#eef2ff" stroke="#3730a3" stroke-width="1.7"/>
+  <text x="122" y="188" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">Khối nhỏ</text>
+  <text x="122" y="206" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#475569" text-anchor="middle">Qᵢ, Kⱼ, Vⱼ</text>
+  <text x="122" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#64748b" text-anchor="middle">(Bᵣ × d, B꜀ × d)</text>
+  <line x1="176" y1="195" x2="200" y2="195" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="202" y="158" width="152" height="74" rx="8" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="278" y="180" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">Fused Triton Kernel</text>
+  <text x="278" y="198" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">Sᵢⱼ = Qᵢ Kⱼᵀ / √d</text>
+  <text x="278" y="214" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#b45309" text-anchor="middle">Online Softmax (m, ℓ)</text>
+  <line x1="354" y1="195" x2="378" y2="195" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="380" y="162" width="102" height="66" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="431" y="188" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Cập nhật Oᵢ</text>
+  <text x="431" y="206" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">Oᵢ += Pᵢⱼ Vⱼ</text>
+  <text x="431" y="220" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">O(N) HBM</text>
+  <rect x="68" y="246" width="414" height="36" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="275" y="268" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="middle">Không ghi ma trận N×N ra HBM → giảm I/O xuống O(N²d²/M)</text>
+  <line x1="150" y1="370" x2="150" y2="300" stroke="#3730a3" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+  <text x="158" y="340" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="start">Nạp khối Qᵢ, Kⱼ, Vⱼ</text>
+  <line x1="400" y1="298" x2="400" y2="368" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <text x="390" y="340" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">Ghi duy nhất Oᵢ</text>
+  <text x="274" y="515" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#475569" text-anchor="middle">Cường độ số học cao (Compute-Bound) nhờ Kernel Fusion &amp; Tiling trên SRAM</text>
+  <rect x="544" y="72" width="512" height="464" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="544" y="72" width="512" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="544" y1="104" x2="1056" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="560" cy="88" r="4.5" fill="#3730a3"/>
+  <text x="572" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">2. Chiến lược Song song 3D (DP/FSDP × TP × PP)</text>
+  <rect x="566" y="118" width="468" height="116" rx="9" fill="#eef2ff" stroke="#3730a3" stroke-width="1.5"/>
+  <text x="582" y="139" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#3730a3" text-anchor="start">A. Data Parallelism &amp; ZeRO / FSDP (Chia lô &amp; Chia trạng thái)</text>
+  <rect x="584" y="152" width="98" height="44" rx="6" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="633" y="170" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">GPU 0</text>
+  <text x="633" y="186" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Batch 0 | 1/4 W</text>
+  <rect x="696" y="152" width="98" height="44" rx="6" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="745" y="170" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">GPU 1</text>
+  <text x="745" y="186" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Batch 1 | 1/4 W</text>
+  <rect x="808" y="152" width="98" height="44" rx="6" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="857" y="170" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">GPU 2</text>
+  <text x="857" y="186" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Batch 2 | 1/4 W</text>
+  <rect x="920" y="152" width="98" height="44" rx="6" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="969" y="170" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">GPU 3</text>
+  <text x="969" y="186" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Batch 3 | 1/4 W</text>
+  <text x="800" y="219" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#3730a3" text-anchor="middle">AllGather trọng số trước Forward • ReduceScatter gradient sau Backward</text>
+  <rect x="566" y="250" width="468" height="120" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="582" y="271" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">B. Tensor Parallelism (TP — Trong cùng 1 node NVLink)</text>
+  <rect x="584" y="290" width="62" height="44" rx="6" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.7"/>
+  <text x="615" y="316" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">X</text>
+  <line x1="646" y1="304" x2="676" y2="298" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="646" y1="320" x2="676" y2="328" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="678" y="282" width="134" height="26" rx="5" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.3"/>
+  <text x="745" y="299" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">GPU 0: W[:, 0:d/2]</text>
+  <rect x="678" y="314" width="134" height="26" rx="5" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.3"/>
+  <text x="745" y="331" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">GPU 1: W[:, d/2:d]</text>
+  <line x1="812" y1="295" x2="844" y2="306" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="812" y1="327" x2="844" y2="318" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="846" y="290" width="96" height="44" rx="6" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.7"/>
+  <text x="894" y="310" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">AllReduce</text>
+  <text x="894" y="325" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9" font-weight="500" fill="#475569" text-anchor="middle">NVLink 900GB/s</text>
+  <line x1="942" y1="312" x2="968" y2="312" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="970" y="290" width="48" height="44" rx="6" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.7"/>
+  <text x="994" y="316" font-family="'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Y</text>
+  <text x="800" y="358" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.3" font-weight="600" fill="#b45309" text-anchor="middle">Chia ma trận MLP &amp; Attention theo cột/hàng → yêu cầu băng thông cực cao</text>
+  <rect x="566" y="386" width="468" height="128" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="582" y="407" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" text-anchor="start">C. Pipeline Parallelism (PP — Giữa các node qua InfiniBand)</text>
+  <rect x="584" y="422" width="90" height="46" rx="6" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="629" y="441" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Stage 0</text>
+  <text x="629" y="457" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">L1–L20</text>
+  <line x1="674" y1="445" x2="694" y2="445" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="696" y="422" width="90" height="46" rx="6" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="741" y="441" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Stage 1</text>
+  <text x="741" y="457" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">L21–L40</text>
+  <line x1="786" y1="445" x2="806" y2="445" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="808" y="422" width="90" height="46" rx="6" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="853" y="441" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Stage 2</text>
+  <text x="853" y="457" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">L41–L60</text>
+  <line x1="898" y1="445" x2="918" y2="445" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="920" y="422" width="90" height="46" rx="6" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="965" y="441" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Stage 3</text>
+  <text x="965" y="457" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">L61–L80</text>
+  <text x="800" y="496" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.3" font-weight="600" fill="#0f766e" text-anchor="middle">Truyền activation P2P • Lịch 1F1B giảm bong bóng chờ (bubble)</text>
+</svg>

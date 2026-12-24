@@ -29,6 +29,10 @@ Prompt a raw pretrained model with *"Solve $$x^2 - 5x + 6 = 0$$"* and it may sim
 
 ## 2. Intuition and Exploration
 
+<img src="{{ site.baseurl }}/img/chapter_img/chapter26/cs336_05_alignment_rlvr_en.svg" alt="LLM post-training pipeline from Base LLM through SFT to RLHF/DPO and RLVR/GRPO, plus Dan Fu's disaggregated inference and megakernels" style="max-width: 100%; height: auto;" />
+
+*Figure: Post-training pipeline from Base LLM through SFT into RLHF/DPO and RLVR (GRPO) (top), plus disaggregated Prefill/Decode inference & Megakernels from Dan Fu's guest lecture (bottom).*
+
 - **Supervised Fine-Tuning (SFT) — teaching the interface:** SFT optimizes cross-entropy on curated `(prompt, response)` demonstrations with **loss masked out on prompt tokens**. Consistent with the *Superficial Alignment Hypothesis* (LIMA), pretraining supplies knowledge while SFT unlocks conversational formatting and style.
 - **RLHF and DPO — learning from pairwise preferences:** For open-ended tasks (writing, helpfulness, safety), pairwise comparisons ($$y_w \succ y_l$$) are far less noisy than scalar ratings. **PPO** fits a Bradley–Terry reward model $$r_\phi(x, y)$$ and optimizes $$\pi_\theta$$ with a KL penalty $$\beta D_{\text{KL}}(\pi_\theta \,\Vert\, \pi_{\text{ref}})$$. **DPO** eliminates the explicit reward model and optimizes $$\pi_\theta$$ directly on preference pairs in closed form.
 - **RLVR (Reinforcement Learning with Verifiable Rewards) & GRPO — the reasoning inflection point:** In math, code, and formal proofs, an objective **verifier** assigns $$R(x, y) \in \{0, 1\}$$ (exact answer match, passing unit tests, Lean 4 type-checking), eliminating learned-reward hacking. **GRPO** (*Group Relative Policy Optimization*) samples $$G$$ rollouts per prompt $$x$$ and normalizes rewards within the group to form advantages—removing PPO's memory-heavy critic network.

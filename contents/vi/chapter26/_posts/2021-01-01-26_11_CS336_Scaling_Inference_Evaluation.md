@@ -28,6 +28,10 @@ Giả sử nhóm bạn được cấp ngân sách tính toán cố định $$C =
 
 ## 2. Trực giác và Khám phá
 
+<img src="{{ site.baseurl }}/img/chapter_img/chapter26/cs336_03_scaling_inference_vi.svg" alt="Đường cong IsoFLOP và đường biên tối ưu Chinchilla cùng giải phẫu hai pha suy luận LLM Prefill (TTFT) và Decode (TPOT)" style="max-width: 100%; height: auto;" />
+
+*Hình: Đường cong IsoFLOP xác định đường biên tối ưu Chinchilla (trái) và giải phẫu hai pha suy luận Prefill (Compute-Bound) so với Decode (Memory-Bandwidth-Bound) (phải).*
+
 - **Scaling Laws biến huấn luyện LLM từ nghệ thuật thành khoa học dự đoán:** Bằng cách chạy một loạt thí nghiệm nhỏ có kiểm soát ở nhiều mức ngân sách $$C_1 < C_2 < \dots < C_k$$ (vẽ các đường cong **IsoFLOP** theo $$N$$ với từng mức $$C$$ cố định), ta ngoại suy được kích thước mô hình tối ưu $$N^*(C)$$, lượng dữ liệu tối ưu $$D^*(C)$$ và giá trị hàm mất mát dự kiến trước khi bấm nút chạy lớn.
 - **Tối ưu huấn luyện khác tối ưu suy luận:** Định luật Chinchilla khuyên $$D^* \approx 20 N$$ để tối thiểu hóa mất mát cho một ngân sách *huấn luyện* cố định. Tuy nhiên, nếu mô hình được gọi hàng tỷ lần sau khi triển khai (như Llama 3 8B huấn luyện trên 15 nghìn tỷ token, tức $$D / N \approx 1875$$), việc **huấn luyện vượt ngưỡng** (*inference-optimal over-training*) giúp có một mô hình nhỏ hơn nhưng thông minh hơn và rẻ hơn nhiều khi phục vụ.
 - **Inference bị chi phối bởi hai pha hoàn toàn trái ngược:**

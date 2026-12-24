@@ -30,6 +30,10 @@ Moreover, scaling to $$70\text{B}$$ or $$405\text{B}$$ parameters far exceeds th
 
 ## 2. Intuition and Exploration
 
+<img src="{{ site.baseurl }}/img/chapter_img/chapter26/cs336_02_systems_parallelism_en.svg" alt="GPU memory hierarchy (HBM vs SRAM), FlashAttention-2 tiling, and 3D distributed parallelism (FSDP, TP, PP)" style="max-width: 100%; height: auto;" />
+
+*Figure: GPU memory hierarchy with FlashAttention-2 SRAM tiling (left) and 3D distributed training parallelism across DP/FSDP, TP, and PP (right).*
+
 - **The memory hierarchy dictates speed:** On-chip **SRAM** (tens of MB total, $$\sim 19\text{–}33\text{ TB/s}$$) is an order of magnitude faster than **HBM** (80–192 GB, $$3.35\text{–}8\text{ TB/s}$$). **TPUs** take this further with **systolic arrays (MXUs)** that stream activations directly between adjacent multiply–accumulate units without intermediate register file traffic, excelling at large regular matrix multiplications.
 - **Operator fusion and Triton:** Running `y = SiLU(x @ W1) * (x @ W3)` eagerly reads and writes intermediate tensors to HBM at every step. **Triton** exposes block-level programming in Python so intermediate results stay entirely in SRAM and are written back to HBM once.
 - **FlashAttention-2 (core of Assignment 2):** Instead of materializing the $$N \times N$$ attention matrix $$S = QK^\top$$ in HBM, FlashAttention tiles $$Q, K, V$$ into SRAM-sized blocks and updates the softmax normalizer incrementally (*online softmax*). The output is **mathematically exact**, yet memory drops from $$O(N^2)$$ to $$O(N)$$ with $$2\text{–}4\times$$ wall-clock speedups.

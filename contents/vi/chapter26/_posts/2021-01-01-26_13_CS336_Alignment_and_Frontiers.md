@@ -29,6 +29,10 @@ Khi hỏi một mô hình nền vừa tiền huấn luyện xong: *"Hãy giải 
 
 ## 2. Trực giác và Khám phá
 
+<img src="{{ site.baseurl }}/img/chapter_img/chapter26/cs336_05_alignment_rlvr_vi.svg" alt="Chuỗi hậu huấn luyện LLM từ Base LLM qua SFT tới RLHF/DPO và RLVR/GRPO cùng kiến trúc suy luận tách pha từ bài giảng Dan Fu" style="max-width: 100%; height: auto;" />
+
+*Hình: Chuỗi hậu huấn luyện từ Base LLM qua SFT tới hai nhánh RLHF/DPO và RLVR (GRPO) (trên), cùng kiến trúc suy luận tách pha Prefill/Decode & Megakernels trong bài giảng khách mời của Dan Fu (dưới).*
+
 - **Supervised Fine-Tuning (SFT) — dạy khuôn mẫu giao tiếp:** SFT tinh chỉnh mô hình trên tập cặp `(prompt, response)` chất lượng cao bằng hàm mất mát cross-entropy quen thuộc, nhưng **chỉ tính gradient trên các token phản hồi** (*response-only loss masking*). Như giả thuyết *Superficial Alignment* (LIMA) chỉ ra, tri thức cốt lõi đã hình thành trong tiền huấn luyện; SFT chủ yếu mở khóa phong cách và định dạng hội thoại.
 - **RLHF và DPO — học từ sở thích so sánh:** Với các tác vụ mở (viết lách, tóm tắt, an toàn), con người chấm điểm tuyệt đối rất nhiễu nhưng **so sánh cặp** (*$$y_w \succ y_l$$*) lại nhất quán. **PPO** huấn luyện mô hình thưởng $$r_\phi(x, y)$$ theo mô hình Bradley–Terry rồi tối ưu chính sách $$\pi_\theta$$ kèm phạt $$\beta D_{\text{KL}}(\pi_\theta \,\Vert\, \pi_{\text{ref}})$$ để không trượt quá xa mô hình gốc. **DPO** chứng minh có thể khử hoàn toàn bước huấn luyện mô hình thưởng và tối ưu trực tiếp $$\pi_\theta$$ trên các cặp $$(y_w, y_l)$$.
 - **RLVR (Reinforcement Learning with Verifiable Rewards) & GRPO — bước ngoặt của mô hình suy luận:** Trong toán học, lập trình và chứng minh hình thức, ta có **bộ kiểm chứng đúng/sai khách quan** ($$R(x, y) \in \{0, 1\}$$: đáp số khớp, unit test chạy qua, trình biên dịch Lean 4 chấp nhận) — miễn nhiễm với *reward hacking* của mô hình thưởng mờ. Thuật toán **GRPO** (*Group Relative Policy Optimization*) sinh $$G$$ lời giải cho cùng một câu hỏi $$x$$, lấy trung bình và độ lệch chuẩn ngay trong nhóm $$G$$ mẫu làm mốc chuẩn hóa lợi thế (*advantage*), bỏ hẳn mạng *critic* tốn bộ nhớ của PPO.

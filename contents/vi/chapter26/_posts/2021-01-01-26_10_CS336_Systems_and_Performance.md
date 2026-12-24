@@ -30,6 +30,10 @@ Tệ hơn nữa, khi mô hình phình to từ $$7\text{B}$$ lên $$70\text{B}$$ 
 
 ## 2. Trực giác và Khám phá
 
+<img src="{{ site.baseurl }}/img/chapter_img/chapter26/cs336_02_systems_parallelism_vi.svg" alt="Phân cấp bộ nhớ GPU (HBM và SRAM), cơ chế Tiling của FlashAttention-2 và chiến lược huấn luyện song song 3D (FSDP, TP, PP)" style="max-width: 100%; height: auto;" />
+
+*Hình: Phân cấp bộ nhớ GPU với cơ chế tiling trên SRAM của FlashAttention-2 (trái) và ba trục tính toán song song phân tán DP/FSDP, TP, PP (phải).*
+
 - **Phân cấp bộ nhớ là chìa khóa của mọi tối ưu GPU:** Trên GPU, bộ nhớ **SRAM** nằm ngay trên chip (vài chục MB tổng cộng, băng thông $$\sim 19\text{–}33\text{ TB/s}$$) nhanh hơn **HBM** (80–192 GB, băng thông $$3.35\text{–}8\text{ TB/s}$$) gấp nhiều lần. Trong khi đó, **TPU** của Google sử dụng mảng tâm thu (*systolic array* — MXU) truyền trực tiếp dữ liệu giữa các phần tử xử lý lân cận mà không cần đọc–ghi thanh ghi trung gian, cực kỳ mạnh cho các phép nhân ma trận lớn đều đặn.
 - **Gộp toán tử (Operator Fusion) và Triton:** Khi chạy `y = SiLU(x @ W1) * (x @ W3)` theo kiểu PyTorch từng dòng, mỗi phép toán lại đọc/ghi toàn bộ tensor kích hoạt từ HBM. **Triton** cho phép lập trình viên Python viết các kernel theo khối (*block-level programming*), giữ dữ liệu trung gian hoàn toàn trong SRAM rồi chỉ ghi kết quả cuối một lần ra HBM.
 - **FlashAttention-2 — bài tập kinh điển của Assignment 2:** Thay vì tạo ma trận $$S = QK^\top \in \mathbb{R}^{N \times N}$$ khổng lồ trên HBM, FlashAttention chia $$Q, K, V$$ thành các khối nhỏ vừa khít SRAM, tính từng khối một và cập nhật mẫu số softmax lũy tiến (*online softmax*). Kết quả toán học **chính xác 100%**, nhưng bộ nhớ giảm từ $$O(N^2)$$ xuống $$O(N)$$ và tốc độ tăng $$2\text{–}4\times$$.

@@ -28,6 +28,10 @@ Suppose you are given a fixed compute budget of $$C = 10^{23}\text{ FLOPs}$$. Yo
 
 ## 2. Intuition and Exploration
 
+<img src="{{ site.baseurl }}/img/chapter_img/chapter26/cs336_03_scaling_inference_en.svg" alt="IsoFLOP curves with Chinchilla compute-optimal frontier and two-phase LLM inference anatomy (Prefill vs Decode)" style="max-width: 100%; height: auto;" />
+
+*Figure: IsoFLOP curves tracing the Chinchilla compute-optimal frontier (left) and two-phase LLM inference comparing Compute-Bound Prefill vs. Memory-Bandwidth-Bound Decode (right).*
+
 - **Scaling laws turn LLM training into predictive engineering:** By running controlled small-scale sweeps at compute budgets $$C_1 < C_2 < \dots < C_k$$ (tracing **IsoFLOP** valleys over $$N$$), we extrapolate the optimal parameter count $$N^*(C)$$, token count $$D^*(C)$$, and expected loss long before launching a flagship run.
 - **Training-optimal vs. inference-optimal:** Chinchilla prescribes $$D^* \approx 20N$$ to minimize pretraining loss for a fixed *training* budget. Yet if a model will answer billions of queries after release (e.g., Llama 3 8B trained on $$15\text{T}$$ tokens, $$D/N \approx 1875$$), deliberately **over-training** a smaller model dramatically lowers total lifetime serving cost.
 - **Inference has two starkly different regimes:**
