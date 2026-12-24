@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-label="CS336 Scaling Laws (IsoFLOP) &amp; LLM Inference (Prefill vs Decode)">
+  <defs>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <pattern id="hachure-indigo" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eef2ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c7d2fe" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-teal" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f0fdfa"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99f6e4" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-amber" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fffbeb"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fde68a" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-rose" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fff1f2"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fecdd3" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-slate" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f8fafc"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#e2e8f0" stroke-width="2.0"/>
+    </pattern>
+    <pattern id="hachure-violet" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f5f3ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ddd6fe" stroke-width="2.2"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3730a3"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="560" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="1080" height="560" rx="12" fill="url(#dot-grid)"/>
+  <rect x="1" y="1" width="1078" height="558" rx="11" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="540" y="34" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Định luật Mở rộng (IsoFLOP) &amp; Giải phẫu Suy luận LLM (Prefill vs. Decode)</text>
+  <text x="540" y="54" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">Bài 26-11 (CS336 Bài 9–12): Phân bổ tối ưu N và D, và hai pha nút cổ chai khi sinh token</text>
+  <rect x="24" y="72" width="480" height="464" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="72" width="480" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="24" y1="104" x2="504" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="40" cy="88" r="4.5" fill="#3730a3"/>
+  <text x="52" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">1. Đường cong IsoFLOP &amp; Đường biên Chinchilla</text>
+  <line x1="84" y1="430" x2="84" y2="140" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="84" y1="430" x2="464" y2="430" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="274" y="462" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Số tham số mô hình N (thang log)</text>
+  <text x="42" y="285" font-family="'DejaVu Sans', sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 42 285)">Hàm mất mát L(N, D)</text>
+  <path d="M 110 175 Q 178 275 245 195" fill="none" stroke="#64748b" stroke-width="2.2"/>
+  <text x="126" y="168" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">C₁ = 10¹⁹</text>
+  <path d="M 180 235 Q 260 345 340 250" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+  <text x="342" y="246" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">C₂ = 10²¹</text>
+  <path d="M 262 295 Q 350 405 438 308" fill="none" stroke="#3730a3" stroke-width="2.6"/>
+  <text x="418" y="298" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">C₃ = 10²³</text>
+  <path d="M 155 214 L 385 378" fill="none" stroke="#be123c" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <circle cx="178" cy="230" r="5.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="164" y="248" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">N₁*</text>
+  <circle cx="260" cy="294" r="5.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="246" y="312" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">N₂*</text>
+  <circle cx="350" cy="353" r="5.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="336" y="371" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">N₃*</text>
+  <rect x="265" y="128" width="218" height="66" rx="8" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.4"/>
+  <text x="374" y="148" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">Đường biên tối ưu (Chinchilla)</text>
+  <text x="374" y="165" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">C ≈ 6 N D  ⇒  D_opt ≈ 20 N</text>
+  <text x="374" y="181" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">N_opt ∝ C^0.5 ,  D_opt ∝ C^0.5</text>
+  <rect x="46" y="476" width="436" height="44" rx="8" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.2"/>
+  <text x="264" y="495" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="middle">Mẹo CS336: Ngoại suy từ mô hình nhỏ + μP giữ siêu tham số ổn định;</text>
+  <text x="264" y="511" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.2" font-weight="500" fill="#475569" text-anchor="middle">Nếu suy luận nhiều (Inference-heavy), nên over-train D ≫ 20N (như Llama 3).</text>
+  <rect x="524" y="72" width="532" height="464" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="524" y="72" width="532" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="524" y1="104" x2="1056" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="540" cy="88" r="4.5" fill="#b45309"/>
+  <text x="552" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">2. Hai pha Suy luận LLM: Prefill (TTFT) vs. Decode (TPOT)</text>
+  <rect x="546" y="120" width="488" height="148" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="562" y="143" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="start">Pha 1: PREFILL (Xử lý song song toàn bộ Prompt)</text>
+  <rect x="908" y="128" width="114" height="22" rx="5" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="965" y="143" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Compute-Bound</text>
+  <rect x="564" y="164" width="32" height="30" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="580" y="183" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">t₁</text>
+  <rect x="602" y="164" width="32" height="30" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="618" y="183" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">t₂</text>
+  <rect x="640" y="164" width="32" height="30" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="656" y="183" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">t₃</text>
+  <rect x="678" y="164" width="32" height="30" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="694" y="183" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">…</text>
+  <rect x="716" y="164" width="32" height="30" rx="5" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.3"/>
+  <text x="732" y="183" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">tₙ</text>
+  <line x1="756" y1="179" x2="788" y2="179" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="790" y="158" width="108" height="44" rx="7" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="844" y="177" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">GEMM (S × d)</text>
+  <text x="844" y="193" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#475569" text-anchor="middle">GPU đầy tải!</text>
+  <line x1="898" y1="179" x2="926" y2="179" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="928" y="158" width="92" height="44" rx="7" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="974" y="177" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">KV Cache</text>
+  <text x="974" y="193" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Lưu vào HBM</text>
+  <text x="790" y="228" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">Quyết định độ trễ token đầu tiên (TTFT) • Tận dụng tốt Tensor Cores</text>
+  <text x="790" y="248" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.2" font-weight="500" fill="#475569" text-anchor="middle">Cường độ số học cao vì nhân ma trận lớn với tất cả S token cùng lúc.</text>
+  <line x1="790" y1="268" x2="790" y2="294" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <text x="804" y="286" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#b45309" text-anchor="start">Chuyển giao KV Cache</text>
+  <rect x="546" y="296" width="488" height="166" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+  <text x="562" y="319" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#be123c" text-anchor="start">Pha 2: DECODE (Sinh tuần tự 1 token/bước)</text>
+  <rect x="894" y="304" width="128" height="22" rx="5" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.2"/>
+  <text x="958" y="319" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#be123c" text-anchor="middle">Memory-BW-Bound</text>
+  <rect x="564" y="342" width="66" height="42" rx="6" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.7"/>
+  <text x="597" y="360" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">1 token</text>
+  <text x="597" y="375" font-family="'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">yₜ</text>
+  <line x1="630" y1="363" x2="660" y2="363" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="662" y="336" width="200" height="54" rx="7" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.7"/>
+  <text x="762" y="356" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">Đọc toàn bộ Trọng số + KV</text>
+  <text x="762" y="374" font-family="'DejaVu Sans Mono', monospace" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">GEMV (1 × d) — Băng thông HBM!</text>
+  <line x1="862" y1="363" x2="892" y2="363" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="894" y="342" width="122" height="42" rx="6" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.7"/>
+  <text x="955" y="360" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">Token mới yₜ₊₁</text>
+  <text x="955" y="375" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">+ nối KV Cache</text>
+  <text x="790" y="416" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#be123c" text-anchor="middle">Quyết định tốc độ sinh (TPOT) • GPU phải chờ đọc HBM ở mỗi bước</text>
+  <text x="790" y="438" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b" text-anchor="middle">Tối ưu: Continuous Batching • PagedAttention • GQA/Quant • Speculative</text>
+  <rect x="546" y="476" width="488" height="44" rx="8" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.2"/>
+  <text x="790" y="495" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e293b" text-anchor="middle">Đánh giá (Eval): Perplexity, MMLU/GSM8K/SWE-bench &amp; kiểm tra rò rỉ</text>
+  <text x="790" y="511" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.2" font-weight="500" fill="#475569" text-anchor="middle">Mục tiêu kỹ thuật: tối đa hóa thông lượng (tokens/s) mà vẫn giữ độ trễ SLA.</text>
+</svg>

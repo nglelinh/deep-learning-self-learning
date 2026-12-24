@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-label="CS336 Training Data Pipeline &amp; MinHash/LSH Deduplication">
+  <defs>
+    <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#cbd5e1" opacity="0.65"/>
+    </pattern>
+    <pattern id="hachure-indigo" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eef2ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c7d2fe" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-teal" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f0fdfa"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99f6e4" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-amber" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fffbeb"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fde68a" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-rose" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fff1f2"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fecdd3" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="hachure-slate" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f8fafc"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#e2e8f0" stroke-width="2.0"/>
+    </pattern>
+    <pattern id="hachure-violet" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f5f3ff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ddd6fe" stroke-width="2.2"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3730a3"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="540" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="1080" height="540" rx="12" fill="url(#dot-grid)"/>
+  <rect x="1" y="1" width="1078" height="538" rx="11" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="540" y="34" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Đường ống Dữ liệu Huấn luyện LLM &amp; Khử trùng lặp MinHash + LSH</text>
+  <text x="540" y="54" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">Bài 26-12 (CS336 Bài 13–14): Từ hàng trăm TB dữ liệu Web thô tới bộ token sạch, đa dạng &amp; dữ liệu tổng hợp</text>
+  <rect x="24" y="72" width="1032" height="238" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="72" width="1032" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="24" y1="104" x2="1056" y2="104" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="40" cy="88" r="4.5" fill="#0f766e"/>
+  <text x="52" y="93" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">1. Phễu lọc dữ liệu tiền huấn luyện (Assignment 4: Common Crawl WARC → Curated Tokens)</text>
+  <rect x="46" y="122" width="148" height="128" rx="9" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.6"/>
+  <text x="120" y="146" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#334155" text-anchor="middle">0. Web Thô</text>
+  <text x="120" y="174" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">Common Crawl</text>
+  <text x="120" y="191" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">WARC / WET</text>
+  <rect x="70" y="210" width="100" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="120" y="227" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">~100 TB</text>
+  <line x1="194" y1="186" x2="212" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="214" y="122" width="148" height="128" rx="9" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.6"/>
+  <text x="288" y="146" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#3730a3" text-anchor="middle">1. Trích xuất</text>
+  <text x="288" y="174" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">HTML → Text</text>
+  <text x="288" y="191" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">UTF-8 &amp; chuẩn hóa</text>
+  <rect x="238" y="210" width="100" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="288" y="227" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#3730a3" text-anchor="middle">~35 TB</text>
+  <line x1="362" y1="186" x2="380" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="382" y="122" width="148" height="128" rx="9" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="456" y="146" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#0f766e" text-anchor="middle">2. Lọc Heuristic</text>
+  <text x="456" y="174" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">fastText LangID</text>
+  <text x="456" y="191" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">Luật C4 / Gopher</text>
+  <rect x="406" y="210" width="100" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="456" y="227" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">~12 TB</text>
+  <line x1="530" y1="186" x2="548" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="550" y="122" width="148" height="128" rx="9" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.6"/>
+  <text x="624" y="146" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#b45309" text-anchor="middle">3. Lọc Chất lượng</text>
+  <text x="624" y="174" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">KenLM / Classifier</text>
+  <text x="624" y="191" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">Điểm giáo dục</text>
+  <rect x="574" y="210" width="100" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="624" y="227" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle">~4 TB</text>
+  <line x1="698" y1="186" x2="716" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="718" y="122" width="148" height="128" rx="9" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.6"/>
+  <text x="792" y="146" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#be123c" text-anchor="middle">4. Khử trùng lặp</text>
+  <text x="792" y="174" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">Exact URL/Line</text>
+  <text x="792" y="191" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">MinHash + LSH</text>
+  <rect x="742" y="210" width="100" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="792" y="227" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">~2 TB</text>
+  <line x1="866" y1="186" x2="884" y2="186" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="886" y="122" width="148" height="128" rx="9" fill="url(#hachure-violet)" stroke="#6d28d9" stroke-width="1.6"/>
+  <text x="960" y="146" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#6d28d9" text-anchor="middle">5. Phối trộn + Tổng hợp</text>
+  <text x="960" y="174" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#1e293b" text-anchor="middle">PII/Toxicity mask</text>
+  <text x="960" y="191" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569" text-anchor="middle">+ Synthetic Data</text>
+  <rect x="910" y="210" width="100" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="960" y="227" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">1–15T tok</text>
+  <text x="540" y="286" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#475569" text-anchor="middle">Mỗi giai đoạn loại bỏ rác, mã độc và trùng lặp — dữ liệu càng sạch, mô hình nhỏ càng đạt hiệu năng của mô hình lớn hơn nhiều lần.</text>
+  <rect x="24" y="326" width="616" height="192" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="326" width="616" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="24" y1="358" x2="640" y2="358" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="40" cy="342" r="4.5" fill="#be123c"/>
+  <text x="52" y="347" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">2. Cơ chế Khử trùng lặp gần đúng: MinHash + LSH Banding — O(N) thay vì O(N²)</text>
+  <rect x="46" y="378" width="118" height="76" rx="8" fill="url(#hachure-slate)" stroke="#334155" stroke-width="1.5"/>
+  <text x="105" y="400" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Văn bản</text>
+  <text x="105" y="422" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#1e293b" text-anchor="middle">n-gram shingles</text>
+  <text x="105" y="438" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">(k = 5)</text>
+  <line x1="164" y1="416" x2="186" y2="416" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="188" y="378" width="128" height="76" rx="8" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.5"/>
+  <text x="252" y="400" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">MinHash Sig</text>
+  <text x="252" y="422" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#1e293b" text-anchor="middle">k = b × r hàm băm</text>
+  <text x="252" y="438" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">(vd: 20 × 5 = 100)</text>
+  <line x1="316" y1="416" x2="338" y2="416" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="340" y="378" width="128" height="76" rx="8" fill="url(#hachure-amber)" stroke="#b45309" stroke-width="1.5"/>
+  <text x="404" y="400" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">Chia dải LSH</text>
+  <text x="404" y="422" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#1e293b" text-anchor="middle">b dải, mỗi dải r hàng</text>
+  <text x="404" y="438" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Băm vào xô (bucket)</text>
+  <line x1="468" y1="416" x2="490" y2="416" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="492" y="378" width="130" height="76" rx="8" fill="url(#hachure-rose)" stroke="#be123c" stroke-width="1.5"/>
+  <text x="557" y="400" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">Cặp ứng viên</text>
+  <text x="557" y="422" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#1e293b" text-anchor="middle">Trùng ≥ 1 dải ⇒</text>
+  <text x="557" y="438" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#475569" text-anchor="middle">Kiểm tra Jaccard</text>
+  <text x="332" y="492" font-family="'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#be123c" text-anchor="middle">Xác suất va chạm đường cong S:  P(va chạm | s) = 1 − (1 − sʳ)ᵇ   •   Ngưỡng t ≈ (1/b)^(1/r)</text>
+  <rect x="658" y="326" width="398" height="192" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="658" y="326" width="398" height="32" rx="12" fill="#f8fafc" stroke="none"/>
+  <line x1="658" y1="358" x2="1056" y2="358" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="674" cy="342" r="4.5" fill="#6d28d9"/>
+  <text x="686" y="347" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">3. Dữ liệu Tổng hợp &amp; Tránh sụp đổ mô hình</text>
+  <rect x="678" y="378" width="108" height="62" rx="8" fill="url(#hachure-indigo)" stroke="#3730a3" stroke-width="1.7"/>
+  <text x="732" y="402" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">Hạt giống thật</text>
+  <text x="732" y="421" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#475569" text-anchor="middle">Sách, Code, Toán</text>
+  <line x1="786" y1="409" x2="810" y2="409" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="812" y="378" width="108" height="62" rx="8" fill="url(#hachure-violet)" stroke="#6d28d9" stroke-width="1.7"/>
+  <text x="866" y="402" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">LLM Sinh mẫu</text>
+  <text x="866" y="421" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#475569" text-anchor="middle">Viết lại / Lời giải</text>
+  <line x1="920" y1="409" x2="944" y2="409" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="946" y="378" width="92" height="62" rx="8" fill="url(#hachure-teal)" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="992" y="402" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Bộ kiểm định</text>
+  <text x="992" y="421" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="9.8" font-weight="500" fill="#475569" text-anchor="middle">Unit test / Lọc</text>
+  <rect x="678" y="458" width="360" height="44" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>
+  <text x="858" y="477" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10.3" font-weight="700" fill="#b45309" text-anchor="middle">Nguyên tắc sống còn: luôn giữ tỷ lệ dữ liệu gốc đa dạng</text>
+  <text x="858" y="493" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="10" font-weight="500" fill="#475569" text-anchor="middle">để không bị suy giảm đuôi phân phối (Model Collapse).</text>
+</svg>
