@@ -299,6 +299,48 @@ for trial in range(num_trials):
         print(f"New best: LR={lr:.6f}, BS={bs}, Val Acc={val_acc:.4f}")
 ```
 
+#### 4. Bayesian and Multi-Fidelity Hyperparameter Optimization
+
+Grid search and random search train every configuration to the full budget $$r_{\max}$$, wasting compute on poor configurations that diverge or plateau early. Two families of methods address this bottleneck:
+
+- **Bayesian Optimization:** fits a probabilistic surrogate model (such as a Gaussian Process or Tree-structured Parzen Estimator) to past evaluations and selects the next configuration by maximizing an acquisition function (e.g., Expected Improvement) that trades off exploration and exploitation.
+- **Multi-Fidelity HPO:** evaluates candidates at lower fidelity first (fewer epochs or a data subset) and allocates full training budgets only to the strongest configurations.
+
+#### 5. Successive Halving and ASHA
+
+**Successive Halving (SHA)** evaluates configurations on geometrically increasing resource levels (rungs) with reduction factor $$\eta > 1$$ (commonly $$\eta = 3$$):
+
+$$
+r_k = r_{\min}\,\eta^k, \qquad k = 0, 1, \dots, K, \qquad r_K \le r_{\max}.
+$$
+
+At rung $$k$$, all active configurations are trained to resource $$r_k$$; only the top $$1/\eta$$ fraction by validation loss are promoted to $$r_{k+1} = \eta r_k$$.
+
+**Asynchronous Successive Halving (ASHA)** removes the synchronization barrier across parallel workers: whenever a worker finishes evaluating a configuration at rung $$r_k$$, it promotes that configuration to $$r_{k+1}$$ immediately if it ranks in the top $$1/\eta$$ of results completed so far at rung $$r_k$$; otherwise it starts a new random configuration at $$r_{\min}$$.
+
+| HPO Method | Uses Past Results | Early Stopping of Weak Trials | Parallel Scalability |
+| :--- | :--- | :--- | :--- |
+| Grid Search | No | No | High (suffers from curse of dimensionality) |
+| Random Search | No | No | High |
+| Bayesian Optimization | Yes (surrogate model) | No (vanilla) | Moderate (sequential batches) |
+| Successive Halving (SHA) | No | Yes (synchronous rungs) | Moderate (straggler barrier) |
+| ASHA | No | Yes (asynchronous promotion) | High across multi-GPU clusters |
+
+```python
+def successive_halving(configs, eval_fn, r_min=1, r_max=27, eta=3):
+    """Minimal synchronous Successive Halving loop."""
+    active = list(configs)
+    r = r_min
+    while r <= r_max and len(active) > 1:
+        scored = [(eval_fn(cfg, epochs=r), cfg) for cfg in active]
+        scored.sort(key=lambda item: item[0])  # lower validation loss is better
+        keep = max(1, len(scored) // eta)
+        active = [cfg for _, cfg in scored[:keep]]
+        r *= eta
+    return active[0]
+```
+
+
 ## Summary
 
 - **Proper initialization** (He for ReLU) prevents training issues

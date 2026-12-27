@@ -2,7 +2,7 @@
 layout: post
 title: 02-99 Modern Applications and Updates (2022–2026)
 chapter: '02'
-order: 10
+order: 11
 owner: Deep Learning Course
 lang: en
 categories:

@@ -2,7 +2,7 @@
 layout: post
 title: 15-98 Luyện phỏng vấn (tách đặc trưng và chuyển giao)
 chapter: '15'
-order: 6
+order: 7
 owner: Deep Learning Course
 lang: vi
 categories:

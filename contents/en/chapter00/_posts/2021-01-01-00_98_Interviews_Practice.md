@@ -2,7 +2,7 @@
 layout: post
 title: 00-98 Interviews Practice (information theory and calculus)
 chapter: '00'
-order: 25
+order: 26
 owner: Deep Learning Course
 lang: en
 categories:

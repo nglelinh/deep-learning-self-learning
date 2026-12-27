@@ -2,7 +2,7 @@
 layout: post
 title: 15-98 Interviews Practice (feature extraction and transfer)
 chapter: '15'
-order: 6
+order: 7
 owner: Deep Learning Course
 lang: en
 categories:

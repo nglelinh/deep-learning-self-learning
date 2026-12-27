@@ -2,7 +2,7 @@
 layout: post
 title: 00-98 Luyện phỏng vấn (lý thuyết thông tin và giải tích)
 chapter: '00'
-order: 25
+order: 26
 owner: Deep Learning Course
 lang: vi
 categories:

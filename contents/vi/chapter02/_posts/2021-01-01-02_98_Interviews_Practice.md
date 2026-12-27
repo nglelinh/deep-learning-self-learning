@@ -2,7 +2,7 @@
 layout: post
 title: 02-98 Luyện phỏng vấn (neuron và hàm kích hoạt)
 chapter: '02'
-order: 11
+order: 12
 owner: Deep Learning Course
 lang: vi
 categories:

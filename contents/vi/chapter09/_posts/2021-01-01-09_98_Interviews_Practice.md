@@ -2,7 +2,7 @@
 layout: post
 title: 09-98 Luyện phỏng vấn (overfitting và chính quy)
 chapter: '09'
-order: 9
+order: 10
 owner: Deep Learning Course
 lang: vi
 categories:

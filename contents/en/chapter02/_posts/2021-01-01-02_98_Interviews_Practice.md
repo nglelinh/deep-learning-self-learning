@@ -2,7 +2,7 @@
 layout: post
 title: 02-98 Interviews Practice (neurons and activations)
 chapter: '02'
-order: 11
+order: 12
 owner: Deep Learning Course
 lang: en
 categories:

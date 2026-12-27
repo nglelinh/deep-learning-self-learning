@@ -310,6 +310,48 @@ for trial in range(num_trials):
         print(f"New best: LR={lr:.6f}, BS={bs}, Val Acc={val_acc:.4f}")
 ```
 
+#### 4. Tối ưu Siêu tham số Bayes và Đa độ trung thực (*Multi-Fidelity HPO*)
+
+Tìm kiếm lưới và tìm kiếm ngẫu nhiên huấn luyện mọi cấu hình tới hết số epoch tối đa $$r_{\max}$$, gây lãng phí tính toán khi phần lớn cấu hình kém thể hiện rõ ngay sau vài epoch đầu. Hai nhóm phương pháp hiện đại khắc phục nhược điểm này:
+
+- **Tối ưu Bayes (*Bayesian Optimization*):** xây dựng mô hình thay thế xác suất (như Quá trình Gauss hoặc Tree-structured Parzen Estimator — TPE) trên các điểm đã đánh giá và chọn cấu hình tiếp theo bằng hàm thu nhận (*acquisition function*, ví dụ Expected Improvement) để cân bằng giữa khai thác vùng hứa hẹn và khám phá vùng chưa biết.
+- **Tối ưu Đa độ trung thực (*Multi-Fidelity HPO*):** đánh giá cấu hình trên ngân sách nhỏ trước (ít epoch hơn hoặc tập con dữ liệu) và chỉ cấp thêm tài nguyên cho các cấu hình tốt.
+
+#### 5. Cắt giảm Liên tiếp (*Successive Halving*) và ASHA
+
+**Successive Halving (SHA)** phân bổ ngân sách theo các mốc tài nguyên tăng theo cấp số nhân với hệ số $$\eta > 1$$ (thường $$\eta = 3$$):
+
+$$
+r_k = r_{\min}\,\eta^k, \qquad k = 0, 1, \dots, K, \qquad r_K \le r_{\max}.
+$$
+
+Ở mỗi vòng $$k$$, thuật toán huấn luyện tất cả cấu hình đang giữ tới mốc $$r_k$$, chỉ giữ lại phần $$1/\eta$$ tốt nhất theo mất mát kiểm định, rồi nâng ngân sách của chúng lên $$r_{k+1} = \eta r_k$$.
+
+**Asynchronous Successive Halving (ASHA)** loại bỏ điểm nghẽn đồng bộ của SHA khi chạy song song trên nhiều GPU: thay vì chờ mọi cấu hình hoàn tất vòng $$k$$ mới thăng hạng, mỗi worker ngay lập tức thăng hạng một cấu hình lên mốc $$r_{k+1}$$ nếu kết quả của nó nằm trong top $$1/\eta$$ các cấu hình đã hoàn tất tại mốc $$r_k$$; nếu không, worker bắt đầu một cấu hình ngẫu nhiên mới ở mốc $$r_{\min}$$.
+
+| Phương pháp HPO | Sử dụng lịch sử đánh giá | Dừng sớm cấu hình kém | Khả năng chạy song song |
+| :--- | :--- | :--- | :--- |
+| Grid Search | Không | Không | Cao (nhưng bùng nổ theo số chiều) |
+| Random Search | Không | Không | Cao |
+| Bayesian Optimization | Có (mô hình thay thế) | Không (bản cơ bản) | Trung bình (tuần tự theo đợt) |
+| Successive Halving (SHA) | Không | Có (đồng bộ theo mốc) | Trung bình (chờ straggler) |
+| ASHA | Không | Có (bất đồng bộ) | Rất cao trên cụm nhiều GPU |
+
+```python
+def successive_halving(configs, eval_fn, r_min=1, r_max=27, eta=3):
+    """Mô phỏng gọn thuật toán Successive Halving đồng bộ."""
+    active = list(configs)
+    r = r_min
+    while r <= r_max and len(active) > 1:
+        scored = [(eval_fn(cfg, epochs=r), cfg) for cfg in active]
+        scored.sort(key=lambda item: item[0])  # mất mát kiểm định càng nhỏ càng tốt
+        keep = max(1, len(scored) // eta)
+        active = [cfg for _, cfg in scored[:keep]]
+        r *= eta
+    return active[0]
+```
+
+
 ## Tóm tắt
 
 - **Khởi tạo phù hợp** (như khởi tạo He cho ReLU) giúp tránh nhiều lỗi hội tụ ngay từ đầu.

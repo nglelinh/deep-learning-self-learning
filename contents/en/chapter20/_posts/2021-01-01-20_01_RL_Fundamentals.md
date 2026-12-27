@@ -93,6 +93,39 @@ $$Q^*(s,a) = \sum_{s'} P(s'|s,a)[R(s,a,s') + \gamma \max_{a'} Q^*(s', a')]$$
 
 The optimal policy is greedy with respect to $$Q^*$$: $$\pi^*(s) = \arg\max_a Q^*(s,a)$$.
 
+### Dynamic Programming and Value Iteration
+
+When the transition dynamics $$P(s' \mid s, a)$$ and reward function $$R(s, a)$$ of a finite MDP are known (the model-based setting), **Value Iteration** computes the optimal value function $$V^*$$ directly by repeatedly applying the Bellman optimality operator $$\mathcal{T}^*$$:
+
+$$
+V_{k+1}(s) = (\mathcal{T}^* V_k)(s) = \max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s' \in \mathcal{S}} P(s' \mid s, a)\, V_k(s') \right], \qquad \forall s \in \mathcal{S}.
+$$
+
+For $$\gamma \in [0, 1)$$, $$\mathcal{T}^*$$ is a $$\gamma$$-contraction in the $$\ell_\infty$$ norm: $$\Vert \mathcal{T}^* U - \mathcal{T}^* V \Vert_\infty \le \gamma \Vert U - V \Vert_\infty$$. By the Banach fixed-point theorem, $$\{V_k\}$$ converges to the unique fixed point $$V^*$$ from any initialization $$V_0$$. Once $$\Vert V_{k+1} - V_k \Vert_\infty < \varepsilon$$, the optimal policy is extracted greedily:
+
+$$
+\pi^*(s) = \arg\max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s' \in \mathcal{S}} P(s' \mid s, a)\, V^*(s') \right].
+$$
+
+```python
+import numpy as np
+
+def value_iteration(P: np.ndarray, R: np.ndarray, gamma: float = 0.9, tol: float = 1e-6):
+    """P: (S, A, S) transition probabilities; R: (S, A) expected rewards."""
+    S, A, _ = P.shape
+    V = np.zeros(S)
+    while True:
+        Q = R + gamma * (P @ V)
+        V_new = Q.max(axis=1)
+        if np.max(np.abs(V_new - V)) < tol:
+            V = V_new
+            break
+        V = V_new
+    policy = np.argmax(R + gamma * (P @ V), axis=1)
+    return V, policy
+```
+
+
 ### Q-Learning
 
 Q-learning learns $$Q^*$$ without knowing transition probabilities through temporal difference learning:

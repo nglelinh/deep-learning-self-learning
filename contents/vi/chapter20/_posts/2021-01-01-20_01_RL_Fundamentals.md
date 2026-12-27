@@ -93,6 +93,39 @@ $$Q^*(s,a) = \sum_{s'} P(s'|s,a)[R(s,a,s') + \gamma \max_{a'} Q^*(s', a')]$$
 
 Khi biết $$Q^*$$, chính sách tối ưu được xác định bằng cách chọn tham lam: $$\pi^*(s) = \arg\max_a Q^*(s,a)$$.
 
+### Quy hoạch Động và Thuật toán Lặp Giá trị (*Value Iteration*)
+
+Khi xác suất chuyển trạng thái $$P(s' \mid s, a)$$ và hàm phần thưởng $$R(s, a)$$ đã biết trước (bài toán *model-based* trên MDP hữu hạn), ta có thể tìm trực tiếp hàm giá trị tối ưu $$V^*$$ bằng **Value Iteration** thông qua toán tử tối ưu Bellman $$\mathcal{T}^*$$:
+
+$$
+V_{k+1}(s) = (\mathcal{T}^* V_k)(s) = \max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s' \in \mathcal{S}} P(s' \mid s, a)\, V_k(s') \right], \qquad \forall s \in \mathcal{S}.
+$$
+
+Với hệ số chiết khấu $$\gamma \in [0, 1)$$, $$\mathcal{T}^*$$ là **ánh xạ co** theo chuẩn vô cùng $$\Vert \mathcal{T}^* U - \mathcal{T}^* V \Vert_\infty \le \gamma \Vert U - V \Vert_\infty$$. Theo định lý điểm bất động Banach, dãy $$\{V_k\}$$ hội tụ duy nhất về $$V^*$$ từ mọi khởi tạo $$V_0$$; khi $$\Vert V_{k+1} - V_k \Vert_\infty < \varepsilon$$, ta trích xuất chính sách tối ưu bằng bước tham lam một bước:
+
+$$
+\pi^*(s) = \arg\max_{a \in \mathcal{A}} \left[ R(s, a) + \gamma \sum_{s' \in \mathcal{S}} P(s' \mid s, a)\, V^*(s') \right].
+$$
+
+```python
+import numpy as np
+
+def value_iteration(P: np.ndarray, R: np.ndarray, gamma: float = 0.9, tol: float = 1e-6):
+    """P: (S, A, S) xác suất chuyển; R: (S, A) phần thưởng kỳ vọng."""
+    S, A, _ = P.shape
+    V = np.zeros(S)
+    while True:
+        Q = R + gamma * (P @ V)
+        V_new = Q.max(axis=1)
+        if np.max(np.abs(V_new - V)) < tol:
+            V = V_new
+            break
+        V = V_new
+    policy = np.argmax(R + gamma * (P @ V), axis=1)
+    return V, policy
+```
+
+
 ### Q-Learning
 
 Q-learning học trực tiếp $$Q^*$$ mà không cần biết trước xác suất chuyển trạng thái, dựa trên học chênh lệch thời gian (*temporal difference learning*):

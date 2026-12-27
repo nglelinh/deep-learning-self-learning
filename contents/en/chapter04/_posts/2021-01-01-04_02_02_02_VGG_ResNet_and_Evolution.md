@@ -351,6 +351,30 @@ for name, model in models.items():
 
 ---
 
+### Additional Modern CNN Architectures: NiN, GoogLeNet, ResNeXt, and DenseNet
+
+Alongside the LeNet → AlexNet → VGG → ResNet progression, four architectural designs shaped modern convolutional backbones:
+
+1. **Network in Network (NiN, 2014):** eliminates heavy fully connected heads by stacking blocks of one spatial convolution followed by two $$1 \times 1$$ convolutions (acting as per-pixel MLPs across channels), ending with **Global Average Pooling (GAP)** directly over one channel per class.
+2. **GoogLeNet / Inception (2014):** introduces **multi-branch Inception blocks** that apply $$1 \times 1$$, $$3 \times 3$$, $$5 \times 5$$ convolutions and $$3 \times 3$$ max pooling in parallel and concatenate their outputs along the channel axis. Bottleneck $$1 \times 1$$ convolutions precede the $$3 \times 3$$ and $$5 \times 5$$ branches to keep FLOPs low while capturing multi-scale spatial features.
+3. **ResNeXt (2017):** introduces **cardinality $$g$$** into residual blocks by replacing a dense $$3 \times 3$$ convolution with a **grouped convolution** of $$g$$ parallel branches (e.g., $$g = 32$$), fused via $$1 \times 1$$ projections. Under matched parameter and FLOP budgets, increasing cardinality often outperforms simply increasing depth or width.
+4. **DenseNet (2017):** replaces ResNet's additive skip $$\mathbf{x} + \mathcal{F}(\mathbf{x})$$ with **channel-wise concatenation**:
+
+$$
+\mathbf{x}_\ell = H_\ell\big([\mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_{\ell-1}]\big).
+$$
+
+Each layer within a dense block receives all preceding feature maps and appends only $$k$$ new channels (the *growth rate*). Between dense blocks, **transition layers** apply a $$1 \times 1$$ convolution and $$2 \times 2$$ average pooling to compress channels and downsample spatial dimensions.
+
+| Architecture | Year | Structural Mechanism | Lasting Impact |
+| :--- | :--- | :--- | :--- |
+| NiN | 2014 | $$1 \times 1$$ convolutions + Global Average Pooling | Replaced parameter-heavy FC classifiers |
+| GoogLeNet | 2014 | Multi-branch Inception + $$1 \times 1$$ bottlenecks | Multi-scale feature extraction at low FLOPs |
+| ResNet | 2015 | Additive residual skip $$\mathbf{x} + \mathcal{F}(\mathbf{x})$$ | Enabled training networks with 100+ layers |
+| ResNeXt | 2017 | Grouped convolutions (cardinality $$g$$) | Improved accuracy per FLOP via split-transform-merge |
+| DenseNet | 2017 | Feature concatenation + transition layers | Direct feature reuse and gradient flow |
+
+
 ## 5. Fundamental Papers
 
 **["Gradient-Based Learning Applied to Document Recognition" (1998)](http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf)**  

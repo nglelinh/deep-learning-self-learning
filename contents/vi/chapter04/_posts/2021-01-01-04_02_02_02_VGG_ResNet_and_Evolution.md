@@ -349,6 +349,30 @@ for name, model in models.items():
 
 ---
 
+### Các Kiến trúc CNN Hiện đại Khác: NiN, GoogLeNet, ResNeXt và DenseNet
+
+Ngoài trục tiến hóa trực tiếp LeNet → AlexNet → VGG → ResNet, bốn thiết kế kinh điển sau đã định hình cách xây dựng khối tích chập hiện đại:
+
+1. **Network in Network (NiN, 2014):** thay thế các tầng liên kết đầy đủ nặng tham số ở cuối mạng bằng chuỗi khối gồm một tầng tích chập không gian theo sau bởi hai tầng tích chập $$1 \times 1$$ (tương đương MLP áp dụng độc lập lên từng điểm ảnh theo chiều kênh), kết thúc bằng **Global Average Pooling (GAP)** trực tiếp ra số kênh bằng số lớp.
+2. **GoogLeNet / Inception (2014):** sử dụng **khối đa nhánh (Inception block)** chạy song song các bộ lọc $$1 \times 1$$, $$3 \times 3$$, $$5 \times 5$$ và max-pooling $$3 \times 3$$ rồi ghép nối đầu ra theo chiều kênh. Các tầng tích chập $$1 \times 1$$ đóng vai trò tầng cổ chai (*bottleneck*) giảm số kênh trước khi chạy $$3 \times 3$$ và $$5 \times 5$$, giảm mạnh FLOPs mà vẫn nắm bắt đặc trưng ở nhiều tỷ lệ không gian.
+3. **ResNeXt (2017):** mở rộng khối phần dư của ResNet bằng trục **lực lượng (*cardinality*) $$g$$** — thay một tầng tích chập $$3 \times 3$$ dày đặc bằng **tích chập theo nhóm (*grouped convolution*)** gồm $$g$$ nhánh độc lập (ví dụ $$g = 32$$), sau đó gộp lại bằng tích chập $$1 \times 1$$. Với cùng ngân sách tham số và FLOPs, tăng lực lượng $$g$$ thường đạt độ chính xác cao hơn tăng độ sâu hoặc độ rộng thuần túy.
+4. **DenseNet (2017):** thay phép **cộng** phần dư $$\mathbf{x} + \mathcal{F}(\mathbf{x})$$ của ResNet bằng phép **ghép nối theo chiều kênh (*concatenation*)**:
+
+$$
+\mathbf{x}_\ell = H_\ell\big([\mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_{\ell-1}]\big).
+$$
+
+Mỗi tầng trong một khối dày đặc nhận toàn bộ bản đồ đặc trưng từ các tầng trước và chỉ cần sinh thêm $$k$$ kênh mới (*growth rate*). Giữa các khối dày đặc là **tầng chuyển tiếp (*transition layer*)** gồm tích chập $$1 \times 1$$ và average pooling $$2 \times 2$$ để nén số kênh và giảm độ phân giải.
+
+| Kiến trúc | Năm | Ý tưởng cấu trúc chính | Đóng góp dài hạn |
+| :--- | :--- | :--- | :--- |
+| NiN | 2014 | Tích chập $$1 \times 1$$ + Global Average Pooling | Loại bỏ tầng FC dày đặc ở đầu ra |
+| GoogLeNet | 2014 | Khối Inception đa nhánh + cổ chai $$1 \times 1$$ | Xử lý đa tỷ lệ với chi phí tính toán thấp |
+| ResNet | 2015 | Kết nối phần dư $$\mathbf{x} + \mathcal{F}(\mathbf{x})$$ | Huấn luyện mạng sâu hàng trăm tầng |
+| ResNeXt | 2017 | Tích chập theo nhóm (trục *cardinality* $$g$$) | Cân bằng hiệu quả giữa độ rộng và chi phí |
+| DenseNet | 2017 | Ghép nối mọi tầng trước + *transition layer* | Tái sử dụng đặc trưng và truyền gradient trực tiếp |
+
+
 ## 5. Các Bài báo Nền tảng
 
 **["Gradient-Based Learning Applied to Document Recognition" (1998)](http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf)**  

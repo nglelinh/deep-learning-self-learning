@@ -2,7 +2,7 @@
 layout: post
 title: 25-98 Luyện phỏng vấn (Bayesian và bất định)
 chapter: '25'
-order: 4
+order: 5
 owner: Deep Learning Course
 lang: vi
 categories:

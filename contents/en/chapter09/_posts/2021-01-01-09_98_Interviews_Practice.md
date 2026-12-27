@@ -2,7 +2,7 @@
 layout: post
 title: 09-98 Interviews Practice (overfitting and regularizers)
 chapter: '09'
-order: 9
+order: 10
 owner: Deep Learning Course
 lang: en
 categories:

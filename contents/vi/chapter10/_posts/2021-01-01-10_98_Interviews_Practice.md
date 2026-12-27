@@ -2,7 +2,7 @@
 layout: post
 title: 10-98 Luyện phỏng vấn (bộ tối ưu)
 chapter: '10'
-order: 8
+order: 9
 owner: Deep Learning Course
 lang: vi
 categories:

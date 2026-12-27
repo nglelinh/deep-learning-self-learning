@@ -111,11 +111,10 @@ Before launching a 12-hour GPU run on 50,000 images, senior engineers always run
 - Generative models (VAE, GANs)
 - Transfer and self-supervised learning
 
-### Part IV: Applications (Chapters 17-25)
-- Computer vision applications
-- Natural language processing
-- Reinforcement learning
-- Specialized topics (GNNs, efficiency, interpretability)
+### Part IV: Applications and Modern Systems (Chapters 17–27)
+- Computer vision and natural language processing applications
+- Reinforcement learning, GNNs, efficiency, and interpretability
+- Gaussian processes, Large Language Models (LLMs), and Recommender Systems
 
 ## Prerequisites for This Course
 

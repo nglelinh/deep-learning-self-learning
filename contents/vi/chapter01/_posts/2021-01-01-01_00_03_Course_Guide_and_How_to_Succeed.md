@@ -119,11 +119,10 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 - Mô hình sinh (VAE, GAN)
 - Học chuyển giao và học tự giám sát
 
-### Phần IV: Ứng dụng (Chương 17–25)
-- Ứng dụng thị giác máy tính
-- Xử lý ngôn ngữ tự nhiên
-- Học tăng cường
-- Các chủ đề chuyên biệt (GNN, hiệu năng, khả năng diễn giải)
+### Phần IV: Ứng dụng và Hệ thống Hiện đại (Chương 17–27)
+- Ứng dụng thị giác máy tính và xử lý ngôn ngữ tự nhiên
+- Học tăng cường, GNN, hiệu năng và khả năng diễn giải
+- Quá trình Gauss, Mô hình ngôn ngữ lớn (LLM) và Hệ thống gợi ý
 
 ## Điều kiện tiên quyết
 

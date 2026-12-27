@@ -2,7 +2,7 @@
 layout: post
 title: 03-99 Ứng dụng và cập nhật hiện đại (2022–2026)
 chapter: '03'
-order: 14
+order: 16
 owner: Deep Learning Course
 lang: vi
 categories:

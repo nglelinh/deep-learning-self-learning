@@ -2,7 +2,7 @@
 layout: post
 title: 03-98 Interviews Practice (autodiff, Hessian, logistic)
 chapter: '03'
-order: 15
+order: 17
 owner: Deep Learning Course
 lang: en
 categories:

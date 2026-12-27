@@ -2,7 +2,7 @@
 layout: post
 title: 03-98 Luyện phỏng vấn (autodiff, Hessian, logistic)
 chapter: '03'
-order: 15
+order: 17
 owner: Deep Learning Course
 lang: vi
 categories:
