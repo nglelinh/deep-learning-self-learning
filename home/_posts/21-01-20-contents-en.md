@@ -49,6 +49,12 @@ Rigorous academic treatment with strong theoretical foundations.
 *Online*: [arXiv:2201.00650](https://arxiv.org/abs/2201.00650) (free PDF)  
 Solved interview- and exam-style problems. This course adds an optional practice track — start at **01-98 Deep Learning Interviews practice track** — with original prompts only. Download the book from arXiv; do not expect a reprint here.
 
+**6. Dive into Deep Learning**  
+*Authors*: Aston Zhang, Zachary C. Lipton, Mu Li, and Alexander J. Smola  
+*Publisher*: Cambridge University Press, 2023  
+*Online*: [d2l.ai](https://d2l.ai/) (Free); [arXiv:2106.11342](https://arxiv.org/pdf/2106.11342) (PDF)  
+Combines mathematical exposition with runnable code examples.
+
 ## Additional References
 
 ### Computer Vision

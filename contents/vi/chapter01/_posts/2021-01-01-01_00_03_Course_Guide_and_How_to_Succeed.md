@@ -155,7 +155,7 @@ Thói quen dành 2 phút cho bài kiểm tra định lượng nhỏ này sẽ ti
 
 - **Bài báo:** ArXiv.org, Papers with Code.
 - **Khóa học:** Fast.ai, Stanford CS231n/CS224n.
-- **Sách:** *Deep Learning* (Goodfellow), *Dive into Deep Learning*, *Deep Learning Interviews* (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) — lộ trình luyện tập tùy chọn nằm ở **01-98**.
+- **Sách:** *Deep Learning* (Goodfellow), *[Dive into Deep Learning](https://d2l.ai/)* (Zhang, Lipton, Li & Smola; [PDF trên arXiv:2106.11342](https://arxiv.org/pdf/2106.11342)), *Deep Learning Interviews* (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) — lộ trình luyện tập tùy chọn nằm ở **01-98**.
 - **Cuộc thi:** Kaggle, AIcrowd.
 - **Cộng đồng:** Reddit r/MachineLearning, Discord.
 

@@ -147,7 +147,7 @@ Before launching a 12-hour GPU run on 50,000 images, senior engineers always run
 
 - **Papers**: ArXiv.org, Papers with Code
 - **Courses**: Fast.ai, Stanford CS231n/CS224n
-- **Books**: Deep Learning (Goodfellow), Dive into Deep Learning, Deep Learning Interviews (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) — optional practice track in **01-98**
+- **Books**: Deep Learning (Goodfellow), [Dive into Deep Learning](https://d2l.ai/) (Zhang, Lipton, Li & Smola; [PDF on arXiv:2106.11342](https://arxiv.org/pdf/2106.11342)), Deep Learning Interviews (Kashani & Ivry, [arXiv:2201.00650](https://arxiv.org/abs/2201.00650)) — optional practice track in **01-98**
 - **Competitions**: Kaggle, AIcrowd
 - **Communities**: Reddit r/MachineLearning, Discord servers
 
