@@ -2,7 +2,7 @@
 layout: post
 title: 25-98 Interviews Practice (Bayesian and uncertainty)
 chapter: '25'
-order: 5
+order: 6
 owner: Deep Learning Course
 lang: en
 categories:
