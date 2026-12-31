@@ -57,6 +57,14 @@ Phát hiện đối tượng hiện đại gồm hai hướng kiến trúc chín
 
 Video dài 54 giây (có thuyết minh tiếng Việt): trực quan hóa bài toán định vị đa vật thể, thước đo $$\text{IoU} = \frac{\text{Area}(B_{\text{pred}} \cap B_{\text{gt}})}{\text{Area}(B_{\text{pred}} \cup B_{\text{gt}})}$$, lưới ô $$S \times S$$ cùng khung neo đa tỷ lệ của YOLO, và thuật toán lọc NMS 3D isometric xếp tầng theo độ tin cậy.
 
+### Video bổ sung: Object Detection — YOLOv1 (AI VIET NAM)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:480px;height:auto;aspect-ratio:4/5;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/yolov1-object-detection-aivietnam.mp4"></video>
+</div>
+
+Video dài khoảng 20 phút (tiếng Việt, nguồn: [AI VIET NAM](https://www.facebook.com/reel/1184208621020589)): trình bày chi tiết lý thuyết và trực quan hóa kiến trúc YOLOv1 — từ lưới ô $7 \times 7$, cách mỗi ô dự đoán hai bounding box và 20 xác suất lớp, hai lớp fully connected ($7 \times 7 \times 1024 \to 4096$), đến kết quả 63,4% mAP trên VOC 2007 ở tốc độ 45 FPS và minh họa huấn luyện trên VOC 2012.
+
 Phát hiện đối tượng cần mô tả chặt chẽ đầu ra cần dự đoán và thước đo đánh giá. Mỗi đối tượng được biểu diễn bằng bộ $$(\text{class}, x, y, w, h)$$, gồm nhãn lớp và hộp bao (tọa độ tâm $$x, y$$ cùng chiều rộng $$w$$ và chiều cao $$h$$). Với ảnh có $$N$$ đối tượng, nhãn thực tế (*ground truth*) là tập hợp $$\{(\text{class}_i, x_i, y_i, w_i, h_i)\}_{i=1}^N$$. Bộ phát hiện phải dự đoán tập hợp này trong điều kiện số lượng $$N$$ thay đổi tùy theo từng ảnh.
 
 ### Giao trên Hợp (Intersection over Union, IoU)
