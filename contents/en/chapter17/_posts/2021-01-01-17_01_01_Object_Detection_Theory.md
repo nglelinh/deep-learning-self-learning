@@ -50,6 +50,15 @@ Understanding object detection deeply requires grasping several technical innova
 
 ## 2. Mathematical Foundation
 
+### Supplementary Video: Object Detection — YOLOv1 (AI VIET NAM, Vietnamese)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:480px;height:auto;aspect-ratio:4/5;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/yolov1-object-detection-aivietnam.mp4"></video>
+</div>
+
+A 20-minute Vietnamese walkthrough (source: [AI VIET NAM](https://www.facebook.com/reel/1184208621020589)) covering YOLOv1 step by step: the $7 \times 7$ grid predicting two bounding boxes and 20 class probabilities per cell, the two fully connected layers ($7 \times 7 \times 1024 \to 4096$), the 63.4% mAP benchmark on VOC 2007 at 45 FPS, and sample VOC 2012 training visualizations.
+
+
 ### Short Video: Object Detection, IoU, YOLO Anchors & 3D Isometric NMS
 
 <div class="reel-video" style="text-align:center;margin:1.5rem 0;">
