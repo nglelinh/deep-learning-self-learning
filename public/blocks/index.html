@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocks, Skills &amp; Style Definitions — Course Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --accent: #047857;
+      --accent-bright: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --dot: rgba(15, 23, 42, 0.12);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c2e;
+      --surface-2: #19243b;
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --border: #334155;
+      --border-soft: #1f2b42;
+      --accent: #34d399;
+      --accent-bright: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --dot: rgba(226, 232, 240, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Sticky Topbar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 10px 14px;
+      align-items: center; justify-content: space-between;
+      padding: 12px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 3px;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+    }
+    .brand strong { font-size: 1rem; }
+    .total-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    input[type="search"] {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--ink);
+      min-width: 240px;
+      font: inherit; font-size: 13px;
+    }
+    input[type="search"]:focus { outline: 2px solid var(--accent-bright); outline-offset: 1px; }
+    .btn, button {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit; font-weight: 600; font-size: 12.5px;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.14s;
+    }
+    .btn:hover, button:hover { border-color: var(--accent-bright); color: var(--accent); transform: translateY(-1px); }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] button.active { color: #052e1c; }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 20px 22px 64px; }
+
+    /* Top Section Tabs */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 14px;
+      align-items: center; justify-content: space-between;
+    }
+    .hero h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    .hero p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .top-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .jump-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px; font-weight: 600;
+      transition: all 0.15s;
+    }
+    .jump-pill:hover { border-color: var(--accent-bright); color: var(--accent); background: var(--accent-soft); }
+    .jump-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .jump-pill.active { color: #052e1c; }
+    .jump-count {
+      font-family: ui-monospace, monospace; font-size: 11px;
+      opacity: 0.85; background: rgba(100,116,139,0.14);
+      padding: 1px 6px; border-radius: 999px;
+    }
+
+    /* Group & Major Section */
+    .major-section { margin-top: 40px; scroll-margin-top: 78px; }
+    .major-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--accent-bright);
+    }
+    .major-head h2 { margin: 0; font-size: 1.28rem; }
+    .major-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); width: 100%; }
+
+    .group-section { margin-bottom: 30px; scroll-margin-top: 82px; }
+    .group-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+    .group-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .group-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .group-head h2, .group-head h3 { margin: 0; font-size: 1.12rem; }
+    .group-key {
+      font-family: ui-monospace, monospace; font-size: 12px;
+      color: var(--subtle); background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      padding: 2px 7px; border-radius: 6px;
+    }
+    .group-desc { margin: 4px 0 0; font-size: 13px; color: var(--muted); width: 100%; }
+    .group-badge {
+      font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* Block Card Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2.5px);
+      border-color: var(--accent-bright);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .preview {
+      height: 126px;
+      display: flex; align-items: center; justify-content: center;
+      background-color: var(--surface-2);
+      background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+      background-size: 14px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .preview img { max-width: 100%; max-height: 106px; object-fit: contain; }
+    .id-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .id { font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dims { font-family: ui-monospace, monospace; font-size: 11px; color: var(--subtle); }
+    .meta-vi { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+    .meta-en { font-size: 12px; color: var(--muted); line-height: 1.3; }
+    .copy-row { display: flex; gap: 5px; margin-top: auto; padding-top: 4px; }
+    .copy-row button { flex: 1; justify-content: center; font-size: 11.5px; padding: 5px 5px; }
+
+    /* Skills Grid */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .skill-card:hover { transform: translateY(-2px); border-color: var(--accent-bright); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .skill-name { font-family: ui-monospace, monospace; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+    .skill-cat {
+      font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--muted);
+    }
+    .skill-desc { font-size: 13px; color: var(--muted); margin: 0; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .skill-tag {
+      font-family: ui-monospace, monospace; font-size: 11px;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 2px 7px; border-radius: 6px;
+    }
+
+    /* Style Define Grids */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .swatch-card:hover { transform: translateY(-2px); border-color: var(--accent-bright); }
+    .swatch-color { height: 54px; border-bottom: 1px solid var(--border-soft); }
+    .swatch-meta { padding: 9px 11px; }
+    .swatch-name { font-size: 12.5px; font-weight: 700; }
+    .swatch-code { font-family: ui-monospace, monospace; font-size: 11px; color: var(--subtle); display: block; margin-top: 2px; }
+
+    .boxes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .box-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .box-sample {
+      padding: 10px 12px;
+      border-radius: 7px;
+      border-left: 4px solid #2c5282;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+    .box-sample strong { display: block; margin-bottom: 2px; }
+    .box-sample.is-proof::after { content: "∎"; display: block; text-align: right; color: #475569; }
+    .box-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .box-foot code { font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); }
+
+    .typo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .typo-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .typo-sample { font-size: 1.12rem; margin: 6px 0; color: var(--ink); }
+
+    .empty-state {
+      text-align: center; padding: 40px 20px;
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 14px; color: var(--muted);
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 40;
+      background: #0f172a; color: #fff;
+      padding: 9px 15px; border-radius: 9px;
+      font-size: 13px; font-weight: 600;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      header { padding: 10px 14px; }
+      input[type="search"] { min-width: 100%; }
+      main { padding: 14px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <strong>Template Assets Hub</strong>
+      <span id="count" class="total-pill"></span>
+    </div>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Tìm block, skill hoặc style define..." autocomplete="off">
+      <button id="btn-view" type="button" title="Đổi giữa xem theo nhóm và lưới phẳng">☰ Xem theo nhóm</button>
+      <a class="btn" href="#sec-skills">Skills (10)</a>
+      <a class="btn" href="#sec-styles">Style Define</a>
+      <a class="btn" href="../../style-manager/index.html">Style Manager ↗</a>
+      <button id="btn-theme" type="button">☾ Tối</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Block Assets, Skills &amp; Style Definitions</h1>
+        <p>Trang tổng hợp tập trung của <code>course-self-learning-template</code>: <strong>110 Block SVG</strong> chia theo 10 nhóm entity, <strong>10 Skill</strong> đã thu thập &amp; sử dụng, và toàn bộ <strong>Style Define</strong> chuẩn.</p>
+      </div>
+      <div class="top-jump">
+        <a class="btn" href="#catalog-root">🧩 110 Blocks</a>
+        <a class="btn" href="#sec-skills">🛠️ 10 Skills</a>
+        <a class="btn" href="#sec-styles">🎨 Style Define</a>
+      </div>
+    </section>
+
+    <nav id="jump-bar" class="jump-bar" aria-label="Nhảy nhanh tới từng nhóm entity"></nav>
+    <div id="catalog-root"></div>
+
+    <!-- COLLECTED SKILLS SECTION -->
+    <section id="sec-skills" class="major-section">
+      <div class="major-head">
+        <h2>🛠️ Các Skill đã thu thập &amp; sử dụng</h2>
+        <span class="group-badge">10 skills</span>
+        <p>Danh sách các bộ quy trình (skills) đang dùng chung để xây dựng bài giảng, sơ đồ kỹ thuật, video Manim, trang Explorer và khóa học Piano.</p>
+      </div>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- STYLE DEFINITIONS SECTION -->
+    <section id="sec-styles" class="major-section">
+      <div class="major-head">
+        <h2>🎨 Style Define chuẩn (Design Tokens &amp; Pedagocial Boxes)</h2>
+        <span class="group-badge">course-theme.css · content-boxes.css · hardware-diagram-svg · math-studio-video</span>
+        <p>Bấm vào bất kỳ ô màu hoặc nút <strong>Copy</strong> nào để sao chép biến CSS / mã Markdown chuẩn.</p>
+      </div>
+
+      <div class="group-head"><h3>1. Bảng màu giao diện khóa học (<code>course-theme.css</code>)</h3></div>
+      <div id="theme-swatches" class="swatch-grid"></div>
+
+      <div class="group-head"><h3>2. Bảng màu sơ đồ kỹ thuật (<code>hardware-diagram-svg</code>)</h3></div>
+      <div id="svg-swatches" class="swatch-grid"></div>
+
+      <div class="group-head"><h3>3. Hệ Font chữ chuẩn (Typography)</h3></div>
+      <div id="typo-grid" class="typo-grid"></div>
+
+      <div class="group-head"><h3>4. 4 Khối học thuật &amp; 8 Hộp sư phạm (<code>content-boxes.css</code>)</h3></div>
+      <div id="boxes-grid" class="boxes-grid"></div>
+
+      <div class="group-head"><h3>5. Style Define 3 Studio Video Toán học (<code>math-studio-video</code>)</h3></div>
+      <div id="video-studio-swatches" class="swatch-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Đã sao chép!</div>
+
+  <script src="blocks.js"></script>
+  <script>
+    const GROUPS = [
+      { id: "compute", icon: "⚙️", vi: "Xử lý & Tính toán (Compute)", en: "Compute", desc: "CPU, GPU, ALU, CU, thanh ghi, Tensor Core, NPU/TPU, FPGA, đường ống 5 tầng, SIMD, Branch Predictor và MMU/TLB." },
+      { id: "memory", icon: "💾", vi: "Bộ nhớ & Lưu trữ (Memory & Storage)", en: "Memory & Storage", desc: "RAM DIMM, Cache, HBM, SSD NVMe, HDD, ROM/BIOS, Bộ nhớ ảo, Tháp phân cấp, Inode, Swap, DMA và Băng từ." },
+      { id: "system", icon: "🖥️", vi: "Hệ thống, Bo mạch & Hệ điều hành (System & OS)", en: "System & OS", desc: "Bo mạch chủ PCB, Thùng máy, PSU, Quạt tản nhiệt, I/O, PCIe, Xung nhịp, Nhân OS, Tiến trình/Luồng, Bộ lập lịch, Mutex và Trình biên dịch." },
+      { id: "peripheral", icon: "🖱️", vi: "Thiết bị ngoại vi & IoT (Peripherals)", en: "Peripherals", desc: "Màn hình, bàn phím, chuột, webcam, loa, micro, máy in, tay cầm, joystick, USB-C Hub, cảm biến IoT và kính VR/XR." },
+      { id: "network", icon: "🌐", vi: "Mạng, Cloud & Hệ phân tán (Network & Cloud)", en: "Network & Cloud", desc: "Server node, Switch, Rack, Cloud, Database, API Gateway, Container Pod, Load Balancer, Router, Firewall, Message Queue và CDN Edge." },
+      { id: "cs", icon: "🔐", vi: "Khoa học Máy tính & Bảo mật (CS & Security)", en: "CS & Security", desc: "Cây nhị phân, Đồ thị, Bảng băm, Stack/Queue, Danh sách liên kết, Máy trạng thái FSM, Heap, Cây Merkle và Mật mã khóa công khai." },
+      { id: "ai", icon: "🧠", vi: "Trí tuệ Nhân tạo & Học sâu (AI & Deep Learning)", en: "AI & Deep Learning", desc: "Mạng nơ-ron, Khối Transformer, Ma trận Attention, Tích chập CNN, Diffusion, Học Tăng cường RL, Embedding, RAG, Mặt mất mát và Cắt tỉa." },
+      { id: "calculus", icon: "∫", vi: "Giải tích & Phương trình Vi phân (Calculus & ODE/PDE)", en: "Calculus & ODE/PDE", desc: "Giới hạn ε–δ, Tiếp tuyến đạo hàm, Tích phân Riemann, Chuỗi Taylor, Trường vector, Biên Stokes, Fourier, Mặt phẳng pha ODE, PDE nhiệt và Mặt phẳng phức." },
+      { id: "math", icon: "📐", vi: "Đại số, Tô-pô & Tối ưu (Algebra, Topology & Opt)", en: "Algebra & Math", desc: "Ma trận, Không gian vector, Trị riêng, Phân rã SVD, Tích vô hướng/Chiếu trực giao, Biểu đồ Venn, Đa tạp Torus, Tập lồi, Tối ưu hóa và Số học Mô-đun." },
+      { id: "stats", icon: "📊", vi: "Xác suất, Thống kê & Bayes (Probability & Stats)", en: "Probability & Stats", desc: "Phân phối chuẩn Gauss, Cập nhật Bayes, Xích Markov, Monte Carlo, Quá trình Gauss GP, Hồi quy tuyến tính, Ma trận nhầm lẫn, Entropy/KL, Box Plot và Kiểm định p-value." }
+    ];
+
+    const SKILLS = [
+      { name: "course-explorer", cat: "Explorer / UI", desc: "Xây dựng, nâng cấp và audit trang /explore/ đa cấp: chống tràn chữ bằng ExploreKit.fitText(), hiển thị toán chuẩn in KaTeX + mathPill(), hiệu ứng hover/focus/flow và audit_explorer.js.", tags: ["fitText", "KaTeX 0.16", "hover/flow", "VI/EN"] },
+      { name: "hardware-diagram-svg", cat: "SVG / Design", desc: "Vẽ sơ đồ kỹ thuật phẳng sạch kiểu Inside-the-Computer: nền chấm #F8FAFC, bo mạch PCB xanh ngọc #11694F, chip #1E252D, quạt 5 cánh, dây đứt nét và legend gọn.", tags: ["Flat Vector", "Dot-Grid", "PCB Emerald", "XML Valid"] },
+      { name: "soan-bai-giang", cat: "Nội dung / Sư phạm", desc: "Soạn mới hoặc nâng cấp bài giảng khóa học song ngữ VI–EN trên Jekyll theo quy trình sư phạm 8 bước và hệ thống bài tập 5 bậc.", tags: ["8-step flow", "5-tier exercises", "VI/EN", "Jekyll"] },
+      { name: "course-manim-reel", cat: "Video / Manim", desc: "Tạo video dọc 9:16 (1080×1920 MP4) Manim phong cách 3D-neon, chuyển động dẫn dắt, chữ tiếng Việt và nhạc nền dịu nhẹ nhúng vào từng bài học.", tags: ["9:16 MP4", "3D-Neon", "Manim", "Ambient"] },
+      { name: "course-manim-voice", cat: "Video / Audio", desc: "Tạo reel Manim kết hợp lồng tiếng tự nhiên Việt/Anh bằng Gemini TTS (vo_gemini.py), đồng bộ timeline chính xác, loudnorm và ducked music bed.", tags: ["Gemini TTS", "Timeline Sync", "loudnorm", "AAC"] },
+      { name: "living-textbook-video", cat: "Video / Textbook", desc: "Tạo video giải thích ngắn kiểu 'Living Math Textbook' (15–30s): nền giấy ấm, chữ LaTeX Computer Modern, zoom macro công thức sang hình học động.", tags: ["Warm Paper", "LaTeX Macro", "16:9 / 9:16"] },
+      { name: "math-studio-video", cat: "Video / 3D Studio", desc: "Ba bộ dựng video Toán học Manim cao cấp: Editorial Light-Studio 3D (nền studio trắng ngà), Obsidian Reflective 3D (nền đen tuyệt đối #000, sàn gương, đỉnh vàng kim, rãnh âm đỏ thẫm, lát cắt 2D) và Engineering Blueprint (#0F2B4C khung bản vẽ kỹ thuật, trường vectơ & hộp công thức).", tags: ["Light-Studio 3D", "Obsidian 3D", "Blueprint", "2D Slice"] },
+      { name: "piano-lesson-video", cat: "Music / Education", desc: "Tạo video học Piano 16:9 Full HD chia đôi màn hình (bản nhạc + quả bóng nảy 3D trên, phím đàn 61 phím dưới), audio stereo 48 kHz và PDF in.", tags: ["Split-screen", "61 keys", "48 kHz", "LilyPond"] },
+      {"name": "soft-3d-math-reel", "cat": "Video / 3D", "desc": "Tạo reel toán học 3D tông sáng: bề mặt mờ, bóng đổ nhẹ, một vật di chuyển vẽ dần quỹ đạo và hai cột số liệu. Dùng được cho mọi khóa toán.", "tags": ["4:5 MP4", "ModernGL", "Soft 3D"], "url": "https://github.com/nglelinh/course-self-learning-template/blob/main/.agents/skills/soft-3d-math-reel/SKILL.md"},
+      {"name": "glow-point-cloud-3d-reel", "cat": "Video / 3D", "desc": "Tạo reel toán học 3D tông tối: đám mây điểm phát sáng theo độ cao, quỹ đạo cam và camera điện ảnh nhiều cảnh. Dùng được cho mọi khóa toán.", "tags": ["9:16 MP4", "ModernGL", "Point Cloud"], "url": "https://github.com/nglelinh/course-self-learning-template/blob/main/.agents/skills/glow-point-cloud-3d-reel/SKILL.md"},
+    ];
+
+    const THEME_SWATCHES = [
+      { name: "Course Background", token: "--course-bg", val: "#ffffff" },
+      { name: "Subtle Surface", token: "--course-bg-subtle", val: "#f7f7f5" },
+      { name: "Primary Ink", token: "--course-text", val: "#1a1a1a" },
+      { name: "Muted Text", token: "--course-muted", val: "#525252" },
+      { name: "Border Light", token: "--course-border", val: "#e5e5e5" },
+      { name: "Border Strong", token: "--course-border-strong", val: "#c8c8c8" },
+      { name: "Academic Accent", token: "--course-accent", val: "#2c5282" },
+      { name: "Accent Hover", token: "--course-accent-hover", val: "#1a365d" },
+      { name: "Sidebar Charcoal", token: "--course-sidebar-bg", val: "#202020" }
+    ];
+
+    const VIDEO_STUDIO_SWATCHES = [
+      { name: "Light-Studio Canvas", token: "light3d-bg", val: "#F8F7F4" },
+      { name: "Light-Studio Cobalt", token: "light3d-cobalt", val: "#2B6CB0" },
+      { name: "Light-Studio Teal", token: "light3d-teal", val: "#0D9488" },
+      { name: "Light-Studio Gold", token: "light3d-gold", val: "#C59B27" },
+      { name: "Obsidian Pitch Black", token: "obsidian-bg", val: "#000000" },
+      { name: "Obsidian Sapphire", token: "obsidian-sapphire", val: "#3E78C9" },
+      { name: "Obsidian Molten Gold", token: "obsidian-gold", val: "#D4A843" },
+      { name: "Obsidian Crimson Trench", token: "obsidian-crimson", val: "#E45648" },
+      { name: "Blueprint Cyanotype", token: "blueprint-bg", val: "#0F2B4C" },
+      { name: "Blueprint Deep Plate", token: "blueprint-deep", val: "#091C33" },
+      { name: "Blueprint Electric Cyan", token: "blueprint-cyan", val: "#63D2FF" },
+      { name: "Blueprint Amber Highlight", token: "blueprint-amber", val: "#FFB84D" }
+    ];
+
+    const SVG_SWATCHES = [
+      { name: "Dot-Grid Canvas", token: "canvas", val: "#F8FAFC" },
+      { name: "Chassis Metal", token: "chassis", val: "#D6DDE5" },
+      { name: "Motherboard PCB", token: "pcb-emerald", val: "#11694F" },
+      { name: "PCB Trace", token: "pcb-trace", val: "#3FB68A" },
+      { name: "IC Chip Dark", token: "chip-dark", val: "#1E252D" },
+      { name: "Silicon Die", token: "silicon-die", val: "#252A34" },
+      { name: "Control / Amber", token: "accent-amber", val: "#D97706" },
+      { name: "Data / Blue", token: "accent-blue", val: "#2563EB" },
+      { name: "Alert / Coral", token: "accent-coral", val: "#DC2626" },
+      { name: "Gold Pins", token: "gold-pad", val: "#C99A3C" }
+    ];
+
+    const TYPO_TOKENS = [
+      { label: "Body Serif", token: "--course-serif", family: '"Source Serif 4", "Palatino Linotype", Georgia, serif', sample: "Tích phân Riemann hội tụ về diện tích có dấu dưới đường cong." },
+      { label: "UI & Headings Sans", token: "--course-sans", family: '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', sample: "Kiến trúc Máy tính & Toán học Đại học" },
+      { label: "Code & Addresses Mono", token: "--course-mono", family: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', sample: "0x7fff5fbff8c0 · ExploreKit.fitText(svg)" }
+    ];
+
+    const BOX_DEFINES = [
+      { cls: "textbook-definition", bg: "#eef4fb", border: "#2c5282", title: "Định nghĩa (Definition)", text: "Khối chuẩn học thuật cho định nghĩa chính thức." },
+      { cls: "textbook-theorem", bg: "#fdf3ec", border: "#9c4221", title: "Định lý (Theorem)", text: "Khối chuẩn học thuật cho định lý / hệ quả." },
+      { cls: "textbook-lemma", bg: "#fdf3ec", border: "#9c4221", title: "Bổ đề (Lemma)", text: "Khối chuẩn học thuật cho bổ đề hỗ trợ chứng minh." },
+      { cls: "textbook-proof", bg: "#f7f7f5", border: "#718096", title: "Chứng minh (Proof)", text: "Tự động thêm dấu kết thúc ∎ ở cuối.", proof: true },
+      { cls: "insight-box", bg: "#fff8dc", border: "#f4a261", title: "💡 Điểm mấu chốt", text: "Trực giác và ý tưởng then chốt của bài học." },
+      { cls: "exercise-box", bg: "#f0f8ff", border: "#2a9d8f", title: "✍️ Bài tập thực hành", text: "Hoạt động tự luyện cho người học." },
+      { cls: "summary-box", bg: "#e8f5e8", border: "#52b788", title: "✅ Tóm tắt", text: "Tổng kết các ý cần nhớ cuối mục/chương." },
+      { cls: "warning-box", bg: "#ffebee", border: "#e63946", title: "⚠️ Cảnh báo lỗi sai", text: "Nhấn mạnh bẫy logic hoặc lỗi lập trình." },
+      { cls: "info-box", bg: "#f8f9fa", border: "#6c757d", title: "ℹ️ Thông tin thêm", text: "Thông tin bổ sung và tài liệu tham khảo." },
+      { cls: "note-box", bg: "#f3e5f5", border: "#9c27b0", title: "📌 Ghi chú", text: "Lưu ý ký hiệu hoặc mẹo nhỏ bên lề." },
+      { cls: "example-box", bg: "#fff3e0", border: "#ff9800", title: "🔎 Ví dụ", text: "Ví dụ tính toán hoặc minh họa cụ thể." },
+      { cls: "question-box", bg: "#e0f7fa", border: "#00acc1", title: "❓ Tự kiểm tra", text: "Câu hỏi nhanh giúp kiểm tra mức độ hiểu." }
+    ];
+
+    let activeCat = "all";
+    let viewMode = "grouped";
+    const root = document.getElementById("catalog-root");
+    const qEl = document.getElementById("q");
+    const jumpBar = document.getElementById("jump-bar");
+    const btnView = document.getElementById("btn-view");
+    const toast = document.getElementById("toast");
+    const ALL_ITEMS = (window.CourseBlocks && window.CourseBlocks.CATALOG) ? window.CourseBlocks.CATALOG : [];
+
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => notify("Đã copy " + label));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        notify("Đã copy " + label);
+      }
+    }
+
+    function makeCard(it) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="preview"><img src="${it.file}" alt="${it.en}" loading="lazy"></div>
+        <div class="id-row"><span class="id">${it.id}</span><span class="dims">${it.w}×${it.h}</span></div>
+        <div class="meta-vi">${it.vi}</div>
+        <div class="meta-en">${it.en}</div>
+        <div class="copy-row">
+          <button type="button" data-mode="img">&lt;img&gt;</button>
+          <button type="button" data-mode="use">&lt;use&gt;</button>
+          <button type="button" data-mode="js">JS</button>
+        </div>`;
+      card.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          const m = btn.dataset.mode;
+          const code = m === "img"
+            ? `<img src="{{ '/public/blocks/svg/${it.id}.svg' | relative_url }}" alt="${it.en}" width="${it.w}">`
+            : m === "use"
+            ? `<use href="../public/blocks/sprites.svg#blk-${it.id}" x="0" y="0" width="${it.w}" height="${it.h}" />`
+            : `CourseBlocks.place(svg, "${it.id}", 40, 40, ${it.w}, ${it.h}, { label: "${it.vi}" });`;
+          copyText(code, m.toUpperCase() + " · " + it.id);
+        };
+      });
+      return card;
+    }
+
+    function renderJumpBar(matchedByCat) {
+      jumpBar.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "jump-pill" + (activeCat === "all" ? " active" : "");
+      allBtn.innerHTML = `Tất cả <span class="jump-count">${ALL_ITEMS.length}</span>`;
+      allBtn.onclick = () => { activeCat = "all"; render(); };
+      jumpBar.appendChild(allBtn);
+
+      GROUPS.forEach(g => {
+        const total = ALL_ITEMS.filter(it => it.category === g.id).length;
+        const shown = (matchedByCat[g.id] || []).length;
+        if (total === 0) return;
+        const a = document.createElement("a");
+        a.className = "jump-pill" + (activeCat === g.id ? " active" : "");
+        a.href = "#grp-" + g.id;
+        a.innerHTML = `${g.icon} ${g.en} <span class="jump-count">${qEl.value.trim() ? shown + "/" + total : total}</span>`;
+        a.onclick = (e) => {
+          if (activeCat !== "all" && activeCat !== g.id) { e.preventDefault(); activeCat = g.id; render(); }
+          else if (viewMode === "flat") { e.preventDefault(); activeCat = g.id; render(); }
+        };
+        jumpBar.appendChild(a);
+      });
+    }
+
+    function renderSkills() {
+      const q = qEl.value.trim().toLowerCase();
+      const wrap = document.getElementById("skills-grid");
+      wrap.innerHTML = "";
+      const list = SKILLS.filter(s => !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.tags.some(t => t.toLowerCase().includes(q)));
+      list.forEach(s => {
+        const card = document.createElement("article");
+        card.className = "skill-card";
+        card.innerHTML = `
+          <div class="skill-top">
+            <span class="skill-name">${s.url ? `<a href="${s.url}" style="color:inherit">${s.name}</a>` : s.name}</span>
+            <span class="skill-cat">${s.cat}</span>
+          </div>
+          <p class="skill-desc">${s.desc}</p>
+          <div class="skill-tags">${s.tags.map(t => `<span class="skill-tag">${t}</span>`).join("")}</div>
+          <button type="button" style="margin-top:auto;">Copy tên skill</button>`;
+        card.querySelector("button").onclick = () => copyText(s.name, "skill " + s.name);
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderStyles() {
+      const renderSwatches = (elId, items) => {
+        const wrap = document.getElementById(elId);
+        wrap.innerHTML = "";
+        items.forEach(s => {
+          const card = document.createElement("div");
+          card.className = "swatch-card";
+          card.title = "Bấm để copy mã màu";
+          card.innerHTML = `<div class="swatch-color" style="background:${s.val}"></div>
+            <div class="swatch-meta"><div class="swatch-name">${s.name}</div><span class="swatch-code">${s.token}: ${s.val}</span></div>`;
+          card.onclick = () => copyText(s.token.startsWith("--") ? `${s.token}: ${s.val};` : s.val, s.name);
+          wrap.appendChild(card);
+        });
+      };
+      renderSwatches("theme-swatches", THEME_SWATCHES);
+      renderSwatches("svg-swatches", SVG_SWATCHES);
+      renderSwatches("video-studio-swatches", VIDEO_STUDIO_SWATCHES);
+
+      const tg = document.getElementById("typo-grid");
+      tg.innerHTML = "";
+      TYPO_TOKENS.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "typo-card";
+        card.innerHTML = `<div class="id">${t.token}</div><div class="typo-sample" style="font-family:${t.family}">${t.sample}</div><div class="meta-en">${t.label}</div>`;
+        tg.appendChild(card);
+      });
+
+      const bg = document.getElementById("boxes-grid");
+      bg.innerHTML = "";
+      BOX_DEFINES.forEach(b => {
+        const card = document.createElement("div");
+        card.className = "box-card";
+        const isAcad = b.cls.startsWith("textbook-");
+        const md = isAcad
+          ? `<div class="${b.cls}" markdown="1">\n**${b.title}**\n\n${b.text}\n</div>`
+          : `<div class="content-box ${b.cls}" markdown="1">\n**${b.title}**\n\n${b.text}\n</div>`;
+        card.innerHTML = `
+          <div class="box-sample ${b.proof ? "is-proof" : ""}" style="background:${b.bg};border-left-color:${b.border};">
+            <strong style="color:${isAcad ? b.border : "#1e293b"}">${b.title}</strong>${b.text}
+          </div>
+          <div class="box-foot"><code>.${b.cls}</code><button type="button">Copy MD</button></div>`;
+        card.querySelector("button").onclick = () => copyText(md, "." + b.cls);
+        bg.appendChild(card);
+      });
+    }
+
+    function render() {
+      const q = qEl.value.trim().toLowerCase();
+      const matched = ALL_ITEMS.filter(it =>
+        (activeCat === "all" || it.category === activeCat) &&
+        (!q || it.id.toLowerCase().includes(q) || it.vi.toLowerCase().includes(q) || it.en.toLowerCase().includes(q) || it.category.toLowerCase().includes(q))
+      );
+      const matchedByCat = {};
+      ALL_ITEMS.forEach(it => {
+        if (!q || it.id.toLowerCase().includes(q) || it.vi.toLowerCase().includes(q) || it.en.toLowerCase().includes(q) || it.category.toLowerCase().includes(q)) {
+          (matchedByCat[it.category] = matchedByCat[it.category] || []).push(it);
+        }
+      });
+
+      document.getElementById("count").textContent = `${matched.length} / ${ALL_ITEMS.length} blocks`;
+      renderJumpBar(matchedByCat);
+      renderSkills();
+      root.innerHTML = "";
+
+      if (matched.length === 0) {
+        root.innerHTML = `<div class="empty-state">Không tìm thấy block nào khớp với "<strong>${q.replace(/[<>&]/g, "")}</strong>".</div>`;
+        return;
+      }
+
+      if (viewMode === "flat") {
+        const grid = document.createElement("div");
+        grid.className = "grid";
+        matched.forEach(it => grid.appendChild(makeCard(it)));
+        root.appendChild(grid);
+        return;
+      }
+
+      GROUPS.forEach(g => {
+        const items = matched.filter(it => it.category === g.id);
+        if (!items.length) return;
+        const sec = document.createElement("section");
+        sec.className = "group-section";
+        sec.id = "grp-" + g.id;
+        sec.innerHTML = `
+          <div class="group-head">
+            <div class="group-title-wrap">
+              <span class="group-icon" aria-hidden="true">${g.icon}</span>
+              <h2>${g.vi}</h2>
+              <span class="group-key">${g.id}</span>
+            </div>
+            <span class="group-badge">${items.length} asset${items.length > 1 ? "s" : ""}</span>
+            <p class="group-desc">${g.desc}</p>
+          </div>
+          <div class="grid"></div>`;
+        const grid = sec.querySelector(".grid");
+        items.forEach(it => grid.appendChild(makeCard(it)));
+        root.appendChild(sec);
+      });
+    }
+
+    btnView.onclick = () => {
+      viewMode = viewMode === "grouped" ? "flat" : "grouped";
+      btnView.textContent = viewMode === "grouped" ? "☰ Xem theo nhóm" : "⊞ Lưới phẳng";
+      render();
+    };
+    qEl.oninput = render;
+    document.getElementById("btn-theme").onclick = function () {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) { document.documentElement.removeAttribute("data-theme"); this.textContent = "☾ Tối"; }
+      else { document.documentElement.setAttribute("data-theme", "dark"); this.textContent = "☀ Sáng"; }
+    };
+    renderStyles();
+    render();
+  </script>
+</body>
+</html>

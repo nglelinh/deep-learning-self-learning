@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 180" width="80" height="180" role="img" aria-label="I/O Backplane Ports">
+<rect x="12" y="10" width="56" height="160" rx="10" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="24" y="24" width="32" height="16" rx="3" fill="#2563EB" opacity="0.85"/>
+      <rect x="24" y="48" width="32" height="16" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+      <rect x="24" y="72" width="32" height="16" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+      <rect x="24" y="96" width="32" height="20" rx="3" fill="#10B981" opacity="0.85"/>
+      <circle cx="32" cy="136" r="6" fill="#34D399"/><circle cx="48" cy="136" r="6" fill="#E11D48"/>
+      <circle cx="40" cy="154" r="6" fill="#93C5FD"/>
+</svg>

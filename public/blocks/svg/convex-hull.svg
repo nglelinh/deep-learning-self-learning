@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Convex Hull &amp; Set">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <polygon points="44,36 112,28 130,78 96,112 32,94" fill="rgba(16,185,129,0.16)" stroke="#10B981" stroke-width="2.4"/>
+      <line x1="56" y1="60" x2="104" y2="86" stroke="#2563EB" stroke-width="2.4"/>
+      <circle cx="56" cy="60" r="4.5" fill="#2563EB"/><circle cx="104" cy="86" r="4.5" fill="#2563EB"/>
+      <circle cx="44" cy="36" r="4" fill="#0F5132"/><circle cx="112" cy="28" r="4" fill="#0F5132"/><circle cx="130" cy="78" r="4" fill="#0F5132"/>
+</svg>

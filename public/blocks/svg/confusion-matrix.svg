@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Confusion Matrix (TP/FP)">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="26" y="24" width="50" height="42" rx="6" fill="#10B981"/><text x="51" y="49" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">TP</text>
+      <rect x="84" y="24" width="50" height="42" rx="6" fill="#FDA4AF"/><text x="109" y="49" text-anchor="middle" fill="#E11D48" font-size="12" font-weight="800">FP</text>
+      <rect x="26" y="74" width="50" height="42" rx="6" fill="#FDE68A"/><text x="51" y="99" text-anchor="middle" fill="#D97706" font-size="12" font-weight="800">FN</text>
+      <rect x="84" y="74" width="50" height="42" rx="6" fill="#2563EB"/><text x="109" y="99" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">TN</text>
+</svg>

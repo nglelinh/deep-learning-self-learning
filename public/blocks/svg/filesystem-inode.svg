@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="Filesystem &amp; Inode">
+<rect x="10" y="10" width="150" height="120" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+      <rect x="22" y="24" width="54" height="72" rx="7" fill="#0F172A" stroke="#D97706" stroke-width="1.6"/>
+      <text x="49" y="42" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="800" font-family="ui-monospace,monospace">INODE</text>
+      <line x1="28" y1="52" x2="70" y2="52" stroke="#475569" stroke-width="1.2"/>
+      <text x="49" y="66" text-anchor="middle" fill="#94A3B8" font-size="8.5">meta · ptr0</text>
+      <text x="49" y="82" text-anchor="middle" fill="#94A3B8" font-size="8.5">ptr1 · ind</text>
+      <rect x="102" y="24" width="44" height="20" rx="4" fill="#10B981"/><text x="124" y="38" text-anchor="middle" fill="#0F172A" font-size="9" font-weight="800">BLK 0</text>
+      <rect x="102" y="50" width="44" height="20" rx="4" fill="#10B981"/><text x="124" y="64" text-anchor="middle" fill="#0F172A" font-size="9" font-weight="800">BLK 1</text>
+      <rect x="102" y="76" width="44" height="20" rx="4" fill="#2563EB"/><text x="124" y="90" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800">BLK 2</text>
+      <path d="M 76 62 L 100 34 M 76 68 L 100 60 M 76 80 L 100 86" stroke="#34D399" stroke-width="1.6"/>
+      <text x="85" y="118" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">ext4 · POSIX</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Convex Optimization">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <ellipse cx="80" cy="70" rx="50" ry="32" fill="none" stroke="#CBD5E1" stroke-width="1.6"/>
+      <ellipse cx="80" cy="70" rx="32" ry="20" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+      <ellipse cx="80" cy="70" rx="14" ry="9" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="1.8"/>
+      <path d="M 122 44 L 100 56 L 86 66 L 80 70" fill="none" stroke="#E11D48" stroke-width="2.6"/>
+      <circle cx="122" cy="44" r="4.5" fill="#E11D48"/><circle cx="80" cy="70" r="5" fill="#10B981"/>
+</svg>

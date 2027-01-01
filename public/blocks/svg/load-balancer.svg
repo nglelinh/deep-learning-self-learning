@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Load Balancer">
+<rect x="14" y="14" width="132" height="92" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.2"/>
+      <circle cx="42" cy="60" r="10" fill="#D97706"/>
+      <circle cx="118" cy="36" r="8" fill="#10B981"/>
+      <circle cx="118" cy="60" r="8" fill="#10B981"/>
+      <circle cx="118" cy="84" r="8" fill="#10B981"/>
+      <line x1="52" y1="60" x2="108" y2="36" stroke="#FDE68A" stroke-width="2"/>
+      <line x1="52" y1="60" x2="108" y2="60" stroke="#FDE68A" stroke-width="2"/>
+      <line x1="52" y1="60" x2="108" y2="84" stroke="#FDE68A" stroke-width="2"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="220" height="90" role="img" aria-label="Keyboard">
+<rect x="10" y="12" width="200" height="66" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.2"/>
+      <rect x="24" y="24" width="172" height="10" rx="3" fill="#CBD5E1"/>
+      <rect x="24" y="40" width="172" height="10" rx="3" fill="#CBD5E1"/>
+      <rect x="46" y="56" width="128" height="10" rx="3" fill="#CBD5E1"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" width="200" height="110" role="img" aria-label="Power Supply Unit (PSU)">
+<rect x="12" y="14" width="176" height="82" rx="12" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      
+    <circle cx="54" cy="55" r="24" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="54" cy="55" r="18.2" fill="#0F172A" opacity="0.35"/>
+    <g fill="#475569" transform="translate(54,55)">
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="4.8" fill="#CBD5E1"/>
+    </g>
+      <text x="132" y="48" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" font-family="system-ui,sans-serif">PSU</text>
+      <text x="132" y="68" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="600" font-family="ui-monospace,monospace">12V · 5V · 3.3V</text>
+</svg>

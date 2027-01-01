@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="Fourier Transform">
+<rect x="10" y="10" width="150" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 52 Q 36 22 50 52 T 78 52 T 106 52 T 134 52" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+      <line x1="22" y1="108" x2="148" y2="108" stroke="#64748B" stroke-width="1.5"/>
+      <rect x="38" y="84" width="12" height="24" rx="2" fill="#10B981"/>
+      <rect x="64" y="72" width="12" height="36" rx="2" fill="#7C3AED"/>
+      <rect x="90" y="90" width="12" height="18" rx="2" fill="#D97706"/>
+      <rect x="116" y="96" width="12" height="12" rx="2" fill="#E11D48"/>
+</svg>

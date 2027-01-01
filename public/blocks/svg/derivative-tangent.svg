@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Derivative &amp; Tangent Line">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="22" y1="114" x2="140" y2="114" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="26" y1="118" x2="26" y2="20" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M 30 104 Q 82 100 134 28" fill="none" stroke="#1E293B" stroke-width="3"/>
+      <line x1="44" y1="108" x2="128" y2="42" stroke="#10B981" stroke-width="2.5"/>
+      <circle cx="86" cy="75" r="5.5" fill="#E11D48"/>
+      <text x="58" y="42" fill="#0F5132" font-size="12" font-weight="700" font-family="ui-monospace,monospace">f'(x₀)</text>
+</svg>

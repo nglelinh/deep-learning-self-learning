@@ -11,6 +11,9 @@
 
   <nav class="sidebar-nav">
     <a class="sidebar-nav-item{% if page.title == 'Home' %} active{% endif %}" href="{{ '/' | absolute_url }}">{% t home %}</a>
+    <a class="sidebar-nav-item{% if page.url contains '/explore/' %} active{% endif %}" href="{{ '/explore/' | relative_url }}{% if current_lang == 'en' %}?lang=en{% endif %}">
+      <span class="sidebar-nav-label">{% if current_lang == 'en' %}Interactive Explorer{% else %}Khám phá tương tác{% endif %}</span>
+    </a>
 
     {% comment %}
       Chapters with collapsible lesson submenus.

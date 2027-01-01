@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 130" width="170" height="130" role="img" aria-label="Markov Chain Transitions">
+<rect x="10" y="10" width="150" height="110" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <circle cx="44" cy="66" r="16" fill="#2563EB"/><text x="44" y="70" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">S1</text>
+      <circle cx="126" cy="66" r="16" fill="#10B981"/><text x="126" y="70" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">S2</text>
+      <path d="M 60 56 Q 85 34 110 56" fill="none" stroke="#0F172A" stroke-width="2.2"/>
+      <path d="M 110 76 Q 85 98 60 76" fill="none" stroke="#D97706" stroke-width="2.2"/>
+      <text x="85" y="42" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700">0.7</text>
+      <text x="85" y="100" text-anchor="middle" fill="#D97706" font-size="9.5" font-weight="700">0.3</text>
+</svg>

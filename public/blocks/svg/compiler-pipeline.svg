@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120" role="img" aria-label="Compiler Pipeline (C to ELF)">
+<rect x="8" y="10" width="184" height="100" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="18" y="34" width="36" height="36" rx="6" fill="#2563EB"/><text x="36" y="56" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">.c</text>
+      <rect x="62" y="34" width="36" height="36" rx="6" fill="#7C3AED"/><text x="80" y="56" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">.s</text>
+      <rect x="106" y="34" width="36" height="36" rx="6" fill="#D97706"/><text x="124" y="56" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">.o</text>
+      <rect x="150" y="34" width="34" height="36" rx="6" fill="#10B981"/><text x="167" y="56" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">ELF</text>
+      <text x="100" y="94" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">CPP → CC → AS → LD</text>
+</svg>

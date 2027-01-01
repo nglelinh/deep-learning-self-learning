@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="Bayesian Inference Update">
+<rect x="10" y="10" width="150" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 104 Q 56 46 92 104" fill="rgba(148,163,184,0.22)" stroke="#64748B" stroke-width="2"/>
+      <path d="M 68 104 Q 108 26 148 104" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="2.6"/>
+      <path d="M 58 64 L 96 54" stroke="#2563EB" stroke-width="2.2"/>
+      <text x="85" y="119" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">PRIOR → POSTERIOR</text>
+</svg>

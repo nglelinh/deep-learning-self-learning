@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120" width="90" height="120" role="img" aria-label="Microphone">
+<rect x="14" y="12" width="62" height="96" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="33" y="24" width="24" height="38" rx="12" fill="#64748B"/>
+      <path d="M 27 52 A 18 18 0 0 0 63 52" fill="none" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="45" y1="70" x2="45" y2="88" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="31" y1="88" x2="59" y2="88" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+</svg>

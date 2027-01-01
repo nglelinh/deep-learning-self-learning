@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130" role="img" aria-label="Box Plot &amp; Quartiles">
+<rect x="10" y="12" width="140" height="106" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="26" y1="65" x2="134" y2="65" stroke="#64748B" stroke-width="2"/>
+      <line x1="26" y1="50" x2="26" y2="80" stroke="#475569" stroke-width="2.4"/>
+      <line x1="134" y1="50" x2="134" y2="80" stroke="#475569" stroke-width="2.4"/>
+      <rect x="52" y="42" width="56" height="46" rx="6" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="2.4"/>
+      <line x1="76" y1="42" x2="76" y2="88" stroke="#E11D48" stroke-width="3"/>
+      <text x="80" y="106" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">Q1 · MED · Q3</text>
+</svg>

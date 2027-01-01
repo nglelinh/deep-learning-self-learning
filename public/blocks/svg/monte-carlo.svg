@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Monte Carlo Sampling">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="34" y="24" width="92" height="92" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+      <path d="M 34 24 A 92 92 0 0 1 126 116 L 34 116 Z" fill="rgba(16,185,129,0.16)" stroke="#10B981" stroke-width="2"/>
+      <circle cx="52" cy="96" r="3.5" fill="#10B981"/><circle cx="72" cy="78" r="3.5" fill="#10B981"/><circle cx="94" cy="94" r="3.5" fill="#10B981"/><circle cx="58" cy="54" r="3.5" fill="#10B981"/>
+      <circle cx="106" cy="40" r="3.5" fill="#E11D48"/><circle cx="116" cy="64" r="3.5" fill="#E11D48"/>
+</svg>

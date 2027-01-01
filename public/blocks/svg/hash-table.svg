@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130" role="img" aria-label="Hash Table">
+<rect x="12" y="12" width="136" height="106" rx="12" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="24" y="24" width="38" height="22" rx="5" fill="#D97706"/><text x="43" y="39" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="ui-monospace,monospace">h(k)</text>
+      <line x1="62" y1="35" x2="80" y2="55" stroke="#FDE68A" stroke-width="2"/>
+      <rect x="82" y="22" width="54" height="18" rx="4" fill="#334155"/>
+      <rect x="82" y="46" width="54" height="18" rx="4" fill="#10B981"/>
+      <rect x="82" y="70" width="54" height="18" rx="4" fill="#334155"/>
+      <rect x="82" y="94" width="54" height="14" rx="4" fill="#334155"/>
+      <text x="109" y="59" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">bucket[i]</text>
+</svg>

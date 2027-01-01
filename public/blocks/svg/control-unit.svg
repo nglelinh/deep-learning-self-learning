@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Control Unit (CU)">
+<rect x="12" y="14" width="136" height="92" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.5"/>
+      <text x="80" y="44" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" font-family="system-ui,sans-serif">CONTROL UNIT</text>
+      <rect x="26" y="56" width="32" height="16" rx="4" fill="#334155"/><text x="42" y="68" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="ui-monospace,monospace">IF</text>
+      <rect x="64" y="56" width="32" height="16" rx="4" fill="#334155"/><text x="80" y="68" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="ui-monospace,monospace">ID</text>
+      <rect x="102" y="56" width="32" height="16" rx="4" fill="#334155"/><text x="118" y="68" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="ui-monospace,monospace">EX</text>
+      <text x="80" y="92" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="ui-monospace,monospace">FSM · Decode · Clock</text>
+</svg>

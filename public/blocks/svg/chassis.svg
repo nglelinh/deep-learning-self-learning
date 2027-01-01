@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240" role="img" aria-label="PC Tower Chassis">
+<rect x="14" y="12" width="172" height="216" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+      <rect x="26" y="28" width="114" height="128" rx="10" fill="#0F5132" stroke="#0A3D2E" stroke-width="2"/>
+      <rect x="150" y="32" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+      <circle cx="162" cy="44" r="5" fill="none" stroke="#10B981" stroke-width="1.8"/>
+      <rect x="26" y="170" width="70" height="42" rx="8" fill="#1E293B"/>
+      <rect x="104" y="170" width="70" height="42" rx="8" fill="#1E293B"/>
+      <text x="61" y="195" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">PSU</text>
+      <text x="139" y="195" text-anchor="middle" fill="#34D399" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">SSD</text>
+</svg>

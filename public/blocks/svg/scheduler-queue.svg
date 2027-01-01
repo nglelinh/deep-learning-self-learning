@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" width="180" height="130" role="img" aria-label="CPU Scheduler States">
+<rect x="8" y="10" width="164" height="110" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="18" y="34" width="44" height="28" rx="6" fill="#2563EB"/><text x="40" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">READY</text>
+      <rect x="74" y="34" width="46" height="28" rx="6" fill="#10B981"/><text x="97" y="52" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">RUN</text>
+      <rect x="128" y="34" width="36" height="28" rx="6" fill="#E11D48"/><text x="146" y="52" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800">WAIT</text>
+      <path d="M 62 48 L 74 48 M 120 48 L 128 48" stroke="#0F172A" stroke-width="2"/>
+      <path d="M 146 62 C 146 92, 40 92, 40 62" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="90" y="106" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">ROUND ROBIN / CFS</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Complex Plane (Euler)">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="24" y1="74" x2="136" y2="74" stroke="#64748B" stroke-width="1.4"/>
+      <line x1="80" y1="22" x2="80" y2="122" stroke="#64748B" stroke-width="1.4"/>
+      <circle cx="80" cy="74" r="36" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <line x1="80" y1="74" x2="106" y2="48" stroke="#10B981" stroke-width="2.8"/>
+      <circle cx="106" cy="48" r="5" fill="#E11D48"/>
+      <text x="116" y="42" fill="#0F172A" font-size="10" font-weight="800">e^(iθ)</text>
+</svg>
