@@ -58,6 +58,14 @@ Understanding object detection deeply requires grasping several technical innova
 
 A 20-minute Vietnamese walkthrough (source: [AI VIET NAM](https://www.facebook.com/reel/1184208621020589)) covering YOLOv1 step by step: the $7 \times 7$ grid predicting two bounding boxes and 20 class probabilities per cell, the two fully connected layers ($7 \times 7 \times 1024 \to 4096$), the 63.4% mAP benchmark on VOC 2007 at 45 FPS, and sample VOC 2012 training visualizations.
 
+### Supplementary Video: YOLOv8 — Architecture Overview (Backbone, Neck, Head & NMS, Vietnamese)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:680px;height:auto;aspect-ratio:1280/682;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/yolov8-object-detection-vi.mp4"></video>
+</div>
+
+A 10-minute 19-second Vietnamese walkthrough (source: [Machine Learning Thực Chiến](https://www.facebook.com/reel/1881761019088371)) covering **YOLOv8** end to end: bounding-box representation, multi-scale feature maps ($80 \times 80$, $40 \times 40$, $20 \times 20$), duplicate filtering with **NMS (Non-Maximum Suppression)**, and the full **Backbone (Conv, C2f, SPPF) → Neck → Head** pipeline.
+
 
 ### Short Video: Object Detection, IoU, YOLO Anchors & 3D Isometric NMS
 

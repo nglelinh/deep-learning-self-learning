@@ -65,6 +65,14 @@ Video dài 54 giây (có thuyết minh tiếng Việt): trực quan hóa bài to
 
 Video dài khoảng 20 phút (tiếng Việt, nguồn: [AI VIET NAM](https://www.facebook.com/reel/1184208621020589)): trình bày chi tiết lý thuyết và trực quan hóa kiến trúc YOLOv1 — từ lưới ô $7 \times 7$, cách mỗi ô dự đoán hai bounding box và 20 xác suất lớp, hai lớp fully connected ($7 \times 7 \times 1024 \to 4096$), đến kết quả 63,4% mAP trên VOC 2007 ở tốc độ 45 FPS và minh họa huấn luyện trên VOC 2012.
 
+### Video bổ sung: YOLOv8 — Toàn bộ Thuật toán Phát hiện Đối tượng (Backbone, Neck, Head & NMS)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:680px;height:auto;aspect-ratio:1280/682;border-radius:8px;background:#060b18;" src="{{ site.baseurl }}/public/videos/reels/yolov8-object-detection-vi.mp4"></video>
+</div>
+
+Video dài khoảng 10 phút 19 giây (thuyết minh tiếng Việt, nguồn: [Machine Learning Thực Chiến](https://www.facebook.com/reel/1881761019088371)): giải thích toàn cảnh kiến trúc **YOLOv8** — biểu diễn bounding box, ba bản đồ đặc trưng đa tỷ lệ ($80 \times 80$, $40 \times 40$, $20 \times 20$), vai trò của thuật toán lọc khung trùng lặp **NMS (Non-Maximum Suppression)**, và cách phối hợp giữa **Backbone (Conv, C2f, SPPF)**, **Neck** và **Head**.
+
 Phát hiện đối tượng cần mô tả chặt chẽ đầu ra cần dự đoán và thước đo đánh giá. Mỗi đối tượng được biểu diễn bằng bộ $$(\text{class}, x, y, w, h)$$, gồm nhãn lớp và hộp bao (tọa độ tâm $$x, y$$ cùng chiều rộng $$w$$ và chiều cao $$h$$). Với ảnh có $$N$$ đối tượng, nhãn thực tế (*ground truth*) là tập hợp $$\{(\text{class}_i, x_i, y_i, w_i, h_i)\}_{i=1}^N$$. Bộ phát hiện phải dự đoán tập hợp này trong điều kiện số lượng $$N$$ thay đổi tùy theo từng ảnh.
 
 ### Giao trên Hợp (Intersection over Union, IoU)
