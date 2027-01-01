@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Riemann Integral">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="30" y="88" width="20" height="24" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="50" y="76" width="20" height="36" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="70" y="60" width="20" height="52" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="90" y="44" width="20" height="68" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="110" y="32" width="20" height="80" fill="rgba(16,185,129,0.4)" stroke="#10B981" stroke-width="1.6"/>
+      <path d="M 24 94 Q 80 76 134 26" fill="none" stroke="#1E293B" stroke-width="2.8"/>
+      <text x="34" y="42" fill="#D97706" font-size="13" font-weight="800" font-family="ui-monospace,monospace">∫ f dx</text>
+</svg>

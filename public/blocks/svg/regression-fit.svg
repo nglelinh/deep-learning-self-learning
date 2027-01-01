@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Linear Regression Fit">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="26" y1="108" x2="136" y2="108" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="26" y1="108" x2="26" y2="24" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="32" y1="98" x2="132" y2="34" stroke="#10B981" stroke-width="2.8"/>
+      <circle cx="44" cy="84" r="4" fill="#2563EB"/><circle cx="64" cy="82" r="4" fill="#2563EB"/>
+      <circle cx="86" cy="58" r="4" fill="#2563EB"/><circle cx="108" cy="54" r="4" fill="#2563EB"/><circle cx="122" cy="36" r="4" fill="#2563EB"/>
+</svg>

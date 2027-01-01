@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="PDE Heat / Wave Diffusion">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 104 Q 80 18 138 104" fill="none" stroke="#E11D48" stroke-width="2.5"/>
+      <path d="M 22 104 Q 80 50 138 104" fill="none" stroke="#D97706" stroke-width="2.3"/>
+      <path d="M 22 104 Q 80 78 138 104" fill="none" stroke="#2563EB" stroke-width="2.3"/>
+      <text x="80" y="119" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">u_t = α u_xx</text>
+</svg>

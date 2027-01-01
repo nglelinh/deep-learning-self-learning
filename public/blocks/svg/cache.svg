@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130" role="img" aria-label="Cache Hierarchy (L1/L2/L3)">
+<rect x="12" y="12" width="136" height="106" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.2"/>
+      <rect x="26" y="24" width="108" height="22" rx="5" fill="#10B981" opacity="0.9"/>
+      <rect x="26" y="54" width="108" height="22" rx="5" fill="#2563EB" opacity="0.85"/>
+      <rect x="26" y="84" width="108" height="22" rx="5" fill="#7C3AED" opacity="0.8"/>
+      <text x="80" y="39" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L1 · 64 KB · 4cy</text>
+      <text x="80" y="69" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L2 · 1 MB · 12cy</text>
+      <text x="80" y="99" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L3 · 32 MB · 40cy</text>
+</svg>

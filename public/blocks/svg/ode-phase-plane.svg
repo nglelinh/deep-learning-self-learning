@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="ODE Phase Plane">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="24" y1="70" x2="136" y2="70" stroke="#CBD5E1" stroke-width="1.4"/>
+      <line x1="80" y1="22" x2="80" y2="118" stroke="#CBD5E1" stroke-width="1.4"/>
+      <path d="M 118 70 C 118 42, 46 36, 46 70 C 46 96, 102 98, 102 70 C 102 54, 66 54, 66 70 C 66 78, 86 78, 84 70" fill="none" stroke="#10B981" stroke-width="2.4"/>
+      <circle cx="80" cy="70" r="4.5" fill="#E11D48"/>
+</svg>

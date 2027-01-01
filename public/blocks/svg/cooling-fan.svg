@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Cooling Fan Module">
+<rect x="12" y="12" width="96" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="24" cy="24" r="3" fill="#94A3B8"/><circle cx="96" cy="24" r="3" fill="#94A3B8"/>
+      <circle cx="24" cy="96" r="3" fill="#94A3B8"/><circle cx="96" cy="96" r="3" fill="#94A3B8"/>
+      
+    <circle cx="60" cy="60" r="34" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="60" cy="60" r="25.8" fill="#0F172A" opacity="0.35"/>
+    <g fill="#64748B" transform="translate(60,60)">
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="6.8" fill="#CBD5E1"/>
+    </g>
+</svg>

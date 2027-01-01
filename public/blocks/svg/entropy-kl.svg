@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="Entropy &amp; KL Divergence">
+<rect x="10" y="10" width="150" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 102 Q 66 24 110 102" fill="rgba(37,99,235,0.18)" stroke="#2563EB" stroke-width="2.4"/>
+      <path d="M 58 102 Q 102 32 146 102" fill="rgba(225,29,72,0.16)" stroke="#E11D48" stroke-width="2.4"/>
+      <text x="85" y="119" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800" font-family="ui-monospace,monospace">D_KL(P ∥ Q)</text>
+</svg>

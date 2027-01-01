@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Binary Heap / Priority Queue">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="80" y1="36" x2="48" y2="74" stroke="#64748B" stroke-width="2"/>
+      <line x1="80" y1="36" x2="112" y2="74" stroke="#64748B" stroke-width="2"/>
+      <line x1="48" y1="74" x2="32" y2="108" stroke="#64748B" stroke-width="1.8"/>
+      <line x1="48" y1="74" x2="64" y2="108" stroke="#64748B" stroke-width="1.8"/>
+      <circle cx="80" cy="36" r="14" fill="#E11D48"/><text x="80" y="40" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">99</text>
+      <circle cx="48" cy="74" r="12" fill="#D97706"/><text x="48" y="78" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">72</text>
+      <circle cx="112" cy="74" r="12" fill="#D97706"/><text x="112" y="78" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">64</text>
+      <circle cx="32" cy="108" r="10" fill="#10B981"/><circle cx="64" cy="108" r="10" fill="#10B981"/>
+</svg>

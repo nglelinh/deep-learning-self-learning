@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 150" width="140" height="150" role="img" aria-label="Database Cylinder">
+<path d="M 24 38 V 114 A 46 16 0 0 0 116 114 V 38" fill="#1E293B" stroke="#2563EB" stroke-width="2.4"/>
+      <ellipse cx="70" cy="38" rx="46" ry="16" fill="#334155" stroke="#2563EB" stroke-width="2.4"/>
+      <path d="M 24 64 A 46 14 0 0 0 116 64" fill="none" stroke="#93C5FD" stroke-width="1.8" opacity="0.75"/>
+      <path d="M 24 90 A 46 14 0 0 0 116 90" fill="none" stroke="#93C5FD" stroke-width="1.8" opacity="0.75"/>
+      <text x="70" y="114" text-anchor="middle" fill="#34D399" font-size="11" font-weight="700" font-family="ui-monospace,monospace">SQL · KV</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="DMA Controller">
+<rect x="10" y="10" width="150" height="120" rx="14" fill="#1E293B" stroke="#2563EB" stroke-width="2.2"/>
+      <rect x="22" y="24" width="42" height="30" rx="6" fill="#334155" stroke="#94A3B8" stroke-width="1.4"/>
+      <text x="43" y="43" text-anchor="middle" fill="#F8FAFC" font-size="10" font-weight="700">I/O</text>
+      <rect x="106" y="24" width="42" height="30" rx="6" fill="#10B981"/>
+      <text x="127" y="43" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800">RAM</text>
+      <rect x="44" y="76" width="82" height="34" rx="7" fill="#2563EB"/>
+      <text x="85" y="97" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="ui-monospace,monospace">DMA ENG</text>
+      <path d="M 43 54 L 43 93 M 127 54 L 127 93" stroke="#D97706" stroke-width="2.4" stroke-dasharray="4 3"/>
+</svg>

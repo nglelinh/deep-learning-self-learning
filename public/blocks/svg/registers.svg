@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Register File">
+<rect x="14" y="12" width="132" height="96" rx="12" fill="#1E293B" stroke="#2563EB" stroke-width="2.2"/>
+      <rect x="26" y="24" width="108" height="16" rx="4" fill="#334155" stroke="#93C5FD" stroke-width="1"/>
+      <rect x="26" y="46" width="108" height="16" rx="4" fill="#334155" stroke="#93C5FD" stroke-width="1"/>
+      <rect x="26" y="68" width="108" height="16" rx="4" fill="#334155" stroke="#10B981" stroke-width="1.2"/>
+      <text x="34" y="36" fill="#F8FAFC" font-size="10" font-family="ui-monospace,monospace">R0  0x004F1A</text>
+      <text x="34" y="58" fill="#F8FAFC" font-size="10" font-family="ui-monospace,monospace">R1  0x7FFF08</text>
+      <text x="34" y="80" fill="#34D399" font-size="10" font-family="ui-monospace,monospace">PC  0x001024</text>
+      <text x="80" y="100" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">~1 cycle · SRAM</text>
+</svg>

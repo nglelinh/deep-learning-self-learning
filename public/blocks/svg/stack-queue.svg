@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130" role="img" aria-label="Stack &amp; Queue">
+<rect x="12" y="12" width="136" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 28 28 V 104 H 72 V 28" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+      <rect x="34" y="84" width="32" height="14" rx="3" fill="#2563EB"/>
+      <rect x="34" y="66" width="32" height="14" rx="3" fill="#10B981"/>
+      <rect x="34" y="48" width="32" height="14" rx="3" fill="#D97706"/>
+      <line x1="88" y1="46" x2="136" y2="46" stroke="#1E293B" stroke-width="2.2"/>
+      <line x1="88" y1="82" x2="136" y2="82" stroke="#1E293B" stroke-width="2.2"/>
+      <rect x="92" y="52" width="12" height="24" rx="3" fill="#2563EB"/>
+      <rect x="108" y="52" width="12" height="24" rx="3" fill="#10B981"/>
+      <rect x="124" y="52" width="12" height="24" rx="3" fill="#7C3AED"/>
+</svg>

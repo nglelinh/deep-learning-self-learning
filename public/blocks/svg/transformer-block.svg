@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 150" width="170" height="150" role="img" aria-label="Transformer Block">
+<rect x="10" y="10" width="150" height="130" rx="14" fill="#1E293B" stroke="#7C3AED" stroke-width="2.2"/>
+      <rect x="26" y="24" width="118" height="26" rx="6" fill="#10B981"/><text x="85" y="41" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">FFN + Add&amp;Norm</text>
+      <rect x="26" y="62" width="118" height="28" rx="6" fill="#7C3AED"/><text x="85" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">Multi-Head Attn</text>
+      <rect x="26" y="102" width="118" height="22" rx="6" fill="#334155" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="85" y="117" text-anchor="middle" fill="#93C5FD" font-size="9.5" font-weight="700">LayerNorm + QKV</text>
+      <path d="M 18 112 C 12 86, 12 58, 24 38" fill="none" stroke="#D97706" stroke-width="2"/>
+</svg>

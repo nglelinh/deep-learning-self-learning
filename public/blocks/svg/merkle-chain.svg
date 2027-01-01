@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Merkle Tree / Hash Chain">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+      <rect x="52" y="22" width="56" height="22" rx="5" fill="#10B981"/><text x="80" y="37" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800">ROOT</text>
+      <rect x="24" y="60" width="44" height="20" rx="4" fill="#2563EB"/><text x="46" y="74" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">H01</text>
+      <rect x="92" y="60" width="44" height="20" rx="4" fill="#2563EB"/><text x="114" y="74" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">H23</text>
+      <rect x="20" y="96" width="26" height="18" rx="4" fill="#334155"/><rect x="50" y="96" width="26" height="18" rx="4" fill="#334155"/>
+      <rect x="84" y="96" width="26" height="18" rx="4" fill="#334155"/><rect x="114" y="96" width="26" height="18" rx="4" fill="#334155"/>
+      <path d="M 46 60 L 72 44 M 114 60 L 88 44 M 33 96 L 42 80 M 63 96 L 52 80 M 97 96 L 108 80 M 127 96 L 118 80" stroke="#34D399" stroke-width="1.5"/>
+</svg>

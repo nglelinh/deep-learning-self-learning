@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="Gaussian Process">
+<rect x="10" y="10" width="150" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 76 C 46 34, 74 92, 102 48 C 120 26, 136 52, 148 56 L 148 86 C 136 82, 120 66, 102 82 C 74 114, 46 72, 22 96 Z" fill="rgba(37,99,235,0.18)"/>
+      <path d="M 22 86 C 46 53, 74 103, 102 65 C 120 46, 136 67, 148 71" fill="none" stroke="#2563EB" stroke-width="2.6"/>
+      <circle cx="48" cy="64" r="4.5" fill="#E11D48"/><circle cx="102" cy="65" r="4.5" fill="#E11D48"/>
+</svg>

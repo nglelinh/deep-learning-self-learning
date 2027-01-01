@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Loss Landscape &amp; Saddle">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 44 C 44 106, 66 28, 86 64 C 102 96, 120 96, 138 38" fill="none" stroke="#2563EB" stroke-width="3"/>
+      <circle cx="48" cy="70" r="4.5" fill="#D97706"/><circle cx="114" cy="86" r="5.5" fill="#10B981"/>
+      <text x="80" y="116" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800" font-family="ui-monospace,monospace">LOCAL vs GLOBAL</text>
+</svg>

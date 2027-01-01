@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140" role="img" aria-label="MMU &amp; TLB Translation">
+<rect x="10" y="10" width="160" height="120" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="2.2"/>
+      <rect x="20" y="26" width="46" height="32" rx="6" fill="#2563EB"/><text x="43" y="46" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">VA</text>
+      <rect x="114" y="26" width="46" height="32" rx="6" fill="#10B981"/><text x="137" y="46" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">PA</text>
+      <path d="M 68 42 L 110 42" stroke="#D97706" stroke-width="2.4" stroke-dasharray="4 3"/>
+      <rect x="28" y="70" width="124" height="44" rx="8" fill="#0F172A" stroke="#D97706" stroke-width="1.6"/>
+      <text x="90" y="89" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800" font-family="ui-monospace,monospace">TLB CACHE</text>
+      <text x="90" y="105" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">VPN → PFN</text>
+</svg>

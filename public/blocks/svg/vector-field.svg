@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Vector Field (Div/Curl)">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <circle cx="80" cy="70" r="42" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M 52 46 L 74 36 M 106 46 L 114 68 M 106 94 L 84 104 M 52 94 L 44 72" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="80" cy="70" r="10" fill="rgba(225,29,72,0.18)" stroke="#E11D48" stroke-width="2"/>
+      <text x="80" y="74" text-anchor="middle" fill="#E11D48" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">∇×</text>
+</svg>

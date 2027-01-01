@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140" role="img" aria-label="SIMD Vector Unit">
+<rect x="10" y="10" width="160" height="120" rx="14" fill="#1E293B" stroke="#2563EB" stroke-width="2.2"/>
+      <rect x="24" y="22" width="132" height="22" rx="5" fill="#334155" stroke="#D97706" stroke-width="1.4"/>
+      <text x="90" y="37" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">1 INSTRUCTION (AVX)</text>
+      <rect x="24" y="56" width="28" height="46" rx="5" fill="#10B981"/><text x="38" y="83" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800">L0</text>
+      <rect x="58" y="56" width="28" height="46" rx="5" fill="#10B981"/><text x="72" y="83" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800">L1</text>
+      <rect x="92" y="56" width="28" height="46" rx="5" fill="#10B981"/><text x="106" y="83" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800">L2</text>
+      <rect x="126" y="56" width="28" height="46" rx="5" fill="#10B981"/><text x="140" y="83" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="800">L3</text>
+      <text x="90" y="119" text-anchor="middle" fill="#93C5FD" font-size="10" font-weight="700" font-family="ui-monospace,monospace">4× PARALLEL DATA</text>
+</svg>

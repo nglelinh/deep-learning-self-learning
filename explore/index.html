@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khám phá Deep Learning — Interactive Explorer</title>
+  <meta name="description" content="Đi từ Perceptron và lan truyền ngược qua CNN thị giác máy tính đến Transformer & tăng tốc trên Tensor Core GPU.">
+  <link rel="icon" type="image/svg+xml" href="../public/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="explore.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn btn-ghost" href="../" title="Quay lại trang chủ khóa học"><span id="ui-home">← Trang chủ</span></a>
+      <span class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="ui-brand">Khám phá Deep Learning</span>
+      </span>
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Đường dẫn cấp độ"></nav>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-overview" class="btn" type="button"><span id="ui-ov-btn">☰ Bản đồ tổng quan</span></button>
+      <button id="btn-up" class="btn btn-ghost" type="button" hidden><span id="ui-up-btn">↑ Lên một cấp</span></button>
+      <button id="btn-labs" class="btn btn-ghost" type="button" aria-haspopup="dialog" aria-controls="labs-dialog">↗ Interactive Labs</button>
+      <button id="btn-lang" class="btn btn-ghost" type="button" aria-label="Switch language">EN</button>
+      <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Đổi giao diện sáng hoặc tối">☾ Tối</button>
+    </div>
+  </header>
+
+  <nav id="chipbar" class="chipbar" aria-label="Chuyển nhanh thành phần"></nav>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Sơ đồ tương tác">
+      <div id="step-banner" class="step-banner" hidden>
+        <a id="step-badge" class="step-badge"></a>
+        <span id="step-text" class="step-text"></span>
+      </div>
+      <div class="stage-canvas-wrap">
+        <svg id="stage-svg" viewBox="0 0 960 620" role="img" aria-label="Sơ đồ khám phá tương tác"></svg>
+      </div>
+      <div id="stage-controls" class="stage-controls"></div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích chi tiết">
+      <article id="info-content" class="info-content"></article>
+    </aside>
+  </main>
+
+  <dialog id="overview-dialog" class="ov-dialog" aria-labelledby="ov-title">
+    <div class="ov-head">
+      <div>
+        <h2 id="ov-title">Bản đồ tổng quan</h2>
+        <p class="ov-sub">Bấm vào bất kỳ chủ đề nào để mở trực tiếp.</p>
+      </div>
+      <button id="ov-close" class="btn" type="button" aria-label="Đóng">✕ Đóng</button>
+    </div>
+    <div class="ov-search-wrap">
+      <input id="ov-search" type="search" placeholder="Tìm nhanh..." autocomplete="off">
+    </div>
+    <div id="ov-tree" class="ov-tree"></div>
+  </dialog>
+
+  <dialog id="labs-dialog" class="ov-dialog" aria-labelledby="labs-title">
+    <div class="ov-head">
+      <div>
+        <h2 id="labs-title">Phòng thí nghiệm tương tác</h2>
+        <p id="labs-sub" class="ov-sub">Các công cụ mô phỏng trực quan mã nguồn mở (mở tab mới).</p>
+      </div>
+      <button id="labs-close" class="btn" type="button" aria-label="Đóng">✕ Đóng</button>
+    </div>
+    <div class="ov-search-wrap">
+      <input id="labs-search" type="search" placeholder="Tìm nhanh mô phỏng..." autocomplete="off">
+    </div>
+    <div id="labs-tree" class="csvis-tree"></div>
+    <div class="csvis-foot">
+      <span id="labs-credit">Tổng hợp từ các nguồn mở MIT / Apache-2.0.</span>
+    </div>
+  </dialog>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="../public/blocks/blocks.js"></script>
+  <script src="explore-engine.js"></script>
+  <script src="data.js"></script>
+  <script src="scenes.js"></script>
+  <script src="labs.js"></script>
+</body>
+</html>

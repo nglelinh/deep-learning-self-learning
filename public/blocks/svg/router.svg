@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130" role="img" aria-label="Network Router (L3)">
+<rect x="14" y="34" width="132" height="68" rx="14" fill="#1E293B" stroke="#2563EB" stroke-width="2.4"/>
+      <line x1="42" y1="34" x2="34" y2="12" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="118" y1="34" x2="126" y2="12" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="34" cy="12" r="4" fill="#10B981"/><circle cx="126" cy="12" r="4" fill="#10B981"/>
+      <path d="M 48 68 L 112 68 M 80 48 L 80 88" stroke="#93C5FD" stroke-width="2.4"/>
+      <circle cx="80" cy="68" r="10" fill="#2563EB"/>
+</svg>
