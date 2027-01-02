@@ -53,7 +53,11 @@ module Jekyll
       current_url = page['url']
       other_url = nil
       
-      if current_url.start_with?("/contents/#{current_lang}/")
+      if current_url == "/" || current_url == "/index.html"
+        other_url = other_lang == 'en' ? "/en/" : "/"
+      elsif current_url == "/en/" || current_url == "/en/index.html"
+        other_url = other_lang == 'vi' ? "/" : "/en/"
+      elsif current_url.start_with?("/contents/#{current_lang}/")
         potential_url = current_url.gsub("/contents/#{current_lang}/", "/contents/#{other_lang}/")
         
         # Kiểm tra xem trang tương ứng có tồn tại không (tìm trong cả pages và posts)

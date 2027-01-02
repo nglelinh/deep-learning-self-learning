@@ -1,11 +1,13 @@
 ---
 layout: default
 title: Home
+lang: vi
 ---
 
-{% assign page_list = site.categories.home | sort: "order" %}
-{% for page in page_list %}
-    {% if page.order %}
-        <p>{{page.content}}</p>
+
+{% assign page_list = site.categories.home | where_exp: "item", "item.lang != 'en'" | sort: "order" %}
+{% for p in page_list %}
+    {% if p.order %}
+        {{ p.content }}
     {% endif %}
 {% endfor %}

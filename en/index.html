@@ -1,0 +1,14 @@
+---
+layout: default
+title: Home
+lang: en
+permalink: /en/
+---
+
+
+{% assign page_list = site.categories.home | where: "lang", "en" | sort: "order" %}
+{% for p in page_list %}
+    {% if p.order %}
+        {{ p.content }}
+    {% endif %}
+{% endfor %}
