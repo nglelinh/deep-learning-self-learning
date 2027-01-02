@@ -17,7 +17,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "neural-net", 66, 212, 104, 92, { label: "MLP", targetId: "mlp-backprop", go: go });
     K.block(svg, "optimization-valley", 188, 212, 104, 92, { label: "Loss Surface", targetId: "mlp-backprop", go: go });
     K.block(svg, "matrix-grid", 94, 344, 170, 108, { label: "Weights W", targetId: "mlp-backprop", go: go });
-    K.mathPill(svg, 179, 498, 224, "\u2202L/\u2202W = \u03b4 \u00b7 a\u1d40", { accent: "#10b981" });
+    K.mathPill(svg, 67, 498, 224, "\u2202L/\u2202W = \u03b4 \u00b7 a\u1d40", { accent: "#10b981" });
     const c2 = K.card(svg, 343, 102, 274, 466, {
       accent: "#2563eb",
       badge: L === "en" ? "PILLAR 2 \u00b7 VISION" : "TR\u1ee4 C\u1ed8T 2 \u00b7 TH\u1eca GI\u00c1C",
@@ -29,7 +29,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "cnn-conv", 367, 212, 104, 92, { label: "Conv Kernel", targetId: "cnn-vision", go: go });
     K.block(svg, "tensor-core", 489, 212, 104, 92, { label: "Feature Map", targetId: "cnn-vision", go: go });
     K.block(svg, "gpu", 395, 344, 170, 108, { label: "GPU Batch", targetId: "cnn-vision", go: go });
-    K.mathPill(svg, 480, 498, 224, "Weight sharing across H\u00d7W", { accent: "#2563eb" });
+    K.mathPill(svg, 368, 498, 224, "Weight sharing across H\u00d7W", { accent: "#2563eb" });
     const c3 = K.card(svg, 644, 102, 274, 466, {
       accent: "#7c3aed",
       badge: L === "en" ? "PILLAR 3 \u00b7 LLM" : "TR\u1ee4 C\u1ed8T 3 \u00b7 LLM",
@@ -41,7 +41,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "attention-matrix", 668, 212, 104, 92, { label: "Self-Attention", targetId: "transformers", go: go });
     K.block(svg, "tensor-core", 790, 212, 104, 92, { label: "Tensor Core", targetId: "transformers", go: go });
     K.block(svg, "transformer-block", 696, 344, 170, 108, { label: "Decoder Block", targetId: "transformers", go: go });
-    K.mathPill(svg, 781, 498, 224, "O(n\u00b2 \u00b7 d) self-attention", { accent: "#7c3aed" });
+    K.mathPill(svg, 669, 498, 224, "O(n\u00b2 \u00b7 d) self-attention", { accent: "#7c3aed" });
     K.connector(svg, [[316, 330], [343, 330]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[617, 330], [644, 330]], { arrow: true, flow: true, color: "#2563eb" });
     const steps = [
@@ -95,7 +95,7 @@ window.EXPLORE_SCENES = {};
       formula: "a = \u03c3(Wa' + b)"
     });
     K.block(svg, "neural-net", 102, 256, 140, 118, { label: "Forward" });
-    K.mathPill(svg, 172, 428, 208, "Cache activations", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Cache activations", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -104,7 +104,7 @@ window.EXPLORE_SCENES = {};
       formula: "\u03b4 = W\u1d40\u03b4' \u2299 \u03c3'"
     });
     K.block(svg, "optimization-valley", 410, 256, 140, 118, { label: "Loss \u2207L" });
-    K.mathPill(svg, 480, 428, 208, "Autodiff graph", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Autodiff graph", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -113,10 +113,10 @@ window.EXPLORE_SCENES = {};
       formula: "W \u2190 W \u2212 \u03b7\u2207W"
     });
     K.block(svg, "tensor-core", 718, 256, 140, 118, { label: "Update" });
-    K.mathPill(svg, 788, 428, 208, "LR schedule + clip", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "LR schedule + clip", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "\u03b8 \u2190 \u03b8 \u2212 \u03b7 \u00b7 \u2207L(\u03b8)  (SGD / AdamW)", { accent: "#10b981" });
+    K.mathPill(svg, 200, 540, 560, "\u03b8 \u2190 \u03b8 \u2212 \u03b7 \u00b7 \u2207L(\u03b8)  (SGD / AdamW)", { accent: "#10b981" });
     const steps = [
       {
             "ch": "01",
@@ -168,7 +168,7 @@ window.EXPLORE_SCENES = {};
       formula: "F = ReLU(BN(I*K))"
     });
     K.block(svg, "matrix-grid", 102, 256, 140, 118, { label: "Conv2D" });
-    K.mathPill(svg, 172, 428, 208, "Edges \u2192 Objects", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Edges \u2192 Objects", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -177,7 +177,7 @@ window.EXPLORE_SCENES = {};
       formula: "P3, P4, P5"
     });
     K.block(svg, "graph-network", 410, 256, 140, 118, { label: "Feature Pyramid" });
-    K.mathPill(svg, 480, 428, 208, "Small + large objs", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Small + large objs", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -186,10 +186,10 @@ window.EXPLORE_SCENES = {};
       formula: "IoU / CIoU Loss"
     });
     K.block(svg, "tensor-core", 718, 256, 140, 118, { label: "Boxes" });
-    K.mathPill(svg, 788, 428, 208, "(x, y, w, h, p)", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "(x, y, w, h, p)", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Backbone \u2192 Neck (FPN) \u2192 Detection Head", { accent: "#2563eb" });
+    K.mathPill(svg, 200, 540, 560, "Backbone \u2192 Neck (FPN) \u2192 Detection Head", { accent: "#2563eb" });
     const steps = [
       {
             "ch": "02",
@@ -241,7 +241,7 @@ window.EXPLORE_SCENES = {};
       formula: "x = E[t] + Pos"
     });
     K.block(svg, "vector-space", 102, 256, 140, 118, { label: "Embeddings" });
-    K.mathPill(svg, 172, 428, 208, "d_model dim", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "d_model dim", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -250,7 +250,7 @@ window.EXPLORE_SCENES = {};
       formula: "softmax(QK\u1d40/\u221ad)V"
     });
     K.block(svg, "graph-network", 410, 256, 140, 118, { label: "Q\u00b7K\u1d40 \u2192 V" });
-    K.mathPill(svg, 480, 428, 208, "h parallel heads", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "h parallel heads", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -259,10 +259,10 @@ window.EXPLORE_SCENES = {};
       formula: "p(t_{i+1} | t_{\u2264i})"
     });
     K.block(svg, "tensor-core", 718, 256, 140, 118, { label: "FFN / Softmax" });
-    K.mathPill(svg, 788, 428, 208, "Next-token pred", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Next-token pred", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Embed + RoPE \u2192 Masked MHA \u2192 SwiGLU FFN", { accent: "#7c3aed" });
+    K.mathPill(svg, 200, 540, 560, "Embed + RoPE \u2192 Masked MHA \u2192 SwiGLU FFN", { accent: "#7c3aed" });
     const steps = [
       {
             "ch": "03",
