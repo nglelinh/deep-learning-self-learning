@@ -2,6 +2,40 @@
   "use strict";
   const STORAGE_KEY = "dl-explore-lang";
   const GROUPS = [
+{
+  "title": {
+    "vi": "Phòng thí nghiệm tích hợp (5)",
+    "en": "Built-in Interactive Labs (5)"
+  },
+  "items": [
+    {
+      "vi": "Hồi quy tuyến tính & Gradient Descent",
+      "en": "Linear Regression & Gradient Descent",
+      "url": "./labs/linear-regression.html"
+    },
+    {
+      "vi": "Hồi quy LASSO & Điều chuẩn L1",
+      "en": "LASSO Regression (L1)",
+      "url": "./labs/lasso-regression.html"
+    },
+    {
+      "vi": "Thuật toán EM & Hỗn hợp Gaussian (GMM)",
+      "en": "EM Algorithm & GMM",
+      "url": "./labs/em-algorithm.html"
+    },
+    {
+      "vi": "Mạng nơ-ron & Lan truyền xuôi",
+      "en": "Neural Network Forward Pass",
+      "url": "./labs/neural-network.html"
+    },
+    {
+      "vi": "Nền tảng Toán học cho Học máy",
+      "en": "ML Mathematical Foundations",
+      "url": "./labs/ml-math-foundations.html"
+    }
+  ]
+},
+
   {
     "title": {
       "vi": "CS Visual Lab — ML & GPU",

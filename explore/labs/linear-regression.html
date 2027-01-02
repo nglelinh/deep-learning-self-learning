@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồi quy tuyến tính & Gradient Descent · Khám phá Học sâu & Học máy</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="dl-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Hồi quy tuyến tính & Gradient Descent</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Hồi quy tuyến tính & Gradient Descent.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Hồi quy tuyến tính & Gradient Descent.">
+<div class="lab-card"><div class="demo-container">
+<div class="canvas-container">
+<canvas height="500" id="canvas" width="600"></canvas>
+<div class="wk-drag-hint">✋ Nhấp vùng trống để thêm điểm · Nắm kéo trực tiếp bất kỳ điểm dữ liệu nào để xem đường hồi quy nghiêng theo</div>
+<div id="wk-lr-presets"></div>
+<div id="wk-lr-challenge"></div>
+</div>
+<div class="controls">
+<div class="instructions">
+<strong>Hướng dẫn:</strong><br/>
+                    • Click trên canvas để thêm điểm<br/>
+                    • Đường thẳng best-fit sẽ tự động cập nhật<br/>
+                    • Cần ít nhất 2 điểm để tính đường thẳng
+                </div>
+<div class="equation" id="equation">
+                    y = mx + c
+                </div>
+<div class="stats" id="stats">
+<div>Số điểm: 0</div>
+<div>Hệ số góc (m): --</div>
+<div>Hệ số chặn (c): --</div>
+<div>R² (độ phù hợp): --</div>
+<div>Tổng sai số bình phương: --</div>
+</div>
+<div class="toggle-controls">
+<input checked="" id="showResiduals" type="checkbox"/>
+<label for="showResiduals">Hiển thị đường residuals</label>
+</div>
+<div class="toggle-controls">
+<input checked="" id="showGrid" type="checkbox"/>
+<label for="showGrid">Hiển thị lưới tọa độ</label>
+</div>
+<button onclick="clearPoints()">Xóa tất cả điểm</button>
+<button onclick="addRandomPoints()">Thêm điểm ngẫu nhiên</button>
+<div class="formula-explanation">
+<strong>Công thức Least Squares:</strong><br/>
+                    m = (n∑xy - ∑x∑y) / (n∑x² - (∑x)²)<br/>
+                    c = (∑y - m∑x) / n<br/><br/>
+<strong>Mục tiêu:</strong> Tối thiểu hóa tổng bình phương các khoảng cách dọc từ điểm đến đường thẳng
+                </div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Hồi quy tuyến tính & Gradient Descent</h1>
+        <p class="info-lead">Tương tác trực tiếp với điểm dữ liệu, hàm mất mát MSE và đường hồi quy tối ưu.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Đường thẳng tốt nhất qua đám mây điểm — khi nào OLS tối ưu?</h2>
+<p>Hồi quy tuyến tính tìm đường thẳng $\hat{y} = w x + b$ sao cho tổng bình phương khoảng cách thẳng đứng (residuals) từ các điểm dữ liệu tới đường thẳng là nhỏ nhất — vừa có nghiệm đóng đại số vừa giải được bằng Gradient Descent.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Tính MSE cho 3 điểm $(1,2), (2,3), (3,5)$ với $\hat{y} = 1{,}5x + 0{,}3$</h2>
+<p>1. Dự đoán: $\hat{y} = (1{,}8,\; 3{,}3,\; 4{,}8) \implies$ phần dư $e = (0{,}2,\; -0{,}3,\; 0{,}2)$.<br/>2. $\text{MSE} = \frac{0{,}04 + 0{,}09 + 0{,}04}{3} \approx 0{,}057$.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="machine_learning_mathematical_foundation.html">Nền tảng Toán ML</a> → <strong>Trọng tâm: Hồi quy Tuyến tính (OLS, MSE &amp; Hệ số R²)</strong> → Mở rộng: <a href="lasso_regression_demo.html">Hồi quy Lasso (L1)</a>
+</div><div class="info-sec"><p class="subtitle">Tìm đường thẳng best-fit y = mx + c qua các điểm dữ liệu</p></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=nk2CQITm_eo" target="_blank" rel="noopener noreferrer">↗ Linear Regression, Clearly Explained!!!</a></li><li><a href="https://www.youtube.com/watch?v=osh80YCg_GM" target="_blank" rel="noopener noreferrer">↗ 16. Projection Matrices and Least Squares</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let points = [];
+        let bestFitLine = null;
+        
+        // Thiết lập hệ tọa độ
+        const padding = 50;
+        const graphWidth = canvas.width - 2 * padding;
+        const graphHeight = canvas.height - 2 * padding;
+        const xMin = 0, xMax = 10;
+        const yMin = 0, yMax = 10;
+        
+        // Chuyển đổi tọa độ
+        function canvasToGraph(canvasX, canvasY) {
+            const x = ((canvasX - padding) / graphWidth) * (xMax - xMin) + xMin;
+            const y = (1 - (canvasY - padding) / graphHeight) * (yMax - yMin) + yMin;
+            return { x, y };
+        }
+        
+        function graphToCanvas(x, y) {
+            const canvasX = ((x - xMin) / (xMax - xMin)) * graphWidth + padding;
+            const canvasY = (1 - (y - yMin) / (yMax - yMin)) * graphHeight + padding;
+            return { x: canvasX, y: canvasY };
+        }
+        
+        // Vẽ lưới
+        function drawGrid() {
+            if (!document.getElementById('showGrid').checked) return;
+            
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            
+            // Đường dọc
+            for (let i = 0; i <= 10; i++) {
+                const canvasPos = graphToCanvas(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(canvasPos.x, padding);
+                ctx.lineTo(canvasPos.x, canvas.height - padding);
+                ctx.stroke();
+            }
+            
+            // Đường ngang
+            for (let i = 0; i <= 10; i++) {
+                const canvasPos = graphToCanvas(0, i);
+                ctx.beginPath();
+                ctx.moveTo(padding, canvasPos.y);
+                ctx.lineTo(canvas.width - padding, canvasPos.y);
+                ctx.stroke();
+            }
+        }
+        
+        // Vẽ trục tọa độ
+        function drawAxes() {
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            
+            // Trục X
+            ctx.beginPath();
+            ctx.moveTo(padding, canvas.height - padding);
+            ctx.lineTo(canvas.width - padding, canvas.height - padding);
+            ctx.stroke();
+            
+            // Trục Y
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, canvas.height - padding);
+            ctx.stroke();
+            
+            // Nhãn trục
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            
+            // Nhãn trục X
+            for (let i = 0; i <= 10; i += 2) {
+                const canvasPos = graphToCanvas(i, 0);
+                ctx.fillText(i.toString(), canvasPos.x, canvas.height - padding + 20);
+            }
+            
+            // Nhãn trục Y
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 10; i += 2) {
+                const canvasPos = graphToCanvas(0, i);
+                ctx.fillText(i.toString(), padding - 10, canvasPos.y + 5);
+            }
+        }
+        
+        // Vẽ điểm
+        function drawPoints() {
+            points.forEach((point, index) => {
+                const canvasPos = graphToCanvas(point.x, point.y);
+                
+                ctx.fillStyle = '#e74c3c';
+                ctx.beginPath();
+                ctx.arc(canvasPos.x, canvasPos.y, 6, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Viền điểm
+                ctx.strokeStyle = '#c0392b';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Số thứ tự điểm
+                ctx.fillStyle = 'white';
+                ctx.font = '10px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText((index + 1).toString(), canvasPos.x, canvasPos.y + 3);
+            });
+        }
+        
+        // Tính toán đường thẳng best-fit
+        function calculateBestFit() {
+            if (points.length < 2) {
+                bestFitLine = null;
+                return;
+            }
+            
+            const n = points.length;
+            let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+            
+            points.forEach(point => {
+                sumX += point.x;
+                sumY += point.y;
+                sumXY += point.x * point.y;
+                sumX2 += point.x * point.x;
+                sumY2 += point.y * point.y;
+            });
+            
+            // Tính hệ số góc m và hệ số chặn c
+            const denominator = n * sumX2 - sumX * sumX;
+            if (Math.abs(denominator) < 1e-10) {
+                bestFitLine = null;
+                return;
+            }
+            
+            const m = (n * sumXY - sumX * sumY) / denominator;
+            const c = (sumY - m * sumX) / n;
+            
+            // Tính R² (coefficient of determination)
+            const yMean = sumY / n;
+            let ssRes = 0, ssTot = 0;
+            
+            points.forEach(point => {
+                const yPred = m * point.x + c;
+                ssRes += (point.y - yPred) * (point.y - yPred);
+                ssTot += (point.y - yMean) * (point.y - yMean);
+            });
+            
+            const rSquared = ssTot === 0 ? 1 : 1 - (ssRes / ssTot);
+            
+            bestFitLine = { m, c, rSquared, ssRes };
+        }
+        
+        // Vẽ đường thẳng best-fit
+        function drawBestFitLine() {
+            if (!bestFitLine) return;
+            
+            const { m, c } = bestFitLine;
+            
+            // Tính điểm đầu và cuối của đường thẳng
+            const x1 = xMin;
+            const y1 = m * x1 + c;
+            const x2 = xMax;
+            const y2 = m * x2 + c;
+            
+            const canvasPos1 = graphToCanvas(x1, y1);
+            const canvasPos2 = graphToCanvas(x2, y2);
+            
+            ctx.strokeStyle = '#3498db';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(canvasPos1.x, canvasPos1.y);
+            ctx.lineTo(canvasPos2.x, canvasPos2.y);
+            ctx.stroke();
+        }
+        
+        // Vẽ đường residuals
+        function drawResiduals() {
+            if (!bestFitLine || !document.getElementById('showResiduals').checked) return;
+            
+            const { m, c } = bestFitLine;
+            
+            ctx.strokeStyle = '#f39c12';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            
+            points.forEach(point => {
+                const yPred = m * point.x + c;
+                const canvasPoint = graphToCanvas(point.x, point.y);
+                const canvasPred = graphToCanvas(point.x, yPred);
+                
+                ctx.beginPath();
+                ctx.moveTo(canvasPoint.x, canvasPoint.y);
+                ctx.lineTo(canvasPred.x, canvasPred.y);
+                ctx.stroke();
+            });
+            
+            ctx.setLineDash([]);
+        }
+        
+        // Cập nhật thông tin hiển thị
+        function updateDisplay() {
+            calculateBestFit();
+            
+            // Cập nhật phương trình
+            const equationElement = document.getElementById('equation');
+            if (bestFitLine) {
+                const { m, c } = bestFitLine;
+                const mStr = m.toFixed(3);
+                const cStr = c >= 0 ? `+ ${c.toFixed(3)}` : `- ${Math.abs(c).toFixed(3)}`;
+                equationElement.textContent = `y = ${mStr}x ${cStr}`;
+            } else {
+                equationElement.textContent = 'y = mx + c';
+            }
+            
+            // Cập nhật thống kê
+            const statsElement = document.getElementById('stats');
+            if (bestFitLine) {
+                const { m, c, rSquared, ssRes } = bestFitLine;
+                statsElement.innerHTML = `
+                    <div>Số điểm: ${points.length}</div>
+                    <div>Hệ số góc (m): ${m.toFixed(4)}</div>
+                    <div>Hệ số chặn (c): ${c.toFixed(4)}</div>
+                    <div>R² (độ phù hợp): ${rSquared.toFixed(4)}</div>
+                    <div>Tổng sai số bình phương: ${ssRes.toFixed(4)}</div>
+                `;
+            } else {
+                statsElement.innerHTML = `
+                    <div>Số điểm: ${points.length}</div>
+                    <div>Hệ số góc (m): --</div>
+                    <div>Hệ số chặn (c): --</div>
+                    <div>R² (độ phù hợp): --</div>
+                    <div>Tổng sai số bình phương: --</div>
+                `;
+            }
+        }
+        
+        // Vẽ lại canvas
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawGrid();
+            drawAxes();
+            drawBestFitLine();
+            drawResiduals();
+            drawPoints();
+        }
+        
+        // Xử lý sự kiện click
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const canvasX = e.clientX - rect.left;
+            const canvasY = e.clientY - rect.top;
+            
+            const graphPos = canvasToGraph(canvasX, canvasY);
+            
+            // Kiểm tra xem điểm có trong phạm vi hợp lệ không
+            if (graphPos.x >= xMin && graphPos.x <= xMax && 
+                graphPos.y >= yMin && graphPos.y <= yMax) {
+                points.push(graphPos);
+                updateDisplay();
+                draw();
+            }
+        });
+        
+        // Các hàm điều khiển
+        function clearPoints() {
+            points = [];
+            bestFitLine = null;
+            updateDisplay();
+            draw();
+        }
+        
+        function addRandomPoints() {
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * 8 + 1;
+                const y = Math.random() * 8 + 1;
+                points.push({ x, y });
+            }
+            updateDisplay();
+            draw();
+        }
+        
+        // Xử lý sự kiện checkbox
+        document.getElementById('showResiduals').addEventListener('change', draw);
+        document.getElementById('showGrid').addEventListener('change', draw);
+        
+        // Khởi tạo
+        updateDisplay();
+        draw();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "mseBowl", "title": "Chảo hàm mất mát MSE J(w, b) trong không gian 3D"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>
