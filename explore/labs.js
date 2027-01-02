@@ -4,10 +4,15 @@
   const GROUPS = [
 {
   "title": {
-    "vi": "Phòng thí nghiệm tích hợp (5)",
-    "en": "Built-in Interactive Labs (5)"
+    "vi": "Phòng thí nghiệm tích hợp (6)",
+    "en": "Built-in Interactive Labs (6)"
   },
   "items": [
+{
+      "vi": "Mạng Nơ-ron Đồ thị (GNN & Message Passing)",
+      "en": "Graph Neural Networks (GNN)",
+      "url": "./labs/graph-neural-networks.html"
+},
     {
       "vi": "Hồi quy tuyến tính & Gradient Descent",
       "en": "Linear Regression & Gradient Descent",
